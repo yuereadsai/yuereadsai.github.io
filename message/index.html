@@ -5,7 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>一句訊息的旅程</title>
+<title>一句訊息的旅程 · 岳讀AI｜岳朝泉 Brady</title>
+<meta name="description" content="一句訊息的旅程是岳讀AI的互動教學頁：跟著一句話走完傳送全程，親手玩訊息加密、網路延遲賽跑與 UTF-8 編碼實驗室。由岳朝泉 Brady（Chao-Cyuan Yue）製作。" />
+<meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)" />
+<link rel="canonical" href="https://yuereadsai.github.io/message/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="岳讀AI / YUE Reads AI" />
+<meta property="og:title" content="一句訊息的旅程 · 岳讀AI｜岳朝泉 Brady" />
+<meta property="og:description" content="一句訊息的旅程是岳讀AI的互動教學頁：跟著一句話走完傳送全程，親手玩訊息加密、網路延遲賽跑與 UTF-8 編碼實驗室。由岳朝泉 Brady（Chao-Cyuan Yue）製作。" />
+<meta property="og:url" content="https://yuereadsai.github.io/message/" />
+<meta property="og:locale" content="zh_TW" />
+<meta property="og:locale:alternate" content="en_US" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="一句訊息的旅程 · 岳讀AI｜岳朝泉 Brady" />
+<meta name="twitter:description" content="一句訊息的旅程是岳讀AI的互動教學頁：跟著一句話走完傳送全程，親手玩訊息加密、網路延遲賽跑與 UTF-8 編碼實驗室。由岳朝泉 Brady（Chao-Cyuan Yue）製作。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -332,6 +345,7 @@
   footer{margin-top:52px; color:var(--ink-soft); font-size:.85rem; border-top:1px solid var(--line);
     padding-top:18px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between}
   footer p{margin:0; max-width:640px}
+  footer .foot-sign{margin-top:6px; font-size:.8rem}
   .foot-ig{display:inline-flex; align-items:center; gap:7px; font-weight:700; text-decoration:none; white-space:nowrap;
     border:1px solid var(--line); background:var(--panel); padding:8px 14px; border-radius:999px; color:var(--ink)}
   .foot-ig:hover{border-color:var(--accent); color:var(--accent)}
@@ -814,7 +828,10 @@
 
 
   <footer>
-    <p data-i18n="footerNote">本頁的毫秒數是示意值，用來感受每一步的相對速度；實際時間會依網路訊號、距離與服務商而不同。</p>
+    <div>
+      <p data-i18n="footerNote">本頁的毫秒數是示意值，用來感受每一步的相對速度；實際時間會依網路訊號、距離與服務商而不同。</p>
+      <p class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</p>
+    </div>
     <a class="foot-ig" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
       <span data-i18n="footerIg">在 Instagram 找我 @yue_cyuan</span>
@@ -1655,7 +1672,8 @@
   function applyLang(next){
     lang = next;
     document.documentElement.lang = lang === "en" ? "en" : "zh-Hant";
-    document.title = lang === "en" ? "The Journey of a Message" : "一句訊息的旅程";
+    /* Keep the SEO title in both languages. */
+    document.title = "一句訊息的旅程 · 岳讀AI｜岳朝泉 Brady";
     TEXT = lang === "en" ? TEXT_EN : TEXT_ZH;
     document.querySelectorAll("[data-i18n]").forEach(function(el){
       var v = I18N[lang][el.getAttribute("data-i18n")]; if (v != null) el.textContent = v;
