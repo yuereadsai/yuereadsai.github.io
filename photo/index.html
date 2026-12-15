@@ -1,0 +1,1611 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>一張照片的旅程 · 岳讀AI</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7f5f0; --panel:#fffdf9; --panel2:#efe9df; --ink:#1a1712; --muted:#6d6455;
+  --line:#ddd3c2; --accent:#d94f26; --accent-ink:#fff7f2; --good:#1e7d4f; --warn:#b3261e;
+  --stage:#f1ebdf; --shadow:0 10px 30px rgba(60,40,20,.10);
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#121110; --panel:#1c1a17; --panel2:#262320; --ink:#f2ede3; --muted:#a89d8c;
+    --line:#38332c; --accent:#e85d33; --stage:#171512; --shadow:0 10px 30px rgba(0,0,0,.45); }
+}
+:root[data-theme="light"]{ --bg:#f7f5f0; --panel:#fffdf9; --panel2:#efe9df; --ink:#1a1712; --muted:#6d6455; --line:#ddd3c2; --accent:#d94f26; --stage:#f1ebdf; --shadow:0 10px 30px rgba(60,40,20,.10); }
+:root[data-theme="dark"]{ --bg:#121110; --panel:#1c1a17; --panel2:#262320; --ink:#f2ede3; --muted:#a89d8c; --line:#38332c; --accent:#e85d33; --stage:#171512; --shadow:0 10px 30px rgba(0,0,0,.45); }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.65;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+img{image-rendering:auto}
+button{font:inherit;color:inherit;background:none;border:none;cursor:pointer;min-height:36px}
+a{color:inherit}
+.mono{font-family:"IBM Plex Mono",monospace}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+
+/* ---------- unified header (matches homepage) ---------- */
+header{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line)}
+.header-in{max-width:1120px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto;min-height:44px}
+.stamp{width:40px;height:40px;flex:none;background:#fff;color:#16130f;border:1px solid var(--line);
+  display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;transition:background .2s,color .2s}
+.brand:hover .stamp{background:var(--accent);color:#fff}
+.brand-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:18px;line-height:1.25;transition:color .2s}
+.brand:hover .brand-name{color:var(--accent)}
+.brand-sub{font-size:11.5px;color:var(--muted);letter-spacing:.04em;line-height:1.3}
+.hbtns{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.hbtn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel);
+  padding:7px 13px;font-size:14px;font-weight:500;text-decoration:none;min-height:38px;transition:border-color .15s,color .15s}
+.hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.hbtn svg{width:16px;height:16px;flex:none}
+.lang{display:flex;border:1px solid var(--line);background:var(--panel)}
+.lang button{padding:7px 14px;font-size:14px;font-weight:700;min-height:38px;min-width:46px}
+.lang button.on{background:var(--accent);color:var(--accent-ink)}
+#themeBtn{padding:7px 11px}
+#themeBtn .moon{display:none}
+:root[data-theme="dark"] #themeBtn .sun{display:none}
+:root[data-theme="dark"] #themeBtn .moon{display:block}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) #themeBtn .sun{display:none}
+  :root:not([data-theme="light"]) #themeBtn .moon{display:block}
+}
+
+/* ---------- hero ---------- */
+.hero{padding:clamp(26px,5dvh,52px) 0 clamp(20px,3.5dvh,30px);border-bottom:1px solid var(--line)}
+.hero-kicker{color:var(--accent);font-weight:700;font-size:14px;letter-spacing:.14em;margin:0 0 10px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(36px,min(7vw,8.5dvh),62px);line-height:1.15;margin:0 0 14px}
+.hero p.lede{font-size:clamp(16px,2.4vw,19px);color:var(--muted);max-width:640px;margin:0;line-height:1.7}
+.hero-meta{display:flex;gap:10px;flex-wrap:wrap;margin-top:clamp(14px,2.6dvh,22px)}
+.chip{border:1px solid var(--line);background:var(--panel);padding:5px 12px;font-size:13.5px;font-weight:500;line-height:1.5}
+.chip b{color:var(--accent)}
+
+section{padding:clamp(28px,4.5dvh,44px) 0 8px}
+.sec-head{display:flex;align-items:baseline;gap:14px;margin-bottom:8px;flex-wrap:wrap}
+.sec-num{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:15px}
+h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(25px,min(4.4vw,5dvh),36px);margin:0;line-height:1.25}
+.sec-lede{color:var(--muted);max-width:680px;margin:4px 0 clamp(14px,2.6dvh,22px);line-height:1.7}
+
+/* ---------- journey console ---------- */
+.console{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow)}
+.console-main{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(300px,1fr)}
+/* laptop-first: the whole console (stage + player) fits one viewport height */
+@media (min-width:861px){
+  .console-main{height:clamp(350px,calc(100dvh - 190px),530px)}
+  .stage{min-height:0;height:100%}
+  .explain{overflow-y:auto;scrollbar-width:thin}
+}
+.stage{position:relative;background:var(--stage);min-height:400px;overflow:hidden;
+  background-image:radial-gradient(var(--line) 1px,transparent 1.2px);background-size:22px 22px}
+.route{position:absolute;left:16%;right:16%;top:calc(47% - 27px);height:2px;opacity:.6;
+  background:repeating-linear-gradient(90deg,var(--muted) 0 7px,transparent 7px 14px)}
+.node{position:absolute;top:47%;transform:translate(-50%,-52%);text-align:center;z-index:2;
+  transition:opacity .4s,filter .4s,transform .4s}
+.node.active{transform:translate(-50%,-52%) scale(1.03)}
+.node .cap{margin-top:10px;font-size:14px;font-weight:700;line-height:1.35;background:var(--stage);
+  padding:3px 10px 5px;border-bottom:3px solid transparent}
+.node.active .cap{border-bottom-color:var(--accent)}
+.node .cap span{display:block;font-size:12.5px;color:var(--muted);font-weight:400;line-height:1.4}
+#nodeSender{left:16%} #nodeServer{left:50%} #nodeFriend{left:84%}
+.phone{width:auto;height:clamp(184px,36dvh,248px);aspect-ratio:128/224;margin:0 auto;border:2px solid var(--ink);border-radius:20px;background:var(--panel);
+  padding:8px;position:relative;box-shadow:var(--shadow)}
+.phone::before{content:"";position:absolute;top:5px;left:50%;transform:translateX(-50%);width:44px;height:5px;border-radius:3px;background:var(--ink);opacity:.75;z-index:3}
+.phone .screen{width:100%;height:100%;border-radius:13px;overflow:hidden;position:relative;background:#222}
+.phone img{width:100%;height:100%;object-fit:cover;object-position:68% 50%;display:block;transition:filter .6s}
+.grid-overlay{position:absolute;inset:0;opacity:0;transition:opacity .4s;
+  background-image:linear-gradient(rgba(255,255,255,.55) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.55) 1px,transparent 1px);
+  background-size:11px 11px}
+.flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none}
+.viewfinder{position:absolute;inset:16px 10px;border:2px solid rgba(255,255,255,.9);border-radius:6px;opacity:0;transition:opacity .3s;pointer-events:none}
+.viewfinder::after{content:"";position:absolute;left:50%;top:50%;width:34px;height:34px;border:2px solid var(--accent);transform:translate(-50%,-50%)}
+.adj-chips{position:absolute;left:6px;right:6px;bottom:8px;display:flex;gap:4px;justify-content:center;opacity:0;transform:translateY(8px);transition:.4s}
+.adj-chips span{background:rgba(20,16,12,.85);color:#fff;font-size:11.5px;line-height:1.45;padding:2px 8px;border-radius:20px;white-space:nowrap}
+.server{width:auto;height:clamp(130px,24dvh,168px);aspect-ratio:118/150;margin:0 auto;border:2px solid var(--ink);background:var(--panel);position:relative;box-shadow:var(--shadow);padding:12px 10px}
+.server .rack{height:26px;border:1px solid var(--line);background:var(--panel2);margin-bottom:8px;position:relative}
+.server .rack::after{content:"";position:absolute;right:8px;top:50%;width:7px;height:7px;border-radius:50%;background:var(--good);transform:translateY(-50%)}
+.copies{position:absolute;left:50%;bottom:-16px;transform:translateX(-50%);display:flex;gap:6px;align-items:flex-end;opacity:0;transition:.45s}
+.copies img{border:2px solid var(--panel);box-shadow:var(--shadow);object-fit:cover;display:block}
+.copies .c1{width:52px;height:36px}.copies .c2{width:38px;height:27px}.copies .c3{width:25px;height:18px}
+.packet{position:absolute;top:calc(47% - 27px);left:16%;transform:translate(-50%,-50%);width:98px;opacity:0;transition:left 1.1s cubic-bezier(.45,0,.25,1),opacity .35s;z-index:5;text-align:center}
+.packet img{width:74px;height:50px;object-fit:cover;border:2px solid var(--accent);display:block;margin:0 auto;box-shadow:var(--shadow)}
+.packet .plabel{background:var(--accent);color:#fff;font-size:11.5px;line-height:1.5;font-weight:700;padding:1px 5px;font-family:"IBM Plex Mono",monospace;white-space:nowrap}
+.stage-badge{position:absolute;left:50%;bottom:12px;transform:translateX(-50%);background:var(--ink);color:var(--bg);
+  font-size:13.5px;line-height:1.5;font-weight:700;padding:5px 14px;white-space:nowrap;max-width:94%;z-index:4;box-shadow:var(--shadow)}
+/* inactive stops stay clearly readable — subdued grey, never "covered up" */
+.node.dim{opacity:.74;filter:saturate(.28) contrast(.94)}
+/* per-step stage states */
+.stage[data-step="0"] .viewfinder{opacity:1}
+.stage[data-step="0"] .flash{animation:flash .7s ease-out}
+@keyframes flash{0%{opacity:0}18%{opacity:.95}100%{opacity:0}}
+.stage[data-step="1"] .grid-overlay{opacity:1}
+.stage[data-step="1"] #senderImg{filter:saturate(.55) contrast(.92)}
+.stage[data-step="2"] #senderImg{filter:saturate(1.35) contrast(1.1) brightness(1.05)}
+.stage[data-step="2"] .adj-chips{opacity:1;transform:none}
+.stage[data-step="3"] .packet{opacity:1;left:16%}
+.stage[data-step="4"] .packet{opacity:1;left:50%}
+.stage[data-step="5"] .packet{opacity:0;left:50%}
+.stage[data-step="5"] .copies{opacity:1;bottom:-26px}
+.stage[data-step="6"] .packet{opacity:1;left:84%}
+.stage[data-step="6"] .packet img{width:52px;height:36px}
+#friendImg{filter:blur(9px) saturate(.7)}
+.stage[data-step="6"] #friendImg{animation:sharpen 1.6s ease forwards}
+@keyframes sharpen{from{filter:blur(9px) saturate(.7)}to{filter:blur(0) saturate(1.08)}}
+
+.explain{border-left:1px solid var(--line);padding:clamp(18px,3dvh,26px) 26px 20px;display:flex;flex-direction:column}
+.step-count{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600;font-size:13.5px;letter-spacing:.1em}
+.explain h3{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,1.1vw + 1.7dvh,28px);margin:6px 0 10px;line-height:1.3}
+.explain p{margin:0 0 14px;color:var(--ink);font-size:clamp(14.5px,.55vw + .75dvh,16.5px);line-height:1.65}
+.fact{border:1px solid var(--line);background:var(--panel2);padding:11px 14px;font-size:clamp(13.5px,.5vw + .65dvh,15px);line-height:1.65;margin-bottom:14px}
+.fact b{color:var(--accent)}
+.meta-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto}
+.meta-row .chip{font-family:"IBM Plex Mono",monospace;font-size:13px}
+.player{border-top:1px solid var(--line);padding:12px 18px calc(12px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+.progress{height:4px;background:var(--panel2);margin-bottom:11px}
+.progress i{display:block;height:100%;background:var(--accent);width:14%;transition:width .45s}
+.player-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.pbtn{border:1px solid var(--line);background:var(--panel);padding:8px 16px;font-weight:700;font-size:14px;min-height:40px;display:inline-flex;align-items:center;gap:7px}
+.pbtn:hover{border-color:var(--accent);color:var(--accent)}
+.pbtn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.pbtn.primary:hover{color:#fff}
+.pbtn:disabled{opacity:.4;cursor:default}
+.dots{display:flex;gap:6px;margin-left:auto;flex-wrap:wrap}
+.dot{width:38px;height:38px;border:1px solid var(--line);background:var(--panel);font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px}
+.dot.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.dot.done{border-color:var(--accent);color:var(--accent)}
+
+/* ---------- labs shared ---------- */
+.lab{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);padding:clamp(18px,3dvh,24px)}
+.lab-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,1fr);gap:26px;align-items:start}
+.lab h3{font-family:"Noto Serif TC",serif;font-size:20px;margin:0 0 8px}
+.lab .note{color:var(--muted);font-size:14.5px;margin:12px 0 0}
+.seg{display:flex;border:1px solid var(--line);background:var(--panel);width:fit-content;flex-wrap:wrap}
+.seg button{padding:8px 16px;font-weight:700;font-size:14px;min-height:40px}
+.seg button.on{background:var(--accent);color:var(--accent-ink)}
+.bigbtn{background:var(--accent);color:var(--accent-ink);font-weight:700;padding:10px 22px;min-height:44px;font-size:15px}
+.bigbtn:hover{filter:brightness(1.07)}
+.ghostbtn{border:1px solid var(--line);background:var(--panel);font-weight:700;padding:10px 18px;min-height:44px;font-size:14px}
+.ghostbtn:hover{border-color:var(--accent);color:var(--accent)}
+
+/* pixel / CMOS lab */
+.px-toolbar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.px-toolbar-label{font-weight:700;font-size:14.5px}
+.px-scene-seg button{padding:7px 15px;font-size:14px;min-height:38px}
+.px-canvas{width:100%;height:auto;display:block;border:1px solid var(--line);aspect-ratio:3/2;background:#141210;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.px-canvas:active{cursor:grabbing}
+.px-canvas:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.px-caption{font-size:13.5px;line-height:1.6;color:var(--muted);margin-top:9px;min-height:44px}
+.px-legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.px-legend span{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:var(--panel2);padding:5px 11px;font-size:13.5px;font-weight:700}
+.px-dot{width:13px;height:13px;flex:none;border:1px solid rgba(0,0,0,.25)}
+.px-seg{width:100%;align-items:stretch}
+.px-seg button{flex:1 1 0;padding:10px 4px;font-size:14.5px;line-height:1.35}
+.px-flow-arrow{align-self:center;color:var(--muted);font-weight:700;padding:0 1px;flex:none}
+.px-flow-play{width:100%;margin-top:10px}
+.px-desc{margin:14px 0 4px;font-size:15px;line-height:1.7;min-height:78px}
+.px-presets{margin-top:8px}
+.px-presets button{flex:1 1 0}
+.px-ctrl{margin-top:16px}
+.px-ctrl-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.px-ctrl-head h3{margin:0}
+.px-ctrl-head .val{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:19px;color:var(--accent);white-space:nowrap}
+.px-inspector{border:1px solid var(--line);background:var(--panel2);padding:14px 16px;margin-top:18px;display:flex;gap:14px;align-items:flex-start}
+.px-swatch{width:52px;height:52px;flex:none;border:2px solid var(--panel);box-shadow:var(--shadow)}
+.px-inspector h3{font-size:16px;margin:0 0 4px}
+.px-inspector p{margin:0;font-size:14px;line-height:1.65}
+.px-inspector .mono{font-size:13.5px}
+.px-inspector-main{flex:1;min-width:0}
+.px-bars{margin-top:12px;display:grid;gap:6px}
+.px-bar-row{display:grid;grid-template-columns:16px 1fr 38px auto;align-items:center;gap:9px;font-size:13px}
+.px-bar-k{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:14px}
+.px-bar-track{height:11px;background:var(--panel);border:1px solid var(--line);overflow:hidden}
+.px-bar-track i{display:block;height:100%;transition:width .3s}
+.px-bar-v{font-family:"IBM Plex Mono",monospace;text-align:right}
+.px-bar-tag{font-size:12px;font-weight:700;padding:1px 8px;border:1px solid var(--line);white-space:nowrap}
+.px-bar-tag.own{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.px-bar-tag.borrow{color:var(--muted)}
+
+/* compression lab */
+.comp-photo{width:100%;display:block;border:1px solid var(--line);aspect-ratio:3/2;object-fit:cover;background:#223}
+.comp-stats{display:flex;gap:10px;flex-wrap:wrap;margin:14px 0}
+.stat{border:1px solid var(--line);background:var(--panel2);padding:8px 14px;min-width:118px}
+.stat .k{font-size:12.5px;color:var(--muted);line-height:1.5}
+.stat .v{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:20px;line-height:1.3}
+.sizebar{height:10px;background:var(--panel2);border:1px solid var(--line);margin:6px 0 4px}
+.sizebar i{display:block;height:100%;background:var(--accent);transition:width .25s}
+input[type=range]{width:100%;height:44px;accent-color:var(--accent);cursor:pointer}
+.slider-labels{display:flex;justify-content:space-between;gap:12px;font-size:13px;line-height:1.5;color:var(--muted);margin-top:-6px}
+.quality-row{display:flex;align-items:baseline;gap:12px;margin-top:6px}
+.quality-row .qv{font-family:"IBM Plex Mono",monospace;font-size:30px;font-weight:600;color:var(--accent)}
+.verdict{font-size:15.5px;margin:10px 0 0;min-height:52px}
+.zoombox{margin-top:16px}
+.zoom-view{height:150px;overflow:hidden;border:1px solid var(--line);position:relative;background:#223}
+.zoom-view img{width:100%;height:100%;object-fit:cover;transform:scale(3.2);transform-origin:75% 24%}
+.zoom-cap{font-size:13px;line-height:1.6;color:var(--muted);margin-top:6px}
+.presets{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.presets button{border:1px solid var(--line);padding:7px 14px;font-weight:700;font-size:13.5px;min-height:38px;background:var(--panel)}
+.presets button:hover,.presets button.on{border-color:var(--accent);color:var(--accent)}
+
+/* exif lab */
+.exif-photo-wrap{position:relative}
+.exif-photo{width:100%;display:block;border:1px solid var(--line);aspect-ratio:3/2;object-fit:cover}
+.info-btn{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(18,15,12,.78);color:#fff;font-weight:900;font-family:"Noto Serif TC",serif;font-size:18px}
+.pin-tag{position:absolute;left:12px;bottom:12px;background:rgba(18,15,12,.85);color:#fff;font-size:13px;line-height:1.5;padding:5px 11px;font-family:"IBM Plex Mono",monospace;transition:opacity .35s}
+.pin-tag.gone{opacity:0}
+.meta-table{border:1px solid var(--line)}
+.meta-row2{display:flex;justify-content:space-between;gap:14px;padding:10px 14px;border-bottom:1px solid var(--line);font-size:14.5px;transition:background .3s,opacity .3s}
+.meta-row2:last-child{border-bottom:none}
+.meta-row2 .k{color:var(--muted);flex:none}
+.meta-row2 .v{font-family:"IBM Plex Mono",monospace;text-align:right;word-break:break-all}
+.meta-row2.gps{background:color-mix(in srgb,var(--warn) 9%,transparent)}
+.meta-row2.gps .v{color:var(--warn);font-weight:600}
+.meta-row2.removed{opacity:.55}
+.meta-row2.removed .v{color:var(--good);font-weight:600}
+.risk{display:flex;align-items:center;gap:12px;margin:16px 0 4px}
+.risk .track{flex:1;height:10px;background:var(--panel2);border:1px solid var(--line)}
+.risk .track i{display:block;height:100%;background:var(--warn);width:88%;transition:width .5s,background .5s}
+.risk.safe .track i{width:14%;background:var(--good)}
+.risk b{font-size:14px;white-space:nowrap}
+.exif-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+
+/* race lab */
+.race-controls{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:20px}
+.lane{margin-bottom:18px}
+.lane-head{display:flex;justify-content:space-between;gap:10px;align-items:baseline;margin-bottom:6px;flex-wrap:wrap}
+.lane-head .name{font-weight:700}
+.lane-head .name .mono{color:var(--muted);font-weight:400;font-size:13px;margin-left:8px}
+.lane-head .time{font-family:"IBM Plex Mono",monospace;font-weight:600;font-size:16px}
+.rank{display:inline-block;background:var(--ink);color:var(--bg);font-size:12px;font-weight:700;padding:1px 9px;margin-left:8px;vertical-align:2px}
+.track-lane{position:relative;height:52px;border:1px solid var(--line);background:var(--stage)}
+.track-lane::before{content:"";position:absolute;left:8px;right:8px;top:50%;border-top:2px dashed var(--line)}
+.racer{position:absolute;top:50%;left:0;transform:translate(0,-50%);width:64px;transition:none;z-index:2}
+.racer img{width:64px;height:42px;object-fit:cover;display:block;border:2px solid var(--panel);box-shadow:var(--shadow)}
+.finish-flag{position:absolute;right:0;top:0;bottom:0;width:8px;background:repeating-conic-gradient(var(--ink) 0 25%,var(--panel) 0 50%) 0 0/8px 8px;opacity:.7}
+.race-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(200px,.8fr);gap:26px;align-items:start}
+.race-phone{width:168px;margin:0 auto}
+.race-phone .phone{width:168px;height:300px}
+.race-status{text-align:center;margin-top:12px;font-weight:700;font-size:15px;min-height:26px}
+.race-status .mono{color:var(--accent)}
+
+/* learning points + footer */
+.points{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:10px}
+.point{border:1px solid var(--line);background:var(--panel);padding:18px}
+.point .n{font-family:"IBM Plex Mono",monospace;color:var(--accent);font-weight:600}
+.point h3{font-family:"Noto Serif TC",serif;font-size:18px;margin:6px 0 6px}
+.point p{margin:0;color:var(--muted);font-size:14px}
+footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;color:var(--muted);font-size:14px}
+.foot-links{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
+.foot-links a{border:1px solid var(--line);background:var(--panel);padding:8px 16px;text-decoration:none;font-weight:700;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
+.foot-links a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* keep the unified header on one row on smaller laptops */
+@media (max-width:1080px) and (min-width:861px){
+  .header-in{gap:10px}
+  .brand-name{font-size:16px}
+  .hbtn{padding:7px 10px;font-size:13.5px}
+  .lang button{padding:7px 11px;min-width:42px}
+}
+@media (max-height:820px) and (min-width:861px){
+  .header-in{padding-top:8px;padding-bottom:8px}
+  .stamp{width:36px;height:36px;font-size:19px}
+}
+@media (max-width:980px){
+  .points{grid-template-columns:1fr 1fr}
+}
+@media (max-width:860px){
+  .console-main{grid-template-columns:1fr}
+  .explain{border-left:none;border-top:1px solid var(--line);padding:20px}
+  .lab-grid,.race-grid{grid-template-columns:1fr}
+  .stage{min-height:0;height:clamp(300px,54dvh,380px)}
+  .phone{height:clamp(168px,34dvh,208px)}
+  .server{height:clamp(112px,22dvh,140px)}
+  .race-phone .phone{width:168px;height:300px}
+  .dots{margin-left:0}
+}
+@media (max-width:520px){
+  .wrap{padding:0 14px}
+  .header-in{padding:10px 14px;gap:10px}
+  .brand-name{font-size:15.5px}
+  .brand-sub{display:none!important}
+  .stamp{width:34px;height:34px;font-size:18px}
+  .hbtn{padding:6px 9px;font-size:13px}
+  .lang button{padding:6px 10px;min-width:40px}
+  .lab{padding:18px 14px}
+  .stage{height:clamp(292px,50dvh,340px)}
+  .phone{height:152px;border-radius:16px;padding:6px}
+  .server{height:100px;padding:9px 7px}
+  .server .rack{height:19px;margin-bottom:6px}
+  .node .cap{font-size:12.5px;padding:2px 6px 4px}
+  .node .cap span{font-size:11.5px}
+  .px-caption{min-height:0}
+  .px-bar-tag{padding:1px 5px}
+  .packet{width:94px}.packet img{width:56px;height:38px}
+  .stage[data-step="6"] .packet img{width:44px;height:30px}
+  .points{grid-template-columns:1fr}
+  .pbtn{padding:8px 12px}
+  .stat{min-width:100px}
+}
+@media (prefers-reduced-motion: reduce){
+  html{scroll-behavior:auto}
+  .packet,.progress i,.sizebar i,.risk .track i,.px-bar-track i,.node{transition:none}
+  .stage[data-step="0"] .flash,.stage[data-step="6"] #friendImg{animation:none}
+  .stage[data-step="6"] #friendImg{filter:none}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="header-in">
+    <a class="brand" href="https://yuereadsai.github.io/" aria-label="岳讀AI 首頁">
+      <span class="stamp">岳</span>
+      <span>
+        <span class="brand-name">岳讀AI / YUE Reads AI</span>
+        <span class="brand-sub" style="display:block">AI Vibe Code by Brady Yue</span>
+      </span>
+    </a>
+    <div class="hbtns">
+      <div class="lang" role="group" aria-label="Language">
+        <button id="langZh" class="on" type="button">中</button>
+        <button id="langEn" type="button">EN</button>
+      </div>
+      <button class="hbtn" id="themeBtn" type="button" aria-label="切換亮暗模式">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3 7 7 0 0 0 21 12.8z"/></svg>
+      </button>
+      <a class="hbtn" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z"/></svg>
+        <span data-i18n="personal">個人網頁</span>
+      </a>
+      <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+        @yue_cyuan
+      </a>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div class="hero">
+    <p class="hero-kicker" data-i18n="kicker">岳讀AI · 第三站</p>
+    <h1 data-i18n="title">一張照片的旅程</h1>
+    <p class="lede" data-i18n="lede">你按下快門，朋友幾秒後滑到這張照片。中間光變成了數字、數字被修圖、被壓縮、被複製成好幾個尺寸——這趟旅程，我們一步一步走完。</p>
+    <div class="hero-meta">
+      <span class="chip"><b>7</b> <span data-i18n="metaSteps">個步驟走完旅程</span></span>
+      <span class="chip"><b>4</b> <span data-i18n="metaLabs">個可以反覆玩的實驗室</span></span>
+      <span class="chip" data-i18n="metaNote">時間與檔案大小為示意值</span>
+    </div>
+  </div>
+
+  <!-- ===== main journey ===== -->
+  <section id="journey">
+    <div class="sec-head"><span class="sec-num">01</span><h2 data-i18n="jTitle">主旅程：從快門到朋友的螢幕</h2></div>
+    <p class="sec-lede" data-i18n="jLede">按播放，或一步一步點。動畫和解說在同一個畫面裡，不用上下捲。</p>
+    <div class="console">
+      <div class="console-main">
+        <div class="stage" id="stage" data-step="0">
+          <div class="route"></div>
+          <div class="node" id="nodeSender">
+            <div class="phone"><div class="screen">
+              <img id="senderImg" class="photo-src" alt="">
+              <div class="grid-overlay"></div><div class="viewfinder"></div>
+              <div class="adj-chips"><span data-i18n="adj1">白平衡</span><span data-i18n="adj2">降噪</span><span data-i18n="adj3">銳化</span></div>
+              <div class="flash"></div>
+            </div></div>
+            <div class="cap"><span data-i18n="you">你</span><span data-i18n="yourPhone">你的手機</span></div>
+          </div>
+          <div class="node dim" id="nodeServer">
+            <div class="server">
+              <div class="rack"></div><div class="rack"></div><div class="rack"></div>
+              <div class="copies">
+                <img class="c1 photo-src" alt=""><img class="c2 photo-src" alt=""><img class="c3 photo-src" alt="">
+              </div>
+            </div>
+            <div class="cap"><span data-i18n="server">伺服器</span><span data-i18n="serverSub">＋離朋友最近的節點</span></div>
+          </div>
+          <div class="node dim" id="nodeFriend">
+            <div class="phone"><div class="screen">
+              <img id="friendImg" class="photo-src" alt="">
+            </div></div>
+            <div class="cap"><span data-i18n="friend">朋友</span><span data-i18n="friendPhone">朋友的手機</span></div>
+          </div>
+          <div class="packet" id="packet">
+            <img class="photo-src" alt="">
+            <div class="plabel" id="packetLabel">IMG_2048.jpg</div>
+          </div>
+          <div class="stage-badge" id="stageBadge"></div>
+        </div>
+        <aside class="explain">
+          <div class="step-count" id="stepCount">STEP 1 / 7</div>
+          <h3 id="stepTitle"></h3>
+          <p id="stepBody"></p>
+          <div class="fact" id="stepFact"></div>
+          <div class="meta-row" id="stepMeta"></div>
+        </aside>
+      </div>
+      <div class="player">
+        <div class="progress"><i id="progressBar"></i></div>
+        <div class="player-row">
+          <button class="pbtn" id="prevBtn" type="button">← <span data-i18n="prev">上一步</span></button>
+          <button class="pbtn primary" id="playBtn" type="button">▶ <span data-i18n="play">播放旅程</span></button>
+          <button class="pbtn" id="nextBtn" type="button"><span data-i18n="next">下一步</span> →</button>
+          <div class="dots" id="dots"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== lab 1 pixel / CMOS ===== -->
+  <section id="lab-pixel">
+    <div class="sec-head"><span class="sec-num">02</span><h2 data-i18n="pxTitle">像素實驗室：光怎麼進入 CMOS，拼出畫面？</h2></div>
+    <p class="sec-lede" data-i18n="pxLede">主旅程第二步跳得最快，我們把它放大來看。先在照片上拖動放大鏡，左下角即時顯示那一小塊的像素格；再按「光 → 數字 → 畫面」自動播放，看每個像素只量一種顏色，最後怎麼拼回漂亮畫面。換個場景、換種光線，比較看看。</p>
+    <div class="lab">
+      <div class="lab-grid">
+        <div>
+          <div class="px-toolbar">
+            <span class="px-toolbar-label" data-i18n="pxSceneLabel">換個場景看看</span>
+            <div class="seg px-scene-seg" id="pxSceneSeg" role="group" aria-label="Scene">
+              <button type="button" data-scene="lighthouse" class="on" data-i18n="pxSceneLighthouse">燈塔</button>
+              <button type="button" data-scene="sunset" data-i18n="pxSceneSunset">夕陽</button>
+              <button type="button" data-scene="face" data-i18n="pxSceneFace">人臉色塊</button>
+            </div>
+          </div>
+          <canvas class="px-canvas" id="pxCanvas" width="840" height="560" tabindex="0" role="img" aria-label="CMOS pixel magnification demo"></canvas>
+          <div class="px-caption" id="pxCaption"></div>
+          <div class="px-legend" aria-hidden="true">
+            <span><i class="px-dot" style="background:#e43026"></i><span data-i18n="pxLegR">紅 25%</span></span>
+            <span><i class="px-dot" style="background:#26be50"></i><span data-i18n="pxLegG">綠 50%（人眼最敏感）</span></span>
+            <span><i class="px-dot" style="background:#2d5ae6"></i><span data-i18n="pxLegB">藍 25%</span></span>
+          </div>
+        </div>
+        <div>
+          <div class="seg px-seg" id="pxStageSeg" role="group" aria-label="CMOS stage">
+            <button type="button" data-stage="bayer" class="on"><span data-i18n="pxStageBayer">1 · 光進來</span></button>
+            <span class="px-flow-arrow" aria-hidden="true">→</span>
+            <button type="button" data-stage="raw"><span data-i18n="pxStageRaw">2 · 變數字</span></button>
+            <span class="px-flow-arrow" aria-hidden="true">→</span>
+            <button type="button" data-stage="demosaic"><span data-i18n="pxStageDemosaic">3 · 拼畫面</span></button>
+          </div>
+          <button class="ghostbtn px-flow-play" id="pxFlowBtn" type="button">▶ 自動播放：光 → 數字 → 畫面</button>
+          <p class="px-desc" id="pxDesc"></p>
+          <div class="px-ctrl">
+            <div class="px-ctrl-head"><h3 data-i18n="pxZoom">放大程度</h3><span class="val" id="pxZoomVal">×1.0</span></div>
+            <input type="range" id="pxZoomRange" min="0" max="100" value="62" step="1" aria-label="Magnification">
+            <div class="slider-labels"><span data-i18n="pxZoomFull">完整畫面</span><span data-i18n="pxZoomPixel">接近單一像素</span></div>
+            <div class="presets px-presets" id="pxZoomPresets">
+              <button type="button" data-zoom="0" data-i18n="pxZoomPresetFull">看全圖</button>
+              <button type="button" data-zoom="62" data-i18n="pxZoomPresetGrid">看像素格</button>
+              <button type="button" data-zoom="100" data-i18n="pxZoomPresetSingle">貼近單格</button>
+            </div>
+          </div>
+          <div class="px-ctrl">
+            <div class="px-ctrl-head"><h3 data-i18n="pxLight">光線</h3><span class="val" id="pxLightVal">100%</span></div>
+            <input type="range" id="pxLightRange" min="8" max="100" value="100" step="1" aria-label="Light level">
+            <div class="slider-labels"><span data-i18n="pxLightNight">夜晚 · 光很少</span><span data-i18n="pxLightDay">白天 · 光充足</span></div>
+            <div class="presets px-presets" id="pxLightPresets">
+              <button type="button" data-light="100" data-i18n="pxLightNoon">正午</button>
+              <button type="button" data-light="55" data-i18n="pxLightDusk">黃昏</button>
+              <button type="button" data-light="18" data-i18n="pxLightNightPreset">夜晚</button>
+            </div>
+          </div>
+          <div class="px-inspector">
+            <div class="px-swatch" id="pxSwatch"></div>
+            <div class="px-inspector-main">
+              <h3 data-i18n="pxInspectorTitle">這一格怎麼拼出顏色？</h3>
+              <p id="pxInspectorBody"></p>
+              <div class="px-bars" id="pxBars"></div>
+            </div>
+          </div>
+          <p class="note" data-i18n="pxNote">夜拍為什麼容易糊又有噪點？光少時每格量到的數字很小，手機只好拉高感光度把畫面拉亮，雜訊也一起被放大；同時快門開得更久，手一抖就糊。按「夜晚」預設（或把光線滑到最暗），再切到「變數字」或「拼畫面」，就能看到雜訊跑出來。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== lab 2 compression ===== -->
+  <section id="lab-compression">
+    <div class="sec-head"><span class="sec-num">03</span><h2 data-i18n="cTitle">壓縮實驗室：為什麼傳出去的照片變糊？</h2></div>
+    <p class="sec-lede" data-i18n="cLede">拖動品質滑桿，下面這張照片會真的用瀏覽器的 JPEG 壓縮重新編碼——檔案大小是算出來的真數字，不是假裝的。</p>
+    <div class="lab">
+      <div class="lab-grid">
+        <div>
+          <img class="comp-photo" id="compImg" alt="">
+          <div class="zoombox">
+            <div class="zoom-view"><img id="zoomImg" alt=""></div>
+            <div class="zoom-cap" data-i18n="zoomCap">放大 3.2 倍看燈塔附近：品質低的時候，邊緣會出現一格一格的方塊，這叫壓縮痕跡。</div>
+          </div>
+        </div>
+        <div>
+          <h3 data-i18n="cQuality">JPEG 品質</h3>
+          <div class="quality-row"><span class="qv" id="qualityVal">80</span><span data-i18n="cQualitySub">/ 100，越高越清晰、檔案越大</span></div>
+          <input type="range" id="qualityRange" min="5" max="98" value="80" step="1" aria-label="JPEG quality">
+          <div class="slider-labels"><span data-i18n="cSmall">檔案小 · 糊</span><span data-i18n="cClear">清晰 · 檔案大</span></div>
+          <div class="presets" id="presets">
+            <button type="button" data-q="15">15</button>
+            <button type="button" data-q="40">40</button>
+            <button type="button" data-q="65">65</button>
+            <button type="button" data-q="80" class="on">80</button>
+            <button type="button" data-q="95">95</button>
+          </div>
+          <div class="comp-stats">
+            <div class="stat"><div class="k" data-i18n="cSize">壓縮後大小</div><div class="v" id="compSize">—</div></div>
+            <div class="stat"><div class="k" data-i18n="cRatio">約為原始資料</div><div class="v" id="compRatio">—</div></div>
+          </div>
+          <div class="sizebar"><i id="sizeBarFill"></i></div>
+          <div class="slider-labels"><span>0</span><span data-i18n="cRaw">原始像素資料約 2.9 MB（1200×800）</span></div>
+          <p class="verdict" id="compVerdict"></p>
+          <p class="note" data-i18n="cNote">壓縮不是把照片「弄壞」，而是丟掉眼睛比較不敏感的細節，換取小很多的檔案。聊天軟體傳圖時常會再壓一次，所以收到時比原圖糊——那是取捨，不是手機壞掉。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== lab 3 exif ===== -->
+  <section id="lab-exif">
+    <div class="sec-head"><span class="sec-num">04</span><h2 data-i18n="eTitle">照片裡的祕密：它還帶著什麼？</h2></div>
+    <p class="sec-lede" data-i18n="eLede">一張照片不只有畫面。檔案裡還藏著一張資訊卡（EXIF）：什麼時候拍的、用什麼拍的，甚至在哪裡拍的。點右上角的 i 看看。</p>
+    <div class="lab">
+      <div class="lab-grid">
+        <div class="exif-photo-wrap">
+          <img class="exif-photo photo-src" alt="">
+          <button class="info-btn" id="infoBtn" type="button" aria-label="查看照片資訊">i</button>
+          <div class="pin-tag" id="pinTag">⌖ 25.0330° N, 121.5654° E</div>
+        </div>
+        <div>
+          <div class="meta-table" id="metaTable" hidden>
+            <div class="meta-row2"><span class="k" data-i18n="eTime">拍攝時間</span><span class="v">2026-12-15 17:42</span></div>
+            <div class="meta-row2"><span class="k" data-i18n="eDevice">裝置</span><span class="v" data-i18n="eDeviceV">示範手機</span></div>
+            <div class="meta-row2"><span class="k" data-i18n="eDims">尺寸</span><span class="v">4032 × 3024</span></div>
+            <div class="meta-row2"><span class="k" data-i18n="eSize">檔案大小</span><span class="v">3.2 MB</span></div>
+            <div class="meta-row2 gps" id="gpsRow"><span class="k" data-i18n="eGps">GPS 位置</span><span class="v" id="gpsVal">25.0330° N, 121.5654° E</span></div>
+          </div>
+          <p class="note" id="exifHint" data-i18n="eHint">先點照片右上角的 i，打開這張照片的資訊卡（內容為示範資料）。</p>
+          <div class="risk" id="riskBar" hidden>
+            <b data-i18n="eRisk">位置外洩風險</b>
+            <div class="track"><i></i></div>
+            <b id="riskLabel"></b>
+          </div>
+          <div class="exif-actions">
+            <button class="bigbtn" id="stripBtn" type="button" data-i18n="eStrip">分享前移除位置</button>
+            <button class="ghostbtn" id="restoreBtn" type="button" data-i18n="eRestore">還原原始檔案</button>
+          </div>
+          <p class="note" id="exifNote" data-i18n="eNote1">如果把原始檔案直接傳給別人，對方打開資訊卡，就能看到拍攝地點——可能是你家附近。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== lab 4 race ===== -->
+  <section id="lab-race">
+    <div class="sec-head"><span class="sec-num">05</span><h2 data-i18n="rTitle">大小賽跑：為什麼照片先糊後清？</h2></div>
+    <p class="sec-lede" data-i18n="rLede">同一張照片的三個版本同時出發去朋友的手機。按下去，看誰先到、畫面怎麼一步步變清晰。</p>
+    <div class="lab">
+      <div class="race-controls">
+        <div class="seg" id="netSeg" role="group" aria-label="Network">
+          <button type="button" data-net="wifi" class="on">Wi-Fi</button>
+          <button type="button" data-net="4g">4G</button>
+          <button type="button" data-net="weak" data-i18n="rWeak">訊號微弱</button>
+        </div>
+        <button class="bigbtn" id="raceBtn" type="button" data-i18n="rStart">同時出發</button>
+        <button class="ghostbtn" id="raceReset" type="button" data-i18n="rReset">重設</button>
+      </div>
+      <div class="race-grid">
+        <div id="lanes"></div>
+        <div>
+          <div class="race-phone">
+            <div class="phone"><div class="screen">
+              <img id="raceImg" class="photo-src" alt="" style="filter:blur(14px) saturate(.5)">
+            </div></div>
+          </div>
+          <div class="race-status" id="raceStatus"></div>
+        </div>
+      </div>
+      <p class="note" data-i18n="rNote">時間為示意值，依檔案大小比例縮放。實際 App 的策略各有不同，但道理一樣：先送小圖讓你有東西看，再補上清晰版——所以滑動態時，照片常常先糊、後清。</p>
+    </div>
+  </section>
+
+  <!-- ===== learning points ===== -->
+  <section id="points">
+    <div class="sec-head"><span class="sec-num">06</span><h2 data-i18n="pTitle">帶走這四件事</h2></div>
+    <p class="sec-lede" data-i18n="pLede">下次按下快門、或把照片傳出去之前，想起這四件事就夠了。</p>
+    <div class="points">
+      <div class="point"><div class="n">01</div><h3 data-i18n="p1t">光先變成數字</h3><p data-i18n="p1b">感光元件把光量測成幾百萬個數字，手機再修圖，照片才成為我們看到的樣子。</p></div>
+      <div class="point"><div class="n">02</div><h3 data-i18n="p2t">壓縮是取捨</h3><p data-i18n="p2b">丟掉眼睛不敏感的細節，檔案小很多。傳出去變糊，通常是壓縮，不是手機壞掉。</p></div>
+      <div class="point"><div class="n">03</div><h3 data-i18n="p3t">照片帶著資訊</h3><p data-i18n="p3b">時間、裝置、甚至 GPS 都寫在檔案裡。分享原圖前，先想想位置要不要移除。</p></div>
+      <div class="point"><div class="n">04</div><h3 data-i18n="p4t">先小圖、後清晰</h3><p data-i18n="p4b">伺服器備好多種尺寸、放在離你近的節點，所以照片先糊後清、滑起來不卡。</p></div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="foot-links">
+      <a href="https://yuereadsai.github.io/" data-i18n="fHome">岳讀AI 首頁</a>
+      <a href="https://yuereadsai.github.io/message/" data-i18n="fMsg">一句訊息的旅程</a>
+      <a href="https://yuereadsai.github.io/song/" data-i18n="fSong">一首歌的旅程</a>
+    </div>
+    <div data-i18n="fNote">岳讀AI / YUE Reads AI · AI Vibe Code by Brady Yue。這一頁的照片是頁面即時畫出來的示範圖，沒有使用任何私人照片；所有互動都在你的瀏覽器裡完成。</div>
+  </footer>
+</main>
+<script>
+(function(){
+"use strict";
+var lang="zh";
+
+/* ============ i18n ============ */
+var T={
+zh:{personal:"個人網頁",kicker:"岳讀AI · 第三站",title:"一張照片的旅程",
+lede:"你按下快門，朋友幾秒後滑到這張照片。中間光變成了數字、數字被修圖、被壓縮、被複製成好幾個尺寸——這趟旅程，我們一步一步走完。",
+metaSteps:"個步驟走完旅程",metaLabs:"個可以反覆玩的實驗室",metaNote:"時間與檔案大小為示意值",
+jTitle:"主旅程：從快門到朋友的螢幕",jLede:"按播放，或一步一步點。動畫和解說在同一個畫面裡，不用上下捲。",
+adj1:"白平衡",adj2:"降噪",adj3:"銳化",you:"你",yourPhone:"你的手機",server:"伺服器",serverSub:"＋離朋友最近的節點",
+friend:"朋友",friendPhone:"朋友的手機",prev:"上一步",next:"下一步",play:"播放旅程",pause:"暫停",replay:"再走一次",
+pxTitle:"像素實驗室：光怎麼進入 CMOS，拼出畫面？",
+pxLede:"主旅程第二步跳得最快，我們把它放大來看。先在照片上拖動放大鏡，左下角即時顯示那一小塊的像素格；再按「光 → 數字 → 畫面」自動播放，看每個像素只量一種顏色，最後怎麼拼回漂亮畫面。換個場景、換種光線，比較看看。",
+pxLegR:"紅 25%",pxLegG:"綠 50%（人眼最敏感）",pxLegB:"藍 25%",
+pxStageBayer:"1 · 光進來",pxStageRaw:"2 · 變數字",pxStageDemosaic:"3 · 拼畫面",
+pxDescBayer:"每個像素上面蓋著一小片紅、綠或藍濾鏡，所以它只量得到那一種顏色。綠色佔一半（50%），因為人眼對綠色最敏感，亮度和細節主要靠它。這種紅綠藍棋盤格排列，就叫 Bayer 濾鏡。",
+pxDescRaw:"CMOS 把每個像素收到的光變成電、再變成一個數字：光越強，數字越大（這裡用 0–255 示意）。注意，每格仍然只有一個數字，還不是彩色照片。把下面的光線滑桿拉暗，數字會一起變小。",
+pxDescDemosaic:"手機用鄰居的數字，推算每格缺的那兩種顏色，這一步叫去馬賽克（demosaicing）。點任何一格，看它實際量到什麼、又跟哪些鄰居借顏色——幾百萬格這樣拼起來，就是你看到的畫面。",
+pxZoom:"放大程度",pxZoomFull:"完整畫面",pxZoomPixel:"接近單一像素",
+pxLight:"光線",pxLightNight:"夜晚 · 光很少",pxLightDay:"白天 · 光充足",
+pxInspectorTitle:"這一格怎麼拼出顏色？",
+pxSceneLabel:"換個場景看看",pxSceneLighthouse:"燈塔",pxSceneSunset:"夕陽",pxSceneFace:"人臉色塊",
+pxFlowPlay:"▶ 自動播放：光 → 數字 → 畫面",pxFlowStop:"❚❚ 播放中…點這裡或任一階段停止",
+pxZoomPresetFull:"看全圖",pxZoomPresetGrid:"看像素格",pxZoomPresetSingle:"貼近單格",
+pxLightNoon:"正午",pxLightDusk:"黃昏",pxLightNightPreset:"夜晚",
+pxLensLabel:"放大鏡 · 拖我",pxInsetLabel:"這一小塊的像素格",pxMeasuredTag:"量到的",pxBorrowedTag:"借來的",
+pxCapFull:"拖動紅框放大鏡到任何地方，左下角即時顯示那一小塊的像素格。想鑽進去看，就按「看像素格」、雙擊畫面，或往右拖放大滑桿。",
+pxCapGrid:"已經放大到像素格了：每一格就是感光元件上的一個像素。點或拖過任何一格，彩色連線會連到它借顏色的鄰居。",
+pxCapSingle:"接近單一像素：格子裡的字母／數字，就是這一格實際量到的東西。點其他格，連線和右邊的說明會一起換。",
+pxNote:"夜拍為什麼容易糊又有噪點？光少時每格量到的數字很小，手機只好拉高感光度把畫面拉亮，雜訊也一起被放大；同時快門開得更久，手一抖就糊。按「夜晚」預設（或把光線滑到最暗），再切到「變數字」或「拼畫面」，就能看到雜訊跑出來。",
+cTitle:"壓縮實驗室：為什麼傳出去的照片變糊？",
+cLede:"拖動品質滑桿，下面這張照片會真的用瀏覽器的 JPEG 壓縮重新編碼——檔案大小是算出來的真數字，不是假裝的。",
+zoomCap:"放大 3.2 倍看燈塔附近：品質低的時候，邊緣會出現一格一格的方塊，這叫壓縮痕跡。",
+cQuality:"JPEG 品質",cQualitySub:"/ 100，越高越清晰、檔案越大",cSmall:"檔案小 · 糊",cClear:"清晰 · 檔案大",
+cSize:"壓縮後大小",cRatio:"約為原始資料",cRaw:"原始像素資料約 2.9 MB（1200×800）",
+cNote:"壓縮不是把照片「弄壞」，而是丟掉眼睛比較不敏感的細節，換取小很多的檔案。聊天軟體傳圖時常會再壓一次，所以收到時比原圖糊——那是取捨，不是手機壞掉。",
+eTitle:"照片裡的祕密：它還帶著什麼？",
+eLede:"一張照片不只有畫面。檔案裡還藏著一張資訊卡（EXIF）：什麼時候拍的、用什麼拍的，甚至在哪裡拍的。點右上角的 i 看看。",
+eTime:"拍攝時間",eDevice:"裝置",eDeviceV:"示範手機",eDims:"尺寸",eSize:"檔案大小",eGps:"GPS 位置",
+eHint:"先點照片右上角的 i，打開這張照片的資訊卡（內容為示範資料）。",eRisk:"位置外洩風險",
+eStrip:"分享前移除位置",eRestore:"還原原始檔案",eRemoved:"已移除 ✓",
+eNote1:"如果把原始檔案直接傳給別人，對方打開資訊卡，就能看到拍攝地點——可能是你家附近。",
+eNote2:"位置拿掉了，畫面完全不受影響。提醒：多數社群平台上傳後會自動移除這類資訊，但用「傳原圖／傳檔案」的方式，資訊可能完整保留，傳之前值得檢查一次。",
+riskHigh:"高",riskLow:"低",
+rTitle:"大小賽跑：為什麼照片先糊後清？",
+rLede:"同一張照片的三個版本同時出發去朋友的手機。按下去，看誰先到、畫面怎麼一步步變清晰。",
+rWeak:"訊號微弱",rStart:"同時出發",rReset:"重設",
+rNote:"時間為示意值，依檔案大小比例縮放。實際 App 的策略各有不同，但道理一樣：先送小圖讓你有東西看，再補上清晰版——所以滑動態時，照片常常先糊、後清。",
+laneThumb:"縮圖",laneComp:"壓縮版",laneOrig:"原圖",
+raceWait:"朋友的手機還在等第一張圖…",raceThumb:"縮圖先到：先有東西看，但糊糊的",raceComp:"壓縮版到了：清楚多了",raceOrig:"原圖最後到：最清晰，放大也不糊",
+pTitle:"帶走這四件事",pLede:"下次按下快門、或把照片傳出去之前，想起這四件事就夠了。",
+p1t:"光先變成數字",p1b:"感光元件把光量測成幾百萬個數字，手機再修圖，照片才成為我們看到的樣子。",
+p2t:"壓縮是取捨",p2b:"丟掉眼睛不敏感的細節，檔案小很多。傳出去變糊，通常是壓縮，不是手機壞掉。",
+p3t:"照片帶著資訊",p3b:"時間、裝置、甚至 GPS 都寫在檔案裡。分享原圖前，先想想位置要不要移除。",
+p4t:"先小圖、後清晰",p4b:"伺服器備好多種尺寸、放在離你近的節點，所以照片先糊後清、滑起來不卡。",
+fHome:"岳讀AI 首頁",fMsg:"一句訊息的旅程",fSong:"一首歌的旅程",
+fNote:"岳讀AI / YUE Reads AI · AI Vibe Code by Brady Yue。這一頁的照片是頁面即時畫出來的示範圖，沒有使用任何私人照片；所有互動都在你的瀏覽器裡完成。",
+stepWord:"STEP",factWord:"知識點"},
+en:{personal:"Personal site",kicker:"YUE Reads AI · Journey 03",title:"The Journey of a Photo",
+lede:"You press the shutter, and seconds later your friend scrolls past the photo. In between, light became numbers, the numbers were retouched, compressed, and copied into several sizes. Let's walk the whole trip, step by step.",
+metaSteps:"steps for the full trip",metaLabs:"labs you can replay",metaNote:"Times and file sizes are illustrative",
+jTitle:"The main journey: shutter to your friend's screen",jLede:"Press play, or step through it. The animation and the explanation share one screen — no scrolling up and down.",
+adj1:"White balance",adj2:"Denoise",adj3:"Sharpen",you:"You",yourPhone:"Your phone",server:"Server",serverSub:"+ the node nearest your friend",
+friend:"Friend",friendPhone:"Friend's phone",prev:"Back",next:"Next",play:"Play the journey",pause:"Pause",replay:"Walk it again",
+pxTitle:"Pixel lab: how light enters the CMOS and becomes a picture",
+pxLede:"Step 2 of the journey flies by fastest, so let's magnify it. Drag the magnifier over the photo and watch that patch's pixel grid update live in the corner; then press \"Light → Numbers → Picture\" to auto-play how each pixel measures only one color, yet together they rebuild the scene. Try another scene, another light.",
+pxLegR:"Red 25%",pxLegG:"Green 50%",pxLegB:"Blue 25%",
+pxStageBayer:"1 · Light in",pxStageRaw:"2 · Numbers",pxStageDemosaic:"3 · Picture",
+pxDescBayer:"Every pixel sits under a tiny red, green, or blue filter, so it can measure only that one color. Green takes half the spots (50%) because human eyes are most sensitive to green — it carries most of the brightness and detail. This red-green-blue checkerboard is the Bayer filter.",
+pxDescRaw:"The CMOS sensor turns the light each pixel receives into electricity, then into one number: stronger light, bigger number (shown here as 0–255). Each cell still holds just a single number — not a color photo yet. Drag the light slider down and watch the numbers shrink.",
+pxDescDemosaic:"The phone estimates each cell's two missing colors from its neighbors. This step is called demosaicing. Tap any cell to see what it actually measured and which neighbors it borrows from — millions of cells doing this together are the picture you see.",
+pxZoom:"Magnification",pxZoomFull:"Full picture",pxZoomPixel:"Nearly one pixel",
+pxLight:"Light",pxLightNight:"Night · very little light",pxLightDay:"Daytime · plenty of light",
+pxInspectorTitle:"How does this cell get its color?",
+pxSceneLabel:"Try another scene",pxSceneLighthouse:"Lighthouse",pxSceneSunset:"Sunset",pxSceneFace:"Face blocks",
+pxFlowPlay:"▶ Auto-play: Light → Numbers → Picture",pxFlowStop:"❚❚ Playing… tap here or any stage to stop",
+pxZoomPresetFull:"Full photo",pxZoomPresetGrid:"Pixel grid",pxZoomPresetSingle:"One cell, close",
+pxLightNoon:"Noon",pxLightDusk:"Dusk",pxLightNightPreset:"Night",
+pxLensLabel:"Magnifier · drag me",pxInsetLabel:"This patch as pixels",pxMeasuredTag:"measured",pxBorrowedTag:"borrowed",
+pxCapFull:"Drag the red magnifier anywhere — the corner preview shows that patch's pixel grid live. To dive in, press \"Pixel grid\", double-click the picture, or drag the zoom slider right.",
+pxCapGrid:"Now you are down at the pixel grid: each cell is one pixel on the sensor. Tap or drag across any cell — colored lines connect it to the neighbors it borrows from.",
+pxCapSingle:"Nearly a single pixel: the letter or number inside each cell is what that cell actually measured. Tap another cell and the lines and explanation follow.",
+pxNote:"Why are night photos often blurry and grainy? With little light, each cell's number is tiny, so the phone raises its sensitivity (ISO) to brighten the picture — amplifying noise along with it — and keeps the shutter open longer, so a small hand shake blurs the shot. Press the \"Night\" preset (or slide the light all the way down) and switch to \"Numbers\" or \"Picture\" to watch the noise appear.",
+cTitle:"Compression lab: why do sent photos look blurry?",
+cLede:"Drag the quality slider. The photo below is really re-encoded with your browser's JPEG compressor — the file size is a real measured number, not a pretend one.",
+zoomCap:"Zoomed 3.2× near the lighthouse: at low quality, edges break into little squares. Those are compression artifacts.",
+cQuality:"JPEG quality",cQualitySub:"/ 100 — higher is clearer and bigger",cSmall:"Small file · blurry",cClear:"Clear · big file",
+cSize:"Compressed size",cRatio:"Of the raw data",cRaw:"Raw pixel data ≈ 2.9 MB (1200×800)",
+cNote:"Compression doesn't \"break\" a photo — it throws away details your eyes barely notice, in exchange for a much smaller file. Chat apps often compress again when sending, so the received copy looks softer. That's a trade-off, not a broken phone.",
+eTitle:"The photo's secret: what else does it carry?",
+eLede:"A photo is more than its picture. Hidden in the file is an info card (EXIF): when it was taken, with what, and sometimes exactly where. Tap the i at the top right.",
+eTime:"Taken at",eDevice:"Device",eDeviceV:"Demo phone",eDims:"Dimensions",eSize:"File size",eGps:"GPS location",
+eHint:"Tap the i at the top right of the photo to open its info card (demo data).",eRisk:"Location leak risk",
+eStrip:"Remove location before sharing",eRestore:"Restore original file",eRemoved:"Removed ✓",
+eNote1:"Send someone the original file and they can open this card and see where the photo was taken — possibly near your home.",
+eNote2:"Location removed, picture untouched. Note: most social platforms strip this data on upload, but sending the \"original file\" can keep it intact — worth a check before you send.",
+riskHigh:"High",riskLow:"Low",
+rTitle:"The size race: why do photos start blurry, then sharpen?",
+rLede:"Three versions of the same photo race to your friend's phone. Press start and watch who arrives first — and how the picture sharpens step by step.",
+rWeak:"Weak signal",rStart:"Start together",rReset:"Reset",
+rNote:"Times are illustrative, scaled by file size. Real apps differ in strategy, but the idea is the same: send a small version first so there's something to see, then the sharp one — which is why feed photos often start blurry and then clear up.",
+laneThumb:"Thumbnail",laneComp:"Compressed",laneOrig:"Original",
+raceWait:"Your friend's phone is waiting for the first version…",raceThumb:"Thumbnail arrived: something to see, but blurry",raceComp:"Compressed version arrived: much clearer",raceOrig:"Original arrived last: sharpest, even zoomed in",
+pTitle:"Take these four things with you",pLede:"Next time you press the shutter — or send a photo — these four are enough.",
+p1t:"Light becomes numbers first",p1b:"The sensor measures light into millions of numbers; the phone retouches them into the photo you see.",
+p2t:"Compression is a trade-off",p2b:"Dropping details your eyes barely notice shrinks the file a lot. A blurry received photo is usually compression, not a broken phone.",
+p3t:"Photos carry information",p3b:"Time, device, even GPS are written into the file. Before sharing an original, decide whether the location should stay.",
+p4t:"Small first, sharp later",p4b:"Servers prepare several sizes and keep them on nodes near you, so photos start blurry, then sharpen, and feeds don't stutter.",
+fHome:"YUE Reads AI home",fMsg:"The Journey of a Message",fSong:"The Journey of a Song",
+fNote:"YUE Reads AI · AI Vibe Code by Brady Yue. The photo on this page is a demo scene drawn live by the page — no private photos are used, and every interaction stays in your browser.",
+stepWord:"STEP",factWord:"Key idea"}
+};
+function t(k){return T[lang][k]||k}
+
+/* ============ draw the demo photo ============ */
+var cv=document.createElement("canvas");cv.width=1200;cv.height=800;
+(function draw(){
+  var c=cv.getContext("2d"),seed=42;
+  function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  var sky=c.createLinearGradient(0,0,0,540);
+  sky.addColorStop(0,"#27406e");sky.addColorStop(.45,"#7d6aa8");sky.addColorStop(.75,"#e88a7d");sky.addColorStop(1,"#f7c873");
+  c.fillStyle=sky;c.fillRect(0,0,1200,545);
+  var i,x,y;
+  c.fillStyle="rgba(255,255,255,.85)";
+  for(i=0;i<90;i++){x=rnd()*1200;y=rnd()*230;c.globalAlpha=.25+rnd()*.7;c.fillRect(x,y,2,2)}
+  c.globalAlpha=1;
+  // sun + glow
+  var glow=c.createRadialGradient(505,470,10,505,470,230);
+  glow.addColorStop(0,"rgba(255,220,150,.95)");glow.addColorStop(.35,"rgba(255,180,110,.45)");glow.addColorStop(1,"rgba(255,180,110,0)");
+  c.fillStyle=glow;c.fillRect(240,220,540,340);
+  c.fillStyle="#ffe3a3";c.beginPath();c.arc(505,470,58,0,7);c.fill();
+  // clouds
+  function cloud(cx,cy,s,col){c.fillStyle=col;for(var j=0;j<6;j++){c.beginPath();c.ellipse(cx+(j-2.5)*34*s,cy+Math.sin(j*1.7)*7*s,(46-j*4)*s,15*s,0,0,7);c.fill()}}
+  cloud(240,150,1.15,"rgba(255,205,190,.75)");cloud(760,105,.9,"rgba(255,215,200,.65)");
+  cloud(1010,205,1.25,"rgba(250,190,175,.7)");cloud(120,300,.8,"rgba(255,200,180,.55)");
+  // birds
+  c.strokeStyle="rgba(30,30,50,.8)";c.lineWidth=2.4;c.lineCap="round";
+  [[330,190],[385,215],[290,230],[660,160],[715,185]].forEach(function(b){
+    c.beginPath();c.arc(b[0]-11,b[1],11,3.5,5.9);c.stroke();
+    c.beginPath();c.arc(b[0]+11,b[1],11,3.5,5.9);c.stroke();});
+  // far mountains
+  c.fillStyle="#5d5486";c.beginPath();c.moveTo(0,545);
+  [[0,430],[150,355],[300,445],[450,370],[600,460],[760,385],[920,455],[1080,400],[1200,450],[1200,545]].forEach(function(p){c.lineTo(p[0],p[1])});
+  c.closePath();c.fill();
+  c.fillStyle="rgba(255,235,220,.85)";
+  [[150,355],[450,370],[760,385]].forEach(function(p){c.beginPath();c.moveTo(p[0]-26,p[1]+30);c.lineTo(p[0],p[1]);c.lineTo(p[0]+26,p[1]+30);c.lineTo(p[0]+8,p[1]+22);c.lineTo(p[0],p[1]+32);c.lineTo(p[0]-10,p[1]+20);c.closePath();c.fill()});
+  // sea
+  var sea=c.createLinearGradient(0,545,0,700);
+  sea.addColorStop(0,"#e9a06b");sea.addColorStop(.35,"#7d7fae");sea.addColorStop(1,"#33506e");
+  c.fillStyle=sea;c.fillRect(0,545,1200,160);
+  for(i=0;i<340;i++){x=rnd()*1200;y=552+rnd()*145;
+    var nearSun=Math.max(0,1-Math.abs(x-505)/260);
+    c.fillStyle="rgba(255,"+(200+Math.floor(rnd()*40))+","+(140+Math.floor(rnd()*60))+","+(0.18+nearSun*0.75)+")";
+    c.fillRect(x,y,6+rnd()*30*(0.4+nearSun),2.2)}
+  // sailboat
+  c.fillStyle="#2b2b3d";c.beginPath();c.moveTo(330,622);c.lineTo(408,622);c.lineTo(392,640);c.lineTo(344,640);c.closePath();c.fill();
+  c.fillStyle="#fff6e8";c.beginPath();c.moveTo(368,618);c.lineTo(368,548);c.lineTo(404,618);c.closePath();c.fill();
+  c.fillStyle="#f2d8c9";c.beginPath();c.moveTo(362,618);c.lineTo(362,562);c.lineTo(336,618);c.closePath();c.fill();
+  c.strokeStyle="#2b2b3d";c.lineWidth=3;c.beginPath();c.moveTo(368,545);c.lineTo(368,622);c.stroke();
+  // right cliff + lighthouse
+  c.fillStyle="#33413c";c.beginPath();c.moveTo(800,800);c.lineTo(845,520);c.lineTo(920,455);c.lineTo(1040,470);c.lineTo(1200,560);c.lineTo(1200,800);c.closePath();c.fill();
+  c.fillStyle="#42544a";c.beginPath();c.moveTo(845,520);c.lineTo(920,455);c.lineTo(1040,470);c.lineTo(985,545);c.lineTo(880,560);c.closePath();c.fill();
+  for(i=0;i<70;i++){x=850+rnd()*330;y=480+rnd()*300;c.strokeStyle="rgba(140,190,140,"+(.3+rnd()*.5)+")";c.lineWidth=2;
+    c.beginPath();c.moveTo(x,y);c.lineTo(x+(rnd()*8-4),y-8-rnd()*10);c.stroke()}
+  var lx=905;
+  c.fillStyle="rgba(255,240,190,.30)";c.beginPath();c.moveTo(lx+18,208);c.lineTo(560,150);c.lineTo(560,300);c.closePath();c.fill();
+  for(i=0;i<5;i++){c.fillStyle=i%2?"#f4efe4":"#c8432b";
+    var wTop=30-i*2.2,wBot=30-(i+1)*2.2,yTop=452-i*46;
+    c.beginPath();c.moveTo(lx-wBot,yTop);c.lineTo(lx+wBot,yTop);c.lineTo(lx+wTop,yTop-46);c.lineTo(lx-wTop,yTop-46);c.closePath();c.fill()}
+  c.fillStyle="#26303a";c.fillRect(lx-24,196,48,26);
+  c.fillStyle="#ffe9a8";c.fillRect(lx-14,201,28,16);
+  c.fillStyle="#26303a";c.beginPath();c.moveTo(lx-30,196);c.lineTo(lx,168);c.lineTo(lx+30,196);c.closePath();c.fill();
+  c.fillStyle="#26303a";c.fillRect(lx-7,392,14,24);c.fillRect(lx-6,300,12,20);
+  // left foreground hill + palm
+  c.fillStyle="#2c3a34";c.beginPath();c.moveTo(0,800);c.lineTo(0,640);c.quadraticCurveTo(180,600,330,690);c.quadraticCurveTo(420,745,430,800);c.closePath();c.fill();
+  c.strokeStyle="#22302a";c.lineWidth=13;c.beginPath();c.moveTo(105,690);c.quadraticCurveTo(125,570,168,492);c.stroke();
+  c.lineWidth=6;c.strokeStyle="#2e5240";
+  for(i=0;i<8;i++){var a=-2.7+i*0.42;c.beginPath();c.moveTo(168,492);
+    c.quadraticCurveTo(168+Math.cos(a)*95,492+Math.sin(a)*80-28,168+Math.cos(a)*155,492+Math.sin(a)*105+34);c.stroke()}
+  // beach + flowers
+  c.fillStyle="#e8cf9f";c.beginPath();c.moveTo(330,800);c.quadraticCurveTo(560,688,830,712);c.quadraticCurveTo(1020,728,1200,700);c.lineTo(1200,800);c.closePath();c.fill();
+  var cols=["#e4572e","#f2b134","#e88ca0","#fff6e8","#c8432b"];
+  for(i=0;i<170;i++){x=rnd()*1200;y=700+rnd()*95;c.fillStyle=cols[Math.floor(rnd()*cols.length)];
+    c.beginPath();c.arc(x,y,2.4+rnd()*2.6,0,7);c.fill()}
+  for(i=0;i<120;i++){x=rnd()*1200;y=705+rnd()*90;c.strokeStyle="rgba(90,140,90,.7)";c.lineWidth=1.8;
+    c.beginPath();c.moveTo(x,y);c.lineTo(x+(rnd()*6-3),y-7-rnd()*8);c.stroke()}
+})();
+var photoURL=cv.toDataURL("image/jpeg",0.92);
+document.querySelectorAll(".photo-src").forEach(function(img){img.src=photoURL});
+
+/* ============ journey ============ */
+var STEPS=[
+{zh:{t:"按下快門：光走進鏡頭",b:"你按下快門的那一瞬間，鏡頭把眼前的光聚焦，投射到手機裡的感光元件上。快門開著的時間越短，畫面越不容易因為手抖而糊掉。",f:"<b>知識點：</b>照片的第一步不是「存檔」，而是收集光。光太少，後面再怎麼修都救不回來。",m:["曝光約 1/250 秒（示意）","還沒有檔案"],badge:"喀嚓！光進來了"},
+ en:{t:"Press the shutter: light enters the lens",b:"The moment you tap, the lens focuses the scene's light onto the sensor inside your phone. The shorter the exposure, the less hand-shake can blur the shot.",f:"<b>Key idea:</b> A photo starts by collecting light, not by saving a file. Too little light can't be fixed later.",m:["Exposure ≈ 1/250 s (illustrative)","No file yet"],badge:"Click! Light comes in"}},
+{zh:{t:"感光元件：光變成數字",b:"感光元件上有幾百萬個微小的感光點（像素），每個點量測自己收到的光有多亮，變成一個數字。幾百萬個數字排在一起，就是照片的原始資料。",f:"<b>知識點：</b>「1,200 萬像素」就是約 1,200 萬個量測點。像素多代表細節多，但檔案也跟著變大。",m:["約 1,200 萬像素（示意）","原始資料約 24 MB（示意）"],badge:"光 → 幾百萬個數字"},
+ en:{t:"The sensor: light becomes numbers",b:"The sensor holds millions of tiny light-sensitive spots (pixels). Each measures how bright its light is and turns it into a number. Millions of numbers together are the photo's raw data.",f:"<b>Key idea:</b> \"12 megapixels\" means about 12 million measuring spots. More pixels, more detail — and a bigger file.",m:["≈ 12 megapixels (illustrative)","Raw data ≈ 24 MB (illustrative)"],badge:"Light → millions of numbers"}},
+{zh:{t:"影像處理器：手機先幫你修圖",b:"原始數字其實灰灰暗暗的。手機的影像處理器（ISP）會調整白平衡、降噪、銳化，常常還把連拍的好幾張合成一張，讓夜景更亮、人臉更清楚。",f:"<b>知識點：</b>你看到的「手機直出」已經被修過了。不同品牌修法不同，所以同一片夕陽，拍出來顏色不一樣。",m:["耗時不到 1 秒（示意）","常合併多張照片"],badge:"修圖完成，夕陽更橘了"},
+ en:{t:"The image processor: your phone retouches first",b:"Raw numbers look dull and grey. The phone's image signal processor (ISP) adjusts white balance, reduces noise, sharpens — and often merges several frames into one, so night scenes look brighter and faces clearer.",f:"<b>Key idea:</b> A \"straight out of phone\" photo is already retouched. Brands retouch differently, so the same sunset comes out a different color.",m:["Under a second (illustrative)","Often merges multiple frames"],badge:"Retouched — the sunset pops"}},
+{zh:{t:"壓縮成檔案：變小才好傳",b:"修好的照片要存成檔案，通常是 JPEG 或 HEIF。壓縮會丟掉眼睛比較不敏感的細節，檔案立刻小很多——這一步的取捨，下面壓縮實驗室可以親手玩。",f:"<b>知識點：</b>壓縮丟掉的細節拿不回來。所以「原圖」珍貴，傳來傳去的版本只會越來越糊。",m:["24 MB → 約 3 MB（示意）","格式：JPEG / HEIF"],badge:"IMG_2048.jpg · 約 3 MB"},
+ en:{t:"Compressed into a file: small enough to send",b:"The retouched photo is saved as a file, usually JPEG or HEIF. Compression discards details your eyes barely notice, shrinking the file a lot — you can play with this trade-off in the lab below.",f:"<b>Key idea:</b> Discarded detail never comes back. That's why originals matter, and re-sent copies only get softer.",m:["24 MB → ≈ 3 MB (illustrative)","Format: JPEG / HEIF"],badge:"IMG_2048.jpg · ≈ 3 MB"}},
+{zh:{t:"上傳：檔案切成小塊出發",b:"你按下分享，檔案被切成許多小封包，經由 Wi-Fi 或行動網路送往伺服器。訊號不好時，有些封包會遺失，手機就重傳那幾塊——上傳變慢常常是這個原因。",f:"<b>知識點：</b>網路傳的不是「一張照片」，而是一塊一塊的封包，到達後再拼回來。",m:["上傳約 1–5 秒（示意）","遺失的封包會重傳"],badge:"封包出發，前往伺服器"},
+ en:{t:"Upload: the file travels in pieces",b:"When you tap share, the file is split into many small packets and sent over Wi-Fi or mobile data to a server. On a weak signal some packets get lost and the phone resends just those — a common reason uploads crawl.",f:"<b>Key idea:</b> The network never carries \"a photo\" — it carries packets, reassembled on arrival.",m:["Upload ≈ 1–5 s (illustrative)","Lost packets are resent"],badge:"Packets on their way to the server"}},
+{zh:{t:"伺服器：備好尺寸，放到離朋友近的地方",b:"伺服器收到照片後，會做出好幾個尺寸的版本：縮圖、一般版、原圖。再把副本放到世界各地的節點（CDN），朋友要看時，從離他最近的節點拿，不用大老遠跑回主機房。",f:"<b>知識點：</b>照片傳得快，不只是網路快，而是它早就被複製到離你近的地方等你了。",m:["縮圖 / 一般版 / 原圖","CDN 節點就近供應"],badge:"三種尺寸，備好了"},
+ en:{t:"The server: sizes ready, copies moved closer",b:"Once the server has your photo, it makes several sizes — thumbnail, regular, original — and copies them to nodes around the world (a CDN). When your friend views it, the nearest node serves it instead of a faraway data center.",f:"<b>Key idea:</b> Photos load fast not just because networks are fast, but because a copy was already waiting near you.",m:["Thumbnail / regular / original","Served by the nearest CDN node"],badge:"Three sizes, ready to go"}},
+{zh:{t:"朋友滑到：先小圖，後清晰",b:"朋友滑到你的照片時，手機先拿到最小的縮圖立刻顯示，再補上清晰版，所以畫面會從糊變清楚。整趟旅程，從快門到這裡，通常只要幾秒鐘。",f:"<b>知識點：</b>先糊後清不是故障，是刻意的安排：先讓你有東西看，再慢慢變好。",m:["全程約幾秒（示意）","縮圖 → 清晰版"],badge:"朋友看到了！先糊、後清"},
+ en:{t:"Your friend scrolls by: small first, sharp later",b:"When your friend reaches the photo, their phone grabs the tiny thumbnail first and shows it instantly, then fills in the sharp version — so the picture goes from blurry to clear. Shutter to here usually takes just a few seconds.",f:"<b>Key idea:</b> Blurry-then-sharp isn't a glitch; it's deliberate — something to look at first, quality right after.",m:["A few seconds total (illustrative)","Thumbnail → sharp version"],badge:"Your friend sees it — blurry, then clear"}}
+];
+var step=0,playing=false,timer=null;
+var stage=document.getElementById("stage"),dotsBox=document.getElementById("dots");
+STEPS.forEach(function(_,i){
+  var d=document.createElement("button");d.type="button";d.className="dot";d.textContent=i+1;
+  d.setAttribute("aria-label","Step "+(i+1));
+  d.addEventListener("click",function(){stopPlay();go(i)});
+  dotsBox.appendChild(d);
+});
+function renderStep(){
+  var s=STEPS[step][lang];
+  stage.dataset.step=step;
+  document.getElementById("nodeSender").classList.toggle("dim",step>3);
+  document.getElementById("nodeServer").classList.toggle("dim",step<4||step>5);
+  document.getElementById("nodeFriend").classList.toggle("dim",step<6);
+  document.getElementById("nodeSender").classList.toggle("active",step<=3);
+  document.getElementById("nodeServer").classList.toggle("active",step===4||step===5);
+  document.getElementById("nodeFriend").classList.toggle("active",step===6);
+  document.getElementById("stepCount").textContent=t("stepWord")+" "+(step+1)+" / "+STEPS.length;
+  document.getElementById("stepTitle").textContent=s.t;
+  document.getElementById("stepBody").textContent=s.b;
+  document.getElementById("stepFact").innerHTML=s.f;
+  document.getElementById("stageBadge").textContent=s.badge;
+  var meta=document.getElementById("stepMeta");meta.innerHTML="";
+  s.m.forEach(function(x){var c=document.createElement("span");c.className="chip";c.textContent=x;meta.appendChild(c)});
+  document.getElementById("progressBar").style.width=((step+1)/STEPS.length*100)+"%";
+  document.getElementById("prevBtn").disabled=step===0;
+  document.getElementById("nextBtn").disabled=step===STEPS.length-1;
+  Array.prototype.forEach.call(dotsBox.children,function(d,i){
+    d.className="dot"+(i===step?" on":i<step?" done":"");
+  });
+  updatePlayBtn();
+}
+function go(i){step=Math.max(0,Math.min(STEPS.length-1,i));renderStep()}
+function updatePlayBtn(){
+  var b=document.getElementById("playBtn");
+  b.innerHTML=playing?"❚❚ "+t("pause"):(step===STEPS.length-1?"↺ "+t("replay"):"▶ "+t("play"));
+}
+function stopPlay(){playing=false;if(timer)clearInterval(timer);timer=null;updatePlayBtn()}
+document.getElementById("prevBtn").addEventListener("click",function(){stopPlay();go(step-1)});
+document.getElementById("nextBtn").addEventListener("click",function(){stopPlay();go(step+1)});
+document.getElementById("playBtn").addEventListener("click",function(){
+  if(playing){stopPlay();return}
+  if(step===STEPS.length-1)go(0);
+  playing=true;updatePlayBtn();
+  timer=setInterval(function(){
+    if(step>=STEPS.length-1){stopPlay();return}
+    go(step+1);
+    if(step>=STEPS.length-1)stopPlay();
+  },3000);
+});
+
+/* ============ lab 1: CMOS pixel lab ============ */
+var PX_COLS=28,PX_ROWS=18,PX_PATCH_W=168,PX_PATCH_H=108;
+var pxReduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var PX_CHAN_COLOR={R:"#e43026",G:"#1fa34a",B:"#2d5ae6"};
+var PX_CHAN_BRIGHT={R:"#ff5a4d",G:"#3ddc74",B:"#5b8cff"};
+
+/* extra demo scenes, drawn live like the lighthouse photo */
+function pxMakeScene(draw){
+  var c=document.createElement("canvas");c.width=1200;c.height=800;
+  draw(c.getContext("2d"));return c;
+}
+var pxSunsetScene=pxMakeScene(function(c){
+  var seed=7;function rnd(){seed=(seed*1103515245+12345)%2147483648;return seed/2147483648}
+  var sky=c.createLinearGradient(0,0,0,530);
+  sky.addColorStop(0,"#2e2a5e");sky.addColorStop(.45,"#8a4a7d");
+  sky.addColorStop(.78,"#e86a5e");sky.addColorStop(1,"#f7b267");
+  c.fillStyle=sky;c.fillRect(0,0,1200,530);
+  var i,x,y;
+  c.fillStyle="rgba(255,255,255,.85)";
+  for(i=0;i<70;i++){x=rnd()*1200;y=rnd()*190;c.globalAlpha=.2+rnd()*.7;c.fillRect(x,y,2,2)}
+  c.globalAlpha=1;
+  var glow=c.createRadialGradient(430,452,10,430,452,300);
+  glow.addColorStop(0,"rgba(255,220,150,.95)");glow.addColorStop(.4,"rgba(255,170,110,.45)");
+  glow.addColorStop(1,"rgba(255,170,110,0)");
+  c.fillStyle=glow;c.fillRect(110,140,640,400);
+  c.fillStyle="#ffd98a";c.beginPath();c.arc(430,452,92,0,7);c.fill();
+  function band(cx,cy,w,col){c.fillStyle=col;c.beginPath();c.ellipse(cx,cy,w,17,0,0,7);c.fill();
+    c.beginPath();c.ellipse(cx-w*.45,cy+13,w*.62,13,0,0,7);c.fill()}
+  band(250,180,190,"rgba(70,50,105,.75)");band(880,130,230,"rgba(90,55,110,.7)");
+  band(1010,300,180,"rgba(190,90,105,.65)");band(150,345,150,"rgba(210,110,110,.55)");
+  band(700,420,210,"rgba(160,80,110,.5)");
+  c.strokeStyle="rgba(35,28,60,.85)";c.lineWidth=2.6;c.lineCap="round";
+  [[760,215],[825,245],[700,260],[980,180]].forEach(function(b){
+    c.beginPath();c.arc(b[0]-12,b[1],12,3.5,5.9);c.stroke();
+    c.beginPath();c.arc(b[0]+12,b[1],12,3.5,5.9);c.stroke();});
+  c.fillStyle="#463a63";c.beginPath();c.moveTo(0,530);
+  [[0,420],[170,350],[320,455],[520,470],[700,400],[880,465],[1040,395],[1200,450],[1200,530]]
+    .forEach(function(p){c.lineTo(p[0],p[1])});
+  c.closePath();c.fill();
+  var sea=c.createLinearGradient(0,530,0,800);
+  sea.addColorStop(0,"#e88a5e");sea.addColorStop(.4,"#8a6a9e");sea.addColorStop(1,"#33456e");
+  c.fillStyle=sea;c.fillRect(0,530,1200,270);
+  for(i=0;i<300;i++){y=538+rnd()*250;
+    var spread=40+(y-530)*.55;x=430+(rnd()*2-1)*spread;
+    c.fillStyle="rgba(255,"+(195+Math.floor(rnd()*45))+","+(125+Math.floor(rnd()*60))+","+(.35+rnd()*.6)+")";
+    c.fillRect(x,y,8+rnd()*36,2.4)}
+  for(i=0;i<130;i++){x=rnd()*1200;y=540+rnd()*245;
+    c.fillStyle="rgba(230,220,255,"+(.12+rnd()*.3)+")";c.fillRect(x,y,6+rnd()*22,2)}
+  c.fillStyle="#262038";
+  c.beginPath();c.moveTo(0,800);c.lineTo(0,690);c.quadraticCurveTo(150,650,260,725);
+  c.quadraticCurveTo(330,775,340,800);c.closePath();c.fill();
+  c.beginPath();c.moveTo(1200,800);c.lineTo(1200,665);c.quadraticCurveTo(1040,640,950,720);
+  c.quadraticCurveTo(890,775,880,800);c.closePath();c.fill();
+  c.strokeStyle="rgba(120,170,130,.8)";c.lineWidth=2;
+  for(i=0;i<60;i++){x=rnd()<.5?rnd()*300:900+rnd()*300;y=700+rnd()*90;
+    c.beginPath();c.moveTo(x,y);c.lineTo(x+(rnd()*8-4),y-9-rnd()*11);c.stroke()}
+});
+var pxFaceScene=pxMakeScene(function(c){
+  var bg=c.createLinearGradient(0,0,0,800);
+  bg.addColorStop(0,"#cde8e0");bg.addColorStop(1,"#79b3a6");
+  c.fillStyle=bg;c.fillRect(0,0,1200,800);
+  c.fillStyle="rgba(255,255,255,.35)";
+  [[180,150,90],[1030,120,70],[950,640,110],[140,620,64],[600,90,46]].forEach(function(o){
+    c.beginPath();c.arc(o[0],o[1],o[2],0,7);c.fill()});
+  /* hair behind the face */
+  c.fillStyle="#3a2a24";c.beginPath();c.ellipse(600,385,222,272,0,0,7);c.fill();
+  /* shoulders + shirt */
+  c.fillStyle="#d94f26";c.beginPath();c.moveTo(300,800);
+  c.quadraticCurveTo(340,655,505,628);c.lineTo(695,628);
+  c.quadraticCurveTo(860,655,900,800);c.closePath();c.fill();
+  c.fillStyle="#b93e1e";c.beginPath();c.ellipse(600,640,92,34,0,0,Math.PI);c.fill();
+  /* neck + ears + face */
+  c.fillStyle="#e0a878";c.fillRect(548,545,104,105);
+  c.fillStyle="#d99a68";c.beginPath();c.ellipse(600,565,52,26,0,0,Math.PI);c.fill();
+  c.fillStyle="#f2c29b";
+  c.beginPath();c.arc(414,400,30,0,7);c.fill();
+  c.beginPath();c.arc(786,400,30,0,7);c.fill();
+  c.beginPath();c.ellipse(600,385,186,228,0,0,7);c.fill();
+  /* fringe + side hair */
+  c.fillStyle="#3a2a24";c.beginPath();c.moveTo(414,360);
+  c.quadraticCurveTo(420,150,600,148);c.quadraticCurveTo(780,150,786,360);
+  c.quadraticCurveTo(720,238,640,252);c.quadraticCurveTo(560,266,505,240);
+  c.quadraticCurveTo(450,262,414,360);c.closePath();c.fill();
+  c.fillRect(398,330,34,230);c.fillRect(768,330,34,230);
+  c.beginPath();c.arc(415,560,17,0,7);c.fill();c.beginPath();c.arc(785,560,17,0,7);c.fill();
+  /* earrings */
+  c.fillStyle="#f2b134";
+  c.beginPath();c.arc(414,448,10,0,7);c.fill();c.beginPath();c.arc(786,448,10,0,7);c.fill();
+  /* brows + eyes */
+  c.strokeStyle="#3a2a24";c.lineWidth=9;c.lineCap="round";
+  c.beginPath();c.moveTo(478,322);c.quadraticCurveTo(525,304,572,320);c.stroke();
+  c.beginPath();c.moveTo(628,320);c.quadraticCurveTo(675,304,722,322);c.stroke();
+  [525,675].forEach(function(ex){
+    c.fillStyle="#fffaf2";c.beginPath();c.ellipse(ex,362,37,21,0,0,7);c.fill();
+    c.fillStyle="#5b3a26";c.beginPath();c.arc(ex,362,15,0,7);c.fill();
+    c.fillStyle="#1d1410";c.beginPath();c.arc(ex,362,7.5,0,7);c.fill();
+    c.fillStyle="#fff";c.beginPath();c.arc(ex-5,356,3.6,0,7);c.fill();
+    c.strokeStyle="#3a2a24";c.lineWidth=5;
+    c.beginPath();c.ellipse(ex,362,37,21,0,Math.PI*1.08,Math.PI*1.92);c.stroke();
+  });
+  /* nose, blush, freckles, lips */
+  c.strokeStyle="#d99a68";c.lineWidth=6;
+  c.beginPath();c.moveTo(604,392);c.quadraticCurveTo(616,438,598,452);c.stroke();
+  c.fillStyle="rgba(232,120,110,.5)";
+  c.beginPath();c.ellipse(492,462,44,24,0,0,7);c.fill();
+  c.beginPath();c.ellipse(708,462,44,24,0,0,7);c.fill();
+  c.fillStyle="rgba(160,100,60,.65)";
+  [[545,448],[568,458],[632,458],[655,448],[600,466]].forEach(function(f){
+    c.beginPath();c.arc(f[0],f[1],3,0,7);c.fill()});
+  c.fillStyle="#c8432b";
+  c.beginPath();c.ellipse(600,522,46,17,0,0,7);c.fill();
+  c.fillStyle="#e0654a";
+  c.beginPath();c.ellipse(600,515,34,11,0,0,7);c.fill();
+});
+var PX_SCENES={
+  lighthouse:{canvas:cv,lens:{x:922,y:220},sel:{c:11,r:12}},
+  sunset:{canvas:pxSunsetScene,lens:{x:430,y:470},sel:{c:13,r:9}},
+  face:{canvas:pxFaceScene,lens:{x:545,y:385},sel:{c:13,r:9}}
+};
+var pxScene="lighthouse",pxLens={x:922,y:220};
+var pxZoom=62,pxLight=100,pxStage="bayer",pxSel={c:11,r:12},pxWin={c:0,r:0},pxHover=null;
+var pxBase=[],pxCrop=null,pxBlend=null,pxFlowTimers=[],pxFlowPlaying=false;
+var pxZoomToken=0,pxLightToken=0,pxDrag=null;
+var pxSampleCanvas=document.createElement("canvas");
+pxSampleCanvas.width=PX_COLS;pxSampleCanvas.height=PX_ROWS;
+
+function pxPatchRect(){
+  return{x:Math.max(0,Math.min(1200-PX_PATCH_W,pxLens.x-PX_PATCH_W/2)),
+         y:Math.max(0,Math.min(800-PX_PATCH_H,pxLens.y-PX_PATCH_H/2))};
+}
+function pxSample(){
+  var patch=pxPatchRect(),oc=pxSampleCanvas.getContext("2d");
+  oc.drawImage(PX_SCENES[pxScene].canvas,patch.x,patch.y,PX_PATCH_W,PX_PATCH_H,0,0,PX_COLS,PX_ROWS);
+  var d=oc.getImageData(0,0,PX_COLS,PX_ROWS).data;
+  pxBase=[];
+  for(var r=0;r<PX_ROWS;r++){pxBase.push([]);
+    for(var c=0;c<PX_COLS;c++){var i=(r*PX_COLS+c)*4;
+      pxBase[r].push({R:d[i],G:d[i+1],B:d[i+2]});}}
+}
+function pxChannel(c,r){ /* RGGB Bayer pattern: green is half the cells */
+  if(r%2===0)return c%2===0?"R":"G";
+  return c%2===0?"G":"B";
+}
+function pxHash(c,r){var x=Math.sin(c*127.1+r*311.7)*43758.5453;return x-Math.floor(x)}
+function pxMeasured(c,r){
+  var ch=pxChannel(c,r),lightF=pxLight/100;
+  var noiseAmp=3+(1-lightF)*44; /* dim light: tiny signal, noise takes over */
+  var v=pxBase[r][c][ch]*lightF+(pxHash(c,r)-0.5)*2*noiseAmp;
+  return Math.max(0,Math.min(255,Math.round(v)));
+}
+function pxNeighbors(c,r,target){
+  var out=[];
+  for(var dy=-1;dy<=1;dy++)for(var dx=-1;dx<=1;dx++){
+    if(dx===0&&dy===0)continue;
+    var nc=c+dx,nr=r+dy;
+    if(nc<0||nr<0||nc>=PX_COLS||nr>=PX_ROWS)continue;
+    if(pxChannel(nc,nr)===target)out.push({c:nc,r:nr,dx:dx,dy:dy,val:pxMeasured(nc,nr)});
+  }
+  return out;
+}
+function pxReconstruct(c,r){
+  var rgb={},own=pxChannel(c,r);
+  ["R","G","B"].forEach(function(ch){
+    if(ch===own){rgb[ch]=pxMeasured(c,r);return}
+    var ns=pxNeighbors(c,r,ch),sum=0;
+    ns.forEach(function(n){sum+=n.val});
+    rgb[ch]=ns.length?Math.round(sum/ns.length):0;
+  });
+  return rgb;
+}
+function pxCellRGB(c,r,stage){
+  var chan=pxChannel(c,r);
+  if(stage==="bayer"){
+    var dim=0.35+0.65*(pxLight/100);
+    var pure={R:[228,48,38],G:[38,190,80],B:[45,90,230]}[chan];
+    return[Math.round(pure[0]*dim),Math.round(pure[1]*dim),Math.round(pure[2]*dim)];
+  }
+  if(stage==="raw"){var g=pxMeasured(c,r);return[g,g,g]}
+  var rgb=pxReconstruct(c,r);return[rgb.R,rgb.G,rgb.B];
+}
+function pxCellFill(c,r){
+  var a=pxCellRGB(c,r,pxBlend?pxBlend.from:pxStage);
+  if(!pxBlend)return a;
+  var b=pxCellRGB(c,r,pxBlend.to),p=pxBlend.p;
+  return[Math.round(a[0]+(b[0]-a[0])*p),
+         Math.round(a[1]+(b[1]-a[1])*p),
+         Math.round(a[2]+(b[2]-a[2])*p)];
+}
+function pxVisible(){
+  var t=Math.max(0,Math.min(1,(pxZoom-35)/65));
+  var cols=Math.round(PX_COLS+(8-PX_COLS)*t);
+  var rows=Math.max(4,Math.round(cols*PX_ROWS/PX_COLS));
+  return{cols:cols,rows:rows};
+}
+function pxCenterWindow(){
+  var v=pxVisible();
+  pxWin.c=Math.max(0,Math.min(PX_COLS-v.cols,pxSel.c-Math.floor(v.cols/2)));
+  pxWin.r=Math.max(0,Math.min(PX_ROWS-v.rows,pxSel.r-Math.floor(v.rows/2)));
+}
+function pxDirLabel(ns){
+  var horiz=ns.every(function(n){return n.dy===0});
+  var vert=ns.every(function(n){return n.dx===0});
+  var diag=ns.every(function(n){return n.dx!==0&&n.dy!==0});
+  if(lang==="zh")return horiz?"左右":vert?"上下":diag?"四個斜角的":"上下左右";
+  return horiz?"left and right":vert?"above and below":diag?"the four diagonals":"above, below, left and right";
+}
+function pxInspector(){
+  var c=pxSel.c,r=pxSel.r,own=pxChannel(c,r),rgb=pxReconstruct(c,r);
+  var names=lang==="zh"?{R:"紅色",G:"綠色",B:"藍色"}:{R:"red",G:"green",B:"blue"};
+  var parts=[];
+  if(lang==="zh"){
+    parts.push("第 "+(r+1)+" 行、第 "+(c+1)+" 列，這格蓋的是"+names[own]+"濾鏡，只量到 <span class=\"mono\">"+own+" = "+pxMeasured(c,r)+"</span>。");
+  }else{
+    parts.push("Row "+(r+1)+", column "+(c+1)+": this cell wears a "+names[own]+" filter and measured only <span class=\"mono\">"+own+" = "+pxMeasured(c,r)+"</span>.");
+  }
+  ["R","G","B"].forEach(function(ch){
+    if(ch===own)return;
+    var ns=pxNeighbors(c,r,ch);
+    if(lang==="zh"){
+      parts.push(names[ch]+" <span class=\"mono\">"+ch+"</span> 跟"+pxDirLabel(ns)+" "+ns.length+" 個鄰居借，平均 <span class=\"mono\">"+rgb[ch]+"</span>。");
+    }else{
+      var nm=names[ch].charAt(0).toUpperCase()+names[ch].slice(1);
+      parts.push(nm+" <span class=\"mono\">"+ch+"</span> is borrowed from "+ns.length+" neighbor"+(ns.length>1?"s":"")+" ("+pxDirLabel(ns)+"), averaging <span class=\"mono\">"+rgb[ch]+"</span>.");
+    }
+  });
+  if(lang==="zh"){
+    parts.push("拼出 <span class=\"mono\">RGB("+rgb.R+", "+rgb.G+", "+rgb.B+")</span>。紅框是這一格，彩色連線連到借顏色的鄰居。");
+  }else{
+    parts.push("Together: <span class=\"mono\">RGB("+rgb.R+", "+rgb.G+", "+rgb.B+")</span>. The red outline is this cell; colored lines run to the neighbors it borrows from.");
+  }
+  document.getElementById("pxInspectorBody").innerHTML=parts.join(" ");
+  document.getElementById("pxSwatch").style.background="rgb("+rgb.R+","+rgb.G+","+rgb.B+")";
+  document.getElementById("pxBars").innerHTML=["R","G","B"].map(function(ch){
+    var isOwn=ch===own;
+    return "<div class=\"px-bar-row\">"+
+      "<span class=\"px-bar-k\" style=\"color:"+PX_CHAN_COLOR[ch]+"\">"+ch+"</span>"+
+      "<span class=\"px-bar-track\"><i style=\"width:"+Math.round(rgb[ch]/255*100)+"%;background:"+PX_CHAN_COLOR[ch]+"\"></i></span>"+
+      "<span class=\"px-bar-v\">"+rgb[ch]+"</span>"+
+      "<span class=\"px-bar-tag "+(isOwn?"own":"borrow")+"\">"+t(isOwn?"pxMeasuredTag":"pxBorrowedTag")+"</span></div>";
+  }).join("");
+}
+function pxSetStage(next){
+  if(next===pxStage&&!pxBlend){renderPixelLab();return}
+  if(pxReduced){pxStage=next;pxBlend=null;renderPixelLab();return}
+  var from=pxBlend?pxBlend.to:pxStage;
+  pxStage=next; /* buttons + description switch now; cell colors cross-fade */
+  var start=performance.now(),dur=650;
+  function frame(now){
+    if(pxStage!==next)return; /* a newer stage change took over */
+    var p=Math.min(1,(now-start)/dur);
+    pxBlend={from:from,to:next,p:p*p*(3-2*p)};
+    renderPixelLab();
+    if(p<1)requestAnimationFrame(frame);
+    else{pxBlend=null;renderPixelLab()}
+  }
+  requestAnimationFrame(frame);
+}
+function pxStopFlow(){
+  pxFlowTimers.forEach(function(id){clearTimeout(id)});
+  pxFlowTimers=[];pxFlowPlaying=false;
+}
+function pxStartFlow(){
+  if(pxFlowPlaying){pxStopFlow();renderPixelLab();return}
+  pxFlowPlaying=true;
+  var delay=0;
+  if(pxZoom<35){pxAnimateZoom(62);delay=700}
+  pxFlowTimers.push(setTimeout(function(){pxSetStage("bayer")},delay));
+  pxFlowTimers.push(setTimeout(function(){pxSetStage("raw")},delay+1150));
+  pxFlowTimers.push(setTimeout(function(){pxSetStage("demosaic")},delay+2300));
+  pxFlowTimers.push(setTimeout(function(){pxStopFlow();renderPixelLab()},delay+3450));
+  renderPixelLab();
+}
+function pxAnimateZoom(target){
+  var from=pxZoom,token=++pxZoomToken,start=performance.now(),dur=pxReduced?0:600;
+  function apply(v){
+    pxZoom=Math.round(v);
+    document.getElementById("pxZoomRange").value=pxZoom;
+    pxCenterWindow();renderPixelLab();
+  }
+  if(!dur){apply(target);return}
+  function frame(now){
+    if(token!==pxZoomToken)return;
+    var p=Math.min(1,(now-start)/dur);
+    apply(from+(target-from)*(p*p*(3-2*p)));
+    if(p<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function pxAnimateLight(target){
+  var from=pxLight,token=++pxLightToken,start=performance.now(),dur=pxReduced?0:500;
+  function apply(v){
+    pxLight=Math.round(v);
+    document.getElementById("pxLightRange").value=pxLight;
+    renderPixelLab();
+  }
+  if(!dur){apply(target);return}
+  function frame(now){
+    if(token!==pxLightToken)return;
+    var p=Math.min(1,(now-start)/dur);
+    apply(from+(target-from)*(p*p*(3-2*p)));
+    if(p<1)requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+}
+function renderPixelLab(){
+  var canvas=document.getElementById("pxCanvas"),ctx=canvas.getContext("2d");
+  if(canvas.width!==1680){canvas.width=1680;canvas.height=1120} /* 2x backing: crisp on retina */
+  var W=840,H=560,mag=1;
+  ctx.setTransform(2,0,0,2,0,0);
+  document.querySelectorAll("#pxStageSeg button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.stage===pxStage);
+  });
+  document.querySelectorAll("#pxSceneSeg button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.scene===pxScene);
+  });
+  document.querySelectorAll("#pxZoomPresets button").forEach(function(b){
+    b.classList.toggle("on",parseInt(b.dataset.zoom,10)===pxZoom);
+  });
+  document.querySelectorAll("#pxLightPresets button").forEach(function(b){
+    b.classList.toggle("on",parseInt(b.dataset.light,10)===pxLight);
+  });
+  document.getElementById("pxFlowBtn").textContent=t(pxFlowPlaying?"pxFlowStop":"pxFlowPlay");
+  document.getElementById("pxDesc").textContent=
+    t(pxStage==="bayer"?"pxDescBayer":pxStage==="raw"?"pxDescRaw":"pxDescDemosaic");
+  document.getElementById("pxLightVal").textContent=pxLight+"%";
+  canvas.style.cursor=pxZoom<35?"grab":"pointer";
+  if(pxZoom<35){
+    /* photo mode: draggable magnifier + live pixel-grid preview */
+    var p=pxZoom/35;p=p*p*(3-2*p);
+    var patch=pxPatchRect(),patchCx=patch.x+PX_PATCH_W/2,patchCy=patch.y+PX_PATCH_H/2;
+    var cropW=1200+(PX_PATCH_W-1200)*p,cropH=cropW*2/3;
+    var cx=600+(patchCx-600)*p,cy=400+(patchCy-400)*p;
+    var sx=Math.max(0,Math.min(1200-cropW,cx-cropW/2));
+    var sy=Math.max(0,Math.min(800-cropH,cy-cropH/2));
+    pxCrop={sx:sx,sy:sy,w:cropW,h:cropH};
+    ctx.imageSmoothingEnabled=true;
+    ctx.drawImage(PX_SCENES[pxScene].canvas,sx,sy,cropW,cropH,0,0,W,H);
+    var rx=(patch.x-sx)/cropW*W,ry=(patch.y-sy)/cropH*H;
+    var rw=PX_PATCH_W/cropW*W,rh=PX_PATCH_H/cropH*H;
+    if(rw<W-8){
+      ctx.fillStyle="rgba(12,9,6,.26)";
+      ctx.fillRect(0,0,W,Math.max(0,ry));
+      ctx.fillRect(0,ry+rh,W,Math.max(0,H-ry-rh));
+      ctx.fillRect(0,ry,Math.max(0,rx),rh);
+      ctx.fillRect(rx+rw,ry,Math.max(0,W-rx-rw),rh);
+    }
+    if(rw<W*0.55){
+      /* inset: the magnified patch as a pixel grid, updated live while dragging */
+      var ix=18,iy=H-186,iw=212,ih=168;
+      if(rx>ix+iw+24){
+        ctx.strokeStyle="rgba(255,255,255,.6)";ctx.lineWidth=2;ctx.setLineDash([5,5]);
+        ctx.beginPath();ctx.moveTo(rx,ry+rh);ctx.lineTo(ix+iw,iy+10);ctx.stroke();
+        ctx.setLineDash([]);
+      }
+      ctx.fillStyle="rgba(20,16,12,.94)";ctx.fillRect(ix,iy,iw,ih);
+      ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=2;
+      ctx.strokeRect(ix+1,iy+1,iw-2,ih-2);
+      ctx.fillStyle="#f2ede3";ctx.font="700 15px 'Noto Sans TC',sans-serif";
+      ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.fillText(t("pxInsetLabel"),ix+12,iy+19);
+      var gx=ix+8,gy=iy+36,cellW=7,cellH=6.8;
+      for(var r2=0;r2<PX_ROWS;r2++)for(var c2=0;c2<PX_COLS;c2++){
+        var f=pxCellFill(c2,r2);
+        ctx.fillStyle="rgb("+f[0]+","+f[1]+","+f[2]+")";
+        ctx.fillRect(gx+c2*cellW,gy+r2*cellH,cellW-0.6,cellH-0.6);
+      }
+      ctx.strokeStyle="#e85d33";ctx.lineWidth=2;
+      ctx.strokeRect(gx+pxSel.c*cellW-1,gy+pxSel.r*cellH-1,cellW+2,cellH+2);
+    }
+    ctx.strokeStyle="#d94f26";ctx.lineWidth=3;
+    ctx.strokeRect(rx+1.5,ry+1.5,rw-3,rh-3);
+    ctx.fillStyle="#d94f26";
+    [[rx,ry],[rx+rw,ry],[rx,ry+rh],[rx+rw,ry+rh]].forEach(function(pt){
+      ctx.fillRect(pt[0]-5,pt[1]-5,10,10);
+      ctx.strokeStyle="#fff";ctx.lineWidth=2;ctx.strokeRect(pt[0]-5,pt[1]-5,10,10);
+    });
+    if(rw<520){
+      var label=t("pxLensLabel");
+      ctx.font="700 16px 'Noto Sans TC',sans-serif";
+      var tw=ctx.measureText(label).width+22;
+      var lx=Math.max(6,Math.min(W-tw-6,rx));
+      var ly=ry>46?ry-40:Math.min(H-38,ry+rh+8);
+      ctx.fillStyle="#d94f26";ctx.fillRect(lx,ly,tw,30);
+      ctx.fillStyle="#fff";ctx.textAlign="left";ctx.textBaseline="middle";
+      ctx.fillText(label,lx+11,ly+16);
+    }
+    mag=1200/cropW;
+    document.getElementById("pxCaption").textContent=t("pxCapFull");
+  }else{
+    /* grid mode: one cell = one sensor pixel */
+    pxCrop=null;
+    var v=pxVisible(),cols=v.cols,rows=v.rows;
+    var startC=Math.max(0,Math.min(PX_COLS-cols,pxWin.c));
+    var startR=Math.max(0,Math.min(PX_ROWS-rows,pxWin.r));
+    var cw=W/cols,chh=H/rows;
+    ctx.fillStyle="#141210";ctx.fillRect(0,0,W,H);
+    for(var r=0;r<rows;r++)for(var c=0;c<cols;c++){
+      var pc=startC+c,pr=startR+r,chan=pxChannel(pc,pr);
+      var fill=pxCellFill(pc,pr);
+      var lum=0.3*fill[0]+0.59*fill[1]+0.11*fill[2];
+      ctx.fillStyle="rgb("+fill[0]+","+fill[1]+","+fill[2]+")";
+      ctx.fillRect(c*cw+0.5,r*chh+0.5,cw-1,chh-1);
+      if(cw>=52){
+        ctx.fillStyle=lum>150?"rgba(20,16,12,.85)":"rgba(255,255,255,.92)";
+        ctx.font="600 "+Math.round(Math.min(30,cw*0.34))+"px 'IBM Plex Mono',monospace";
+        ctx.textAlign="center";ctx.textBaseline="middle";
+        var txt=pxStage==="raw"?String(pxMeasured(pc,pr)):chan;
+        ctx.fillText(txt,c*cw+cw/2,r*chh+chh/2+1);
+      }
+    }
+    ctx.textAlign="left";
+    var selX=(pxSel.c-startC)*cw,selY=(pxSel.r-startR)*chh;
+    var selVisible=pxSel.c>=startC&&pxSel.c<startC+cols&&pxSel.r>=startR&&pxSel.r<startR+rows;
+    if(selVisible){
+      /* lines from the selected cell to the neighbors it borrows color from */
+      var ownCh=pxChannel(pxSel.c,pxSel.r),links=[];
+      ["R","G","B"].forEach(function(ch){
+        if(ch===ownCh)return;
+        pxNeighbors(pxSel.c,pxSel.r,ch).forEach(function(n){links.push({n:n,ch:ch})});
+      });
+      var scx=selX+cw/2,scy=selY+chh/2;
+      links.forEach(function(link){
+        var vx=link.n.c-startC,vy=link.n.r-startR;
+        if(vx<0||vy<0||vx>=cols||vy>=rows)return;
+        var ncx=vx*cw+cw/2,ncy=vy*chh+chh/2;
+        ctx.strokeStyle="rgba(255,255,255,.85)";ctx.lineWidth=5;ctx.lineCap="round";
+        ctx.beginPath();ctx.moveTo(scx,scy);ctx.lineTo(ncx,ncy);ctx.stroke();
+        ctx.strokeStyle=PX_CHAN_BRIGHT[link.ch];ctx.lineWidth=2.6;
+        ctx.beginPath();ctx.moveTo(scx,scy);ctx.lineTo(ncx,ncy);ctx.stroke();
+        ctx.fillStyle=PX_CHAN_BRIGHT[link.ch];
+        ctx.beginPath();ctx.arc(ncx,ncy,4.5,0,7);ctx.fill();
+        ctx.strokeStyle="#fff";ctx.lineWidth=1.6;
+        ctx.beginPath();ctx.arc(ncx,ncy,4.5,0,7);ctx.stroke();
+        ctx.strokeStyle="rgba(255,255,255,.95)";ctx.lineWidth=2.5;ctx.setLineDash([6,4]);
+        ctx.strokeRect(vx*cw+2.5,vy*chh+2.5,cw-5,chh-5);
+        ctx.setLineDash([]);
+      });
+      ctx.strokeStyle="#d94f26";ctx.lineWidth=4;
+      ctx.strokeRect(selX+2,selY+2,cw-4,chh-4);
+      ctx.fillStyle="#d94f26";
+      ctx.beginPath();ctx.arc(scx,scy,5,0,7);ctx.fill();
+      ctx.strokeStyle="#fff";ctx.lineWidth=2;
+      ctx.beginPath();ctx.arc(scx,scy,5,0,7);ctx.stroke();
+    }
+    if(pxHover&&(pxHover.c!==pxSel.c||pxHover.r!==pxSel.r)){
+      var hx=pxHover.c-startC,hy=pxHover.r-startR;
+      if(hx>=0&&hy>=0&&hx<cols&&hy<rows){
+        ctx.strokeStyle="rgba(232,93,51,.65)";ctx.lineWidth=2.5;ctx.setLineDash([5,4]);
+        ctx.strokeRect(hx*cw+2,hy*chh+2,cw-4,chh-4);
+        ctx.setLineDash([]);
+      }
+    }
+    mag=1200/(PX_PATCH_W*cols/PX_COLS);
+    document.getElementById("pxCaption").textContent=t(pxZoom>=85?"pxCapSingle":"pxCapGrid");
+  }
+  document.getElementById("pxZoomVal").textContent="×"+mag.toFixed(1);
+  pxInspector();
+}
+document.querySelectorAll("#pxStageSeg button").forEach(function(b){
+  b.addEventListener("click",function(){pxStopFlow();pxSetStage(b.dataset.stage)});
+});
+document.getElementById("pxFlowBtn").addEventListener("click",pxStartFlow);
+document.querySelectorAll("#pxSceneSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.scene===pxScene)return;
+    pxScene=b.dataset.scene;
+    pxLens={x:PX_SCENES[pxScene].lens.x,y:PX_SCENES[pxScene].lens.y};
+    pxSel={c:PX_SCENES[pxScene].sel.c,r:PX_SCENES[pxScene].sel.r};
+    pxHover=null;
+    pxSample();pxCenterWindow();renderPixelLab();
+  });
+});
+document.querySelectorAll("#pxZoomPresets button").forEach(function(b){
+  b.addEventListener("click",function(){pxAnimateZoom(parseInt(b.dataset.zoom,10))});
+});
+document.querySelectorAll("#pxLightPresets button").forEach(function(b){
+  b.addEventListener("click",function(){pxAnimateLight(parseInt(b.dataset.light,10))});
+});
+document.getElementById("pxZoomRange").addEventListener("input",function(){
+  pxZoomToken++;pxZoom=parseInt(this.value,10);pxCenterWindow();renderPixelLab();
+});
+document.getElementById("pxLightRange").addEventListener("input",function(){
+  pxLightToken++;pxLight=parseInt(this.value,10);renderPixelLab();
+});
+function pxPointerPos(e,canvas){
+  var rect=canvas.getBoundingClientRect();
+  return{x:(e.clientX-rect.left)/rect.width*840,y:(e.clientY-rect.top)/rect.height*560};
+}
+function pxCellAt(pos){
+  var v=pxVisible();
+  var startC=Math.max(0,Math.min(PX_COLS-v.cols,pxWin.c));
+  var startR=Math.max(0,Math.min(PX_ROWS-v.rows,pxWin.r));
+  return{c:Math.max(0,Math.min(PX_COLS-1,startC+Math.floor(pos.x/840*v.cols))),
+         r:Math.max(0,Math.min(PX_ROWS-1,startR+Math.floor(pos.y/560*v.rows)))};
+}
+function pxMoveLens(photoX,photoY){
+  pxLens.x=Math.max(PX_PATCH_W/2,Math.min(1200-PX_PATCH_W/2,photoX));
+  pxLens.y=Math.max(PX_PATCH_H/2,Math.min(800-PX_PATCH_H/2,photoY));
+  pxSample();renderPixelLab();
+}
+var pxCanvasEl=document.getElementById("pxCanvas");
+pxCanvasEl.addEventListener("pointerdown",function(e){
+  var pos=pxPointerPos(e,this);
+  try{this.setPointerCapture(e.pointerId)}catch(err){}
+  if(pxZoom<35&&pxCrop){
+    var patch=pxPatchRect();
+    var rx=(patch.x-pxCrop.sx)/pxCrop.w*840,ry=(patch.y-pxCrop.sy)/pxCrop.h*560;
+    var rw=PX_PATCH_W/pxCrop.w*840,rh=PX_PATCH_H/pxCrop.h*560;
+    var inside=pos.x>=rx-12&&pos.x<=rx+rw+12&&pos.y>=ry-12&&pos.y<=ry+rh+12;
+    var photoX=pxCrop.sx+pos.x/840*pxCrop.w;
+    var photoY=pxCrop.sy+pos.y/560*pxCrop.h;
+    pxDrag={type:"lens",
+      dx:inside?pxLens.x-photoX:0,
+      dy:inside?pxLens.y-photoY:0};
+    if(!inside)pxMoveLens(photoX,photoY);
+  }else{
+    pxDrag={type:"cell"};
+    var cell=pxCellAt(pos);
+    pxSel=cell;renderPixelLab();
+  }
+});
+pxCanvasEl.addEventListener("pointermove",function(e){
+  var pos=pxPointerPos(e,this);
+  if(pxDrag&&pxDrag.type==="lens"&&pxCrop){
+    pxMoveLens(pxCrop.sx+pos.x/840*pxCrop.w+pxDrag.dx,
+               pxCrop.sy+pos.y/560*pxCrop.h+pxDrag.dy);
+    return;
+  }
+  if(pxDrag&&pxDrag.type==="cell"){
+    var cell=pxCellAt(pos);
+    if(cell.c!==pxSel.c||cell.r!==pxSel.r){pxSel=cell;renderPixelLab()}
+    return;
+  }
+  if(e.pointerType==="mouse"&&pxZoom>=35){
+    var hov=pxCellAt(pos);
+    if(!pxHover||hov.c!==pxHover.c||hov.r!==pxHover.r){pxHover=hov;renderPixelLab()}
+  }
+});
+function pxEndDrag(){pxDrag=null}
+pxCanvasEl.addEventListener("pointerup",pxEndDrag);
+pxCanvasEl.addEventListener("pointercancel",pxEndDrag);
+pxCanvasEl.addEventListener("pointerleave",function(){
+  if(pxHover){pxHover=null;if(pxZoom>=35)renderPixelLab()}
+});
+pxCanvasEl.addEventListener("dblclick",function(){
+  pxAnimateZoom(pxZoom<35?62:0);
+});
+pxCanvasEl.addEventListener("keydown",function(e){
+  var dc=0,dr=0;
+  if(e.key==="ArrowLeft")dc=-1;else if(e.key==="ArrowRight")dc=1;
+  else if(e.key==="ArrowUp")dr=-1;else if(e.key==="ArrowDown")dr=1;
+  else if(e.key==="Enter"&&pxZoom<35){e.preventDefault();pxAnimateZoom(62);return}
+  else return;
+  e.preventDefault();
+  if(pxZoom<35){ /* arrows move the magnifier over the photo */
+    var step=e.shiftKey?84:28;
+    pxMoveLens(pxLens.x+dc*step,pxLens.y+dr*step);
+    return;
+  }
+  pxSel.c=Math.max(0,Math.min(PX_COLS-1,pxSel.c+dc));
+  pxSel.r=Math.max(0,Math.min(PX_ROWS-1,pxSel.r+dr));
+  var v=pxVisible();
+  if(pxSel.c<pxWin.c)pxWin.c=pxSel.c;
+  if(pxSel.c>=pxWin.c+v.cols)pxWin.c=pxSel.c-v.cols+1;
+  if(pxSel.r<pxWin.r)pxWin.r=pxSel.r;
+  if(pxSel.r>=pxWin.r+v.rows)pxWin.r=pxSel.r-v.rows+1;
+  renderPixelLab();
+});
+pxSample();
+pxCenterWindow();
+
+/* ============ lab 2: compression (real JPEG re-encode) ============ */
+var RAW_BYTES=1200*800*3;
+var qRange=document.getElementById("qualityRange");
+function fmtSize(b){return b>=1048576?(b/1048576).toFixed(2)+" MB":Math.round(b/1024)+" KB"}
+function verdict(q){
+  if(lang==="zh"){
+    if(q<25)return "品質 "+q+"：檔案超小，但天空出現一塊塊色階、燈塔邊緣全是方塊。這就是「傳出去變糊」的極端版。";
+    if(q<55)return "品質 "+q+"：開始看得出壓縮痕跡了，放大看燈塔附近最明顯。很多聊天軟體傳圖就壓在這一帶。";
+    if(q<85)return "品質 "+q+"：大多數人看不出和原圖的差別，檔案卻小很多。這是壓縮最划算的甜蜜點。";
+    return "品質 "+q+"：幾乎和原圖一樣，但檔案明顯變大。最後這一點清晰，代價越來越高。";
+  }
+  if(q<25)return "Quality "+q+": tiny file, but the sky bands into blocks and the lighthouse edges are all squares. The extreme version of \"sent photos look blurry.\"";
+  if(q<55)return "Quality "+q+": artifacts are showing, clearest around the lighthouse when zoomed. Many chat apps compress into this range.";
+  if(q<85)return "Quality "+q+": most people can't tell it from the original, yet the file is far smaller. Compression's sweet spot.";
+  return "Quality "+q+": nearly identical to the original, but the file grows fast. That last bit of clarity costs the most.";
+}
+function updateCompression(){
+  var q=parseInt(qRange.value,10);
+  var data=cv.toDataURL("image/jpeg",q/100);
+  var bytes=Math.round((data.length-data.indexOf(",")-1)*3/4);
+  document.getElementById("compImg").src=data;
+  document.getElementById("zoomImg").src=data;
+  document.getElementById("qualityVal").textContent=q;
+  document.getElementById("compSize").textContent=fmtSize(bytes);
+  document.getElementById("compRatio").textContent=(bytes/RAW_BYTES*100).toFixed(1)+"%";
+  document.getElementById("sizeBarFill").style.width=Math.max(1.5,bytes/RAW_BYTES*100)+"%";
+  document.getElementById("compVerdict").textContent=verdict(q);
+  document.querySelectorAll("#presets button").forEach(function(b){
+    b.classList.toggle("on",parseInt(b.dataset.q,10)===q);
+  });
+}
+qRange.addEventListener("input",updateCompression);
+document.querySelectorAll("#presets button").forEach(function(b){
+  b.addEventListener("click",function(){qRange.value=b.dataset.q;updateCompression()});
+});
+
+/* ============ lab 2: EXIF ============ */
+var exifOpen=false,stripped=false;
+function renderExif(){
+  document.getElementById("metaTable").hidden=!exifOpen;
+  document.getElementById("riskBar").hidden=!exifOpen;
+  document.getElementById("exifHint").hidden=exifOpen;
+  var gpsRow=document.getElementById("gpsRow");
+  gpsRow.className="meta-row2 "+(stripped?"removed":"gps");
+  document.getElementById("gpsVal").textContent=stripped?t("eRemoved"):"25.0330° N, 121.5654° E";
+  document.getElementById("pinTag").classList.toggle("gone",stripped);
+  document.getElementById("riskBar").classList.toggle("safe",stripped);
+  document.getElementById("riskLabel").textContent=stripped?t("riskLow"):t("riskHigh");
+  document.getElementById("exifNote").textContent=stripped?t("eNote2"):t("eNote1");
+}
+document.getElementById("infoBtn").addEventListener("click",function(){exifOpen=!exifOpen;renderExif()});
+document.getElementById("stripBtn").addEventListener("click",function(){exifOpen=true;stripped=true;renderExif()});
+document.getElementById("restoreBtn").addEventListener("click",function(){exifOpen=true;stripped=false;renderExif()});
+
+/* ============ lab 3: size race ============ */
+var LANES=[
+ {key:"laneThumb",size:"48 KB",blur:7,sat:.75,status:"raceThumb",dur:{wifi:.45,"4g":.8,weak:1.6}},
+ {key:"laneComp",size:"480 KB",blur:1.2,sat:.95,status:"raceComp",dur:{wifi:1.3,"4g":2.1,weak:3.8}},
+ {key:"laneOrig",size:"4.8 MB",blur:0,sat:1.08,status:"raceOrig",dur:{wifi:2.7,"4g":4.3,weak:6.2}}
+];
+var net="wifi",raceRAF=null,raceStart=0,arrived=[false,false,false],rankCount=0;
+var lanesBox=document.getElementById("lanes");
+LANES.forEach(function(lane,i){
+  var d=document.createElement("div");d.className="lane";
+  d.innerHTML='<div class="lane-head"><span class="name"><span class="lane-name"></span><span class="mono">'+lane.size+'</span><span class="rank" hidden></span></span><span class="time">0.00 s</span></div>'+
+    '<div class="track-lane"><div class="finish-flag"></div><div class="racer"><img alt=""></div></div>';
+  d.querySelector(".racer img").src=photoURL;
+  lanesBox.appendChild(d);
+  lane.el=d;lane.racer=d.querySelector(".racer");lane.timeEl=d.querySelector(".time");
+  lane.rankEl=d.querySelector(".rank");lane.nameEl=d.querySelector(".lane-name");
+});
+function renderLaneNames(){LANES.forEach(function(l){l.nameEl.textContent=t(l.key)})}
+function raceStatus(key){
+  document.getElementById("raceStatus").innerHTML=t(key);
+}
+function resetRace(){
+  if(raceRAF)cancelAnimationFrame(raceRAF);raceRAF=null;
+  arrived=[false,false,false];rankCount=0;
+  LANES.forEach(function(l){
+    l.racer.style.left="0px";l.timeEl.textContent="0.00 s";l.rankEl.hidden=true;
+  });
+  var img=document.getElementById("raceImg");
+  img.style.filter="blur(14px) saturate(.5)";
+  raceStatus("raceWait");
+}
+function runRace(){
+  resetRace();
+  raceStart=performance.now();
+  function frame(now){
+    var elapsed=(now-raceStart)/1000,allDone=true;
+    LANES.forEach(function(l,i){
+      var dur=l.dur[net],p=Math.min(1,elapsed/dur);
+      var track=l.el.querySelector(".track-lane");
+      var maxX=track.clientWidth-l.racer.clientWidth-10;
+      l.racer.style.left=(p*maxX)+"px";
+      l.timeEl.textContent=Math.min(elapsed,dur).toFixed(2)+" s";
+      if(p<1)allDone=false;
+      if(p>=1&&!arrived[i]){
+        arrived[i]=true;rankCount++;
+        l.rankEl.hidden=false;l.rankEl.textContent="#"+rankCount;
+        var img=document.getElementById("raceImg");
+        img.style.transition="filter .7s";
+        img.style.filter="blur("+l.blur+"px) saturate("+l.sat+")";
+        raceStatus(l.status);
+      }
+    });
+    if(!allDone)raceRAF=requestAnimationFrame(frame);
+    else raceRAF=null;
+  }
+  raceRAF=requestAnimationFrame(frame);
+}
+document.getElementById("raceBtn").addEventListener("click",runRace);
+document.getElementById("raceReset").addEventListener("click",resetRace);
+document.querySelectorAll("#netSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    net=b.dataset.net;
+    document.querySelectorAll("#netSeg button").forEach(function(x){x.classList.toggle("on",x===b)});
+    resetRace();
+  });
+});
+
+/* ============ language + theme ============ */
+function applyLang(){
+  document.documentElement.lang=lang==="zh"?"zh-Hant":"en";
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");if(T[lang][k])el.textContent=T[lang][k];
+  });
+  document.getElementById("langZh").classList.toggle("on",lang==="zh");
+  document.getElementById("langEn").classList.toggle("on",lang==="en");
+  renderStep();renderPixelLab();updateCompression();renderExif();renderLaneNames();
+  if(!raceRAF&&rankCount===0)raceStatus("raceWait");
+}
+document.getElementById("langZh").addEventListener("click",function(){lang="zh";applyLang()});
+document.getElementById("langEn").addEventListener("click",function(){lang="en";applyLang()});
+document.getElementById("themeBtn").addEventListener("click",function(){
+  var root=document.documentElement;
+  var dark=root.dataset.theme==="dark"||
+    (!root.dataset.theme&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  root.dataset.theme=dark?"light":"dark";
+});
+
+/* init */
+applyLang();
+resetRace();
+})();
+</script>
+</body>
+</html>

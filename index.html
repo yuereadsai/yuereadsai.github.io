@@ -36,6 +36,7 @@
         --amber: #9a6a1f;
         --amber-soft: #f2ead8;
         --teal: #2f6f6a;
+        --teal-soft: #e0efec;
         --grid: rgba(23, 26, 33, 0.05);
         --btn-ink: #ffffff;
         --btn-amber-bg: #8a5a17;
@@ -68,6 +69,7 @@
           --amber: #d9a441;
           --amber-soft: #2c2414;
           --teal: #5fa8a0;
+          --teal-soft: #17302d;
           --grid: rgba(236, 233, 226, 0.045);
           --btn-ink: #0d0f14;
           --btn-amber-bg: #d9a441;
@@ -99,6 +101,7 @@
           --amber: #d9a441;
           --amber-soft: #2c2414;
           --teal: #5fa8a0;
+          --teal-soft: #17302d;
           --grid: rgba(236, 233, 226, 0.045);
           --btn-ink: #0d0f14;
           --btn-amber-bg: #d9a441;
@@ -298,6 +301,7 @@
       #card-message { --card-accent: var(--blue); }
       #card-song { --card-accent: var(--violet); }
       #card-photo { --card-accent: var(--amber); }
+      #card-computer { --card-accent: var(--teal); }
       .card::before, .card::after {
         content: ""; position: absolute; width: 14px; height: 14px; z-index: 2;
         pointer-events: none; transition: border-color 0.25s ease;
@@ -332,6 +336,7 @@
       .visual-message { background-color: var(--blue-soft); }
       .visual-song { background-color: var(--violet-soft); }
       .visual-photo { background-color: var(--amber-soft); }
+      .visual-computer { background-color: var(--teal-soft); }
       .card-body { padding: 1.35rem 1.4rem 1.45rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
       .card-no {
         font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 500;
@@ -371,6 +376,7 @@
       .btn-blue { background: var(--blue); }
       .btn-violet { background: var(--violet); }
       .btn-amber { background: var(--btn-amber-bg); color: var(--btn-amber-ink); }
+      .btn-teal { background: var(--teal); }
       .status { flex: 1 1 100%; font-size: 0.83rem; color: var(--ink-soft); min-height: 1.45em; }
       .card-title-link { text-decoration: none; }
       .card-title-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
@@ -382,12 +388,13 @@
         transition: border-color 0.2s, color 0.2s;
       }
       .enter-link:hover { border-color: var(--card-accent, var(--ink)); color: var(--card-accent, var(--ink)); }
-      .badge-soon {
+      .badge-soon { z-index: 3;
         position: absolute; top: 0.85rem; right: 0.85rem;
         font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
         padding: 0.22rem 0.65rem; border-radius: 3px;
         background: var(--panel); border: 1px solid var(--line-strong); color: var(--amber);
       }
+      #card-computer .badge-soon { color: var(--teal); }
 
       /* message visual */
       .msg-stage { width: min(360px, 100%); }
@@ -456,6 +463,357 @@
       }
       .card.developed .aperture { transform: rotate(120deg); }
 
+      /* computer visual: a sleepy laptop, lid ajar, a buddy peeking
+         from behind it. Pressing the button opens the lid and boots:
+         sleep screen -> boot logo + progress -> desktop. */
+      .computer-stage {
+        position: relative; width: min(300px, 100%);
+        display: flex; flex-direction: column; align-items: center;
+        perspective: 720px;
+      }
+      .peek-buddy {
+        position: absolute; right: 0; top: 6px; width: 46px; height: 52px; z-index: 0;
+        animation: peek-bob 2.6s ease-in-out infinite alternate;
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      @keyframes peek-bob {
+        from { transform: translateY(5px) rotate(-3deg); }
+        to { transform: translateY(-4px) rotate(3deg); }
+      }
+      .card.booted .peek-buddy { animation: none; transform: translateY(-9px) rotate(7deg); }
+      .laptop { width: 216px; position: relative; z-index: 1; }
+      .laptop-lid {
+        height: 126px; padding: 7px; position: relative; z-index: 2;
+        background: #10131a; border: 3px solid var(--ink);
+        border-radius: 11px 11px 4px 4px;
+        transform-origin: 50% 100%; transform: rotateX(-56deg);
+        transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .card.booted .laptop-lid { transform: rotateX(0deg); }
+      .laptop-screen {
+        height: 100%; border-radius: 5px; overflow: hidden; position: relative;
+        background: #161b26; color: #e8ecf4;
+        font-family: "JetBrains Mono", monospace;
+      }
+      .screen-sleep, .screen-boot, .screen-desktop {
+        position: absolute; inset: 0; display: grid; place-items: center;
+      }
+      .screen-sleep { transition: opacity 0.35s ease; }
+      .screen-sleep .zzz { font-size: 0.95rem; letter-spacing: 0.35em; color: #8fa3c4; }
+      .card.booted .screen-sleep { opacity: 0; }
+      .screen-boot { opacity: 0; pointer-events: none; }
+      .card.booted .screen-boot { animation: boot-show 1.65s ease 0.55s forwards; }
+      @keyframes boot-show {
+        0% { opacity: 0; } 12% { opacity: 1; } 82% { opacity: 1; } 100% { opacity: 0; }
+      }
+      .boot-box { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
+      .boot-seal {
+        width: 34px; height: 34px; border-radius: 5px; display: grid; place-items: center;
+        background: var(--seal); color: var(--seal-ink);
+        font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 1.15rem;
+      }
+      .boot-name { font-size: 0.66rem; letter-spacing: 0.3em; color: #c8d4ea; }
+      .boot-bar { width: 104px; height: 5px; border-radius: 3px; background: #2a3348; overflow: hidden; }
+      .boot-bar i { display: block; height: 100%; width: 0; background: var(--teal); border-radius: 3px; }
+      .card.booted .boot-bar i { animation: boot-fill 1.05s ease 0.75s forwards; }
+      @keyframes boot-fill { to { width: 100%; } }
+      .screen-desktop {
+        opacity: 0; pointer-events: none; place-items: stretch;
+        background: linear-gradient(180deg, #7fb2dd 0%, #bcd3f7 52%, #2f6f6a 52.5%, #24554f 100%);
+      }
+      .card.booted .screen-desktop { animation: desktop-in 0.55s ease 2.05s forwards; }
+      @keyframes desktop-in { from { opacity: 0; } to { opacity: 1; } }
+      .desktop-sun {
+        position: absolute; top: 12px; right: 16px; width: 22px; height: 22px;
+        border-radius: 50%; background: #f7b955;
+      }
+      .desktop-window {
+        position: absolute; left: 14px; top: 16px; width: 104px; padding: 7px 9px 9px;
+        background: rgba(255, 255, 255, 0.94); border-radius: 6px; color: #33405a;
+      }
+      .desktop-window .dots { display: flex; gap: 4px; margin-bottom: 6px; }
+      .desktop-window .dots i { width: 6px; height: 6px; border-radius: 50%; background: #d97757; }
+      .desktop-window .dots i:nth-child(2) { background: #e3b341; }
+      .desktop-window .dots i:nth-child(3) { background: #57a773; }
+      .desktop-window .line { height: 5px; border-radius: 3px; background: #c3cede; margin-top: 4px; }
+      .desktop-window .line.short { width: 62%; }
+      .desktop-clock {
+        position: absolute; right: 12px; bottom: 24px; text-align: right;
+        font-size: 0.62rem; letter-spacing: 0.12em; color: #ffffff;
+        text-shadow: 0 1px 4px rgba(16, 19, 26, 0.5); line-height: 1.5;
+      }
+      .desktop-dock {
+        position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
+        display: flex; gap: 6px; padding: 5px 8px; border-radius: 9px;
+        background: rgba(16, 19, 26, 0.38);
+      }
+      .desktop-dock i { width: 13px; height: 13px; border-radius: 4px; background: #e8ecf4; }
+      .desktop-dock i:nth-child(1) { background: var(--coral); }
+      .desktop-dock i:nth-child(2) { background: #7d9cc4; }
+      .desktop-dock i:nth-child(3) { background: #d9a441; }
+      .desktop-dock i:nth-child(4) { background: #5fa8a0; }
+      .laptop-base {
+        width: 240px; height: 14px; margin-left: -12px; position: relative; z-index: 3;
+        background: var(--ink); border-radius: 3px 3px 11px 11px;
+      }
+      .laptop-base::before {
+        content: ""; position: absolute; left: 50%; top: 0; transform: translateX(-50%);
+        width: 52px; height: 5px; border-radius: 0 0 6px 6px; background: var(--bg); opacity: 0.35;
+      }
+      .power-led {
+        position: absolute; right: 14px; top: 50%; transform: translateY(-50%);
+        width: 7px; height: 7px; border-radius: 50%; background: #5c6470;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .card.booted .power-led { background: #57d38c; box-shadow: 0 0 8px rgba(87, 211, 140, 0.9); }
+      .laptop-shadow {
+        width: 230px; height: 10px; margin-top: 5px; border-radius: 50%;
+        background: rgba(16, 19, 26, 0.16);
+      }
+      @media (max-width: 720px) {
+        .computer-stage { transform: scale(0.87); }
+      }
+
+      /* ---------- journey 03: a photo (its own page view) ---------- */
+      [hidden] { display: none !important; }
+      .pj { margin-top: 2.1rem; scroll-margin-top: 5.5rem; }
+      .back-link {
+        display: inline-flex; align-items: center; min-height: 2.35rem;
+        font-weight: 700; font-size: 0.9rem; text-decoration: none; color: var(--ink-soft);
+        margin-bottom: 1.1rem;
+      }
+      .back-link:hover { color: var(--accent-deep); text-decoration: underline; text-underline-offset: 4px; }
+      .pj-head { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+      .pj-head .card-no { color: var(--amber); }
+      .pj-head h2 {
+        font-family: "Noto Serif TC", serif; font-weight: 700; letter-spacing: 0.05em;
+        font-size: clamp(1.7rem, 4.6vw, 2.5rem); margin: 0; line-height: 1.3;
+      }
+      .pj-head .rule { flex: 1; height: 1px; background: var(--line-strong); opacity: 0.6; min-width: 2rem; }
+      .pj-lede { color: var(--ink-soft); max-width: 42em; margin: 0.9rem 0 0; line-height: 1.9; }
+      .pj-note {
+        font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.08em;
+        color: var(--ink-soft); margin-top: 0.55rem;
+      }
+      .console {
+        margin-top: 1.4rem; background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden;
+      }
+      .console-stage {
+        display: grid; grid-template-columns: 218px minmax(0, 1fr) 218px;
+        gap: 1.1rem; align-items: center; padding: 1.3rem 1.3rem 0.4rem;
+        background-color: var(--amber-soft);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 28px 28px;
+        border-bottom: 1px solid var(--line);
+      }
+      .phone {
+        background: #10131a; border: 1px solid var(--line-strong); border-radius: 20px;
+        padding: 8px; width: 100%; max-width: 218px; margin: 0 auto;
+      }
+      .phone-screen {
+        position: relative; border-radius: 13px; overflow: hidden; aspect-ratio: 3 / 4;
+        background: #1a1f2a;
+      }
+      .phone-screen svg.scene { display: block; width: 100%; height: 100%; transition: filter 0.7s ease, opacity 0.7s ease; }
+      .phone-screen .flash {
+        position: absolute; inset: 0; background: #fff; opacity: 0; pointer-events: none;
+      }
+      .phone-screen .flash.go { animation: shutter-flash 0.55s ease-out; }
+      @keyframes shutter-flash { 0% { opacity: 0.95; } 100% { opacity: 0; } }
+      .phone-screen .empty-note {
+        position: absolute; inset: 0; display: grid; place-items: center; text-align: center;
+        color: #c8cdd8; font-size: 0.82rem; padding: 1rem; line-height: 1.7;
+      }
+      .phone-chip {
+        position: absolute; left: 8px; right: 8px; bottom: 8px;
+        background: rgba(13, 15, 20, 0.82); color: #f2efe8; border-radius: 6px;
+        font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.03em;
+        padding: 0.34rem 0.55rem; text-align: center; line-height: 1.5;
+      }
+      .phone-cap {
+        text-align: center; font-size: 0.8rem; font-weight: 700; margin-top: 0.55rem;
+        letter-spacing: 0.06em;
+      }
+      .route-nodes {
+        list-style: none; margin: 0; padding: 0;
+        display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 0.35rem;
+        position: relative;
+      }
+      .route-nodes::before {
+        content: ""; position: absolute; left: 8%; right: 8%; top: 17px;
+        border-top: 2px dashed var(--line-strong); opacity: 0.7;
+      }
+      .route-nodes li { position: relative; text-align: center; min-width: 0; }
+      .route-nodes button {
+        border: 0; background: transparent; color: var(--ink-soft);
+        display: flex; flex-direction: column; align-items: center; gap: 0.4rem;
+        width: 100%; padding: 0.15rem 0.1rem; font-size: 0.74rem; font-weight: 700;
+        line-height: 1.35; min-height: 0;
+      }
+      .route-nodes .node-dot {
+        width: 34px; height: 34px; border-radius: 50%; flex: 0 0 auto;
+        display: grid; place-items: center;
+        background: var(--panel); border: 2px solid var(--line-strong);
+        font-family: "JetBrains Mono", monospace; font-size: 0.78rem; font-weight: 700;
+        transition: background-color 0.3s, border-color 0.3s, color 0.3s, transform 0.3s;
+      }
+      .route-nodes li.done .node-dot { border-color: var(--amber); color: var(--amber); }
+      .route-nodes li.now button { color: var(--ink); }
+      .route-nodes li.now .node-dot {
+        background: var(--accent); border-color: var(--accent); color: #fff; transform: scale(1.14);
+      }
+      .console-body { padding: 1.15rem 1.35rem 1.3rem; }
+      .step-meta {
+        display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center;
+        font-family: "JetBrains Mono", monospace; font-size: 0.7rem; letter-spacing: 0.06em;
+      }
+      .step-meta .where {
+        background: var(--accent-soft); color: var(--accent-deep); font-weight: 700;
+        padding: 0.14rem 0.55rem; border-radius: 3px;
+      }
+      .step-meta .metric { border: 1px solid var(--line); color: var(--ink-soft); padding: 0.14rem 0.55rem; border-radius: 3px; }
+      .console-body h3 {
+        font-family: "Noto Serif TC", serif; font-size: 1.35rem; margin: 0.65rem 0 0.35rem;
+        letter-spacing: 0.04em; line-height: 1.4;
+      }
+      .console-body p { margin: 0; color: var(--ink-soft); line-height: 1.85; max-width: 46em; }
+      .console-body p strong { color: var(--ink); }
+      .player {
+        display: flex; align-items: center; gap: 0.55rem; flex-wrap: wrap;
+        margin-top: 1.05rem; padding-top: 1rem; border-top: 1px solid var(--line);
+      }
+      .player .ctl {
+        border: 1px solid var(--line-strong); background: transparent; color: var(--ink);
+        border-radius: 4px; padding: 0.42rem 0.9rem; font-weight: 700; font-size: 0.88rem;
+        min-height: 2.4rem;
+      }
+      .player .ctl:hover:not(:disabled) { border-color: var(--accent); color: var(--accent-deep); }
+      .player .ctl:disabled { opacity: 0.4; cursor: default; }
+      .player .ctl.main { background: var(--accent); border-color: var(--accent); color: #fff; min-width: 7.2rem; }
+      .player .ctl.main:hover { color: #fff; opacity: 0.9; }
+      .player .progress { flex: 1 1 8rem; height: 5px; background: var(--panel-soft); border-radius: 3px; overflow: hidden; }
+      .player .progress i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.45s ease; }
+      .player .count { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--ink-soft); }
+
+      .labs { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 1.25rem; align-items: stretch; }
+      .lab {
+        background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+        padding: 1.25rem 1.3rem 1.35rem; display: flex; flex-direction: column; gap: 0.7rem;
+      }
+      .lab.wide { grid-column: 1 / -1; }
+      .lab .lab-no {
+        font-family: "JetBrains Mono", monospace; font-size: 0.68rem; letter-spacing: 0.18em; color: var(--amber);
+      }
+      .lab h3 { font-family: "Noto Serif TC", serif; font-size: 1.28rem; margin: 0; letter-spacing: 0.04em; }
+      .lab .lab-lede { margin: 0; color: var(--ink-soft); font-size: 0.92rem; line-height: 1.8; }
+      .lab .lab-note { margin: auto 0 0; padding-top: 0.4rem; color: var(--ink-soft); font-size: 0.84rem; line-height: 1.75; }
+      .scene-frame {
+        position: relative; border-radius: 4px; overflow: hidden;
+        border: 1px solid var(--line); aspect-ratio: 16 / 10; background: var(--panel-soft);
+      }
+      .scene-frame svg.scene { display: block; width: 100%; height: 100%; }
+      .scene-frame .blocks {
+        position: absolute; inset: 0; pointer-events: none; opacity: 0;
+        background-image:
+          linear-gradient(rgba(16, 19, 26, 0.28) 1px, transparent 1px),
+          linear-gradient(90deg, rgba(16, 19, 26, 0.28) 1px, transparent 1px);
+        background-size: 9px 9px;
+      }
+      .q-row { display: flex; align-items: baseline; gap: 0.8rem; flex-wrap: wrap; }
+      .q-row label { font-weight: 700; font-size: 0.9rem; }
+      .q-row output { font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--accent-deep); }
+      input[type="range"].q-slider { width: 100%; accent-color: var(--accent); min-height: 2.4rem; margin: 0; }
+      .q-scale {
+        display: flex; justify-content: space-between;
+        font-family: "JetBrains Mono", monospace; font-size: 0.66rem; color: var(--ink-soft); letter-spacing: 0.05em;
+      }
+      .stat-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.6rem; }
+      .stat { border: 1px solid var(--line); border-radius: 4px; padding: 0.55rem 0.65rem; min-width: 0; }
+      .stat .k { font-size: 0.7rem; color: var(--ink-soft); letter-spacing: 0.08em; }
+      .stat .v { font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 1.02rem; margin-top: 0.1rem; overflow-wrap: anywhere; }
+      .verdict { margin: 0; font-size: 0.92rem; line-height: 1.8; }
+      .verdict strong { color: var(--accent-deep); }
+
+      .exif { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+      .exif th, .exif td { text-align: left; padding: 0.48rem 0.2rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+      .exif th { color: var(--ink-soft); font-weight: 500; width: 34%; white-space: nowrap; }
+      .exif td { font-family: "JetBrains Mono", monospace; font-size: 0.84rem; overflow-wrap: anywhere; }
+      .exif tr.gps td { color: var(--accent-deep); font-weight: 700; }
+      .exif tr.gps.removed td { color: var(--teal); }
+      .lab .act-btn {
+        align-self: flex-start; border: 0; border-radius: 4px; padding: 0.52rem 1rem;
+        background: var(--btn-amber-bg); color: var(--btn-amber-ink);
+        font-weight: 700; font-size: 0.9rem; min-height: 2.45rem;
+      }
+      .lab .act-btn:hover { opacity: 0.9; }
+      .lab .act-btn.ghost { background: transparent; border: 1px solid var(--line-strong); color: var(--ink); }
+      .lab .act-btn.ghost:hover { border-color: var(--accent); color: var(--accent-deep); opacity: 1; }
+
+      .race-grid { display: grid; grid-template-columns: minmax(0, 1fr) 200px; gap: 1.4rem; align-items: center; }
+      .lanes { display: flex; flex-direction: column; gap: 1rem; min-width: 0; }
+      .lane-head { display: flex; align-items: baseline; gap: 0.6rem; flex-wrap: wrap; font-size: 0.9rem; }
+      .lane-head .name { font-weight: 700; }
+      .lane-head .size { font-family: "JetBrains Mono", monospace; font-size: 0.74rem; color: var(--ink-soft); }
+      .lane-head .timer { margin-left: auto; font-family: "JetBrains Mono", monospace; font-weight: 700; font-size: 0.92rem; }
+      .lane-head .rank {
+        font-family: "JetBrains Mono", monospace; font-size: 0.7rem; font-weight: 700;
+        color: var(--accent-deep); min-width: 3.4em; text-align: right;
+      }
+      .track { position: relative; height: 26px; margin-top: 0.3rem; }
+      .track::before {
+        content: ""; position: absolute; left: 0; right: 0; top: 50%;
+        border-top: 2px dashed var(--line-strong); opacity: 0.75;
+      }
+      .track .finish {
+        position: absolute; right: 0; top: 2px; bottom: 2px; width: 2px; background: var(--accent);
+      }
+      .track .runner {
+        position: absolute; top: 50%; left: 0; transform: translate(-50%, -50%);
+        border-radius: 50%; border: 2px solid var(--panel); z-index: 1;
+      }
+      .lane[data-lane="thumb"] .runner { width: 13px; height: 13px; background: var(--teal); }
+      .lane[data-lane="mid"] .runner { width: 19px; height: 19px; background: var(--amber); }
+      .lane[data-lane="orig"] .runner { width: 27px; height: 27px; background: var(--accent); }
+      .race-phone .phone { max-width: 200px; }
+
+      .recap { margin-top: 1.6rem; border-top: 2px solid var(--ink); }
+      .recap h3 {
+        font-family: "Noto Serif TC", serif; font-size: 1.2rem; letter-spacing: 0.06em;
+        margin: 1rem 0 0.4rem;
+      }
+      .recap ol { list-style: none; margin: 0; padding: 0; counter-reset: recap; }
+      .recap li {
+        counter-increment: recap; display: grid; grid-template-columns: 2.6rem minmax(0, 1fr);
+        gap: 0.9rem; padding: 0.85rem 0; border-bottom: 1px solid var(--line); align-items: baseline;
+      }
+      .recap li::before {
+        content: "0" counter(recap);
+        font-family: "JetBrains Mono", monospace; font-weight: 700; color: var(--accent); font-size: 0.95rem;
+      }
+      .recap li p { margin: 0; line-height: 1.8; color: var(--ink-soft); }
+      .recap li strong { color: var(--ink); }
+
+      @media (max-width: 860px) {
+        .console-stage { grid-template-columns: 1fr 1fr; }
+        .route-wrap { grid-column: 1 / -1; order: 3; padding-bottom: 0.9rem; }
+        .labs { grid-template-columns: 1fr; }
+        .race-grid { grid-template-columns: 1fr; }
+        .race-phone { order: -1; }
+        .race-phone .phone { max-width: 168px; }
+      }
+      @media (max-width: 560px) {
+        .route-nodes { grid-template-columns: repeat(3, minmax(0, 1fr)); row-gap: 0.8rem; }
+        .route-nodes::before { display: none; }
+        .stat-row { grid-template-columns: 1fr 1fr 1fr; gap: 0.45rem; }
+        .stat .v { font-size: 0.9rem; }
+        .console-body { padding: 1rem 1rem 1.15rem; }
+        .console-stage { padding: 1rem 0.8rem 0.2rem; gap: 0.7rem; }
+        .phone-chip { font-size: 0.6rem; }
+      }
+
       footer {
         margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
         display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
@@ -504,6 +862,10 @@
         .hero h1 .rd-char.lit { transform: none; }
         .hero h1 .yue.seal.lit { transform: rotate(-2deg); }
         .photo-frame svg, .aperture, .bubble-in { transition-duration: 0.01s; }
+        .peek-buddy { animation: none; transition: none; }
+        .laptop-lid { transition-duration: 0.01s; }
+        .card.booted .screen-boot { display: none; }
+        .card.booted .screen-desktop { animation: none; opacity: 1; }
       }
     </style>
   </head>
@@ -550,6 +912,7 @@
     </header>
 
     <main>
+      <div id="view-home">
       <section class="hero">
         <p class="hero-kicker" data-i18n="kicker">讀懂日常背後的那段路</p>
         <h1 data-i18n="heroTitle"><span class="line">把看不見的旅程，</span><span class="line hl"><span class="yue seal rd-char">岳</span><span class="rd-char">讀</span><span class="rd-char">給</span><span class="rd-char">你</span><span class="rd-char">聽</span>。</span></h1>
@@ -581,13 +944,13 @@
           <span>FIG. 01 — THE READING LINE</span>
           <span>ALONG THE RIDGE</span>
         </div>
-        <p class="lede" data-i18n="heroLede">這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片——走完它背後那段平常看不見的路。</p>
+        <p class="lede" data-i18n="heroLede">這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。</p>
       </section>
 
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">2 段旅程 · 1 段醞釀中</span>
+        <span class="count" data-i18n="worksCount">3 段旅程 · 1 段敬請期待</span>
       </div>
 
       <section class="cards">
@@ -662,10 +1025,9 @@
           </div>
         </article>
 
-        <!-- Photo teaser -->
-        <article class="card teaser" id="card-photo">
+        <!-- Photo -->
+        <article class="card" id="card-photo">
           <div class="card-visual visual-photo">
-            <span class="badge-soon" data-i18n="soonBadge">敬請期待</span>
             <div class="photo-frame" aria-hidden="true">
               <svg viewBox="0 0 340 174" preserveAspectRatio="xMidYMid slice">
                 <rect width="340" height="174" fill="#bcd3f7" />
@@ -683,24 +1045,243 @@
           </div>
           <div class="card-body">
             <span class="card-no">JOURNEY 03</span>
-            <h3><span data-i18n="photoTitle">一張照片的旅程</span><span class="en-sub">THE JOURNEY OF A PHOTO</span></h3>
-            <p class="desc" data-i18n="photoDesc">按下快門之後，一張照片如何被壓縮、上傳，再在另一個人的螢幕上被看見？這段旅程還在暗房裡，慢慢顯影。</p>
+            <h3><a class="card-title-link" href="./photo/"><span data-i18n="photoTitle">一張照片的旅程</span></a><span class="en-sub">THE JOURNEY OF A PHOTO</span></h3>
+            <p class="desc" data-i18n="photoDesc">按下快門之後，一張照片如何被感光、修圖、壓縮、上傳，再在朋友的螢幕上先糊後清地出現？</p>
             <div class="tags">
               <span class="tag" data-i18n="photoTag1">影像</span>
               <span class="tag" data-i18n="photoTag2">壓縮</span>
-              <span class="tag" data-i18n="soonTag">敬請期待</span>
+              <span class="tag" data-i18n="photoTag3">照片裡的祕密</span>
             </div>
             <div class="card-foot">
-              <button type="button" class="play-btn btn-amber" id="photo-btn" aria-pressed="false" data-i18n="photoBtn">先偷看一眼</button>
+              <button type="button" class="play-btn btn-amber" id="photo-btn" aria-pressed="false" data-i18n="photoBtn">先顯影看看</button>
+              <a class="enter-link" href="./photo/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
               <span class="status" id="photo-status" role="status"></span>
             </div>
           </div>
         </article>
+
+        <!-- Computer (coming soon) -->
+        <article class="card" id="card-computer">
+          <span class="badge-soon" data-i18n="soonBadge">敬請期待</span>
+          <div class="card-visual visual-computer">
+            <div class="computer-stage" aria-hidden="true">
+              <svg class="peek-buddy" viewBox="0 0 46 52">
+                <line x1="23" y1="12" x2="23" y2="4" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" />
+                <circle cx="23" cy="4" r="3.5" fill="var(--coral)" />
+                <circle cx="23" cy="30" r="19" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5" />
+                <circle cx="16.5" cy="28" r="2.6" fill="var(--ink)" />
+                <circle cx="29.5" cy="28" r="2.6" fill="var(--ink)" />
+                <path d="M18 36 Q 23 40 28 36" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
+                <circle cx="11" cy="34" r="3.4" fill="var(--coral)" opacity="0.45" />
+                <circle cx="35" cy="34" r="3.4" fill="var(--coral)" opacity="0.45" />
+              </svg>
+              <div class="laptop">
+                <div class="laptop-lid">
+                  <div class="laptop-screen">
+                    <div class="screen-sleep"><span class="zzz">z z z</span></div>
+                    <div class="screen-boot">
+                      <div class="boot-box">
+                        <span class="boot-seal">岳</span>
+                        <span class="boot-name">YUE OS</span>
+                        <span class="boot-bar"><i></i></span>
+                      </div>
+                    </div>
+                    <div class="screen-desktop">
+                      <span class="desktop-sun"></span>
+                      <div class="desktop-window">
+                        <span class="dots"><i></i><i></i><i></i></span>
+                        <div class="line"></div>
+                        <div class="line short"></div>
+                        <div class="line"></div>
+                      </div>
+                      <span class="desktop-clock">04<br />COMING SOON</span>
+                      <span class="desktop-dock"><i></i><i></i><i></i><i></i></span>
+                    </div>
+                  </div>
+                </div>
+                <div class="laptop-base"><span class="power-led"></span></div>
+              </div>
+              <div class="laptop-shadow"></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 04</span>
+            <h3><span data-i18n="computerTitle">一台電腦的日常</span><span class="en-sub">A DAY INSIDE A COMPUTER</span></h3>
+            <p class="desc" data-i18n="computerDesc">按下電源之後，一台電腦如何醒來、載入系統，再陪你過完一天？這段旅程正在製作中，先開機偷看一下。</p>
+            <div class="tags">
+              <span class="tag" data-i18n="computerTag1">電腦</span>
+              <span class="tag" data-i18n="computerTag2">開機</span>
+              <span class="tag" data-i18n="computerTag3">製作中</span>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-teal" id="computer-btn" aria-pressed="false" data-i18n="computerBtn">開機偷看一下</button>
+              <span class="status" id="computer-status" role="status"></span>
+            </div>
+          </div>
+        </article>
+      </section>
+      </div><!-- /view-home -->
+
+      <!-- Shared built-in scene: a drawn landscape, never a private photo -->
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <symbol id="scene-art" viewBox="0 0 340 260" preserveAspectRatio="xMidYMid slice">
+            <rect width="340" height="260" fill="#a8c6ee" />
+            <circle cx="262" cy="52" r="24" fill="#f5a83d" />
+            <ellipse cx="82" cy="46" rx="42" ry="13" fill="#ffffff" opacity="0.85" />
+            <ellipse cx="196" cy="30" rx="30" ry="10" fill="#ffffff" opacity="0.7" />
+            <path d="M0 168 L84 84 L146 140 L218 62 L292 146 L340 108 L340 260 L0 260 Z" fill="#5b7fd4" />
+            <path d="M218 62 L240 88 L226 94 L212 82 L200 92 Z" fill="#ffffff" opacity="0.92" />
+            <path d="M84 84 L100 102 L88 108 L76 98 L66 106 Z" fill="#ffffff" opacity="0.88" />
+            <path d="M0 208 L104 152 L184 196 L262 150 L340 192 L340 260 L0 260 Z" fill="#2e4a7d" />
+            <path d="M0 238 Q 60 226 120 238 T 240 238 T 360 238 L340 260 L0 260 Z" fill="#1f6f6a" />
+            <g fill="#17351f">
+              <path d="M36 232 l9 -26 l9 26 Z" /><path d="M58 238 l8 -22 l8 22 Z" />
+              <path d="M288 230 l9 -26 l9 26 Z" /><path d="M310 238 l8 -22 l8 22 Z" />
+            </g>
+          </symbol>
+        </defs>
+      </svg>
+
+      <!-- ============ Journey 03 preview: a photo ============ -->
+      <section class="pj" id="photo-journey" aria-labelledby="pj-title" hidden>
+        <a class="back-link" href="#top" data-i18n="backHome">← 回到小作品</a>
+        <div class="pj-head">
+          <span class="card-no">JOURNEY 03</span>
+          <h2 id="pj-title" data-i18n="pjTitle">一張照片的旅程</h2>
+          <span class="rule" aria-hidden="true"></span>
+        </div>
+        <p class="pj-lede" data-i18n="pjLede">你按下快門，朋友幾秒後滑到這張照片。中間它被感光、修圖、壓縮、上傳，又被伺服器做成好幾種尺寸。跟著它走一遍，你就知道為什麼照片會先糊後清、傳出去為什麼變糊，還有照片裡藏著什麼祕密。</p>
+        <p class="pj-note" data-i18n="pjNote">畫面是內建圖形場景 · 時間與檔案大小為示意值 · 不開放上傳，你的照片不會離開你的裝置</p>
+
+        <div class="console">
+          <div class="console-stage">
+            <div>
+              <div class="phone" aria-hidden="true">
+                <div class="phone-screen">
+                  <svg class="scene" id="pj-sender-scene"><use href="#scene-art"></use></svg>
+                  <div class="flash" id="pj-flash"></div>
+                  <div class="phone-chip" id="pj-sender-chip"></div>
+                </div>
+              </div>
+              <p class="phone-cap" data-i18n="pjSender">你的手機</p>
+            </div>
+            <div class="route-wrap">
+              <ol class="route-nodes" id="pj-nodes"></ol>
+            </div>
+            <div>
+              <div class="phone" aria-hidden="true">
+                <div class="phone-screen">
+                  <svg class="scene" id="pj-friend-scene" style="opacity:0"><use href="#scene-art"></use></svg>
+                  <div class="empty-note" id="pj-friend-empty" data-i18n="pjFriendEmpty">朋友還沒看到<br />這張照片</div>
+                  <div class="phone-chip" id="pj-friend-chip"></div>
+                </div>
+              </div>
+              <p class="phone-cap" data-i18n="pjFriend">朋友的手機</p>
+            </div>
+          </div>
+          <div class="console-body">
+            <div class="step-meta">
+              <span class="where" id="pj-where"></span>
+              <span class="metric" id="pj-metric"></span>
+            </div>
+            <h3 id="pj-step-title"></h3>
+            <p id="pj-step-body"></p>
+            <div class="player">
+              <button type="button" class="ctl" id="pj-prev" data-i18n="pjPrev">← 上一步</button>
+              <button type="button" class="ctl main" id="pj-play" aria-pressed="false"></button>
+              <button type="button" class="ctl" id="pj-next" data-i18n="pjNext">下一步 →</button>
+              <div class="progress" aria-hidden="true"><i id="pj-progress"></i></div>
+              <span class="count" id="pj-count"></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="labs">
+          <!-- Lab 1: compression -->
+          <article class="lab">
+            <span class="lab-no">LAB 01</span>
+            <h3 data-i18n="lab1Title">壓縮實驗室</h3>
+            <p class="lab-lede" data-i18n="lab1Lede">拖動品質滑桿，看同一張照片怎麼在「清楚」和「檔案小」之間取捨。傳出去的照片變糊，通常就是壓縮在做這個取捨，不是手機壞掉。</p>
+            <div class="scene-frame" aria-hidden="true">
+              <svg class="scene" id="lab1-scene"><use href="#scene-art"></use></svg>
+              <div class="blocks" id="lab1-blocks"></div>
+            </div>
+            <div class="q-row">
+              <label for="lab1-q" data-i18n="lab1Quality">JPEG 品質</label>
+              <output id="lab1-q-out" for="lab1-q">80</output>
+            </div>
+            <input type="range" class="q-slider" id="lab1-q" min="5" max="95" step="1" value="80" />
+            <div class="q-scale" aria-hidden="true"><span>5</span><span>50</span><span>95</span></div>
+            <div class="stat-row">
+              <div class="stat"><div class="k" data-i18n="lab1SizeK">檔案大小（示意）</div><div class="v" id="lab1-size"></div></div>
+              <div class="stat"><div class="k" data-i18n="lab1SavedK">比品質 95 省下</div><div class="v" id="lab1-saved"></div></div>
+              <div class="stat"><div class="k" data-i18n="lab1PixelsK">像素尺寸</div><div class="v">4032×3024</div></div>
+            </div>
+            <p class="verdict" id="lab1-verdict"></p>
+            <p class="lab-note" data-i18n="lab1Note">壓縮丟掉的是人眼比較不敏感的細節，所以品質不用拉滿，檔案就能小很多。實際大小會依照片內容和格式（JPEG、HEIC、WebP 等）而不同，這裡是示意。</p>
+          </article>
+
+          <!-- Lab 2: metadata -->
+          <article class="lab">
+            <span class="lab-no">LAB 02</span>
+            <h3 data-i18n="lab2Title">照片裡的祕密</h3>
+            <p class="lab-lede" data-i18n="lab2Lede">一張照片除了畫面，還帶著一張「身分證」叫 EXIF：什麼時候拍的、哪支手機拍的，甚至在哪裡拍的。點開看看。</p>
+            <div class="scene-frame" aria-hidden="true">
+              <svg class="scene"><use href="#scene-art"></use></svg>
+            </div>
+            <table class="exif">
+              <tbody>
+                <tr><th data-i18n="exifTimeK">拍攝時間</th><td data-i18n="exifTimeV">2026-12-15 15:42（示意）</td></tr>
+                <tr><th data-i18n="exifDeviceK">拍攝裝置</th><td data-i18n="exifDeviceV">示範手機</td></tr>
+                <tr><th data-i18n="exifSizeK">尺寸</th><td>4032 × 3024</td></tr>
+                <tr><th data-i18n="exifLensK">光圈 / 快門 / ISO</th><td>f/1.8 · 1/240s · ISO 64</td></tr>
+                <tr class="gps" id="exif-gps-row"><th data-i18n="exifGpsK">GPS 位置</th><td id="exif-gps">25.0330° N, 121.5654° E</td></tr>
+              </tbody>
+            </table>
+            <button type="button" class="act-btn" id="exif-btn" aria-pressed="false"></button>
+            <p class="verdict" id="exif-verdict"></p>
+            <p class="lab-note" data-i18n="lab2Note">許多社群平台在上傳後會移除多數 EXIF；但用「原始檔案」方式傳送時，位置可能還在。分享前先檢查、必要時移除位置，是保護自己最簡單的一步。</p>
+          </article>
+
+          <!-- Lab 3: size race -->
+          <article class="lab wide">
+            <span class="lab-no">LAB 03</span>
+            <h3 data-i18n="lab3Title">大小賽跑</h3>
+            <p class="lab-lede" data-i18n="lab3Lede">伺服器把同一張照片做成三種尺寸，同時出發去朋友的手機。按一次傳送，看誰先到——朋友的螢幕也會跟著一階一階變清楚。</p>
+            <div class="race-grid">
+              <div class="lanes" id="race-lanes"></div>
+              <div class="race-phone">
+                <div class="phone" aria-hidden="true">
+                  <div class="phone-screen">
+                    <svg class="scene" id="race-scene" style="opacity:0"><use href="#scene-art"></use></svg>
+                    <div class="empty-note" id="race-empty" data-i18n="raceEmpty">等照片<br />抵達中…</div>
+                    <div class="phone-chip" id="race-chip"></div>
+                  </div>
+                </div>
+                <p class="phone-cap" data-i18n="pjFriend">朋友的手機</p>
+              </div>
+            </div>
+            <button type="button" class="act-btn" id="race-btn"></button>
+            <p class="verdict" id="race-verdict"></p>
+            <p class="lab-note" data-i18n="lab3Note">小圖先到，你就能先看到畫面；大圖慢慢補上細節。這就是滑社群軟體時照片「先糊後清」的原因。時間為示意，實際速度看當下網路。</p>
+          </article>
+        </div>
+
+        <div class="recap">
+          <h3 data-i18n="recapTitle">這段旅程，記住四件事</h3>
+          <ol>
+            <li><p data-i18n="recap1"><strong>感光元件把光變成數字。</strong>按下快門的那一瞬間，照片先是一大堆亮度與顏色的量測值，手機再把它修成你看到的樣子。</p></li>
+            <li><p data-i18n="recap2"><strong>壓縮是取捨，不是損壞。</strong>丟掉人眼不敏感的細節，檔案小很多；壓太兇，才會出現方塊和糊邊。</p></li>
+            <li><p data-i18n="recap3"><strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。</p></li>
+            <li><p data-i18n="recap4"><strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。</p></li>
+          </ol>
+        </div>
       </section>
 
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
-        <span data-i18n="footLine">新的旅程，正在路上。</span>
+        <span data-i18n="footLine">三段旅程，一段敬請期待，繼續往前走。</span>
         <span class="spacer"></span>
         <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener" aria-label="IG @yue_cyuan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -724,10 +1305,10 @@
           enterJourney: "進入這段旅程",
           kicker: "讀懂日常背後的那段路",
           heroTitle: '<span class="line">把看不見的旅程，</span><span class="line hl"><span class="yue seal rd-char">岳</span><span class="rd-char">讀</span><span class="rd-char">給</span><span class="rd-char">你</span><span class="rd-char">聽</span>。</span>',
-          heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片——走完它背後那段平常看不見的路。",
+          heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "2 段旅程 · 1 段醞釀中",
+          worksCount: "3 段旅程 · 1 段敬請期待",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -745,16 +1326,56 @@
           songBuffering: "緩衝中，先存一點再播…",
           songPlaying: "播放中——聲音正一塊一塊流進來。",
           songStopped: "停下來了，緩衝還留著一點。",
-          soonBadge: "敬請期待",
           photoTitle: "一張照片的旅程",
-          photoDesc: "按下快門之後，一張照片如何被壓縮、上傳，再在另一個人的螢幕上被看見？這段旅程還在暗房裡，慢慢顯影。",
-          photoTag1: "影像", photoTag2: "壓縮", soonTag: "敬請期待",
-          photoBtn: "先偷看一眼",
-          photoBtnHide: "放回暗房",
-          photoShown: "先給你看一眼——完整旅程，敬請期待。",
-          photoHidden: "還在暗房裡，慢慢顯影中。",
+          photoDesc: "按下快門之後，一張照片如何被感光、修圖、壓縮、上傳，再在朋友的螢幕上先糊後清地出現？",
+          photoTag1: "影像", photoTag2: "壓縮", photoTag3: "照片裡的祕密",
+          photoBtn: "先顯影看看",
+          photoBtnHide: "收起顯影",
+          photoShown: "顯影完成——點「進入這段旅程」，走完整段路。",
+          photoHidden: "",
+          soonBadge: "敬請期待",
+          computerTitle: "一台電腦的日常",
+          computerDesc: "按下電源之後，一台電腦如何醒來、載入系統，再陪你過完一天？這段旅程正在製作中，先開機偷看一下。",
+          computerTag1: "電腦", computerTag2: "開機", computerTag3: "製作中",
+          computerBtn: "開機偷看一下",
+          computerBtnOff: "先關機休息",
+          computerBooting: "嗶！螢幕掀開，系統醒來中…",
+          computerOn: "開機完成，桌面出現了！完整旅程敬請期待。",
+          computerOff: "",
+          backHome: "← 回到小作品",
+          pjDocTitle: "一張照片的旅程 · 岳讀AI",
+          pjTitle: "一張照片的旅程",
+          pjLede: "你按下快門，朋友幾秒後滑到這張照片。中間它被感光、修圖、壓縮、上傳，又被伺服器做成好幾種尺寸。跟著它走一遍，你就知道為什麼照片會先糊後清、傳出去為什麼變糊，還有照片裡藏著什麼祕密。",
+          pjNote: "畫面是內建圖形場景 · 時間與檔案大小為示意值 · 不開放上傳，你的照片不會離開你的裝置",
+          pjSender: "你的手機",
+          pjFriend: "朋友的手機",
+          pjFriendEmpty: "朋友還沒看到<br />這張照片",
+          pjPrev: "← 上一步",
+          pjNext: "下一步 →",
+          lab1Title: "壓縮實驗室",
+          lab1Lede: "拖動品質滑桿，看同一張照片怎麼在「清楚」和「檔案小」之間取捨。傳出去的照片變糊，通常就是壓縮在做這個取捨，不是手機壞掉。",
+          lab1Quality: "JPEG 品質",
+          lab1SizeK: "檔案大小（示意）",
+          lab1SavedK: "比品質 95 省下",
+          lab1PixelsK: "像素尺寸",
+          lab1Note: "壓縮丟掉的是人眼比較不敏感的細節，所以品質不用拉滿，檔案就能小很多。實際大小會依照片內容和格式（JPEG、HEIC、WebP 等）而不同，這裡是示意。",
+          lab2Title: "照片裡的祕密",
+          lab2Lede: "一張照片除了畫面，還帶著一張「身分證」叫 EXIF：什麼時候拍的、哪支手機拍的，甚至在哪裡拍的。點開看看。",
+          exifTimeK: "拍攝時間", exifTimeV: "2026-12-15 15:42（示意）",
+          exifDeviceK: "拍攝裝置", exifDeviceV: "示範手機",
+          exifSizeK: "尺寸", exifLensK: "光圈 / 快門 / ISO", exifGpsK: "GPS 位置",
+          lab2Note: "許多社群平台在上傳後會移除多數 EXIF；但用「原始檔案」方式傳送時，位置可能還在。分享前先檢查、必要時移除位置，是保護自己最簡單的一步。",
+          lab3Title: "大小賽跑",
+          lab3Lede: "伺服器把同一張照片做成三種尺寸，同時出發去朋友的手機。按一次傳送，看誰先到——朋友的螢幕也會跟著一階一階變清楚。",
+          raceEmpty: "等照片<br />抵達中…",
+          lab3Note: "小圖先到，你就能先看到畫面；大圖慢慢補上細節。這就是滑社群軟體時照片「先糊後清」的原因。時間為示意，實際速度看當下網路。",
+          recapTitle: "這段旅程，記住四件事",
+          recap1: "<strong>感光元件把光變成數字。</strong>按下快門的那一瞬間，照片先是一大堆亮度與顏色的量測值，手機再把它修成你看到的樣子。",
+          recap2: "<strong>壓縮是取捨，不是損壞。</strong>丟掉人眼不敏感的細節，檔案小很多；壓太兇，才會出現方塊和糊邊。",
+          recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
+          recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "新的旅程，正在路上。"
+          footLine: "三段旅程，一段敬請期待，繼續往前走。"
         },
         en: {
           docTitle: "YUE Reads AI / 岳讀AI",
@@ -765,10 +1386,10 @@
           enterJourney: "Enter this journey",
           kicker: "READING THE ROAD BEHIND EVERYDAY THINGS",
           heroTitle: '<span class="line">The invisible journeys,</span><span class="line hl"><span class="rd-char">read</span> <span class="rd-char">for</span> <span class="rd-char">you</span> <span class="rd-char">by</span> <span class="yue rd-char">Yue</span>.</span>',
-          heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo — along the hidden road it travels.",
+          heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "2 journeys · 1 in the making",
+          worksCount: "3 journeys · 1 coming soon",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -786,21 +1407,62 @@
           songBuffering: "Buffering — saving a little before playing…",
           songPlaying: "Playing — the sound is streaming in, piece by piece.",
           songStopped: "Paused, with a little buffer to spare.",
-          soonBadge: "COMING SOON",
           photoTitle: "The Journey of a Photo",
-          photoDesc: "After the shutter clicks, how is a photo compressed, uploaded, and seen on someone else's screen? This journey is still developing in the darkroom.",
-          photoTag1: "Images", photoTag2: "Compression", soonTag: "Coming soon",
-          photoBtn: "Take a peek",
-          photoBtnHide: "Back to the darkroom",
-          photoShown: "Just a peek — the full journey is coming soon.",
-          photoHidden: "Still in the darkroom, slowly developing.",
+          photoDesc: "After the shutter clicks, how is a photo sensed, processed, compressed, and uploaded — then appear on a friend's screen, blurry first, sharp later?",
+          photoTag1: "Images", photoTag2: "Compression", photoTag3: "Secrets in a photo",
+          photoBtn: "Develop it",
+          photoBtnHide: "Hide the print",
+          photoShown: "Developed — enter the journey to walk the full road.",
+          photoHidden: "",
+          soonBadge: "Coming soon",
+          computerTitle: "A Day Inside a Computer",
+          computerDesc: "After you press power, how does a computer wake up, load its system, and spend the day with you? This journey is in the works — power it on for a peek.",
+          computerTag1: "Computer", computerTag2: "Booting up", computerTag3: "In the works",
+          computerBtn: "Peek — power it on",
+          computerBtnOff: "Power it down",
+          computerBooting: "Beep! The lid opens, the system is waking…",
+          computerOn: "Booted — there's the desktop! The full journey is coming soon.",
+          computerOff: "",
+          backHome: "← Back to works",
+          pjDocTitle: "The Journey of a Photo · YUE Reads AI",
+          pjTitle: "The Journey of a Photo",
+          pjLede: "You tap the shutter; seconds later a friend scrolls to your photo. In between it is sensed, processed, compressed, uploaded, and resized into several versions. Walk the road once and you'll know why photos arrive blurry-then-sharp, why sent photos lose quality, and what secrets a photo carries.",
+          pjNote: "Built-in drawn scene · times and file sizes are illustrative · no uploads — your photos never leave your device",
+          pjSender: "Your phone",
+          pjFriend: "Friend's phone",
+          pjFriendEmpty: "Your friend hasn't<br />seen it yet",
+          pjPrev: "← Back",
+          pjNext: "Next →",
+          lab1Title: "Compression lab",
+          lab1Lede: "Drag the quality slider and watch one photo trade sharpness for file size. A photo that turns blurry when sent is usually this trade-off at work — not a broken phone.",
+          lab1Quality: "JPEG quality",
+          lab1SizeK: "File size (illustrative)",
+          lab1SavedK: "Saved vs quality 95",
+          lab1PixelsK: "Pixel size",
+          lab1Note: "Compression discards detail your eyes barely notice, so quality need not be maxed out for a much smaller file. Real sizes depend on the photo and format (JPEG, HEIC, WebP…); these are illustrative.",
+          lab2Title: "Secrets in a photo",
+          lab2Lede: "Beyond the picture, a photo carries an ID card called EXIF: when it was taken, on which phone, and possibly where. Take a look.",
+          exifTimeK: "Taken", exifTimeV: "2026-12-15 15:42 (illustrative)",
+          exifDeviceK: "Device", exifDeviceV: "Demo phone",
+          exifSizeK: "Size", exifLensK: "Aperture / shutter / ISO", exifGpsK: "GPS location",
+          lab2Note: "Many social platforms strip most EXIF on upload, but sending the original file can keep the location inside. Checking — and removing location when needed — before sharing is the simplest way to protect yourself.",
+          lab3Title: "The size race",
+          lab3Lede: "The server makes three sizes of the same photo and sends them to your friend's phone at once. Press send and watch who arrives first — the screen sharpens step by step.",
+          raceEmpty: "Waiting for<br />the photo…",
+          lab3Note: "The small version lands first so you see something right away; the large one fills in the detail. That's the blurry-then-sharp moment in every feed. Times are illustrative; real speed depends on the network.",
+          recapTitle: "Four things to remember",
+          recap1: "<strong>The sensor turns light into numbers.</strong> At the shutter click a photo is a pile of brightness and colour measurements; the phone then develops it into what you see.",
+          recap2: "<strong>Compression is a trade-off, not damage.</strong> Discarding detail eyes barely notice shrinks the file a lot; squeeze too hard and blocks and blurry edges appear.",
+          recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
+          recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "New journeys are on their way."
+          footLine: "Three journeys, one coming soon — still walking."
         }
       };
 
       var lang = "zh";
-      var state = { msg: "idle", song: "idle", photo: false };
+      var currentView = "home";
+      var state = { msg: "idle", song: "idle", photo: false, computer: "idle" };
 
       function t(key) { return I18N[lang][key]; }
 
@@ -816,12 +1478,18 @@
         document.getElementById("photo-btn").textContent = state.photo ? t("photoBtnHide") : t("photoBtn");
         document.getElementById("photo-status").textContent =
           state.photo ? t("photoShown") : t("photoHidden");
+        document.getElementById("computer-btn").textContent =
+          state.computer === "idle" ? t("computerBtn") : t("computerBtnOff");
+        document.getElementById("computer-status").textContent =
+          state.computer === "booting" ? t("computerBooting") :
+          state.computer === "on" ? t("computerOn") : t("computerOff");
+        if (window.__pjRefresh) window.__pjRefresh();
       }
 
       function setLang(next) {
         lang = next;
         document.documentElement.lang = next === "zh" ? "zh-Hant" : "en";
-        document.title = t("docTitle");
+        document.title = currentView === "photo" ? t("pjDocTitle") : t("docTitle");
         document.getElementById("lang-zh").setAttribute("aria-pressed", next === "zh" ? "true" : "false");
         document.getElementById("lang-en").setAttribute("aria-pressed", next === "en" ? "true" : "false");
         var nodes = document.querySelectorAll("[data-i18n]");
@@ -1109,6 +1777,335 @@
         refreshDynamic();
       });
 
+      /* ---- computer teaser: peek + boot ---- */
+      var computerCard = document.getElementById("card-computer");
+      var computerBtn = document.getElementById("computer-btn");
+      var bootTimer = null;
+      computerBtn.addEventListener("click", function () {
+        if (state.computer === "idle") {
+          state.computer = "booting";
+          computerCard.classList.add("booted");
+          computerBtn.setAttribute("aria-pressed", "true");
+          refreshDynamic();
+          bootTimer = setTimeout(function () {
+            if (state.computer !== "booting") return;
+            state.computer = "on";
+            refreshDynamic();
+          }, reduced ? 80 : 2700);
+        } else {
+          state.computer = "idle";
+          if (bootTimer) { clearTimeout(bootTimer); bootTimer = null; }
+          computerCard.classList.remove("booted");
+          computerBtn.setAttribute("aria-pressed", "false");
+          refreshDynamic();
+        }
+      });
+
+      /* ---- journey 03: a photo ---- */
+      (function () {
+        var PJ = {
+          zh: {
+            play: "▶ 播放旅程", pause: "❚❚ 暫停", replay: "↺ 再走一次",
+            steps: [
+              { node: "快門", where: "你的手機 · 感光元件", metric: "約 1/240 秒曝光（示意）",
+                title: "按下快門，光變成數字",
+                body: "感光元件上有一千多萬個小感光點，每個只量到一種顏色的亮度。按下快門的瞬間，它們把光的量測值交出來——<strong>這還不是你看到的照片，只是一堆數字。</strong>",
+                sender: "感光中… 12MP 量測值", friend: "還沒收到",
+                senderFilter: "saturate(0.45) brightness(1.12) contrast(0.9)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "修圖", where: "你的手機 · 影像處理器", metric: "約 0.1–1 秒（示意）",
+                title: "手機先幫你修好圖",
+                body: "影像處理器把量測值拼成完整顏色，再降噪、調亮暗部、校正顏色，夜景模式還會連拍多張疊在一起。<strong>你看到的照片，是手機算出來的版本。</strong>",
+                sender: "處理完成 · 4032×3024", friend: "還沒收到",
+                senderFilter: "saturate(1.15) contrast(1.05)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "壓縮", where: "你的手機 · 編碼", metric: "約 4.8 MB → 420 KB（示意）",
+                title: "壓縮成檔案，順便寫上身分證",
+                body: "原始數據太大，手機用 JPEG 或 HEIC 把它壓小，丟掉人眼不敏感的細節；同時把時間、裝置、<strong>甚至 GPS 位置寫進 EXIF</strong>。下方兩個實驗室可以親手玩這兩件事。",
+                sender: "photo.jpg · 420 KB", friend: "還沒收到",
+                senderFilter: "saturate(1.05)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "上傳", where: "網路", metric: "時間看當下網路（示意）",
+                title: "上傳到伺服器",
+                body: "檔案被切成小包穿過網路，抵達伺服器存好。<strong>上傳完成之前，朋友什麼都看不到</strong>——網路慢時，你會看到它卡在進度條上。",
+                sender: "上傳中… 封包出發", friend: "還沒收到",
+                senderFilter: "saturate(1.05) brightness(0.92)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "多尺寸", where: "伺服器 · CDN 節點", metric: "縮圖 28 KB 起（示意）",
+                title: "伺服器做成好幾種尺寸",
+                body: "伺服器把照片做成縮圖、中圖、大圖等版本，放到<strong>離朋友最近的 CDN 節點</strong>。這樣朋友不用等整張大圖，就能先看到畫面。",
+                sender: "已上傳 ✓", friend: "縮圖先到 · 28 KB",
+                senderFilter: "saturate(1.05)", friendOpacity: 1, friendFilter: "blur(7px) saturate(0.8)" },
+              { node: "抵達", where: "朋友的手機", metric: "先糊，後清",
+                title: "先看到小圖，再慢慢變清晰",
+                body: "朋友滑到時，小圖先出現；需要的版本在背景補上細節，畫面一階一階變清楚。<strong>先糊後清不是故障，是為了讓你不用等。</strong>",
+                sender: "已上傳 ✓", friend: "清晰版抵達 ✓",
+                senderFilter: "saturate(1.05)", friendOpacity: 1, friendFilter: "none" }
+            ],
+            lab1Verdicts: [
+              [25, "<strong>壓太兇了。</strong>檔案超小，但方塊和糊邊全跑出來，放大看更明顯。"],
+              [55, "<strong>省很多，代價看得見。</strong>縮小看還行，放大或裁切就會露餡。"],
+              [85, "<strong>甜蜜點附近。</strong>多數人看不出差別，檔案卻小了一大截——這是分享時常見的取捨。"],
+              [101, "<strong>幾乎原汁原味。</strong>細節最完整，但檔案最大，上傳和下載都要等更久。"]
+            ],
+            exifRemove: "分享前移除位置", exifRestore: "把位置放回去（示範）",
+            exifRemoved: "已移除",
+            exifVerdictOn: "<strong>位置還在照片裡。</strong>拿到原始檔案的人，可以讀出拍攝地點。按下方按鈕，分享前先拿掉它。",
+            exifVerdictOff: "<strong>位置拿掉了。</strong>畫面和拍攝資訊都還在，只是別人讀不到你在哪裡拍的。這一步，分享前值得做。",
+            raceSend: "同時傳送三種尺寸", raceAgain: "再跑一次", raceRunning: "傳送中…",
+            raceLanes: [
+              { name: "縮圖", size: "28 KB", dur: 750, blur: 7, chip: "縮圖抵達 · 先看到畫面" },
+              { name: "壓縮版", size: "420 KB", dur: 2300, blur: 2.4, chip: "壓縮版抵達 · 細節補上" },
+              { name: "原圖", size: "4.8 MB", dur: 5400, blur: 0, chip: "原圖抵達 · 完全清晰 ✓" }
+            ],
+            raceRank: function (n) { return "第 " + n + " 名"; },
+            raceWaiting: "等照片抵達中…",
+            raceVerdictIdle: "三個版本在同一條網路上賽跑，大小差了約 170 倍。",
+            raceVerdictDone: "<strong>縮圖眨眼就到，原圖還在路上。</strong>朋友先看到畫面、再等細節補齊——這就是先糊後清的全部秘密。"
+          },
+          en: {
+            play: "▶ Play the journey", pause: "❚❚ Pause", replay: "↺ Walk it again",
+            steps: [
+              { node: "Shutter", where: "Your phone · sensor", metric: "≈1/240s exposure (illustrative)",
+                title: "Shutter click: light becomes numbers",
+                body: "The sensor holds over ten million tiny light-sensing sites, each measuring one colour's brightness. At the click they hand over their measurements — <strong>not yet the photo you see, just numbers.</strong>",
+                sender: "Sensing… 12MP readings", friend: "Not received yet",
+                senderFilter: "saturate(0.45) brightness(1.12) contrast(0.9)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "Process", where: "Your phone · image processor", metric: "≈0.1–1s (illustrative)",
+                title: "The phone develops it for you",
+                body: "The image processor assembles full colour from the readings, reduces noise, balances shadows and colour; night mode even stacks several frames. <strong>The photo you see is the phone's computed version.</strong>",
+                sender: "Processed · 4032×3024", friend: "Not received yet",
+                senderFilter: "saturate(1.15) contrast(1.05)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "Compress", where: "Your phone · encoding", metric: "≈4.8 MB → 420 KB (illustrative)",
+                title: "Compressed into a file — with an ID card",
+                body: "Raw data is huge, so the phone squeezes it with JPEG or HEIC, discarding detail eyes barely notice — and writes time, device, <strong>even GPS location into EXIF</strong>. Two labs below let you play with both.",
+                sender: "photo.jpg · 420 KB", friend: "Not received yet",
+                senderFilter: "saturate(1.05)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "Upload", where: "The network", metric: "Depends on your network (illustrative)",
+                title: "Uploaded to the server",
+                body: "The file is split into packets, crosses the network, and is stored on the server. <strong>Until the upload finishes, your friend sees nothing</strong> — on a slow network, that's the stuck progress bar.",
+                sender: "Uploading… packets away", friend: "Not received yet",
+                senderFilter: "saturate(1.05) brightness(0.92)", friendOpacity: 0, friendFilter: "blur(10px)" },
+              { node: "Resized", where: "Server · CDN nodes", metric: "Thumbnails from 28 KB (illustrative)",
+                title: "The server makes several sizes",
+                body: "The server produces thumbnail, medium and large versions and places them on <strong>CDN nodes near your friend</strong>, so the picture can appear before the full-size file arrives.",
+                sender: "Uploaded ✓", friend: "Thumbnail first · 28 KB",
+                senderFilter: "saturate(1.05)", friendOpacity: 1, friendFilter: "blur(7px) saturate(0.8)" },
+              { node: "Arrived", where: "Friend's phone", metric: "Blurry first, sharp later",
+                title: "Small picture first, then it sharpens",
+                body: "When your friend scrolls to it, the small version shows instantly; the needed size fills in detail in the background, step by step. <strong>Blurry-then-sharp isn't a fault — it's so you never wait.</strong>",
+                sender: "Uploaded ✓", friend: "Sharp version arrived ✓",
+                senderFilter: "saturate(1.05)", friendOpacity: 1, friendFilter: "none" }
+            ],
+            lab1Verdicts: [
+              [25, "<strong>Squeezed too hard.</strong> Tiny file, but blocks and blurry edges everywhere — worse when zoomed."],
+              [55, "<strong>Big saving, visible cost.</strong> Fine at small size; zooming or cropping gives it away."],
+              [85, "<strong>Near the sweet spot.</strong> Most people can't tell, yet the file is far smaller — the usual sharing trade-off."],
+              [101, "<strong>Almost the original.</strong> Fullest detail, biggest file, longest waits both ways."]
+            ],
+            exifRemove: "Remove location before sharing", exifRestore: "Put the location back (demo)",
+            exifRemoved: "Removed",
+            exifVerdictOn: "<strong>The location is still inside.</strong> Anyone with the original file can read where it was taken. Use the button below to take it out before sharing.",
+            exifVerdictOff: "<strong>Location removed.</strong> The picture and shooting info remain; nobody can read where you stood. Worth doing before you share.",
+            raceSend: "Send all three sizes", raceAgain: "Race again", raceRunning: "Sending…",
+            raceLanes: [
+              { name: "Thumbnail", size: "28 KB", dur: 750, blur: 7, chip: "Thumbnail arrived · picture visible" },
+              { name: "Compressed", size: "420 KB", dur: 2300, blur: 2.4, chip: "Compressed arrived · detail filling in" },
+              { name: "Original", size: "4.8 MB", dur: 5400, blur: 0, chip: "Original arrived · fully sharp ✓" }
+            ],
+            raceRank: function (n) { return "#" + n; },
+            raceWaiting: "Waiting for the photo…",
+            raceVerdictIdle: "Three versions race on the same network, about 170× apart in size.",
+            raceVerdictDone: "<strong>The thumbnail lands in a blink; the original is still travelling.</strong> Your friend sees the picture first and detail later — that's the whole secret of blurry-then-sharp."
+          }
+        };
+        function P() { return PJ[lang]; }
+        function $(id) { return document.getElementById(id); }
+
+        /* main journey */
+        var stepIdx = 0, playing = false, playTimer = null;
+        var nodesEl = $("pj-nodes");
+        function buildNodes() {
+          nodesEl.innerHTML = "";
+          P().steps.forEach(function (s, i) {
+            var li = document.createElement("li");
+            var b = document.createElement("button");
+            b.type = "button";
+            b.innerHTML = '<span class="node-dot">' + (i + 1) + '</span><span></span>';
+            b.lastChild.textContent = s.node;
+            b.addEventListener("click", function () { stopPlay(); goStep(i); });
+            li.appendChild(b);
+            nodesEl.appendChild(li);
+          });
+        }
+        function goStep(i) {
+          stepIdx = Math.max(0, Math.min(P().steps.length - 1, i));
+          var s = P().steps[stepIdx];
+          $("pj-where").textContent = s.where;
+          $("pj-metric").textContent = s.metric;
+          $("pj-step-title").textContent = s.title;
+          $("pj-step-body").innerHTML = s.body;
+          $("pj-sender-chip").textContent = s.sender;
+          $("pj-friend-chip").textContent = s.friend;
+          $("pj-sender-scene").style.filter = s.senderFilter;
+          var fs = $("pj-friend-scene");
+          fs.style.opacity = s.friendOpacity;
+          fs.style.filter = s.friendFilter;
+          $("pj-friend-empty").style.display = s.friendOpacity ? "none" : "grid";
+          var lis = nodesEl.children;
+          for (var k = 0; k < lis.length; k++) {
+            lis[k].className = k === stepIdx ? "now" : k < stepIdx ? "done" : "";
+          }
+          $("pj-prev").disabled = stepIdx === 0;
+          $("pj-next").disabled = stepIdx === P().steps.length - 1;
+          $("pj-progress").style.width = ((stepIdx + 1) / P().steps.length * 100) + "%";
+          $("pj-count").textContent = (stepIdx + 1) + " / " + P().steps.length;
+          if (stepIdx === 0 && !reduced) {
+            var fl = $("pj-flash");
+            fl.classList.remove("go"); void fl.offsetWidth; fl.classList.add("go");
+          }
+          syncPlayBtn();
+        }
+        function syncPlayBtn() {
+          var btn = $("pj-play");
+          btn.textContent = playing ? P().pause :
+            stepIdx === P().steps.length - 1 ? P().replay : P().play;
+          btn.setAttribute("aria-pressed", playing ? "true" : "false");
+        }
+        function stopPlay() {
+          playing = false;
+          if (playTimer) { clearInterval(playTimer); playTimer = null; }
+          syncPlayBtn();
+        }
+        $("pj-play").addEventListener("click", function () {
+          if (playing) { stopPlay(); return; }
+          if (stepIdx === P().steps.length - 1) goStep(0);
+          playing = true; syncPlayBtn();
+          playTimer = setInterval(function () {
+            if (stepIdx >= P().steps.length - 1) { stopPlay(); return; }
+            goStep(stepIdx + 1);
+            if (stepIdx >= P().steps.length - 1) stopPlay();
+          }, reduced ? 1400 : 2700);
+        });
+        $("pj-prev").addEventListener("click", function () { stopPlay(); goStep(stepIdx - 1); });
+        $("pj-next").addEventListener("click", function () { stopPlay(); goStep(stepIdx + 1); });
+
+        /* lab 1: compression */
+        var qSlider = $("lab1-q");
+        function sizeKB(q) { return 40 + Math.pow(q / 100, 2.2) * 3800; }
+        function fmtSize(kb) {
+          return kb >= 1024 ? (kb / 1024).toFixed(2) + " MB" : Math.round(kb) + " KB";
+        }
+        function renderLab1() {
+          var q = parseInt(qSlider.value, 10);
+          $("lab1-q-out").textContent = q;
+          var kb = sizeKB(q);
+          $("lab1-size").textContent = fmtSize(kb);
+          $("lab1-saved").textContent = Math.max(0, Math.round((1 - kb / sizeKB(95)) * 100)) + "%";
+          var blur = q >= 70 ? 0 : (70 - q) / 70 * 3.2;
+          var sat = 0.55 + (q / 100) * 0.5;
+          $("lab1-scene").style.filter = "blur(" + blur.toFixed(2) + "px) saturate(" + sat.toFixed(2) + ")";
+          $("lab1-blocks").style.opacity = q >= 60 ? 0 : ((60 - q) / 60 * 0.85).toFixed(2);
+          var v = P().lab1Verdicts;
+          for (var i = 0; i < v.length; i++) {
+            if (q < v[i][0]) { $("lab1-verdict").innerHTML = v[i][1]; break; }
+          }
+        }
+        qSlider.addEventListener("input", renderLab1);
+
+        /* lab 2: EXIF */
+        var gpsRemoved = false;
+        function renderExif() {
+          $("exif-gps").textContent = gpsRemoved ? P().exifRemoved : "25.0330° N, 121.5654° E";
+          $("exif-gps-row").className = gpsRemoved ? "gps removed" : "gps";
+          var btn = $("exif-btn");
+          btn.textContent = gpsRemoved ? P().exifRestore : P().exifRemove;
+          btn.className = gpsRemoved ? "act-btn ghost" : "act-btn";
+          btn.setAttribute("aria-pressed", gpsRemoved ? "true" : "false");
+          $("exif-verdict").innerHTML = gpsRemoved ? P().exifVerdictOff : P().exifVerdictOn;
+        }
+        $("exif-btn").addEventListener("click", function () {
+          gpsRemoved = !gpsRemoved; renderExif();
+        });
+
+        /* lab 3: size race */
+        var raceState = "idle", raceRaf = null;
+        function buildLanes() {
+          var wrap = $("race-lanes");
+          wrap.innerHTML = "";
+          P().raceLanes.forEach(function (lane, i) {
+            var d = document.createElement("div");
+            d.className = "lane";
+            d.setAttribute("data-lane", ["thumb", "mid", "orig"][i]);
+            d.innerHTML =
+              '<div class="lane-head"><span class="name"></span><span class="size"></span>' +
+              '<span class="timer">0 ms</span><span class="rank"></span></div>' +
+              '<div class="track"><span class="finish"></span><span class="runner"></span></div>';
+            d.querySelector(".name").textContent = lane.name;
+            d.querySelector(".size").textContent = lane.size;
+            wrap.appendChild(d);
+          });
+        }
+        function resetRace() {
+          raceState = "idle";
+          if (raceRaf) { cancelAnimationFrame(raceRaf); raceRaf = null; }
+          buildLanes();
+          var sc = $("race-scene");
+          sc.style.opacity = 0; sc.style.filter = "blur(12px)";
+          $("race-empty").style.display = "grid";
+          $("race-chip").textContent = P().raceWaiting;
+          $("race-btn").textContent = P().raceSend;
+          $("race-btn").disabled = false;
+          $("race-verdict").innerHTML = P().raceVerdictIdle;
+        }
+        $("race-btn").addEventListener("click", function () {
+          if (raceState === "running") return;
+          resetRace();
+          raceState = "running";
+          $("race-btn").textContent = P().raceRunning;
+          $("race-btn").disabled = true;
+          var lanes = P().raceLanes;
+          var els = $("race-lanes").children;
+          var scale = reduced ? 0.12 : 1;
+          var start = null, arrived = 0, doneFlags = [false, false, false];
+          function frame(ts) {
+            if (!start) start = ts;
+            var elapsed = ts - start;
+            var allDone = true;
+            lanes.forEach(function (lane, i) {
+              var dur = lane.dur * scale;
+              var p = Math.min(elapsed / dur, 1);
+              var eased = 1 - Math.pow(1 - p, 1.6);
+              els[i].querySelector(".runner").style.left = (eased * 100) + "%";
+              els[i].querySelector(".timer").textContent =
+                Math.round(Math.min(elapsed / scale, lane.dur)) + " ms";
+              if (p < 1) { allDone = false; return; }
+              if (!doneFlags[i]) {
+                doneFlags[i] = true; arrived++;
+                els[i].querySelector(".rank").textContent = P().raceRank(arrived);
+                var sc = $("race-scene");
+                sc.style.opacity = 1;
+                sc.style.filter = lane.blur ? "blur(" + lane.blur + "px)" : "none";
+                $("race-empty").style.display = "none";
+                $("race-chip").textContent = lane.chip;
+              }
+            });
+            if (!allDone) { raceRaf = requestAnimationFrame(frame); return; }
+            raceState = "done"; raceRaf = null;
+            $("race-btn").textContent = P().raceAgain;
+            $("race-btn").disabled = false;
+            $("race-verdict").innerHTML = P().raceVerdictDone;
+          }
+          raceRaf = requestAnimationFrame(frame);
+        });
+
+        window.__pjRefresh = function () {
+          buildNodes(); goStep(stepIdx); renderLab1(); renderExif();
+          if (raceState !== "running") {
+            var wasDone = raceState === "done";
+            resetRace();
+            if (wasDone) { raceState = "done"; $("race-btn").textContent = P().raceAgain; }
+          }
+        };
+        buildNodes(); goStep(0); renderLab1(); renderExif(); resetRace();
+      })();
+
       /* ---- light / dark theme: follows the system until toggled ---- */
       var themeBtn = document.getElementById("theme-btn");
       var darkQuery = window.matchMedia("(prefers-color-scheme: dark)");
@@ -1128,7 +2125,25 @@
       if (darkQuery.addEventListener) darkQuery.addEventListener("change", syncThemeBtn);
       syncThemeBtn();
 
+      /* ---- two page views in one file: home (cards only) and
+             the photo journey page (#photo), mirroring how the
+             message and song journeys are their own pages.
+             The brand link (#top) and the back link return home. ---- */
+      function showView(name) {
+        currentView = name;
+        document.getElementById("view-home").hidden = name !== "home";
+        document.getElementById("photo-journey").hidden = name !== "photo";
+        document.title = name === "photo" ? t("pjDocTitle") : t("docTitle");
+        window.scrollTo(0, 0);
+      }
+      function route() {
+        var h = window.location.hash;
+        showView(h === "#photo" || h === "#photo-journey" ? "photo" : "home");
+      }
+      window.addEventListener("hashchange", route);
+
       setLang("zh");
+      route();
     </script>
   </body>
 </html>
