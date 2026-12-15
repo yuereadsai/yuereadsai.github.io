@@ -54,26 +54,30 @@
   /* ---------- top bar ---------- */
   .topbar{position:sticky; top:0; z-index:40; background:var(--topbar-bg);
     backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
-  .topbar-in{max-width:1180px; margin:0 auto; padding:9px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap}
-  .author{display:flex; align-items:center; gap:10px; min-width:0}
-  .seal{width:32px; height:32px; flex:0 0 auto; display:grid; place-items:center; border-radius:5px;
-    background:var(--accent-deep); color:#fff8f2; font-family:var(--serif); font-weight:900; font-size:1rem}
-  .author .who{line-height:1.2}
-  .author .who b{display:block; font-family:var(--serif); font-size:.98rem; letter-spacing:.06em}
-  .author .who span{font-family:var(--mono); font-size:.66rem; letter-spacing:.14em; color:var(--ink-soft)}
-  .journey-no{font-family:var(--mono); font-size:.72rem; letter-spacing:.18em; color:var(--ink-soft);
-    border:1px solid var(--line); padding:4px 10px; border-radius:999px; white-space:nowrap}
+  .topbar-in{max-width:1180px; margin:0 auto; padding:9px 20px; display:flex; align-items:center; gap:10px; flex-wrap:wrap}
+  .author{display:flex; align-items:center; gap:10px; min-width:0; text-decoration:none; color:var(--ink)}
+  .seal{width:34px; height:34px; flex:0 0 auto; display:grid; place-items:center; border-radius:5px;
+    background:light-dark(#fffdf6,#ede8db); color:light-dark(#201b15,#17171c);
+    border:1px solid var(--line-strong);
+    font-family:var(--serif); font-weight:900; font-size:1.05rem; transition:background .2s ease, color .2s ease}
+  .author:hover .seal{background:var(--accent); color:#fff8f2; border-color:var(--accent)}
+  .author .who{line-height:1.25; min-width:0}
+  .author .who b{display:block; font-family:var(--serif); font-size:1rem; letter-spacing:.04em; white-space:nowrap}
+  .author .who b .brand-slash{color:var(--ink-soft); font-weight:600}
+  .author .who b .brand-en{font-family:var(--sans); font-size:.92rem; font-weight:700; letter-spacing:.02em}
+  .author .who > span{display:block; font-family:var(--mono); font-size:.66rem; letter-spacing:.06em; color:var(--ink-soft); white-space:nowrap}
   .topbar .spacer{flex:1}
-  .icon-btn{width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line);
-    background:var(--panel); color:var(--ink); border-radius:999px; cursor:pointer; flex:0 0 auto}
-  .icon-btn:hover{border-color:var(--accent); color:var(--accent)}
-  .lang-switch{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--panel); flex:0 0 auto}
-  .lang-switch button{font-size:.85rem; font-weight:700; padding:7px 14px; border:none; background:none; color:var(--ink-soft); cursor:pointer; min-height:38px}
-  .lang-switch button.on{background:var(--ink); color:var(--bg)}
-  .ig-btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; font-size:.9rem;
+  .icon-btn{width:40px; height:40px; display:grid; place-items:center; border:1px solid var(--line-strong);
+    background:var(--panel); color:var(--accent); border-radius:7px; cursor:pointer; flex:0 0 auto}
+  .icon-btn:hover{border-color:var(--accent); color:var(--accent-deep)}
+  .lang-switch{display:flex; border:1px solid var(--line-strong); border-radius:7px; overflow:hidden; background:var(--panel); flex:0 0 auto}
+  .lang-switch button{font-size:.85rem; font-weight:700; padding:7px 15px; border:none; background:none; color:var(--ink-soft); cursor:pointer; min-height:38px}
+  .lang-switch button.on{background:var(--accent); color:#fff8f2}
+  .top-link{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700; font-size:.9rem;
     color:var(--ink); min-height:40px; border:1px solid var(--line-strong); background:var(--panel);
-    padding:8px 15px; border-radius:999px}
-  .ig-btn:hover{border-color:var(--accent); color:var(--accent)}
+    padding:8px 15px; border-radius:7px; flex:0 0 auto; white-space:nowrap}
+  .top-link svg{color:var(--accent); flex:0 0 auto}
+  .top-link:hover{border-color:var(--accent); color:var(--accent)}
 
   .wrap{max-width:1180px; margin:0 auto; padding:26px 20px 64px}
 
@@ -342,24 +346,26 @@
   }
   @media (max-width:560px){
     .wrap{padding:20px 14px 56px}
-    .journey-no{display:none}
     .hero-stats{width:100%}
     .hero-stats > div{flex:1 1 0; padding:10px 10px}
     .hero-stats .stat-lab{font-size:.68rem; white-space:normal}
     .hero-stats .val{font-size:1.05rem; white-space:normal}
-    .topbar-in{padding:8px 14px; gap:8px}
-    .author{gap:7px}
-    .author .who b{font-size:.9rem}
-    .author .who span{font-size:.58rem; letter-spacing:.08em}
-    .lang-switch button{padding:7px 10px}
+    .topbar-in{padding:8px 10px; gap:5px; flex-wrap:nowrap}
+    .author{gap:6px}
+    .seal{width:29px; height:29px; font-size:.92rem}
+    .author .who b{font-size:.92rem}
+    .author .who b .brand-slash, .author .who b .brand-en{display:none}
+    .author .who > span{font-size:.47rem; letter-spacing:0}
+    .lang-switch button{padding:7px 8px; min-height:36px}
+    .icon-btn{width:35px; height:38px}
+    .top-link{min-height:38px; padding:7px 9px}
+    .top-link .top-link-label{display:none}
     .toolbar > div{padding:14px}
     .explain{padding:17px 16px}
     .controls{padding-left:14px; padding-right:14px; gap:8px}
     .btn{padding:9px 13px}
     .btn.primary{min-width:112px}
     .step-grid{grid-template-columns:repeat(3,1fr)}
-    .ig-btn .ig-name{display:none}
-    .ig-btn{padding:8px 11px}
     .racer{max-width:104px; font-size:.78rem; padding:5px 9px}
     .lane-clock{font-size:1.05rem}
     .crypto-grid{grid-template-columns:1fr}
@@ -408,20 +414,23 @@
 
 <header class="topbar">
   <div class="topbar-in">
-    <div class="author">
+    <a class="author" href="https://yuereadsai.github.io/" aria-label="回岳讀AI首頁 Back to YUE Reads AI home">
       <span class="seal" aria-hidden="true">岳</span>
-      <span class="who"><b>岳讀AI</b><span>YUE READS AI</span></span>
-    </div>
-    <span class="journey-no">JOURNEY 01</span>
+      <span class="who"><b>岳讀AI <span class="brand-slash">/</span> <span class="brand-en">YUE READS AI</span></b><span>AI Vibe Code by Brady Yue</span></span>
+    </a>
     <span class="spacer"></span>
-    <button class="icon-btn" id="themeBtn" type="button" aria-label="亮色／暗色模式 Light / dark mode"></button>
     <div class="lang-switch" role="group" aria-label="Language / 語言">
       <button type="button" id="langZhBtn" class="on" aria-pressed="true">中</button>
       <button type="button" id="langEnBtn" aria-pressed="false">EN</button>
     </div>
-    <a class="ig-btn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener" aria-label="IG @yue_cyuan">
+    <button class="icon-btn" id="themeBtn" type="button" aria-label="亮色／暗色模式 Light / dark mode"></button>
+    <a class="top-link" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" aria-label="個人網頁 Personal website">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.2"/><path d="M2.8 12h18.4M12 2.8c2.6 2.5 3.9 5.6 3.9 9.2s-1.3 6.7-3.9 9.2c-2.6-2.5-3.9-5.6-3.9-9.2S9.4 5.3 12 2.8Z"/></svg>
+      <span class="top-link-label" data-i18n="personalSite">個人網頁</span>
+    </a>
+    <a class="top-link" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener" aria-label="IG @yue_cyuan">
       <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
-      <span class="ig-name">@yue_cyuan</span>
+      <span class="top-link-label">@yue_cyuan</span>
     </a>
   </div>
 </header>
@@ -901,6 +910,7 @@
     composerLabel:"Your sentence — type it, then tap Send to watch it set off",
     presetsAria:"Example messages", presetsLabel:"Try:",
     privacyNote:"Your sentence is only demonstrated inside your own browser — it is never actually sent anywhere.",
+    personalSite:"Personal site",
     legendLabel:"THE POINT OF THIS TRIP — THE MESSAGE CHANGES OUTFITS TWICE",
     legendPlain1:"Plaintext · your phone",
     legendCipher:"🔒 Ciphertext · on the road & server",

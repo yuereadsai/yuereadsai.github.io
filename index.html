@@ -146,9 +146,16 @@
         display: grid; place-items: center;
         font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.05rem;
         color: var(--bg); background: var(--ink);
+        transition: background-color 0.2s, transform 0.2s;
       }
+      /* The whole brand block is the home link (on this page: back to
+         the top); hovering presses the seal into the vermilion accent
+         so it reads as clickable. */
+      .brand:hover .brand-mark, .brand:focus-visible .brand-mark { background: var(--accent); }
+      .brand:active .brand-mark { transform: translateY(1px); }
       .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
-      .brand-name { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 0.98rem; white-space: nowrap; }
+      .brand-name { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 0.98rem; white-space: nowrap; transition: color 0.2s; }
+      .brand:hover .brand-name, .brand:focus-visible .brand-name { color: var(--accent-deep); }
       .brand-name .brand-en { font-weight: 600; color: var(--ink-soft); font-size: 0.86rem; }
       .brand-sub {
         font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.04em;
@@ -493,7 +500,7 @@
       @media (prefers-reduced-motion: reduce) {
         html { scroll-behavior: auto; }
         .ridge .route, .card.playing .disc, .card.playing .eq i { animation: none; }
-        .card, .card::before, .card::after, .play-btn, .ig-btn, .enter-link, .theme-btn, .ridge .station-dot, .hero h1 .rd-char { transition: none; }
+        .card, .card::before, .card::after, .play-btn, .ig-btn, .enter-link, .theme-btn, .brand-mark, .brand-name, .ridge .station-dot, .hero h1 .rd-char { transition: none; }
         .hero h1 .rd-char.lit { transform: none; }
         .hero h1 .yue.seal.lit { transform: rotate(-2deg); }
         .photo-frame svg, .aperture, .bubble-in { transition-duration: 0.01s; }
@@ -501,9 +508,9 @@
     </style>
   </head>
   <body>
-    <header class="topbar">
+    <header class="topbar" id="top">
       <div class="topbar-inner">
-        <a class="brand" href="#" aria-label="岳讀AI / YUE Reads AI">
+        <a class="brand" href="#top" aria-label="岳讀AI 首頁，回到頁面最上方" data-i18n-aria="brandAria">
           <span class="brand-mark" aria-hidden="true">岳</span>
           <span class="brand-text">
             <span class="brand-name">岳讀AI <span class="brand-en">/ YUE Reads AI</span></span>
@@ -710,6 +717,7 @@
       var I18N = {
         zh: {
           docTitle: "岳讀AI / YUE Reads AI",
+          brandAria: "岳讀AI 首頁，回到頁面最上方",
           personalSite: "個人網頁",
           personalSiteAria: "個人網頁（chaocyuanyue.github.io）",
           themeAria: "切換亮色／暗色模式",
@@ -750,6 +758,7 @@
         },
         en: {
           docTitle: "YUE Reads AI / 岳讀AI",
+          brandAria: "YUE Reads AI home, back to the top of the page",
           personalSite: "Personal site",
           personalSiteAria: "Personal site (chaocyuanyue.github.io)",
           themeAria: "Toggle light / dark mode",
