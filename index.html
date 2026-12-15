@@ -393,8 +393,16 @@
         font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
         padding: 0.22rem 0.65rem; border-radius: 3px;
         background: var(--panel); border: 1px solid var(--line-strong); color: var(--amber);
+        transition: opacity 0.35s ease, transform 0.35s ease;
       }
       #card-computer .badge-soon { color: var(--teal); }
+      /* Once the lid opens, the badge steps aside so it never sits
+         on top of the boot screen (narrow cards especially); the
+         desktop itself carries the COMING SOON wording, and the
+         badge returns when the laptop powers down. */
+      #card-computer.booted .badge-soon {
+        opacity: 0; transform: translateY(-6px); pointer-events: none;
+      }
 
       /* message visual */
       .msg-stage { width: min(360px, 100%); }
@@ -463,24 +471,14 @@
       }
       .card.developed .aperture { transform: rotate(120deg); }
 
-      /* computer visual: a sleepy laptop, lid ajar, a buddy peeking
-         from behind it. Pressing the button opens the lid and boots:
+      /* computer visual: a sleepy laptop, lid ajar. Pressing the
+         button opens the lid and boots:
          sleep screen -> boot logo + progress -> desktop. */
       .computer-stage {
         position: relative; width: min(300px, 100%);
         display: flex; flex-direction: column; align-items: center;
         perspective: 720px;
       }
-      .peek-buddy {
-        position: absolute; right: 0; top: 6px; width: 46px; height: 52px; z-index: 0;
-        animation: peek-bob 2.6s ease-in-out infinite alternate;
-        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
-      }
-      @keyframes peek-bob {
-        from { transform: translateY(5px) rotate(-3deg); }
-        to { transform: translateY(-4px) rotate(3deg); }
-      }
-      .card.booted .peek-buddy { animation: none; transform: translateY(-9px) rotate(7deg); }
       .laptop { width: 216px; position: relative; z-index: 1; }
       .laptop-lid {
         height: 126px; padding: 7px; position: relative; z-index: 2;
@@ -528,7 +526,7 @@
         border-radius: 50%; background: #f7b955;
       }
       .desktop-window {
-        position: absolute; left: 14px; top: 16px; width: 104px; padding: 7px 9px 9px;
+        position: absolute; left: 14px; top: 16px; width: 96px; padding: 7px 9px 9px;
         background: rgba(255, 255, 255, 0.94); border-radius: 6px; color: #33405a;
       }
       .desktop-window .dots { display: flex; gap: 4px; margin-bottom: 6px; }
@@ -537,13 +535,15 @@
       .desktop-window .dots i:nth-child(3) { background: #57a773; }
       .desktop-window .line { height: 5px; border-radius: 3px; background: #c3cede; margin-top: 4px; }
       .desktop-window .line.short { width: 62%; }
+      /* Clock bottom-right, dock bottom-left: the COMING SOON text
+         gets its own corner and never overlaps the dock icons. */
       .desktop-clock {
-        position: absolute; right: 12px; bottom: 24px; text-align: right;
-        font-size: 0.62rem; letter-spacing: 0.12em; color: #ffffff;
+        position: absolute; right: 12px; bottom: 12px; text-align: right;
+        font-size: 0.6rem; letter-spacing: 0.1em; color: #ffffff; white-space: nowrap;
         text-shadow: 0 1px 4px rgba(16, 19, 26, 0.5); line-height: 1.5;
       }
       .desktop-dock {
-        position: absolute; left: 50%; bottom: 7px; transform: translateX(-50%);
+        position: absolute; left: 14px; bottom: 7px;
         display: flex; gap: 6px; padding: 5px 8px; border-radius: 9px;
         background: rgba(16, 19, 26, 0.38);
       }
@@ -862,7 +862,7 @@
         .hero h1 .rd-char.lit { transform: none; }
         .hero h1 .yue.seal.lit { transform: rotate(-2deg); }
         .photo-frame svg, .aperture, .bubble-in { transition-duration: 0.01s; }
-        .peek-buddy { animation: none; transition: none; }
+        .badge-soon { transition: none; }
         .laptop-lid { transition-duration: 0.01s; }
         .card.booted .screen-boot { display: none; }
         .card.booted .screen-desktop { animation: none; opacity: 1; }
@@ -1065,16 +1065,6 @@
           <span class="badge-soon" data-i18n="soonBadge">敬請期待</span>
           <div class="card-visual visual-computer">
             <div class="computer-stage" aria-hidden="true">
-              <svg class="peek-buddy" viewBox="0 0 46 52">
-                <line x1="23" y1="12" x2="23" y2="4" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" />
-                <circle cx="23" cy="4" r="3.5" fill="var(--coral)" />
-                <circle cx="23" cy="30" r="19" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5" />
-                <circle cx="16.5" cy="28" r="2.6" fill="var(--ink)" />
-                <circle cx="29.5" cy="28" r="2.6" fill="var(--ink)" />
-                <path d="M18 36 Q 23 40 28 36" fill="none" stroke="var(--ink)" stroke-width="2.2" stroke-linecap="round" />
-                <circle cx="11" cy="34" r="3.4" fill="var(--coral)" opacity="0.45" />
-                <circle cx="35" cy="34" r="3.4" fill="var(--coral)" opacity="0.45" />
-              </svg>
               <div class="laptop">
                 <div class="laptop-lid">
                   <div class="laptop-screen">
