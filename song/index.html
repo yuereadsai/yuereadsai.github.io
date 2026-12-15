@@ -1,0 +1,1322 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>一首歌的旅程</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#f0eef8; --panel:#ffffff; --panel-2:#f1eefb; --ink:#1c1633; --ink-soft:#5d5680;
+    --line:#ddd6f0; --line-strong:#bfb3e3;
+    --accent:#6d4bd8; --accent-deep:#4f32a8; --accent-2:#0b9d94; --accent-soft:#e7e0fb;
+    --coral:#e8496f; --coral-soft:#fde7ee;
+    --amber:#d97706; --amber-soft:#fef3d8;
+    --water:#12b5a5; --water-low:#f0a13c; --water-crit:#e8496f;
+    --shadow:0 14px 34px rgba(28,22,51,.10);
+    --shadow-sm:0 4px 14px rgba(28,22,51,.08);
+    --radius:20px;
+    --topbar-bg:rgba(255,255,255,.86);
+    --disc:#241a45; --disc-groove:#372a66;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0c0918; --panel:#171231; --panel-2:#1f1842; --ink:#efeafc; --ink-soft:#a79fd0;
+      --line:#2e2560; --line-strong:#453a85;
+      --accent:#a78bfa; --accent-deep:#c4b0ff; --accent-2:#2dd4bf; --accent-soft:#2a1f5c;
+      --coral:#fb7185; --coral-soft:#3d1626;
+      --amber:#f5b84c; --amber-soft:#3a2c10;
+      --water:#2dd4bf; --water-low:#f5b84c; --water-crit:#fb7185;
+      --shadow:0 14px 34px rgba(0,0,0,.45);
+      --shadow-sm:0 4px 14px rgba(0,0,0,.35);
+      --topbar-bg:rgba(16,12,34,.86);
+      --disc:#0a0620; --disc-groove:#241a52;
+    }
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; color:var(--ink);
+    background:
+      radial-gradient(circle, rgba(109,75,216,.10) 1px, transparent 1.4px) 0 0/26px 26px,
+      var(--bg);
+    font-family:"Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+    line-height:1.65; padding-bottom:max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px));
+  }
+  button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2.25rem}
+  a{color:var(--accent)}
+  :focus-visible{outline:2.5px solid var(--accent); outline-offset:2px; border-radius:6px}
+
+  /* ---------- top bar ---------- */
+  .topbar{position:sticky; top:0; z-index:40; background:var(--topbar-bg);
+    backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line);}
+  .topbar-in{max-width:1120px; margin:0 auto; padding:10px 20px; display:flex; align-items:center; gap:12px; flex-wrap:wrap;}
+  .brand{display:flex; align-items:baseline; gap:7px; min-width:0; white-space:nowrap; line-height:1.3}
+  .brand b{font-size:.98rem; font-weight:900; letter-spacing:.02em}
+  .brand .brand-sep{color:var(--line-strong); font-weight:500}
+  .brand .brand-en{font-size:.8rem; font-weight:700; letter-spacing:.04em; color:var(--ink-soft)}
+  .topbar .spacer{flex:1}
+  .ig-btn{display:inline-flex; align-items:center; gap:8px; text-decoration:none; font-weight:700;
+    font-size:.9rem; color:#fff; min-height:40px; padding:8px 16px; border-radius:999px; box-shadow:var(--shadow-sm);
+    background:linear-gradient(45deg,#f09433,#e6683c 30%,#dc2743 55%,#cc2366 75%,#bc1888);
+    transition:transform .18s ease, box-shadow .18s ease;}
+  .ig-btn:hover{transform:translateY(-1px); box-shadow:0 8px 20px rgba(220,39,103,.35)}
+  .lang-switch{display:flex; border:1px solid var(--line); border-radius:999px; overflow:hidden; background:var(--panel); flex:0 0 auto}
+  .lang-switch button{font:inherit; font-size:.85rem; font-weight:700; padding:7px 14px; border:none; background:none;
+    color:var(--ink-soft); cursor:pointer; min-height:38px; transition:all .15s ease}
+  .lang-switch button:hover{color:var(--ink)}
+  .lang-switch button.on{background:var(--accent); color:#fff}
+  @media (max-width:560px){
+    .topbar-in{padding:9px 14px; gap:8px}
+    .brand{gap:5px}
+    .brand b{font-size:.9rem}
+    .brand .brand-en{font-size:.72rem}
+    .lang-switch button{padding:7px 11px}
+    .ig-btn{padding:8px 12px; font-size:.85rem}
+  }
+
+  .wrap{max-width:1120px; margin:0 auto; padding:30px 20px 64px}
+
+  /* ---------- hero ---------- */
+  .hero{display:grid; grid-template-columns:1.55fr 1fr; gap:22px; align-items:stretch}
+  @media (max-width:820px){ .hero{grid-template-columns:1fr} }
+  .hero-main{padding:8px 0 0}
+  .hero-main h1{font-size:clamp(2.1rem,5.4vw,3.4rem); font-weight:900; letter-spacing:.01em; margin:0 0 12px; line-height:1.16;}
+  .hero-main h1 .hl{background:linear-gradient(transparent 62%, var(--accent-soft) 62%, var(--accent-soft) 94%, transparent 94%); padding:0 2px;}
+  .hero-main p{margin:0; color:var(--ink-soft); font-size:1.06rem; max-width:560px}
+  .hero-main p strong{color:var(--ink)}
+  .hero-cta{display:flex; gap:10px; flex-wrap:wrap; margin-top:20px}
+  .btn{font:inherit; font-weight:700; font-size:.95rem; padding:10px 20px; border-radius:12px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel); color:var(--ink); min-height:44px;
+    display:inline-flex; align-items:center; gap:8px; text-decoration:none;
+    transition:border-color .15s ease, transform .15s ease, background .15s ease;}
+  .btn:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:#fff}
+  .btn.primary:hover{background:var(--accent-deep)}
+  .hero-card{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:20px 22px; display:flex; flex-direction:column; gap:14px;}
+  .hero-card .clock-label{font-size:.82rem; font-weight:700; color:var(--ink-soft)}
+  .hero-clock{font-family:"JetBrains Mono",monospace; font-size:2rem; font-weight:700; line-height:1.1;
+    color:var(--accent); font-variant-numeric:tabular-nums;}
+  .hero-clock small{font-size:.95rem; color:var(--ink-soft); font-weight:500}
+  .hero-stats{display:grid; grid-template-columns:repeat(3,1fr); gap:10px}
+  .hero-stats div{background:var(--panel-2); border-radius:12px; padding:10px 12px; text-align:center}
+  .hero-stats b{display:block; font-size:1.15rem; font-weight:900; line-height:1.25}
+  .hero-stats span{font-size:.76rem; color:var(--ink-soft)}
+  .hero-card .hint{font-size:.85rem; color:var(--ink-soft); margin:0}
+
+  /* ---------- player ---------- */
+  .player{margin-top:24px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:22px;}
+  .player-grid{display:grid; grid-template-columns:210px 1fr; gap:24px; align-items:start}
+  @media (max-width:720px){ .player-grid{grid-template-columns:1fr} }
+  .disc-wrap{display:flex; flex-direction:column; align-items:center; gap:12px}
+  .disc{width:190px; height:190px; border-radius:50%; position:relative; flex:0 0 auto;
+    background:
+      radial-gradient(circle at 50% 50%, var(--coral) 0 17%, transparent 17.5%),
+      repeating-radial-gradient(circle at 50% 50%, var(--disc) 0 3px, var(--disc-groove) 3px 4px);
+    box-shadow:0 16px 34px rgba(20,12,50,.35), inset 0 0 0 2px rgba(255,255,255,.06);}
+  .disc::before{content:""; position:absolute; inset:0; border-radius:50%;
+    background:conic-gradient(from 210deg, transparent 0deg, rgba(255,255,255,.16) 24deg, transparent 60deg, transparent 180deg, rgba(255,255,255,.10) 205deg, transparent 240deg);}
+  .disc::after{content:""; position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px;
+    border-radius:50%; background:var(--panel); box-shadow:inset 0 0 0 2px rgba(0,0,0,.18);}
+  .disc .disc-note{position:absolute; left:50%; top:26%; transform:translateX(-50%); color:#fff;
+    font-size:1.05rem; font-weight:900; text-shadow:0 1px 4px rgba(0,0,0,.4);}
+  .disc.spinning{animation:spin 3.6s linear infinite}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .eq{display:flex; align-items:flex-end; gap:3px; height:30px}
+  .eq i{width:5px; border-radius:3px; background:var(--accent-2); height:6px; transition:height .12s ease}
+  .eq-label{font-size:.78rem; color:var(--ink-soft); font-weight:700}
+  .song-title{font-size:1.45rem; font-weight:900; margin:0; line-height:1.3}
+  .song-artist{color:var(--ink-soft); margin:2px 0 0; font-size:.95rem}
+  .status-line{display:flex; align-items:center; gap:9px; margin:14px 0 4px; font-weight:900; font-size:1rem; min-height:28px}
+  .status-dot{width:11px; height:11px; border-radius:50%; background:var(--line-strong); flex:0 0 auto}
+  .status-line.playing .status-dot{background:var(--accent-2); box-shadow:0 0 0 4px rgba(11,157,148,.18)}
+  .status-line.buffering .status-dot{background:var(--amber); animation:blink 1s ease-in-out infinite}
+  .status-line.stalled{color:var(--coral)}
+  .status-line.stalled .status-dot{background:var(--coral); animation:blink .7s ease-in-out infinite}
+  @keyframes blink{50%{opacity:.25}}
+  .spinner{width:20px; height:20px; border-radius:50%; flex:0 0 auto; display:none;
+    border:3px solid var(--coral-soft); border-top-color:var(--coral); animation:spin .8s linear infinite;}
+  .status-line.stalled .spinner,.status-line.buffering .spinner{display:block}
+  .status-line.buffering .spinner{border-color:var(--amber-soft); border-top-color:var(--amber)}
+  .seek{position:relative; height:16px; border-radius:99px; background:var(--panel-2);
+    border:1px solid var(--line); overflow:hidden; margin-top:10px;}
+  .seek .buffered{position:absolute; inset:0 auto 0 0; width:0%; background:var(--accent-soft);
+    background-image:repeating-linear-gradient(90deg, transparent 0 calc(100%/30 - 2px), var(--line-strong) calc(100%/30 - 2px) calc(100%/30));}
+  .seek .played{position:absolute; inset:0 auto 0 0; width:0%;
+    background:linear-gradient(90deg,var(--accent),var(--coral));}
+  .seek-legend{display:flex; gap:16px; flex-wrap:wrap; font-size:.78rem; color:var(--ink-soft); margin-top:6px}
+  .seek-legend i{display:inline-block; width:18px; height:8px; border-radius:4px; vertical-align:middle; margin-right:5px}
+  .time-row{display:flex; justify-content:space-between; font-family:"JetBrains Mono",monospace;
+    font-size:.85rem; color:var(--ink-soft); margin-top:2px; font-variant-numeric:tabular-nums;}
+  .player-controls{display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:14px}
+  .play-btn{width:58px; height:58px; border-radius:50%; border:none; cursor:pointer; flex:0 0 auto;
+    background:var(--accent); color:#fff; font-size:1.35rem; display:grid; place-items:center;
+    box-shadow:0 10px 24px rgba(109,75,216,.4); transition:transform .15s ease, background .15s ease;}
+  .play-btn:hover{transform:scale(1.05); background:var(--accent-deep)}
+  .icon-btn{font:inherit; font-weight:700; font-size:.88rem; padding:9px 15px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel); color:var(--ink); min-height:42px;
+    display:inline-flex; align-items:center; gap:7px; transition:border-color .15s ease;}
+  .icon-btn:hover{border-color:var(--accent)}
+  .icon-btn.off{color:var(--ink-soft)}
+  .buffer-box{margin-top:16px; background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:14px 16px;}
+  .buffer-head{display:flex; justify-content:space-between; align-items:baseline; gap:10px; flex-wrap:wrap}
+  .buffer-head b{font-size:.95rem}
+  .buffer-head .buf-num{font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--accent-2); font-size:1.05rem}
+  .buffer-head .buf-num.low{color:var(--amber)} .buffer-head .buf-num.crit{color:var(--coral)}
+  .tank{position:relative; height:26px; border-radius:9px; background:var(--panel);
+    border:1.5px solid var(--line-strong); overflow:hidden; margin-top:8px;}
+  .tank .water{position:absolute; inset:0 auto 0 0; width:0%; background:var(--water);
+    transition:width .15s linear, background .3s ease;}
+  .tank .water::after{content:""; position:absolute; inset:0;
+    background:repeating-linear-gradient(90deg, rgba(255,255,255,.22) 0 10px, transparent 10px 20px);}
+  .tank .water.low{background:var(--water-low)} .tank .water.crit{background:var(--water-crit)}
+  .tank .goal{position:absolute; top:0; bottom:0; width:2px; background:var(--ink-soft); opacity:.55}
+  .tank-labels{display:flex; justify-content:space-between; font-size:.72rem; color:var(--ink-soft); margin-top:4px}
+  .stat-row{display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:14px}
+  @media (max-width:640px){ .stat-row{grid-template-columns:repeat(2,1fr)} }
+  .stat-row div{background:var(--panel-2); border-radius:12px; padding:10px 12px; text-align:center}
+  .stat-row b{display:block; font-size:1.08rem; font-weight:900; line-height:1.3; font-variant-numeric:tabular-nums}
+  .stat-row span{font-size:.74rem; color:var(--ink-soft)}
+
+  /* ---------- scenario controls ---------- */
+  .sim{margin-top:16px; background:var(--panel); border:1px dashed var(--line-strong); border-radius:var(--radius);
+    padding:16px 18px; display:grid; gap:14px;}
+  .sim-row{display:flex; gap:14px; align-items:center; flex-wrap:wrap}
+  .sim-label{font-weight:900; font-size:.95rem; white-space:nowrap; min-width:118px}
+  .sim-label small{display:block; font-weight:500; font-size:.78rem; color:var(--ink-soft)}
+  .seg{display:flex; gap:6px; flex-wrap:wrap}
+  .seg button{font:inherit; font-size:.88rem; font-weight:700; padding:8px 14px; border-radius:999px; cursor:pointer;
+    border:1px solid var(--line); background:var(--panel-2); color:var(--ink-soft); min-height:42px; transition:all .15s ease;}
+  .seg button:hover{color:var(--ink); border-color:var(--accent)}
+  .seg button.on{background:var(--ink); border-color:var(--ink); color:var(--bg)}
+  .seg button.on.warn-on{background:var(--amber); border-color:var(--amber); color:#fff}
+  .seg button .kbps{font-family:"JetBrains Mono",monospace; font-size:.74rem; font-weight:500; opacity:.75}
+  .sim-note{font-size:.92rem; color:var(--ink-soft); margin:0; background:var(--panel-2);
+    border-radius:12px; padding:12px 16px;}
+  .sim-note b{color:var(--ink)}
+  .sim-note.alert{background:var(--coral-soft); color:var(--ink)}
+  .sim-note.good{background:rgba(11,157,148,.12); color:var(--ink)}
+
+  /* ---------- stage / route map ---------- */
+  .stage{margin-top:16px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:10px 6px 4px; overflow:hidden; position:relative;}
+  .stage .stage-tag{position:absolute; top:12px; left:16px; font-size:.78rem; font-weight:700; color:var(--ink-soft);
+    background:var(--panel-2); border:1px solid var(--line); padding:3px 10px; border-radius:999px; z-index:2;}
+  .stage svg{width:100%; height:auto; display:block}
+  .node{cursor:pointer}
+  .node-ring{fill:var(--panel-2); stroke:var(--line-strong); stroke-width:2; transition:fill .3s ease, stroke .3s ease}
+  .node:hover .node-ring{fill:var(--accent-soft); stroke:var(--accent)}
+  .node-label{font-size:13.5px; font-weight:700; fill:var(--ink); text-anchor:middle}
+  .node-sub{font-size:11px; fill:var(--ink-soft); text-anchor:middle}
+  .icon-stroke{stroke:var(--accent); stroke-width:2.6; fill:none; stroke-linecap:round; stroke-linejoin:round}
+  .icon-fill{fill:var(--accent)} .icon-teal{fill:var(--accent-2)} .icon-coral{fill:var(--coral)}
+  .track{stroke:var(--line); stroke-width:3; stroke-dasharray:7 8; fill:none}
+  .node.active .node-ring{fill:var(--accent-soft); stroke:var(--accent); stroke-width:3}
+  .node.live .node-ring{stroke:var(--accent-2); stroke-width:3}
+  .pulse-ring{fill:none; stroke:var(--accent); stroke-width:2; opacity:0; pointer-events:none}
+  .node.active .pulse-ring{opacity:.55; animation:pulse 1.4s ease-out infinite}
+  @keyframes pulse{0%{r:36; opacity:.55}100%{r:52; opacity:0}}
+  .chunk-dot{fill:var(--accent-2); opacity:0}
+  .chunk-dot.fly{animation:fly 1.6s linear infinite}
+  @keyframes fly{0%{opacity:0}12%{opacity:1}88%{opacity:1}100%{opacity:0}}
+  .eq-bar{fill:var(--accent-2)}
+  .stage .eq-bar{transform-origin:center bottom}
+
+  /* ---------- explain + steps ---------- */
+  .journey{display:grid; grid-template-columns:1fr 340px; gap:20px; margin-top:20px; align-items:start}
+  @media (max-width:820px){ .journey{grid-template-columns:1fr} }
+  .explain{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius);
+    box-shadow:var(--shadow); padding:26px;}
+  .explain .meta{display:flex; gap:8px; flex-wrap:wrap; margin-bottom:12px; align-items:center}
+  .chip{font-size:.8rem; font-weight:700; padding:4px 12px; border-radius:999px; background:var(--accent-soft); color:var(--accent);}
+  .chip.time{background:var(--panel-2); color:var(--ink-soft); font-family:"JetBrains Mono",monospace}
+  .explain h2{margin:0 0 10px; font-size:1.5rem; font-weight:900; line-height:1.3}
+  .explain p{margin:0 0 12px; color:var(--ink-soft)}
+  .explain p strong{color:var(--ink)}
+  .explain .detail{background:var(--panel-2); border-radius:12px; padding:14px 16px; font-size:.94rem; color:var(--ink-soft);}
+  .explain .detail code{font-family:"JetBrains Mono",monospace; font-size:.85em; color:var(--accent)}
+  .steps{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:10px}
+  .steps ol{list-style:none; margin:0; padding:0}
+  .step-btn{width:100%; display:flex; gap:12px; align-items:flex-start; text-align:left; font:inherit; cursor:pointer;
+    background:none; border:none; border-radius:12px; padding:11px 12px; color:var(--ink); min-height:48px;
+    transition:background .15s ease;}
+  .step-btn:hover{background:var(--panel-2)}
+  .step-btn .num{flex:0 0 auto; width:26px; height:26px; border-radius:50%; display:grid; place-items:center;
+    font-size:.8rem; font-weight:900; background:var(--panel-2); border:1.5px solid var(--line); color:var(--ink-soft);
+    font-family:"JetBrains Mono",monospace; margin-top:1px; transition:all .2s ease;}
+  .step-btn .t{font-weight:700; font-size:.95rem; line-height:1.35}
+  .step-btn .d{font-size:.8rem; color:var(--ink-soft); line-height:1.4}
+  .step-btn.current{background:var(--accent-soft)}
+  .step-btn.current .num{background:var(--accent); border-color:var(--accent); color:#fff}
+  .step-btn.live .num{background:var(--accent-2); border-color:var(--accent-2); color:#fff}
+
+  /* ---------- lab ---------- */
+  section.block{margin-top:56px}
+  section.block h2{font-size:1.55rem; font-weight:900; margin:0 0 8px}
+  section.block > p{color:var(--ink-soft); margin:0 0 18px; max-width:700px}
+  section.block > p strong{color:var(--ink)}
+  .lab{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px}
+  .lab h3{margin:0 0 4px; font-size:1.08rem; font-weight:900}
+  .lab .lab-sub{color:var(--ink-soft); font-size:.92rem; margin:0 0 14px}
+  .wave-box{background:var(--panel-2); border:1px solid var(--line); border-radius:14px; padding:10px 6px 2px}
+  .wave-box svg{width:100%; height:auto; display:block}
+  .lab-controls{display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-top:14px}
+  .lab-controls .lab-ctl-label{font-weight:900; font-size:.9rem}
+  .lab-readout{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:14px}
+  @media (max-width:640px){ .lab-readout{grid-template-columns:1fr} }
+  .lab-readout div{background:var(--panel-2); border-radius:12px; padding:12px 14px}
+  .lab-readout b{display:block; font-size:1.12rem; font-weight:900; font-variant-numeric:tabular-nums}
+  .lab-readout span{font-size:.78rem; color:var(--ink-soft)}
+  .lab-divider{border:none; border-top:1px dashed var(--line-strong); margin:24px 0}
+  .size-bars{display:grid; gap:12px; margin-top:6px}
+  .size-row{display:grid; grid-template-columns:150px 1fr 92px; gap:12px; align-items:center; font-size:.9rem}
+  @media (max-width:560px){ .size-row{grid-template-columns:104px 1fr 78px; font-size:.82rem} }
+  .size-row .bar{height:20px; border-radius:7px; background:var(--panel-2); border:1px solid var(--line); overflow:hidden}
+  .size-row .bar i{display:block; height:100%; border-radius:6px}
+  .size-row .mb{font-family:"JetBrains Mono",monospace; font-weight:700; text-align:right; font-variant-numeric:tabular-nums}
+  .lab-hint{font-size:.85rem; color:var(--ink-soft); margin-top:14px}
+  input[type="range"].bitrate{flex:1 1 200px; accent-color:var(--accent); min-height:2.25rem; cursor:pointer}
+  .bitrate-val{font-family:"JetBrains Mono",monospace; font-weight:700; color:var(--accent); white-space:nowrap}
+
+  /* ---------- Q&A ---------- */
+  .qa{display:grid; gap:12px}
+  .qa-item{background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow-sm); overflow:hidden}
+  .qa-q{width:100%; display:flex; justify-content:space-between; align-items:center; gap:14px;
+    background:none; border:none; cursor:pointer; font:inherit; text-align:left; color:var(--ink);
+    padding:18px 22px; font-size:1.05rem; font-weight:900; min-height:56px;}
+  .qa-q .chev{flex:0 0 auto; color:var(--accent); font-size:1.1rem; transition:transform .25s ease}
+  .qa-item.open .qa-q .chev{transform:rotate(180deg)}
+  .qa-a{max-height:0; overflow:hidden; transition:max-height .3s ease}
+  .qa-a p{margin:0; padding:0 22px 20px; color:var(--ink-soft); font-size:.96rem}
+  .qa-a p strong{color:var(--ink)}
+
+  footer{margin-top:56px; color:var(--ink-soft); font-size:.85rem; border-top:1px solid var(--line);
+    padding-top:18px; display:flex; gap:14px; flex-wrap:wrap; align-items:center; justify-content:space-between;}
+  footer p{margin:0; max-width:640px}
+  .foot-ig{display:inline-flex; align-items:center; gap:7px; font-weight:700; text-decoration:none; white-space:nowrap;
+    border:1px solid var(--line); background:var(--panel); padding:8px 14px; border-radius:999px; color:var(--ink); min-height:40px;}
+  .foot-ig:hover{border-color:#dc2743; color:#dc2743}
+
+  @media (prefers-reduced-motion: reduce){
+    .disc.spinning,.spinner,.status-dot,.node.active .pulse-ring,.chunk-dot.fly{animation:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+<!-- ======== TOP BAR ======== -->
+<header class="topbar">
+  <div class="topbar-in">
+    <div class="brand" aria-label="岳讀AI / YUE Reads AI">
+      <b>岳讀AI</b>
+      <span class="brand-sep" aria-hidden="true">/</span>
+      <span class="brand-en">YUE Reads AI</span>
+    </div>
+    <span class="spacer"></span>
+    <div class="lang-switch" role="group" aria-label="Language / 語言">
+      <button type="button" id="langZhBtn" class="on" aria-pressed="true">中</button>
+      <button type="button" id="langEnBtn" aria-pressed="false">EN</button>
+    </div>
+    <a class="ig-btn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener" aria-label="IG @yue_cyuan">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+      @yue_cyuan
+    </a>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- ======== HERO ======== -->
+  <div class="hero">
+    <div class="hero-main">
+      <h1 data-i18n-html="heroTitle">一首歌的<br><span class="hl">旅程</span></h1>
+      <p data-i18n-html="heroSub">你按下播放，音樂幾乎立刻響起——但整首歌其實還沒下載完。它被切成一小塊一小塊，<strong>先在手機裡存一小段緩衝，再一邊播、一邊繼續下載</strong>。下面這台播放器可以親手玩：換網路、換音質，看緩衝水位怎麼漲、怎麼見底，歌又是怎麼卡住轉圈圈的。</p>
+      <div class="hero-cta">
+        <button class="btn primary" id="heroPlayBtn" type="button">▶ 按下播放，開始旅程</button>
+        <a class="btn" href="#labSection" data-i18n="heroLabBtn">拆開一秒的聲音 ↓</a>
+      </div>
+    </div>
+    <aside class="hero-card" data-i18n-aria="heroCardAria" aria-label="旅程儀表板">
+      <div>
+        <div class="clock-label" data-i18n="clockLabel">緩衝水位（先存好的秒數）</div>
+        <div class="hero-clock"><span id="heroBuffer">0.0</span> <small data-i18n="secUnit">秒</small></div>
+      </div>
+      <div class="hero-stats">
+        <div><b>8</b><span data-i18n="statSteps">個步驟</span></div>
+        <div><b>2<span data-i18n="secUnit">秒</span></b><span data-i18n="statChunk">一塊的大小</span></div>
+        <div><b id="heroStalls">0</b><span data-i18n="statStalls">次卡住</span></div>
+      </div>
+      <p class="hint" data-i18n="heroHint">小挑戰：切到「訊號微弱」＋「高音質」，看它卡住；再切回「低音質」，看它怎麼自己救回來。</p>
+    </aside>
+  </div>
+
+  <!-- ======== PLAYER ======== -->
+  <section class="player" id="playerBox" data-i18n-aria="playerAria" aria-label="串流播放模擬器">
+    <div class="player-grid">
+      <div class="disc-wrap">
+        <div class="disc" id="disc" aria-hidden="true"><span class="disc-note">♪</span></div>
+        <div class="eq" id="eqBars" aria-hidden="true"></div>
+        <div class="eq-label" id="eqLabel">尚未播放</div>
+      </div>
+      <div>
+        <h2 class="song-title" data-i18n="songTitle">海邊的下午</h2>
+        <p class="song-artist" data-i18n="songArtist">示範歌曲 · 串流模擬（真的會出聲，音量已調小）</p>
+        <div class="status-line" id="statusLine" aria-live="polite">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span id="statusText">準備好了，按播放開始</span>
+          <span class="spinner" aria-hidden="true"></span>
+        </div>
+        <div class="seek" aria-hidden="true">
+          <div class="buffered" id="seekBuffered"></div>
+          <div class="played" id="seekPlayed"></div>
+        </div>
+        <div class="seek-legend">
+          <span><i style="background:linear-gradient(90deg,var(--accent),var(--coral))"></i><span data-i18n="legendPlayed">已播放</span></span>
+          <span><i style="background:var(--accent-soft);border:1px solid var(--line-strong)"></i><span data-i18n="legendBuffered">已下載、存在緩衝裡（一格 = 2 秒一塊）</span></span>
+        </div>
+        <div class="time-row"><span id="timeNow">0:00</span><span id="timeTotal">1:00</span></div>
+        <div class="player-controls">
+          <button class="play-btn" id="playBtn" type="button" aria-label="播放">▶</button>
+          <button class="icon-btn" id="restartBtn" type="button">↺ <span data-i18n="restart">重來</span></button>
+          <button class="icon-btn" id="muteBtn" type="button" aria-pressed="false">🔊 <span data-i18n="soundOn">聲音開</span></button>
+          <div class="seg" id="speedSeg" role="group" data-i18n-aria="speedAria" aria-label="模擬速度">
+            <button type="button" data-speed="1" class="on">1×</button>
+            <button type="button" data-speed="4">4× <span data-i18n="fastSim">快轉模擬</span></button>
+          </div>
+        </div>
+        <div class="buffer-box">
+          <div class="buffer-head">
+            <b data-i18n="bufferTitle">緩衝水位</b>
+            <span class="buf-num" id="bufNum">0.0 秒</span>
+          </div>
+          <div class="tank" aria-hidden="true">
+            <div class="water" id="tankWater"></div>
+            <div class="goal" style="left:10%"></div>
+          </div>
+          <div class="tank-labels">
+            <span data-i18n="tankEmpty">見底 = 卡住轉圈圈</span>
+            <span data-i18n="tankGoal">↑ 存滿 3 秒才開播</span>
+            <span data-i18n="tankFull">最多先存 30 秒</span>
+          </div>
+        </div>
+        <div class="stat-row">
+          <div><b id="statRate">—</b><span data-i18n="statRate">下載速度 kbps</span></div>
+          <div><b id="statQuality">320</b><span data-i18n="statQuality">目前音質 kbps</span></div>
+          <div><b id="statMB">0.00</b><span data-i18n="statMB">已下載 MB</span></div>
+          <div><b id="statStalls">0</b><span data-i18n="statStalls2">卡住次數</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======== SCENARIO CONTROLS ======== -->
+  <div class="sim" data-i18n-aria="simAria" aria-label="網路與音質控制">
+    <div class="sim-row">
+      <div class="sim-label"><span data-i18n="netLabel">網路情境</span><small data-i18n="netSub">水管粗細</small></div>
+      <div class="seg" id="netSeg" role="group" data-i18n-aria="netAria" aria-label="選擇網路情境">
+        <button type="button" data-net="wifi" class="on"><span data-i18n="netWifi">順暢 Wi-Fi</span> <span class="kbps">~2400 kbps</span></button>
+        <button type="button" data-net="g4">4G <span class="kbps">~700 kbps</span></button>
+        <button type="button" data-net="weak"><span data-i18n="netWeak">訊號微弱</span> <span class="kbps">~130 kbps</span></button>
+      </div>
+    </div>
+    <div class="sim-row">
+      <div class="sim-label"><span data-i18n="qLabel">音質</span><small data-i18n="qSub">每一塊的大小</small></div>
+      <div class="seg" id="qualitySeg" role="group" data-i18n-aria="qAria" aria-label="選擇音質">
+        <button type="button" data-quality="low"><span data-i18n="qLow">低音質</span> <span class="kbps">96 kbps</span></button>
+        <button type="button" data-quality="high" class="on"><span data-i18n="qHigh">高音質</span> <span class="kbps">320 kbps</span></button>
+        <button type="button" data-quality="auto"><span data-i18n="qAuto">自動</span> <span class="kbps" data-i18n="qAutoSub">App 自己挑</span></button>
+      </div>
+    </div>
+    <p class="sim-note" id="simNote" aria-live="polite"></p>
+  </div>
+
+  <!-- ======== ROUTE MAP ======== -->
+  <div class="stage" id="stageBox">
+    <span class="stage-tag" data-i18n="stageTag">點任一站，看那一步在做什麼</span>
+    <svg viewBox="0 0 920 380" role="img" data-i18n-aria="stageAria" aria-label="一首歌的旅程路線圖，節點可以點選">
+      <path class="track" d="M92,150 C170,96 210,196 292,150 S430,100 492,148 S630,200 700,150 L828,150" />
+      <circle class="chunk-dot" id="chunkDot1" r="7" cx="0" cy="0"/>
+      <circle class="chunk-dot" id="chunkDot2" r="7" cx="0" cy="0"/>
+      <circle class="chunk-dot" id="chunkDot3" r="7" cx="0" cy="0"/>
+
+      <!-- 0 play -->
+      <g class="node" data-step="0" role="button" tabindex="0" data-i18n-aria="jump0" aria-label="第 1 步：按下播放">
+        <circle class="pulse-ring" cx="92" cy="150" r="36"/>
+        <circle class="node-ring" cx="92" cy="150" r="34"/>
+        <polygon class="icon-fill" points="84,136 84,164 108,150"/>
+        <text class="node-label" x="92" y="206" data-i18n="n0">按下播放</text>
+        <text class="node-sub" x="92" y="223" data-i18n="n0s">你的手指</text>
+      </g>
+      <!-- 1 server -->
+      <g class="node" data-step="1" role="button" tabindex="0" data-i18n-aria="jump1" aria-label="第 2 步：找最近的伺服器">
+        <circle class="pulse-ring" cx="292" cy="150" r="36"/>
+        <circle class="node-ring" cx="292" cy="150" r="34"/>
+        <g transform="translate(292,150)">
+          <rect class="icon-stroke" x="-14" y="-14" width="28" height="12" rx="3"/>
+          <rect class="icon-stroke" x="-14" y="2" width="28" height="12" rx="3"/>
+          <circle class="icon-teal" cx="-8" cy="-8" r="2.2"/>
+          <circle class="icon-teal" cx="-8" cy="8" r="2.2"/>
+          <path class="icon-stroke" d="M0,-8 H9 M0,8 H9"/>
+        </g>
+        <text class="node-label" x="292" y="206" data-i18n="n1">最近的伺服器</text>
+        <text class="node-sub" x="292" y="223">CDN</text>
+      </g>
+      <!-- 2 quality -->
+      <g class="node" data-step="2" role="button" tabindex="0" data-i18n-aria="jump2" aria-label="第 3 步：挑音質">
+        <circle class="pulse-ring" cx="492" cy="148" r="36"/>
+        <circle class="node-ring" cx="492" cy="148" r="34"/>
+        <g transform="translate(492,148)">
+          <path class="icon-stroke" d="M-13,10 V-8 M0,10 V-13 M13,10 V-3"/>
+          <circle class="icon-fill" cx="-13" cy="-2" r="3.4"/>
+          <circle class="icon-fill" cx="0" cy="-6" r="3.4"/>
+          <circle class="icon-fill" cx="13" cy="3" r="3.4"/>
+        </g>
+        <text class="node-label" x="492" y="204" data-i18n="n2">挑音質</text>
+        <text class="node-sub" x="492" y="221" data-i18n="n2s">96 / 320 kbps</text>
+      </g>
+      <!-- 3 chunks -->
+      <g class="node" data-step="3" role="button" tabindex="0" data-i18n-aria="jump3" aria-label="第 4 步：一塊一塊下載">
+        <circle class="pulse-ring" cx="700" cy="150" r="36"/>
+        <circle class="node-ring" cx="700" cy="150" r="34"/>
+        <g transform="translate(700,150)">
+          <rect class="icon-stroke" x="-16" y="-8" width="9" height="16" rx="2"/>
+          <rect class="icon-stroke" x="-4.5" y="-8" width="9" height="16" rx="2"/>
+          <rect x="7" y="-8" width="9" height="16" rx="2" fill="var(--accent-2)"/>
+        </g>
+        <text class="node-label" x="700" y="206" data-i18n="n3">一塊一塊下載</text>
+        <text class="node-sub" x="700" y="223" data-i18n="n3s">每塊 2 秒</text>
+      </g>
+      <!-- 4 buffer -->
+      <g class="node" data-step="4" role="button" tabindex="0" data-i18n-aria="jump4" aria-label="第 5 步：緩衝水位">
+        <circle class="pulse-ring" cx="828" cy="150" r="36"/>
+        <circle class="node-ring" cx="828" cy="150" r="34"/>
+        <g transform="translate(828,150)">
+          <path class="icon-stroke" d="M-11,-13 V9 a4,4 0 0 0 4,4 h14 a4,4 0 0 0 4,-4 V-13"/>
+          <path d="M-11,2 q5.5,-4 11,0 t11,0 v7 a4,4 0 0 1 -4,4 h-14 a4,4 0 0 1 -4,-4 Z" fill="var(--water)" opacity=".85"/>
+        </g>
+        <text class="node-label" x="828" y="206" data-i18n="n4">緩衝水位</text>
+        <text class="node-sub" x="828" y="223" data-i18n="n4s">先存一小段</text>
+      </g>
+
+      <path class="track" d="M828,196 C828,262 700,250 640,292 S420,338 340,296 S150,252 110,300" />
+
+      <!-- 5 decode -->
+      <g class="node" data-step="5" role="button" tabindex="0" data-i18n-aria="jump5" aria-label="第 6 步：解碼">
+        <circle class="pulse-ring" cx="640" cy="292" r="36"/>
+        <circle class="node-ring" cx="640" cy="292" r="34"/>
+        <g transform="translate(640,292)">
+          <path class="icon-stroke" d="M-17,0 q4.25,-14 8.5,0 t8.5,0 t8.5,0 t8.5,0"/>
+        </g>
+        <text class="node-label" x="640" y="348" data-i18n="n5">解碼</text>
+        <text class="node-sub" x="640" y="365" data-i18n="n5s">數字變回聲波</text>
+      </g>
+      <!-- 6 bluetooth -->
+      <g class="node" data-step="6" role="button" tabindex="0" data-i18n-aria="jump6" aria-label="第 7 步：藍牙耳機">
+        <circle class="pulse-ring" cx="340" cy="296" r="36"/>
+        <circle class="node-ring" cx="340" cy="296" r="34"/>
+        <g transform="translate(340,296)">
+          <path class="icon-stroke" d="M-13,8 V-2 a13,13 0 0 1 26,0 V8"/>
+          <rect x="-17" y="4" width="8" height="14" rx="3.5" fill="var(--accent)"/>
+          <rect x="9" y="4" width="8" height="14" rx="3.5" fill="var(--accent)"/>
+        </g>
+        <text class="node-label" x="340" y="352" data-i18n="n6">藍牙耳機</text>
+        <text class="node-sub" x="340" y="369" data-i18n="n6s">最後一小段路</text>
+      </g>
+      <!-- 7 heard -->
+      <g class="node" data-step="7" role="button" tabindex="0" data-i18n-aria="jump7" aria-label="第 8 步：你聽到的聲音">
+        <circle class="pulse-ring" cx="110" cy="300" r="36"/>
+        <circle class="node-ring" cx="110" cy="300" r="34"/>
+        <g transform="translate(110,300)">
+          <rect class="eq-bar" x="-16" y="-6" width="5" height="12" rx="2.5"/>
+          <rect class="eq-bar" x="-7" y="-13" width="5" height="26" rx="2.5"/>
+          <rect class="eq-bar" x="2" y="-9" width="5" height="18" rx="2.5"/>
+          <rect class="eq-bar" x="11" y="-15" width="5" height="30" rx="2.5"/>
+        </g>
+        <text class="node-label" x="110" y="356" data-i18n="n7">你聽到的聲音</text>
+        <text class="node-sub" x="110" y="373" data-i18n="n7s">旅程終點</text>
+      </g>
+    </svg>
+  </div>
+
+  <!-- ======== EXPLAIN + STEPS ======== -->
+  <div class="journey">
+    <article class="explain" aria-live="polite">
+      <div class="meta">
+        <span class="chip" id="chipPhase">起點</span>
+        <span class="chip time" id="chipTime">第 1 / 8 步</span>
+      </div>
+      <h2 id="expTitle"></h2>
+      <p id="expBody"></p>
+      <div class="detail" id="expDetail"></div>
+    </article>
+    <nav class="steps" data-i18n-aria="stepsAria" aria-label="旅程步驟">
+      <ol id="stepList"></ol>
+    </nav>
+  </div>
+
+  <!-- ======== LAB ======== -->
+  <section class="block" id="labSection">
+    <h2 data-i18n="labTitle">小實驗室：把一秒的聲音拆開看</h2>
+    <p data-i18n-html="labIntro">串流為什麼不用等整首下載完就能先聽？因為歌被切成一塊一塊，<strong>先到的先播，後面的邊播邊補</strong>。那每一塊裡裝的是什麼？先看一秒的聲音長什麼樣：</p>
+    <div class="lab">
+      <h3 data-i18n="lab1Title">聲音被「量」成一串數字</h3>
+      <p class="lab-sub" data-i18n="lab1Sub">錄音時，麥克風每秒量測聲波的高度 44,100 次，每次記成一個數字。切換取樣率，看點變密、變疏的差別：</p>
+      <div class="wave-box">
+        <svg viewBox="0 0 860 190" role="img" data-i18n-aria="waveAria" aria-label="一秒聲波與取樣點示意圖">
+          <line x1="20" y1="95" x2="840" y2="95" stroke="var(--line-strong)" stroke-width="1.5" stroke-dasharray="4 5"/>
+          <path id="wavePath" fill="none" stroke="var(--accent)" stroke-width="2.6" stroke-linecap="round"/>
+          <g id="sampleDots"></g>
+          <text x="24" y="182" font-size="12" fill="var(--ink-soft)">0.00s</text>
+          <text x="800" y="182" font-size="12" fill="var(--ink-soft)">1.00s</text>
+        </svg>
+      </div>
+      <div class="lab-controls">
+        <span class="lab-ctl-label" data-i18n="sampleLabel">取樣率</span>
+        <div class="seg" id="sampleSeg" role="group" data-i18n-aria="sampleAria" aria-label="選擇取樣率">
+          <button type="button" data-rate="8000">8,000 <span data-i18n="perSec">次/秒</span></button>
+          <button type="button" data-rate="22050">22,050 <span data-i18n="perSec">次/秒</span></button>
+          <button type="button" data-rate="44100" class="on">44,100 <span data-i18n="perSec">次/秒</span></button>
+        </div>
+      </div>
+      <div class="lab-readout">
+        <div><b id="roSamples">44,100</b><span data-i18n="roSamples">一秒的數字個數（單聲道）</span></div>
+        <div><b id="roRaw">176 KB</b><span data-i18n="roRaw">一秒原始資料（立體聲）</span></div>
+        <div><b id="roNote">CD 音質的標準</b><span data-i18n="roNoteLabel">這是什麼水準</span></div>
+      </div>
+
+      <hr class="lab-divider" />
+
+      <h3 data-i18n="lab2Title">壓縮之後，一首歌有多大？</h3>
+      <p class="lab-sub" data-i18n="lab2Sub">原始聲音太肥，串流會先用 AAC / Opus 這類格式壓縮，把人耳比較聽不出來的細節丟掉。拉拉看位元率（bitrate），看檔案大小和「訊號微弱時要等多久才開播」怎麼變：</p>
+      <div class="lab-controls">
+        <span class="lab-ctl-label" data-i18n="bitrateLabel">位元率</span>
+        <input type="range" class="bitrate" id="bitrateRange" min="48" max="320" step="16" value="320"
+               data-i18n-aria="bitrateAria" aria-label="調整位元率" />
+        <span class="bitrate-val" id="bitrateVal">320 kbps</span>
+      </div>
+      <div class="lab-readout">
+        <div><b id="roSongMB">8.4 MB</b><span data-i18n="roSongMB">一首 3 分半的歌</span></div>
+        <div><b id="roChunkKB">80 KB</b><span data-i18n="roChunkKB">每一塊（2 秒）的大小</span></div>
+        <div><b id="roWait">約 4.9 秒</b><span data-i18n="roWait">訊號微弱（130 kbps）時，存滿 3 秒緩衝要等</span></div>
+      </div>
+      <div class="size-bars" aria-hidden="true">
+        <div class="size-row"><span data-i18n="sizeWav">WAV 未壓縮</span><div class="bar"><i style="width:100%;background:var(--line-strong)"></i></div><span class="mb">37 MB</span></div>
+        <div class="size-row"><span data-i18n="sizeHigh">高音質 320</span><div class="bar"><i style="width:23%;background:var(--accent)"></i></div><span class="mb">8.4 MB</span></div>
+        <div class="size-row"><span data-i18n="sizeLow">低音質 96</span><div class="bar"><i style="width:7%;background:var(--accent-2)"></i></div><span class="mb">2.5 MB</span></div>
+      </div>
+      <p class="lab-hint" data-i18n="labHint">關鍵就在這裡：開播只需要先拿到第一塊、存滿幾秒緩衝，不用等整首 8 MB 下載完。網路只要跑得比播放快，緩衝水位就只漲不跌，你永遠聽不到它在下載。</p>
+    </div>
+  </section>
+
+  <!-- ======== Q&A ======== -->
+  <section class="block">
+    <h2 data-i18n="qaTitle">那如果……</h2>
+    <div class="qa" id="qaList">
+      <div class="qa-item open">
+        <button class="qa-q" type="button" aria-expanded="true"><span data-i18n="qa1q">為什麼歌有時候會自己變糊、變悶？</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="qa-a"><p data-i18n-html="qa1a">那是 App 在救你。它發現緩衝水位一直往下掉，就主動把音質降一階——每一塊變小、下載變快，先確保<strong>不斷掉</strong>，代價是高音細節被砍掉，聽起來就糊糊的。網路變好，水位漲回來，它又會悄悄升回去。把上面的音質切到「自動」＋「訊號微弱」，就能親眼看到它降級的瞬間。</p></div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="qa2q">轉圈圈的時候，手機在等什麼？</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="qa-a"><p data-i18n-html="qa2a">等緩衝重新存到安全水位。緩衝見底時如果立刻播下一塊，播兩秒又會再卡一次，所以 App 寧願<strong>一次等久一點、存滿幾秒</strong>再繼續，換取接下來順暢一段。這就是為什麼轉圈圈通常不只轉一下下。</p></div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="qa3q">下載好的歌為什麼從來不卡？</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="qa-a"><p data-i18n-html="qa3a">因為整首歌已經躺在手機裡，緩衝等於滿格，播放時完全不需要網路。串流的緩衝只有幾十秒，是一個「邊吃邊補」的蓄水池；下載則是先把整個水塔裝滿。代價是佔空間——一首高音質約 8 MB，一千首就是 8 GB。</p></div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="qa4q">用藍牙耳機，聲音會再被壓縮一次嗎？</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="qa-a"><p data-i18n-html="qa4a">會。手機解碼完的聲音，要再用藍牙的格式（SBC、AAC、LDAC 等）重新打包才能傳到耳機，等於<strong>壓縮兩次</strong>。這也是為什麼同一首歌，有線耳機常常聽起來比較細——少了一次轉手。不過新一代藍牙格式已經把差距縮得很小了。</p></div>
+      </div>
+      <div class="qa-item">
+        <button class="qa-q" type="button" aria-expanded="false"><span data-i18n="qa5q">聽一小時的歌，會吃掉多少流量？</span><span class="chev" aria-hidden="true">▾</span></button>
+        <div class="qa-a"><p data-i18n-html="qa5a">用上面的數字算：高音質 320 kbps，一小時約 <strong>144 MB</strong>；低音質 96 kbps，一小時約 <strong>43 MB</strong>。所以在外面用行動網路聽歌，音質不只是好聽不好聽的問題，也是流量帳單的問題。</p></div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p data-i18n="footerNote">本頁的網路速度與緩衝秒數是示意值，用來感受相對關係；實際 App 的每一塊大小、緩衝上限與自動降級策略各家不同，但原理相同。</p>
+    <a class="foot-ig" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+      <span data-i18n="footerIg">在 Instagram 找我 @yue_cyuan</span>
+    </a>
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+
+  /* ================= data ================= */
+  var STEPS_ZH = [
+    { title:"你按下播放", phase:"起點", sub:"App 醒來，先不急著出聲",
+      body:"手指離開按鈕的那一刻，<strong>還沒有任何聲音</strong>。App 先把「我要聽這首歌」記下來，檢查手機裡有沒有存過這首歌的片段（快取），有的話就能跳過好幾步、直接開播——這就是有些歌按下去瞬間出聲的原因。",
+      detail:"試試看：按上面播放器的播放鍵，盯著狀態列——它會依序經過「找伺服器 → 存緩衝 → 播放中」，而不是立刻出聲。" },
+    { title:"找一台最近的伺服器", phase:"連線", sub:"CDN：把歌放在離你近的地方",
+      body:"同一首歌不會只放在一個地方。串流公司把歌曲複製到世界各地的<strong>CDN 伺服器</strong>，你按下播放時，App 會挑一台離你最近、目前最不忙的來連線。距離越近，每一塊送達越快，緩衝越容易存滿。",
+      detail:"這一步通常只要幾十到幾百毫秒。進電梯、進隧道時連線斷掉重連，歌就會在這裡多等一下。" },
+    { title:"挑音質：每一塊要多大", phase:"音質", sub:"96 還是 320 kbps，先講好",
+      body:"連上之後，App 跟伺服器講好這次要用哪種音質。高音質 <strong>320 kbps</strong>，細節多、每一塊檔案大；低音質 <strong>96 kbps</strong>，聲音比較悶，但每一塊只有三分之一大。選「自動」的話，App 會邊播邊看緩衝水位，隨時換檔。",
+      detail:"音質不是裝飾，是每一塊的「體重」。網路水管不變的情況下，塊越重，送達越慢——上面的模擬器就是在玩這件事。" },
+    { title:"一塊一塊下載", phase:"下載", sub:"整首歌切成 2 秒一片",
+      body:"歌不是整首一次送來，而是切成<strong>一小塊一小塊</strong>（常見是每塊 2～10 秒），照順序一片一片下載。先到的先播，後面的在背景繼續補。所以你不用等整首 8 MB 下載完，拿到第一塊、存個幾秒就能開口唱。",
+      detail:"進度條上淺色的部分就是「已經下載到的範圍」，一格一格的就是每一塊。你可以看著它在播放位置前面一路往前跑。" },
+    { title:"緩衝水位：邊播邊存的蓄水池", phase:"緩衝", sub:"這趟旅程的心臟",
+      body:"下載到的塊先放進<strong>緩衝區</strong>，像一個蓄水池：下載是進水、播放是放水。進水比放水快，水位就漲，網路短暫變差也沒事；進水比放水慢，水位一路掉，<strong>見底的那一刻，歌就卡住轉圈圈</strong>，等水重新存到安全高度才繼續。",
+      detail:"上面的水位條就是這個蓄水池。切到「訊號微弱」＋「高音質」：進水 130、放水 320，水位注定見底。" },
+    { title:"解碼：數字變回聲波", phase:"解碼", sub:"AAC / Opus 還原成聲音",
+      body:"輪到某一塊播放時，手機的解碼晶片把壓縮過的數字<strong>還原成聲波訊號</strong>——就是小實驗室裡那條每秒 44,100 個點的曲線。這一步快到感覺不到，而且專用晶片做起來很省電，所以聽歌不太吃電。",
+      detail:"壓縮時丟掉的細節，解碼也變不回來。低音質聽起來悶，是因為高音那一段在壓縮時就被丟掉了。" },
+    { title:"藍牙耳機：最後一小段路", phase:"藍牙", sub:"再打包一次，飛進耳朵",
+      body:"解碼完的聲音還要再用藍牙的格式<strong>重新打包</strong>，飛過最後幾十公分到耳機，耳機再解開、推動振膜。這趟轉手會帶來一點延遲（看影片時 App 會偷偷把畫面延後來對齊），也會再損失一點點細節。",
+      detail:"有線耳機跳過這一步，聲音直接以電流送過去——這是它通常比較細的原因之一。" },
+    { title:"你聽到的聲音", phase:"終點", sub:"旅程完成，但下載還在繼續",
+      body:"振膜推動空氣，你聽見音樂。神奇的是，此刻整首歌可能只下載了三分之一——<strong>旅程的終點和起點同時在發生</strong>：你的耳朵在聽第 10 秒，網路正在送第 40 秒，緩衝池在中間默默調節。只要水位不見底，你就永遠感覺不到這一切。",
+      detail:"下一首歌通常也會被預先下載開頭幾塊，所以切歌時幾乎不用等——旅程在你按下之前就偷偷開始了。" }
+  ];
+
+  var STEPS_EN = [
+    { title:"You press play", phase:"The start", sub:"The app wakes up — no sound yet",
+      body:"The moment your finger leaves the button, <strong>there is no sound yet</strong>. The app notes down \u201cplay this song\u201d and checks whether parts of it are already stored on the phone (the cache). If they are, several steps can be skipped and playback starts instantly — that's why some songs start the split second you tap.",
+      detail:"Try it: press play on the player above and watch the status line. It goes \u201cfinding a server \u2192 filling the buffer \u2192 playing\u201d instead of making sound right away." },
+    { title:"Finding the nearest server", phase:"Connecting", sub:"CDN: copies of the song, close to you",
+      body:"A song doesn't live in just one place. Streaming services copy their catalog to <strong>CDN servers</strong> all over the world, and when you press play the app picks one that's near you and not too busy. The closer it is, the faster each chunk arrives and the easier the buffer fills.",
+      detail:"This usually takes tens to a few hundred milliseconds. Lose signal in an elevator or tunnel and the song waits here while the connection is rebuilt." },
+    { title:"Picking a quality: how big is each chunk?", phase:"Quality", sub:"96 or 320 kbps, agreed up front",
+      body:"Once connected, the app and server agree on a quality. High quality is <strong>320 kbps</strong> — more detail, bigger chunks. Low quality is <strong>96 kbps</strong> — duller sound, but each chunk is only a third the size. On \u201cauto\u201d, the app watches the buffer level while playing and shifts gears whenever it needs to.",
+      detail:"Quality isn't decoration; it's the weight of every chunk. With the same network pipe, heavier chunks arrive slower — that's exactly what the simulator above lets you play with." },
+    { title:"Downloading chunk by chunk", phase:"Downloading", sub:"The song, sliced into 2-second pieces",
+      body:"The song is never sent all at once. It's sliced into <strong>small chunks</strong> (often 2\u201310 seconds each) that download in order. The first ones play while the rest keep arriving in the background, so you never wait for the whole 8 MB — the first chunk plus a few seconds of buffer is enough to start.",
+      detail:"The pale part of the progress bar is what's already downloaded, one tick per chunk. Watch it race ahead of the playhead." },
+    { title:"The buffer: a reservoir that fills while it drains", phase:"Buffering", sub:"The heart of the journey",
+      body:"Downloaded chunks land in the <strong>buffer</strong>, like water in a reservoir: downloading flows in, playback flows out. If inflow beats outflow, the level rises and brief network hiccups don't matter. If inflow falls behind, the level drops — and <strong>the moment it hits empty, the song stalls and the spinner appears</strong> until enough water builds up again.",
+      detail:"The level bar above is that reservoir. Try \u201cweak signal\u201d + \u201chigh quality\u201d: 130 flowing in, 320 flowing out — the tank is doomed to empty." },
+    { title:"Decoding: numbers become a waveform", phase:"Decoding", sub:"AAC / Opus turned back into sound",
+      body:"When a chunk's turn comes, the phone's decoder chip <strong>rebuilds the sound wave</strong> from the compressed numbers — that curve of 44,100 points per second from the lab below. It's far too fast to notice, and a dedicated chip does it so efficiently that listening barely dents the battery.",
+      detail:"Whatever detail compression threw away, decoding can't bring back. Low quality sounds muffled because the high frequencies were discarded before the song ever left the server." },
+    { title:"Bluetooth earbuds: the last few inches", phase:"Bluetooth", sub:"Repacked once more, flown to your ears",
+      body:"The decoded sound gets <strong>repacked in a Bluetooth format</strong> and flown the last few dozen centimetres to your earbuds, which unpack it and move their drivers. This extra hop adds a little delay (video apps quietly delay the picture to match) and shaves off a bit more detail.",
+      detail:"Wired earbuds skip this step entirely — the sound travels as electricity — which is one reason they usually sound a touch finer." },
+    { title:"The sound you hear", phase:"The end", sub:"Journey complete — downloading continues",
+      body:"The driver pushes air, and you hear music. The magic: at this moment maybe only a third of the song has downloaded. <strong>The end and the start of the journey happen at the same time</strong> — your ears are at second 10, the network is delivering second 40, and the buffer quietly mediates in between. As long as it never runs dry, you never feel any of it.",
+      detail:"The next song's first chunks are usually pre-downloaded too, so skipping tracks feels instant — the journey secretly starts before you press anything." }
+  ];
+
+  var I18N_EN = {
+    authorSub:"An interactive mini-experiment \u00b7 The Journey of a Song",
+    heroTitle:'The Journey of a<br><span class="hl">Song</span>',
+    heroSub:"You press play and music starts almost instantly — yet the whole song hasn't downloaded. It's sliced into little chunks: <strong>a few seconds are stored in a buffer first, then it plays while the rest keeps downloading</strong>. The player below is yours to play with: switch the network, switch the quality, and watch the buffer rise, drain, and stall into a spinner.",
+    heroLabBtn:"Take one second of sound apart \u2193",
+    heroCardAria:"Journey dashboard",
+    clockLabel:"Buffer level (seconds stored ahead)",
+    secUnit:"s",
+    statSteps:"steps", statChunk:"per chunk", statStalls:"stalls so far",
+    heroHint:"A little challenge: switch to \u201cweak signal\u201d + \u201chigh quality\u201d and watch it stall. Then drop to \u201clow quality\u201d and watch it rescue itself.",
+    playerAria:"Streaming player simulator",
+    songTitle:"Afternoon by the Sea",
+    songArtist:"Demo track \u00b7 streaming simulator (it really makes sound, kept quiet)",
+    legendPlayed:"Played",
+    legendBuffered:"Downloaded, sitting in the buffer (one tick = one 2-second chunk)",
+    restart:"Restart", soundOn:"Sound on", fastSim:"fast-forward",
+    speedAria:"Simulation speed",
+    bufferTitle:"Buffer level",
+    tankEmpty:"Empty = stall + spinner", tankGoal:"\u2191 needs 3s stored to start", tankFull:"stores up to 30s ahead",
+    statRate:"download speed, kbps", statQuality:"current quality, kbps",
+    statMB:"downloaded, MB", statStalls2:"times stalled",
+    simAria:"Network and quality controls",
+    netLabel:"Network", netSub:"how wide the pipe is", netAria:"Choose a network",
+    netWifi:"Smooth Wi-Fi", netWeak:"Weak signal",
+    qLabel:"Quality", qSub:"how big each chunk is", qAria:"Choose a quality",
+    qLow:"Low", qHigh:"High", qAuto:"Auto", qAutoSub:"the app decides",
+    stageTag:"Tap any stop to see what happens there",
+    stageAria:"Route map of a song's journey; the stops are tappable",
+    jump0:"Step 1: press play", jump1:"Step 2: nearest server", jump2:"Step 3: pick a quality",
+    jump3:"Step 4: download chunk by chunk", jump4:"Step 5: buffer level", jump5:"Step 6: decoding",
+    jump6:"Step 7: Bluetooth earbuds", jump7:"Step 8: the sound you hear",
+    n0:"Press play", n0s:"your finger", n1:"Nearest server", n2:"Pick quality", n2s:"96 / 320 kbps",
+    n3:"Chunk by chunk", n3s:"2s per chunk", n4:"Buffer level", n4s:"a few seconds stored",
+    n5:"Decoding", n5s:"numbers \u2192 waveform", n6:"Bluetooth earbuds", n6s:"the last few inches",
+    n7:"What you hear", n7s:"journey's end",
+    stepsAria:"Journey steps",
+    labTitle:"The Lab: one second of sound, taken apart",
+    labIntro:"Why doesn't streaming wait for the whole song? Because the song is cut into chunks — <strong>the early ones play while the later ones catch up</strong>. So what's inside a chunk? First, look at what one second of sound actually is:",
+    lab1Title:"Sound, measured into a string of numbers",
+    lab1Sub:"When recording, a microphone measures the height of the sound wave 44,100 times per second and writes down a number each time. Switch the sample rate and watch the dots get denser or sparser:",
+    waveAria:"One second of waveform with sample points",
+    sampleLabel:"Sample rate", sampleAria:"Choose a sample rate", perSec:"/sec",
+    roSamples:"numbers per second (one channel)", roRaw:"raw data per second (stereo)",
+    roNoteLabel:"what level is this",
+    lab2Title:"After compression, how big is a song?",
+    lab2Sub:"Raw sound is far too heavy, so streaming compresses it first (AAC, Opus and friends), throwing away detail your ears barely miss. Drag the bitrate and watch the file size — and how long you'd wait for playback on a weak signal:",
+    bitrateLabel:"Bitrate", bitrateAria:"Adjust the bitrate",
+    roSongMB:"one 3\u00bd-minute song", roChunkKB:"each chunk (2 seconds)",
+    roWait:"on a weak signal (130 kbps), time to store 3s of buffer",
+    sizeWav:"WAV, uncompressed", sizeHigh:"High, 320", sizeLow:"Low, 96",
+    labHint:"Here's the key: starting playback only needs the first chunk and a few seconds of buffer — not the whole 8 MB. As long as the network runs faster than playback, the buffer only rises, and you never hear the downloading at all.",
+    qaTitle:"What if\u2026?",
+    qa1q:"Why does the song sometimes turn muffled on its own?",
+    qa1a:"That's the app rescuing you. It sees the buffer level sliding down and drops the quality a notch — smaller chunks, faster downloads, <strong>no interruption</strong> — at the cost of the high-frequency detail, which is why it sounds dull. When the network recovers and the level climbs back, it quietly shifts up again. Set the quality above to \u201cauto\u201d on a \u201cweak signal\u201d and you can watch the downgrade happen.",
+    qa2q:"While the spinner spins, what is the phone waiting for?",
+    qa2a:"For the buffer to refill to a safe level. If it played the next chunk the instant it arrived, it would stall again two seconds later, so the app would rather <strong>wait once, store a few seconds</strong>, and then play smoothly for a while. That's why the spinner rarely spins for just a blink.",
+    qa3q:"Why does a downloaded song never stall?",
+    qa3a:"Because the whole song already lives on the phone — the buffer is effectively full and playback needs no network at all. Streaming keeps only a few dozen seconds in a \u201ceat while refilling\u201d reservoir; downloading fills the entire tank first. The cost is space: about 8 MB per high-quality song, so a thousand songs is 8 GB.",
+    qa4q:"With Bluetooth earbuds, is the sound compressed twice?",
+    qa4a:"Yes. After decoding, the phone repacks the sound in a Bluetooth format (SBC, AAC, LDAC\u2026) to send it to the earbuds — <strong>compressed twice</strong> in total. That's why the same song often sounds finer wired: one less hand-off. Newer Bluetooth formats have shrunk the gap a lot, though.",
+    qa5q:"How much data does an hour of music use?",
+    qa5a:"From the numbers above: high quality at 320 kbps is about <strong>144 MB per hour</strong>; low quality at 96 kbps is about <strong>43 MB per hour</strong>. Out on mobile data, quality isn't just about how it sounds — it's about the bill, too.",
+    footerNote:"Network speeds and buffer sizes on this page are illustrative, meant to show the relative relationships. Real apps differ in chunk size, buffer limits and auto-downgrade strategy, but the principle is the same.",
+    footerIg:"Find me on Instagram @yue_cyuan"
+  };
+
+  var STR = {
+    zh:{
+      idle:"準備好了，按播放開始", connecting:"正在找最近的伺服器…",
+      buffering:"緩衝中，先存滿 3 秒再開播…", playing:"播放中",
+      paused:"已暫停", stalled:"卡住了！緩衝見底，重新存水中…",
+      ended:"播完了——整首歌在你聽完之前早就下載完了",
+      eqIdle:"尚未播放", eqHigh:"高音質 · 細節豐富", eqLow:"低音質 · 高音被砍掉，悶悶的",
+      play:"播放", pause:"暫停", soundOn:"聲音開", soundOff:"靜音",
+      sec:"秒", stepOf:function(a,b){return "第 "+a+" / "+b+" 步";},
+      noteIdle:"<b>怎麼玩：</b>先按播放，看緩衝水位漲起來。然後把網路切到「訊號微弱」、音質留在「高音質」——進水比放水慢，水位會一路掉到見底。",
+      noteWifiHigh:"<b>順暢 Wi-Fi ＋ 高音質：</b>進水約 2400、放水 320，水位幾秒就存滿，之後下載會自己放慢、跟著播放走。這是最理想的狀況。",
+      noteWifiLow:"<b>順暢 Wi-Fi ＋ 低音質：</b>當然順，但白白浪費了好網路——聲音悶悶的，聽聽看跟高音質差在哪。",
+      note4gHigh:"<b>4G ＋ 高音質：</b>進水約 700、放水 320，還夠用，水位慢慢漲。訊號只要再差一點，就會開始吃老本。",
+      note4gLow:"<b>4G ＋ 低音質：</b>進水遠大於放水，非常穩。很多 App 在行動網路下預設就是這一檔，省流量又不斷線。",
+      noteWeakHigh:"<b>訊號微弱 ＋ 高音質：</b>進水約 130、放水 320——水位注定見底。等它卡住之後，試著切到低音質救它。",
+      noteWeakLow:"<b>訊號微弱 ＋ 低音質：</b>進水約 130、放水 96，勉勉強強跑得贏。水位漲得很慢，但不會見底——這就是低音質存在的意義。",
+      noteAutoHigh:"<b>自動音質：</b>網路夠快，App 選了高音質。把網路切到「訊號微弱」，看它什麼時候自己降級。",
+      noteAutoLow:"<b>自動音質已降級：</b>App 發現水位在掉，主動換成低音質保命——這就是歌「自己變糊」的原因。網路變好它會自己升回去。",
+      noteStalled:"<b>卡住了！</b>緩衝見底，播放被迫停下來等水重新存滿。現在把音質切到「低音質」，看它怎麼提早恢復、之後也不再卡。",
+      noteEnded:"<b>播完了。</b>注意已下載的 MB 數：整首歌其實在播放結束前很久就全部到齊了。按「重來」換個組合再試一次。",
+      roNote8000:"電話語音的水準", roNote22050:"勉強及格，悶悶的", roNote44100:"CD 音質的標準",
+      waitApprox:function(s){return "約 "+s+" 秒";}
+    },
+    en:{
+      idle:"Ready — press play", connecting:"Finding the nearest server\u2026",
+      buffering:"Buffering — storing 3 seconds before starting\u2026", playing:"Playing",
+      paused:"Paused", stalled:"Stalled! The buffer ran dry — refilling\u2026",
+      ended:"Finished — the whole song had downloaded long before you heard the end",
+      eqIdle:"Not playing yet", eqHigh:"High quality \u00b7 full detail", eqLow:"Low quality \u00b7 highs cut, muffled",
+      play:"Play", pause:"Pause", soundOn:"Sound on", soundOff:"Muted",
+      sec:"s", stepOf:function(a,b){return "Step "+a+" / "+b;},
+      noteIdle:"<b>How to play:</b> press play and watch the buffer level rise. Then switch the network to \u201cweak signal\u201d and leave quality on \u201chigh\u201d — inflow slower than outflow, and the level drains to empty.",
+      noteWifiHigh:"<b>Smooth Wi-Fi + high quality:</b> about 2400 flowing in, 320 flowing out. The buffer fills in seconds, then downloading eases off and just keeps pace. The ideal case.",
+      noteWifiLow:"<b>Smooth Wi-Fi + low quality:</b> smooth, of course — but a waste of a good network. Listen to how muffled it is compared with high quality.",
+      note4gHigh:"<b>4G + high quality:</b> about 700 in, 320 out — enough, and the level slowly climbs. A slightly worse signal and it would start living off its reserves.",
+      note4gLow:"<b>4G + low quality:</b> inflow far beats outflow; rock solid. Many apps default to exactly this on mobile data — light on data, never interrupts.",
+      noteWeakHigh:"<b>Weak signal + high quality:</b> about 130 in, 320 out — the tank is doomed to empty. Once it stalls, try rescuing it with low quality.",
+      noteWeakLow:"<b>Weak signal + low quality:</b> about 130 in, 96 out — just barely winning. The level climbs slowly but never empties. This is why low quality exists.",
+      noteAutoHigh:"<b>Auto quality:</b> the network is fast enough, so the app chose high. Switch to \u201cweak signal\u201d and watch when it downgrades itself.",
+      noteAutoLow:"<b>Auto quality has downgraded:</b> the app saw the level falling and switched to low quality to survive — that's why songs \u201cturn muffled by themselves\u201d. It will climb back up when the network improves.",
+      noteStalled:"<b>Stalled!</b> The buffer ran dry and playback has to wait for a refill. Now switch quality to \u201clow\u201d and watch it recover sooner — and not stall again.",
+      noteEnded:"<b>Finished.</b> Notice the downloaded MB: the entire song arrived long before playback ended. Hit \u201crestart\u201d and try another combination.",
+      roNote8000:"Telephone-voice level", roNote22050:"Passable, but dull", roNote44100:"The CD standard",
+      waitApprox:function(s){return "\u2248 "+s+" s";}
+    }
+  };
+
+  var lang = "zh";
+  function S(){ return STR[lang]; }
+  function STEPS(){ return lang === "zh" ? STEPS_ZH : STEPS_EN; }
+  function $(id){ return document.getElementById(id); }
+
+  /* ================= streaming simulation ================= */
+  var DURATION = 60;          // seconds of demo song
+  var BUFFER_CAP = 30;        // max seconds stored ahead
+  var START_BUFFER = 3;       // seconds needed before (re)starting
+  var NET_RATES = { wifi:2400, g4:700, weak:130 };   // kbps, nominal
+  var QUALITY_KBPS = { low:96, high:320 };
+
+  var sim = {
+    phase:"idle",             // idle | connecting | buffering | playing | paused | stalled | ended
+    wantPlay:false,
+    playhead:0, bufferedEnd:0, downloadedKB:0, stalls:0,
+    net:"wifi", qualityMode:"high", effQuality:"high",
+    speed:1, connectLeft:0, rateNow:0, rateSmooth:0, t:0,
+    autoCooldown:0
+  };
+
+  var els = {
+    disc:$("disc"), eqBars:$("eqBars"), eqLabel:$("eqLabel"),
+    statusLine:$("statusLine"), statusText:$("statusText"),
+    seekBuffered:$("seekBuffered"), seekPlayed:$("seekPlayed"),
+    timeNow:$("timeNow"), playBtn:$("playBtn"), muteBtn:$("muteBtn"),
+    bufNum:$("bufNum"), tankWater:$("tankWater"),
+    statRate:$("statRate"), statQuality:$("statQuality"),
+    statMB:$("statMB"), statStalls:$("statStalls"),
+    heroBuffer:$("heroBuffer"), heroStalls:$("heroStalls"),
+    simNote:$("simNote")
+  };
+
+  // equalizer bars
+  var EQ_N = 18, eqEls = [];
+  for (var i=0;i<EQ_N;i++){ var b=document.createElement("i"); els.eqBars.appendChild(b); eqEls.push(b); }
+
+  function fmtTime(s){
+    s = Math.max(0, Math.floor(s));
+    return Math.floor(s/60) + ":" + ("0"+(s%60)).slice(-2);
+  }
+  function bufferAhead(){ return Math.max(0, sim.bufferedEnd - sim.playhead); }
+  function effKbps(){ return QUALITY_KBPS[sim.effQuality]; }
+
+  function netRate(){
+    var base = NET_RATES[sim.net];
+    // gentle fluctuation; weak signal swings a lot
+    var swing = sim.net === "weak" ? 0.45 : 0.12;
+    var f = 1 + swing * Math.sin(sim.t*0.9) * 0.7 + swing * Math.sin(sim.t*2.7+1.3) * 0.3;
+    return Math.max(30, base * f);
+  }
+
+  function setPhase(p){
+    sim.phase = p;
+    renderStatus();
+  }
+
+  function startPlayback(){
+    ensureAudio();
+    sim.wantPlay = true;
+    if (sim.phase === "idle" || sim.phase === "ended"){
+      if (sim.phase === "ended") resetSim(false);
+      sim.connectLeft = 0.9;
+      setPhase("connecting");
+    } else if (sim.phase === "paused"){
+      setPhase(bufferAhead() >= 0.2 || sim.bufferedEnd >= DURATION ? "playing" : "buffering");
+    }
+    renderPlayBtn();
+  }
+  function pausePlayback(){
+    sim.wantPlay = false;
+    if (sim.phase === "playing" || sim.phase === "buffering" || sim.phase === "stalled" || sim.phase === "connecting")
+      setPhase("paused");
+    renderPlayBtn();
+  }
+  function resetSim(keepPhase){
+    sim.playhead = 0; sim.bufferedEnd = 0; sim.downloadedKB = 0; sim.stalls = 0;
+    sim.rateSmooth = 0; sim.autoCooldown = 0; nextNoteIdx = 0;
+    if (sim.qualityMode !== "auto") sim.effQuality = sim.qualityMode;
+    else sim.effQuality = "high";
+    if (!keepPhase){ sim.wantPlay = false; setPhase("idle"); renderPlayBtn(); }
+    updateNote();
+  }
+
+  function tick(dtReal){
+    var dt = dtReal * sim.speed;
+    sim.t += dt;
+    var downloading = (sim.phase === "buffering" || sim.phase === "playing" ||
+                       sim.phase === "stalled" || sim.phase === "paused") &&
+                      sim.bufferedEnd < DURATION && bufferAhead() < BUFFER_CAP;
+    sim.rateNow = downloading ? netRate() : 0;
+    sim.rateSmooth += (sim.rateNow - sim.rateSmooth) * Math.min(1, dtReal*4);
+
+    if (downloading){
+      var kb = sim.rateNow * dt / 8;                 // KB downloaded this tick
+      var audioSec = kb * 8 / effKbps();             // seconds of audio that buys
+      var room = Math.min(DURATION - sim.bufferedEnd, BUFFER_CAP - bufferAhead());
+      var add = Math.min(audioSec, Math.max(0, room));
+      sim.bufferedEnd += add;
+      sim.downloadedKB += add * effKbps() / 8;
+    }
+
+    if (sim.phase === "connecting"){
+      sim.connectLeft -= dt;
+      if (sim.connectLeft <= 0) setPhase("buffering");
+    } else if (sim.phase === "buffering"){
+      if (bufferAhead() >= START_BUFFER || sim.bufferedEnd >= DURATION) setPhase("playing");
+    } else if (sim.phase === "stalled"){
+      if (bufferAhead() >= START_BUFFER || sim.bufferedEnd >= DURATION) setPhase("playing");
+    } else if (sim.phase === "playing"){
+      sim.playhead += dt;
+      if (sim.playhead >= DURATION){
+        sim.playhead = DURATION; sim.wantPlay = false;
+        setPhase("ended"); renderPlayBtn(); updateNote();
+      } else if (sim.playhead >= sim.bufferedEnd - 0.02 && sim.bufferedEnd < DURATION){
+        sim.playhead = sim.bufferedEnd;
+        sim.stalls++;
+        setPhase("stalled"); updateNote();
+      }
+    }
+
+    // auto quality: watch the water level
+    if (sim.qualityMode === "auto" && (sim.phase === "playing" || sim.phase === "buffering" || sim.phase === "stalled")){
+      sim.autoCooldown -= dt;
+      if (sim.autoCooldown <= 0){
+        if (sim.effQuality === "high" && sim.rateSmooth > 0 && sim.rateSmooth < effKbps()*1.15 && bufferAhead() < 8){
+          sim.effQuality = "low"; sim.autoCooldown = 4; updateNote(); applyAudioQuality();
+        } else if (sim.effQuality === "low" && sim.rateSmooth > QUALITY_KBPS.high*1.6 && bufferAhead() > 10){
+          sim.effQuality = "high"; sim.autoCooldown = 4; updateNote(); applyAudioQuality();
+        }
+      }
+    }
+
+    scheduleNotes();
+    render();
+  }
+
+  var lastTs = null;
+  function loop(ts){
+    if (lastTs === null) lastTs = ts;
+    var dt = Math.min(0.1, (ts - lastTs)/1000);
+    lastTs = ts;
+    if (sim.phase !== "idle" && sim.phase !== "ended") tick(dt);
+    else renderEq(ts);
+    requestAnimationFrame(loop);
+  }
+
+  /* ================= rendering ================= */
+  function renderStatus(){
+    var s = S(), p = sim.phase;
+    els.statusLine.className = "status-line" +
+      (p === "playing" ? " playing" : p === "stalled" ? " stalled" :
+       (p === "buffering" || p === "connecting") ? " buffering" : "");
+    els.statusText.textContent =
+      p === "idle" ? s.idle : p === "connecting" ? s.connecting :
+      p === "buffering" ? s.buffering : p === "playing" ? s.playing :
+      p === "paused" ? s.paused : p === "stalled" ? s.stalled : s.ended;
+    els.disc.classList.toggle("spinning", p === "playing");
+    updateLiveNode();
+  }
+  function renderPlayBtn(){
+    var playing = sim.wantPlay && sim.phase !== "ended";
+    els.playBtn.textContent = playing ? "❚❚" : "▶";
+    els.playBtn.setAttribute("aria-label", playing ? S().pause : S().play);
+  }
+  function render(){
+    var ahead = bufferAhead();
+    els.seekPlayed.style.width = (sim.playhead/DURATION*100) + "%";
+    els.seekBuffered.style.width = (sim.bufferedEnd/DURATION*100) + "%";
+    els.timeNow.textContent = fmtTime(sim.playhead);
+    var pct = Math.min(100, ahead/BUFFER_CAP*100);
+    els.tankWater.style.width = pct + "%";
+    var lvl = ahead < 1.5 ? "crit" : ahead < 5 ? "low" : "";
+    els.tankWater.className = "water" + (lvl ? " " + lvl : "");
+    els.bufNum.className = "buf-num" + (lvl ? " " + lvl : "");
+    els.bufNum.textContent = ahead.toFixed(1) + " " + S().sec;
+    els.heroBuffer.textContent = ahead.toFixed(1);
+    els.heroStalls.textContent = sim.stalls;
+    els.statStalls.textContent = sim.stalls;
+    els.statRate.textContent = sim.rateSmooth > 5 ? Math.round(sim.rateSmooth) : "—";
+    els.statQuality.textContent = effKbps();
+    els.statMB.textContent = (sim.downloadedKB/1000).toFixed(2);
+    els.eqLabel.textContent = sim.phase === "idle" || sim.phase === "ended" ? S().eqIdle :
+      (sim.effQuality === "high" ? S().eqHigh : S().eqLow);
+    renderEq(performance.now());
+    updateChunkDots();
+  }
+  function renderEq(ts){
+    var active = sim.phase === "playing";
+    var detail = sim.effQuality === "high" ? 1 : 0.45;
+    for (var i=0;i<EQ_N;i++){
+      var h;
+      if (!active) h = 6;
+      else {
+        var v = Math.abs(Math.sin(ts/280 + i*0.85)) * 0.65 +
+                Math.abs(Math.sin(ts/130 + i*1.7)) * 0.35;
+        // low quality: high-frequency bars (right side) are cut down
+        var cut = sim.effQuality === "low" ? Math.max(0.12, 1 - i/(EQ_N*0.75)) : 1;
+        h = 5 + v * 24 * detail * cut + (sim.effQuality === "low" ? 6 : 0);
+      }
+      eqEls[i].style.height = h.toFixed(1) + "px";
+      eqEls[i].style.background = sim.effQuality === "low" && i > EQ_N*0.6
+        ? "var(--line-strong)" : "var(--accent-2)";
+    }
+  }
+
+  function updateNote(){
+    var s = S(), key, cls = "";
+    if (sim.phase === "stalled"){ key = "noteStalled"; cls = "alert"; }
+    else if (sim.phase === "ended"){ key = "noteEnded"; cls = "good"; }
+    else if (sim.phase === "idle"){ key = "noteIdle"; }
+    else if (sim.qualityMode === "auto"){
+      key = sim.effQuality === "high" ? "noteAutoHigh" : "noteAutoLow";
+      cls = sim.effQuality === "low" ? "alert" : "";
+    }
+    else if (sim.net === "wifi") key = sim.effQuality === "high" ? "noteWifiHigh" : "noteWifiLow";
+    else if (sim.net === "g4")   key = sim.effQuality === "high" ? "note4gHigh" : "note4gLow";
+    else { key = sim.effQuality === "high" ? "noteWeakHigh" : "noteWeakLow";
+           cls = sim.effQuality === "high" ? "alert" : "good"; }
+    els.simNote.innerHTML = s[key];
+    els.simNote.className = "sim-note" + (cls ? " " + cls : "");
+  }
+
+  /* ================= audio (tiny synth melody) ================= */
+  var audioCtx = null, masterGain = null, qualityFilter = null, muted = false;
+  var MELODY = [523.25,587.33,659.25,783.99,659.25,587.33,523.25,440.00,
+                523.25,587.33,659.25,880.00,783.99,659.25,587.33,523.25];
+  var NOTE_LEN = 0.5, nextNoteIdx = 0;
+  function ensureAudio(){
+    if (audioCtx){ if (audioCtx.state === "suspended") audioCtx.resume(); return; }
+    try{
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      audioCtx = new AC();
+      qualityFilter = audioCtx.createBiquadFilter();
+      qualityFilter.type = "lowpass";
+      masterGain = audioCtx.createGain();
+      masterGain.gain.value = muted ? 0 : 0.16;
+      qualityFilter.connect(masterGain);
+      masterGain.connect(audioCtx.destination);
+      applyAudioQuality();
+    }catch(e){ audioCtx = null; }
+  }
+  function applyAudioQuality(){
+    if (!qualityFilter) return;
+    var f = sim.effQuality === "high" ? 16000 : 1100;
+    qualityFilter.frequency.setTargetAtTime(f, audioCtx.currentTime, 0.08);
+  }
+  function scheduleNotes(){
+    if (!audioCtx || sim.phase !== "playing") return;
+    // notes are tied to the playhead, so stalls/pauses silence the music
+    while (nextNoteIdx * NOTE_LEN <= sim.playhead){
+      playNote(MELODY[nextNoteIdx % MELODY.length]);
+      nextNoteIdx++;
+    }
+    if (nextNoteIdx * NOTE_LEN < sim.playhead - NOTE_LEN)
+      nextNoteIdx = Math.floor(sim.playhead / NOTE_LEN) + 1;
+  }
+  function playNote(freq){
+    var t = audioCtx.currentTime;
+    var osc = audioCtx.createOscillator(), g = audioCtx.createGain();
+    osc.type = "triangle"; osc.frequency.value = freq;
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.9, t + 0.02);
+    g.gain.exponentialRampToValueAtTime(0.0001, t + 0.46);
+    osc.connect(g); g.connect(qualityFilter);
+    osc.start(t); osc.stop(t + 0.5);
+    // a soft harmonic on top — the part low quality audibly loses
+    var osc2 = audioCtx.createOscillator(), g2 = audioCtx.createGain();
+    osc2.type = "sine"; osc2.frequency.value = freq * 3;
+    g2.gain.setValueAtTime(0.0001, t);
+    g2.gain.exponentialRampToValueAtTime(0.22, t + 0.015);
+    g2.gain.exponentialRampToValueAtTime(0.0001, t + 0.3);
+    osc2.connect(g2); g2.connect(qualityFilter);
+    osc2.start(t); osc2.stop(t + 0.35);
+  }
+
+  /* ================= route map + steps ================= */
+  var currentStep = 0;
+  var nodeEls = Array.prototype.slice.call(document.querySelectorAll(".node"));
+  var stepListEl = $("stepList");
+  var chunkDots = [$("chunkDot1"), $("chunkDot2"), $("chunkDot3")];
+  var CHUNK_PATH = [[292,150],[492,148],[700,150],[828,150]]; // server -> buffer
+
+  function liveStep(){
+    switch(sim.phase){
+      case "connecting": return 1;
+      case "buffering": case "stalled": return 4;
+      case "playing": return 7;
+      case "ended": return 7;
+      default: return -1;
+    }
+  }
+  function updateLiveNode(){
+    var live = liveStep();
+    nodeEls.forEach(function(n){
+      n.classList.toggle("live", +n.getAttribute("data-step") === live);
+    });
+    Array.prototype.forEach.call(stepListEl.children, function(li, idx){
+      li.firstChild.classList.toggle("live", idx === live);
+    });
+  }
+  function updateChunkDots(){
+    var active = sim.rateNow > 0;
+    chunkDots.forEach(function(d, i){
+      if (!active){ d.setAttribute("opacity","0"); d.classList.remove("fly"); return; }
+      var frac = ((sim.t * 0.55) + i/3) % 1;
+      var seg = Math.min(2, Math.floor(frac*3)), f = frac*3 - seg;
+      var a = CHUNK_PATH[seg], b = CHUNK_PATH[seg+1];
+      d.setAttribute("cx", a[0] + (b[0]-a[0])*f);
+      d.setAttribute("cy", a[1] + (b[1]-a[1])*f - Math.sin(f*Math.PI)*16);
+      d.setAttribute("opacity", "0.95");
+    });
+  }
+
+  function renderSteps(){
+    var steps = STEPS();
+    stepListEl.innerHTML = "";
+    steps.forEach(function(st, idx){
+      var li = document.createElement("li");
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "step-btn" + (idx === currentStep ? " current" : "");
+      btn.innerHTML = '<span class="num">' + (idx+1) + '</span><span><span class="t"></span><br><span class="d"></span></span>';
+      btn.querySelector(".t").textContent = st.title;
+      btn.querySelector(".d").textContent = st.sub;
+      btn.addEventListener("click", function(){ selectStep(idx); });
+      li.appendChild(btn);
+      stepListEl.appendChild(li);
+    });
+    var st = steps[currentStep];
+    $("chipPhase").textContent = st.phase;
+    $("chipTime").textContent = S().stepOf(currentStep+1, steps.length);
+    $("expTitle").textContent = st.title;
+    $("expBody").innerHTML = st.body;
+    $("expDetail").innerHTML = st.detail;
+    nodeEls.forEach(function(n){
+      n.classList.toggle("active", +n.getAttribute("data-step") === currentStep);
+    });
+    updateLiveNode();
+  }
+  function selectStep(idx){ currentStep = idx; renderSteps(); }
+  nodeEls.forEach(function(n){
+    var go = function(){ selectStep(+n.getAttribute("data-step")); };
+    n.addEventListener("click", go);
+    n.addEventListener("keydown", function(e){
+      if (e.key === "Enter" || e.key === " "){ e.preventDefault(); go(); }
+    });
+  });
+
+  /* ================= controls ================= */
+  function segWire(id, attr, fn){
+    var seg = $(id);
+    seg.addEventListener("click", function(e){
+      var btn = e.target.closest("button"); if (!btn) return;
+      Array.prototype.forEach.call(seg.children, function(b){
+        b.classList.toggle("on", b === btn);
+        b.classList.remove("warn-on");
+      });
+      fn(btn.getAttribute(attr), btn);
+    });
+    return seg;
+  }
+  segWire("netSeg", "data-net", function(v, btn){
+    sim.net = v;
+    if (v === "weak") btn.classList.add("warn-on");
+    updateNote();
+  });
+  segWire("qualitySeg", "data-quality", function(v){
+    sim.qualityMode = v;
+    if (v !== "auto") sim.effQuality = v;
+    else { sim.autoCooldown = 0; }
+    applyAudioQuality(); updateNote(); render();
+  });
+  segWire("speedSeg", "data-speed", function(v){ sim.speed = +v; });
+
+  els.playBtn.addEventListener("click", function(){
+    if (sim.wantPlay && sim.phase !== "ended") pausePlayback();
+    else startPlayback();
+    updateNote();
+  });
+  $("restartBtn").addEventListener("click", function(){
+    resetSim(false); render(); updateNote();
+  });
+  els.muteBtn.addEventListener("click", function(){
+    muted = !muted;
+    els.muteBtn.setAttribute("aria-pressed", String(muted));
+    els.muteBtn.classList.toggle("off", muted);
+    els.muteBtn.innerHTML = (muted ? "🔇 " : "🔊 ") + "<span>" +
+      (muted ? S().soundOff : S().soundOn) + "</span>";
+    if (masterGain) masterGain.gain.setTargetAtTime(muted ? 0 : 0.16, audioCtx.currentTime, 0.03);
+  });
+  $("heroPlayBtn").addEventListener("click", function(){
+    $("playerBox").scrollIntoView({ behavior:"smooth", block:"center" });
+    if (!sim.wantPlay) startPlayback();
+    updateNote();
+  });
+
+  /* ================= lab ================= */
+  function waveY(x){ // x: 0..1 across one second
+    return Math.sin(x*Math.PI*2*3)*0.55 + Math.sin(x*Math.PI*2*7+0.6)*0.28 +
+           Math.sin(x*Math.PI*2*13+1.7)*0.17;
+  }
+  (function drawWave(){
+    var pts = [];
+    for (var i=0;i<=240;i++){
+      var x = i/240;
+      pts.push((20 + x*820).toFixed(1) + "," + (95 - waveY(x)*72).toFixed(1));
+    }
+    $("wavePath").setAttribute("d", "M" + pts.join(" L"));
+  })();
+  var sampleRate = 44100;
+  function renderSamples(){
+    var shown = sampleRate === 8000 ? 40 : sampleRate === 22050 ? 110 : 220;
+    var g = $("sampleDots"), html = "";
+    for (var i=0;i<=shown;i++){
+      var x = i/shown;
+      html += '<circle cx="' + (20 + x*820).toFixed(1) + '" cy="' +
+              (95 - waveY(x)*72).toFixed(1) + '" r="' + (sampleRate===44100?2:3) +
+              '" fill="var(--coral)" opacity="0.85"/>';
+    }
+    g.innerHTML = html;
+    $("roSamples").textContent = sampleRate.toLocaleString("en-US");
+    $("roRaw").textContent = Math.round(sampleRate*2*2/1000) + " KB";
+    $("roNote").textContent = S()["roNote" + sampleRate];
+  }
+  segWire("sampleSeg", "data-rate", function(v){ sampleRate = +v; renderSamples(); });
+
+  var bitrate = 320;
+  function renderBitrate(){
+    $("bitrateVal").textContent = bitrate + " kbps";
+    $("roSongMB").textContent = (bitrate*210/8/1000).toFixed(1) + " MB";
+    $("roChunkKB").textContent = Math.round(bitrate*2/8) + " KB";
+    $("roWait").textContent = S().waitApprox((START_BUFFER*bitrate/130).toFixed(1));
+  }
+  $("bitrateRange").addEventListener("input", function(e){
+    bitrate = +e.target.value; renderBitrate();
+  });
+
+  /* ================= Q&A ================= */
+  document.querySelectorAll(".qa-item").forEach(function(item){
+    var q = item.querySelector(".qa-q"), a = item.querySelector(".qa-a");
+    function sync(){
+      a.style.maxHeight = item.classList.contains("open") ? a.scrollHeight + "px" : "0px";
+      q.setAttribute("aria-expanded", String(item.classList.contains("open")));
+    }
+    q.addEventListener("click", function(){ item.classList.toggle("open"); sync(); });
+    item._syncQa = sync;
+    sync();
+  });
+
+  /* ================= language ================= */
+  var zhCache = {};
+  document.querySelectorAll("[data-i18n],[data-i18n-html],[data-i18n-aria]").forEach(function(el){
+    var key = el.getAttribute("data-i18n") || el.getAttribute("data-i18n-html") || el.getAttribute("data-i18n-aria");
+    if (el.hasAttribute("data-i18n-html")) zhCache[key] = el.innerHTML;
+    else if (el.hasAttribute("data-i18n-aria")) zhCache[key] = el.getAttribute("aria-label");
+    else zhCache[key] = el.textContent;
+  });
+  function setLang(next){
+    lang = next;
+    document.documentElement.lang = lang === "zh" ? "zh-Hant" : "en";
+    document.title = lang === "zh" ? "一首歌的旅程" : "The Journey of a Song";
+    $("langZhBtn").classList.toggle("on", lang === "zh");
+    $("langEnBtn").classList.toggle("on", lang === "en");
+    $("langZhBtn").setAttribute("aria-pressed", String(lang === "zh"));
+    $("langEnBtn").setAttribute("aria-pressed", String(lang === "en"));
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      el.textContent = lang === "zh" ? zhCache[k] : (I18N_EN[k] || zhCache[k]);
+    });
+    document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-html");
+      el.innerHTML = lang === "zh" ? zhCache[k] : (I18N_EN[k] || zhCache[k]);
+    });
+    document.querySelectorAll("[data-i18n-aria]").forEach(function(el){
+      var k = el.getAttribute("data-i18n-aria");
+      el.setAttribute("aria-label", lang === "zh" ? zhCache[k] : (I18N_EN[k] || zhCache[k]));
+    });
+    $("heroPlayBtn").textContent = lang === "zh" ? "▶ 按下播放，開始旅程" : "▶ Press play, start the journey";
+    els.muteBtn.innerHTML = (muted ? "🔇 " : "🔊 ") + "<span>" +
+      (muted ? S().soundOff : S().soundOn) + "</span>";
+    renderSteps(); renderStatus(); renderPlayBtn(); render(); updateNote();
+    renderSamples(); renderBitrate();
+    document.querySelectorAll(".qa-item").forEach(function(it){ it._syncQa(); });
+  }
+  $("langZhBtn").addEventListener("click", function(){ setLang("zh"); });
+  $("langEnBtn").addEventListener("click", function(){ setLang("en"); });
+
+  /* ================= init ================= */
+  renderSteps(); renderStatus(); renderPlayBtn(); render(); updateNote();
+  renderSamples(); renderBitrate();
+  requestAnimationFrame(loop);
+})();
+</script>
+</body>
+</html>
