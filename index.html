@@ -371,7 +371,10 @@
       .card:hover #msg-path { opacity: 1; }
       .photo-frame { transition: outline-color 0.25s ease; }
       .card:hover .photo-frame { outline-color: var(--card-accent); }
-      .card.teaser { grid-column: 1 / -1; }
+      /* teaser cards sit side by side like the journey cards;
+         taller visual so the AI probability bars are never clipped */
+      .card.teaser .card-visual { height: 212px; }
+      .card.teaser h3 { font-size: 1.32rem; }
       .card-visual {
         position: relative; height: 178px; flex: 0 0 auto;
         display: grid; place-items: center; padding: 1.1rem;
