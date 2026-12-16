@@ -349,6 +349,7 @@
       #card-photo { --card-accent: var(--amber); }
       #card-computer { --card-accent: var(--teal); }
       #card-gps { --card-accent: #2bb3a3; }
+      #card-ai { --card-accent: #c8401f; }
       .card::before, .card::after {
         content: ""; position: absolute; width: 14px; height: 14px; z-index: 2;
         pointer-events: none; transition: border-color 0.25s ease;
@@ -385,6 +386,8 @@
       .visual-photo { background-color: var(--amber-soft); }
       .visual-computer { background-color: var(--teal-soft); }
       .visual-gps { background: radial-gradient(120% 160% at 50% 0%, #16324f 0%, #0a1a2e 70%); }
+      .visual-ai { background: linear-gradient(180deg, #f7f2e7, #efe6d4); place-items: stretch; }
+      [data-theme="dark"] .visual-ai { background: linear-gradient(180deg, #241f18, #1a1611); }
       .card-body { padding: 1.35rem 1.4rem 1.45rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
       .card-no {
         font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 500;
@@ -426,6 +429,7 @@
       .btn-amber { background: var(--btn-amber-bg); color: var(--btn-amber-ink); }
       .btn-teal { background: var(--teal); }
       .btn-gps { background: #0e7c86; color: #fff; }
+      .btn-ai { background: #c8401f; color: #fff; }
       .status { flex: 1 1 100%; font-size: 0.83rem; color: var(--ink-soft); min-height: 1.45em; }
       .card-title-link { text-decoration: none; }
       .card-title-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
@@ -633,6 +637,29 @@
       @media (prefers-reduced-motion: reduce) {
         .gps-land, .gps-sat, .card.located .gps-signal, .card.located .gps-ring { animation: none; }
       }
+
+
+      /* ai teaser */
+      .ai-stage { width: min(520px, 100%); margin: 0 auto; position: relative; }
+      .ai-sentence { font-family: "Noto Serif TC", serif; font-size: 1.12rem; line-height: 1.7; min-height: 1.9rem; color: #2a241c; }
+      [data-theme="dark"] .ai-sentence { color: #f2ead9; }
+      .ai-cursor { display: inline-block; width: 9px; height: 1.15rem; background: #c8401f; vertical-align: -3px; margin-left: 2px; animation: ai-blink 1s steps(1) infinite; }
+      @keyframes ai-blink { 50% { opacity: 0; } }
+      .ai-cands { margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; min-height: 5.6rem; }
+      .ai-cand { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: #5a4f3d; }
+      [data-theme="dark"] .ai-cand { color: #cbbfa8; }
+      .ai-cand .w { width: 4.6rem; text-align: right; font-weight: 700; white-space: nowrap; }
+      .ai-bar { flex: 1; height: 10px; border-radius: 5px; background: rgba(120,100,70,0.18); overflow: hidden; }
+      .ai-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #e4572e, #c8401f); width: 0; transition: width 0.7s cubic-bezier(.2,.8,.3,1); }
+      .ai-cand .p { width: 2.6rem; font-variant-numeric: tabular-nums; }
+      .ai-soon {
+        position: absolute; top: -0.4rem; right: 0; z-index: 2;
+        font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.16em;
+        color: #b03a1e; border: 1px solid rgba(176,58,30,0.45); border-radius: 999px;
+        padding: 0.16rem 0.6rem;
+      }
+      [data-theme="dark"] .ai-soon { color: #f0a58c; border-color: rgba(240,165,140,0.45); }
+      @media (prefers-reduced-motion: reduce) { .ai-cursor { animation: none; } }
 
       /* ---------- journey 03: a photo (its own page view) ---------- */
       [hidden] { display: none !important; }
@@ -1130,7 +1157,7 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">4 段旅程 · 第 5 段準備中</span>
+        <span class="count" data-i18n="worksCount">4 段旅程 · 第 5、6 段準備中</span>
       </div>
 
       <section class="cards">
@@ -1350,6 +1377,31 @@
             <div class="card-foot">
               <button type="button" class="play-btn btn-gps" id="gps-btn" aria-pressed="false" data-i18n="gpsBtn">試試定位</button>
               <span class="status" id="gps-status" role="status"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- AI teaser -->
+        <article class="card teaser" id="card-ai">
+          <div class="card-visual visual-ai">
+            <div class="ai-stage" aria-hidden="true">
+              <span class="ai-soon" data-i18n="aiSoon">COMING SOON · 敬請期待</span>
+              <div class="ai-sentence"><span id="ai-sent">今天天氣很好，我想去</span><span class="ai-cursor"></span></div>
+              <div class="ai-cands" id="ai-cands"></div>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 06</span>
+            <h3><span data-i18n="aiTitle">AI 怎麼回答我？</span><span class="en-sub">HOW DOES AI ANSWER ME?</span></h3>
+            <p class="desc" data-i18n="aiDesc">你問它一個問題，它幾秒內寫出一整段話。它不是先想好再打出來，而是每一步都在猜「下一個字最可能是什麼」——所以它很會說話，也因此會說錯話。</p>
+            <div class="tags">
+              <span class="tag" data-i18n="aiTag1">下一個字預測</span>
+              <span class="tag" data-i18n="aiTag2">幻覺</span>
+              <span class="tag" data-i18n="aiTag3">AI 資安</span>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-ai" id="ai-btn" aria-pressed="false" data-i18n="aiBtn">猜下一個字</button>
+              <span class="status" id="ai-status" role="status"></span>
             </div>
           </div>
         </article>
@@ -1607,7 +1659,7 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "4 段旅程 · 第 5 段準備中",
+          worksCount: "4 段旅程 · 第 5、6 段準備中",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -1648,6 +1700,14 @@
           gpsBtnAgain: "再定位一次",
           gpsSearching: "接收衛星訊號中…",
           gpsFound: "找到你了！藍點出現——完整旅程敬請期待。",
+          aiSoon: "COMING SOON · 敬請期待",
+          aiTitle: "AI 怎麼回答我？",
+          aiDesc: "你問它一個問題，它幾秒內寫出一整段話。它不是先想好再打出來，而是每一步都在猜「下一個字最可能是什麼」——所以它很會說話，也因此會說錯話。",
+          aiTag1: "下一個字預測", aiTag2: "幻覺", aiTag3: "AI 資安",
+          aiBtn: "猜下一個字",
+          aiBtnAgain: "再猜一次",
+          aiPicked: "AI 擲骰子選了「{w}」",
+          aiDone: "一句話就這樣一字一字猜出來了——完整旅程敬請期待。",
           backHome: "← 回到小作品",
           pjDocTitle: "一張照片的旅程 · 岳讀AI",
           pjTitle: "一張照片的旅程",
@@ -1714,7 +1774,7 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "4 journeys · No. 5 in the works",
+          worksCount: "4 journeys · Nos. 5 and 6 in the works",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -1755,6 +1815,14 @@
           gpsBtnAgain: "Locate again",
           gpsSearching: "Receiving satellite signals…",
           gpsFound: "Found you! The blue dot appears — full journey coming soon.",
+          aiSoon: "COMING SOON",
+          aiTitle: "How Does AI Answer Me?",
+          aiDesc: "You ask a question and it writes a whole paragraph in seconds. It does not plan the text first — at every step it guesses the most likely next token. That is why it sounds fluent, and why it can be wrong.",
+          aiTag1: "Next-token prediction", aiTag2: "Hallucination", aiTag3: "AI security",
+          aiBtn: "Guess the next token",
+          aiBtnAgain: "Guess again",
+          aiPicked: "The AI rolled the dice and picked “{w}”",
+          aiDone: "A sentence, guessed one token at a time — full journey coming soon.",
           backHome: "← Back to works",
           pjDocTitle: "The Journey of a Photo · YUE Reads AI",
           pjTitle: "The Journey of a Photo",
@@ -1813,7 +1881,7 @@
 
       var lang = "zh";
       var currentView = "home";
-      var state = { msg: "idle", song: "idle", photo: false, computer: "idle", gps: "idle" };
+      var state = { msg: "idle", song: "idle", photo: false, computer: "idle", gps: "idle", ai: 0, aiLang: null };
 
       function t(key) { return I18N[lang][key]; }
 
@@ -1839,6 +1907,7 @@
         document.getElementById("gps-status").textContent =
           state.gps === "searching" ? t("gpsSearching") :
           state.gps === "found" ? t("gpsFound") : "";
+        if (window.__aiRefresh) window.__aiRefresh();
         if (window.__pjRefresh) window.__pjRefresh();
         if (window.__shareRefresh) window.__shareRefresh();
       }
@@ -2176,6 +2245,74 @@
           refreshDynamic();
         }, reduced ? 80 : 650);
       });
+
+
+      /* ---- ai teaser ---- */
+      (function () {
+        var AI_STEPS = {
+          zh: {
+            start: "今天天氣很好，我想去",
+            steps: [
+              { add: "公園", cands: [["公園",32],["海邊",21],["山上",14],["睡覺",8],["上班",3]] },
+              { add: "散步", cands: [["散步",38],["野餐",24],["跑步",17],["拍照",9],["考試",2]] },
+              { add: "，", cands: [["，",45],["。",30],["！",12],["然後",8],["的",1]] },
+              { add: "順便", cands: [["順便",29],["再",22],["一起",15],["回家",10],["飛走",2]] },
+              { add: "買杯咖啡。", cands: [["買杯咖啡。",26],["吃冰淇淋。",19],["看夕陽。",16],["餵鴿子。",7],["寫程式。",4]] }
+            ]
+          },
+          en: {
+            start: "The weather is lovely today, I want to go to the",
+            steps: [
+              { add: " park", cands: [["park",32],["beach",21],["mountains",14],["bed",8],["office",3]] },
+              { add: " for a walk", cands: [["for a walk",38],["for a picnic",24],["for a run",17],["to take photos",9],["for an exam",2]] },
+              { add: ",", cands: [[",",45],[".",30],["!",12],["and then",8],["the",1]] },
+              { add: " and", cands: [["and",29],["then",22],["together",15],["home",10],["flying",2]] },
+              { add: " grab a coffee.", cands: [["grab a coffee.",26],["eat ice cream.",19],["watch the sunset.",16],["feed the pigeons.",7],["write code.",4]] }
+            ]
+          }
+        };
+        var sent = document.getElementById("ai-sent");
+        var cands = document.getElementById("ai-cands");
+        var btn = document.getElementById("ai-btn");
+        var status = document.getElementById("ai-status");
+        var busy = false;
+        function data() { return AI_STEPS[lang] || AI_STEPS.zh; }
+        function show(list) {
+          cands.innerHTML = list.map(function (c) {
+            return '<div class="ai-cand"><span class="w">' + c[0] + '</span><span class="ai-bar"><i data-w="' + c[1] + '"></i></span><span class="p">' + c[1] + '%</span></div>';
+          }).join("");
+          requestAnimationFrame(function () { requestAnimationFrame(function () {
+            var bars = cands.querySelectorAll("i");
+            for (var k = 0; k < bars.length; k++) bars[k].style.width = (bars[k].getAttribute("data-w") * 2.2) + "%";
+          }); });
+        }
+        function render() {
+          var d = data();
+          var text = d.start;
+          for (var k = 0; k < state.ai && k < d.steps.length; k++) text += d.steps[k].add;
+          sent.textContent = text;
+          if (state.ai < d.steps.length) show(d.steps[state.ai].cands);
+          else cands.innerHTML = "";
+          btn.textContent = state.ai >= d.steps.length ? t("aiBtnAgain") : t("aiBtn");
+          status.textContent = state.ai >= d.steps.length ? t("aiDone") :
+            state.ai > 0 ? t("aiPicked").replace("{w}", d.steps[state.ai - 1].add.trim()) : "";
+        }
+        window.__aiRefresh = function () {
+          if (state.aiLang !== lang) { state.aiLang = lang; state.ai = 0; }
+          render();
+        };
+        btn.addEventListener("click", function () {
+          if (busy) return;
+          var d = data();
+          if (state.ai >= d.steps.length) { state.ai = 0; render(); return; }
+          busy = true;
+          state.ai++;
+          render();
+          setTimeout(function () { busy = false; }, reduced ? 60 : 500);
+        });
+        state.aiLang = lang;
+        render();
+      })();
 
       /* ---- journey 03: a photo ---- */
       (function () {
