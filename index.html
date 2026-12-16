@@ -643,12 +643,14 @@
 
 
       /* ai teaser */
-      .ai-stage { width: min(520px, 100%); margin: 0 auto; position: relative; }
+      /* reserve a top row for the COMING SOON badge so the growing
+         sentence can never run underneath it */
+      .ai-stage { width: min(520px, 100%); margin: 0 auto; position: relative; padding-top: 1.55rem; }
       .ai-sentence { font-family: "Noto Serif TC", serif; font-size: 1.12rem; line-height: 1.7; min-height: 1.9rem; color: #2a241c; }
       [data-theme="dark"] .ai-sentence { color: #f2ead9; }
       .ai-cursor { display: inline-block; width: 9px; height: 1.15rem; background: #c8401f; vertical-align: -3px; margin-left: 2px; animation: ai-blink 1s steps(1) infinite; }
       @keyframes ai-blink { 50% { opacity: 0; } }
-      .ai-cands { margin-top: 0.7rem; display: flex; flex-direction: column; gap: 0.35rem; min-height: 5.6rem; }
+      .ai-cands { margin-top: 0.6rem; display: flex; flex-direction: column; gap: 0.3rem; min-height: 4.9rem; }
       .ai-cand { display: flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; color: #5a4f3d; }
       [data-theme="dark"] .ai-cand { color: #cbbfa8; }
       .ai-cand .w { width: 4.6rem; text-align: right; font-weight: 700; white-space: nowrap; }
@@ -656,7 +658,7 @@
       .ai-bar i { display: block; height: 100%; border-radius: 5px; background: linear-gradient(90deg, #e4572e, #c8401f); width: 0; transition: width 0.7s cubic-bezier(.2,.8,.3,1); }
       .ai-cand .p { width: 2.6rem; font-variant-numeric: tabular-nums; }
       .ai-soon {
-        position: absolute; top: -0.4rem; right: 0; z-index: 2;
+        position: absolute; top: 0; right: 0; z-index: 2;
         font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.16em;
         color: #b03a1e; border: 1px solid rgba(176,58,30,0.45); border-radius: 999px;
         padding: 0.16rem 0.6rem;
