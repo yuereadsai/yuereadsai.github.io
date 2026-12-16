@@ -728,6 +728,122 @@ main .usage-link{border:0;background:transparent;font-size:13px}
 @media(prefers-reduced-motion:no-preference){.tea .ticket.issued{animation:issue .5s ease-out}}
 @media(max-width:520px){.tea .ticket{width:82%;flex-wrap:wrap}}
 .traceDemo .rgbControl output{font:600 15px monospace;white-space:nowrap;padding:0;overflow-wrap:normal}
+.winbody{grid-template-columns:minmax(0,1fr);align-content:start}
+#win5 .winbody,#win0 .winbody{gap:8px}
+#win5 .winbody .mini{font-size:13px}
+.diskCard,.draftStats{display:grid;gap:6px;background:var(--paper);padding:10px;border:1px solid var(--line);border-radius:9px;font-size:14px}
+.clusterMap{display:grid;grid-template-columns:repeat(16,1fr);gap:3px}
+.clusterMap i{height:18px;border-radius:3px;background:var(--line-strong)}
+.clusterMap .used{background:#289e96}
+.clusterMap .held{background:#dc8442}
+.diskLegend{display:flex;justify-content:space-between;flex-wrap:wrap;font-size:13px}
+.diskLegend span:first-child{color:light-dark(#12665d,#71d6c6)}
+.diskLegend span:last-child{color:light-dark(#914315,#ffb67b)}
+.fileEvent{font-size:13px;border-top:1px solid var(--line);padding-top:6px}
+.fileRow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:7px}
+.fileRow>div{min-width:0;max-width:100%}
+.fileRow .openFile{font-weight:700;text-align:left;padding:0;display:block;overflow-wrap:anywhere;background:none;color:var(--accent);border:0}
+.fileRow small,.diskCard small,.draftStats small,.emptyFiles{color:var(--ink-soft);font-size:13px}
+#modal{padding:20px;overflow-wrap:anywhere;margin:auto}
+#win0 #memo{min-height:86px;height:100px}
+#bytes{white-space:normal;overflow-wrap:anywhere;font-size:12px}
+#win0 .row{flex-wrap:wrap}
+#win5 button[data-do^="confirmPurge"]{color:var(--accent)}
+@media(min-width:721px){#workspace{height:clamp(485px,59vh,620px)}}
+#view:has(.asmPanel) .split{grid-template-columns:minmax(0,1.23fr) minmax(0,1fr)}
+#view:has(.asmPanel) .side{gap:12px}
+.asmPanel,.regBoard{border-radius:10px;padding:13px;display:grid;gap:10px;min-width:0;grid-template-columns:minmax(0,1fr)}
+.asmPanel{border:1px solid var(--line-strong);background:var(--panel)}
+.asmPanel .row{font:700 14px monospace;color:var(--ink-soft)}
+.asmPanel small,.asmPanel summary,.cpuRef{font-size:13px;line-height:1.65}
+.asmPanel summary{cursor:pointer}
+.asmPanel details[open] summary{margin-bottom:9px;color:var(--accent)}
+.cpuRef code{font-weight:bold}
+#asmLines{overflow:auto;max-height:318px;position:relative}
+.asmLine{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:8px;align-items:center;border-left:3px solid transparent;border-bottom:1px solid var(--line);padding:5px}
+.asmLine code{font:600 15px monospace;overflow-wrap:anywhere}
+.asmLine button{min-height:30px;min-width:30px;padding:3px;background:transparent;border-color:transparent;color:var(--ink-soft)}
+.asmLine.activeLine{background:var(--accent-soft);border-left-color:var(--accent)}
+#asmSource{min-height:210px;resize:vertical;width:100%;padding:12px;background:#112433;color:#def9ec;border-radius:8px;font:15px/1.6 monospace}
+.cpuInputs,.cpuInputs label{display:flex;gap:7px;align-items:center;flex-wrap:wrap;font-size:14px}
+.cpuInputs b{margin-right:auto}
+.cpuInputs input{width:68px;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);padding:6px;border-radius:6px;font:16px monospace}
+.cpuAction{padding:10px;border-radius:8px;background:var(--accent-soft);font-size:14px;line-height:1.65}
+.regBoard{background:#152c3b;color:#f6f6ea}
+.regBoard small{color:#b8ced4}
+.regs,.cpuRam{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.regCell,.cpuRam span{background:#203f50;padding:8px 3px;text-align:center;border-radius:6px;border:1px solid #45677a;display:grid;gap:4px}
+.regCell code{font:700 clamp(12px,1.1vw,18px) monospace}
+.cpuRam{grid-template-columns:repeat(2,minmax(0,1fr));font:14px monospace}
+.regBoard .changed{background:#215953;color:#afffeb;border-color:#60c4b7}
+.regBoard .badLine{background:#803b2c;color:#fff}
+.outputStrip{color:#ffbe8e;font:bold 18px monospace;max-height:90px;overflow:auto;overflow-wrap:anywhere}
+@media(max-width:720px){
+ .asmLine{gap:3px;padding:4px 0}
+ .asmLine code{font-size:13px}
+ .asmPanel{padding:8px}
+ #view:has(.asmPanel) .split{display:flex}
+ #view:has(.asmPanel) .stage{display:contents}
+ #view:has(.asmPanel) .split{padding:12px;gap:10px}
+ #view:has(.asmPanel) .side{padding:8px 0}
+ .asmPanel+.tile{order:3}
+}
+.checkpoint{display:grid;gap:9px;font-size:14px;padding:15px 18px;border:1px solid var(--line);border-radius:10px;margin-top:16px;background:var(--panel)}
+.checkpoint div:empty{display:none}
+.checkpoint strong{font-size:16px}
+.cpuFlow{display:grid;grid-template-columns:1fr auto 1fr auto 1fr;align-items:center;text-align:center;gap:4px;font-size:12px}
+.cpuFlow div{border-radius:6px;background:#21485a;padding:6px 2px;display:grid;gap:4px;overflow-wrap:anywhere}
+.cpuFlow code{color:#ffd0a7;font-size:14px}
+.cpuFlow span{color:#8ddac4}
+#view:has(.asmPanel) .side,#view:has(.asmPanel) .stage{min-width:0}
+#view:has(.asmPanel) .stage{justify-content:flex-start}
+.fileRow small{display:block}
+.bitCells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin-top:5px}
+.bitCells span{background:#203f50;font:600 15px monospace;border-radius:5px;text-align:center;padding:4px 0}
+.bitCells small{display:block;font:11px monospace;margin-bottom:3px}
+.bitCells .one{background:#a23d22;color:white}
+.bitCells .one small{color:#ffede1}
+#win5 .fileRow .flex{flex-wrap:wrap}
+.diskCard{gap:6px}
+.spaceNumbers{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 12px;font-variant-numeric:tabular-nums}
+.spaceNumbers span{display:grid;gap:2px;font-size:12px;color:var(--ink-soft)}
+.spaceNumbers span:last-child{text-align:right}
+.spaceNumbers b{font-size:17px;color:var(--ink)}
+.spaceLimit{position:absolute;top:0;bottom:0;width:3px;background:white;box-shadow:0 0 0 2px #241e1b}
+.spaceBar{position:relative;background:var(--line);border-radius:5px;height:13px;display:flex;overflow:hidden}
+.spaceBar i{height:100%;flex:none}
+.space0{background:#6684b8}.space1{background:#27978b}.space2{background:#c67937}.space3{background:#a986d2}.space4{background:#339e9d}.space5{background:#e87b4b}
+.spaceDot{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:8px}
+.diskCard .row{flex-wrap:wrap}
+.exactDisk{font-size:13px}
+.exactDisk[open]{flex:1 0 100%;display:grid;gap:7px}
+.exactDisk summary{cursor:pointer}
+#packing{display:grid;gap:12px}
+#packing .spaceBar{height:26px}
+.packResult{border-top:1px solid var(--line);padding-top:10px;font-size:20px;font-weight:700}
+#packHint{font-size:15px}
+#win5 .diskCard,#win6 .diskCard{padding:9px}
+#win5 .diskCard small,#win6 .diskCard small{font-size:12px;line-height:1.4}
+#win5 .fileRow{padding:4px 0}
+#win5 .diskCard .fileEvent{padding-top:3px}
+@media(min-width:950px){.labmenu{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.rig{display:grid;grid-template-columns:1.15fr 1fr;gap:13px;padding:16px;border:5px double #779699;border-radius:14px;background:repeating-linear-gradient(45deg,transparent 0 4px,#34626c 4px 5px) #143940}
+.rig button.chip{display:grid;text-align:left;padding:10px 15px;color:#fff;border:2px solid #82adb1;background:#234453;position:relative;min-width:0}
+.rig button.chip::after{content:"";position:absolute;right:8px;top:10px;bottom:10px;width:20%;background:repeating-linear-gradient(0deg,#80aab3 0 3px,transparent 3px 7px);opacity:.27}
+.rig .chip:nth-child(2){grid-row:2}
+.rig button.chip:hover{border-color:#ffdbad}
+.rig button.chip[aria-pressed=true]{background:#753d2a;border-color:#ff9965;box-shadow:0 0 0 2px #ff99654d}
+.rig b{font:700 18px monospace;color:#ffdbad}
+.rig small{color:#cee0df}
+.partShelf{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.partShelf button.pick{display:grid;text-align:left;white-space:normal;padding:7px;gap:2px}
+.partShelf small{font-size:12px;color:inherit}
+.fitHeader{border-left:4px solid var(--accent);background:var(--accent-soft);padding:9px 12px}
+button.fitRow{display:grid;gap:4px;width:100%;text-align:left;padding:6px 9px;background:var(--paper)}
+button.fitRow:hover{border-color:var(--accent)}
+.scoreLine{display:grid;grid-template-columns:1.4fr 1fr 1fr;text-align:right;font-size:14px;padding:6px 0;border-bottom:1px solid var(--line)}
+.scoreLine b:first-child{text-align:left}
+@media(max-width:480px){.rig{gap:7px;padding:8px}.rig button.chip{padding:6px}.scoreLine{font-size:12px}}
 </style>
   </head>
   <body>
@@ -774,7 +890,7 @@ main .usage-link{border:0;background:transparent;font-size:13px}
 <main>
 <small class="red">04　/　A DAY INSIDE A COMPUTER</small>
 <h1></h1><p class="sub" id="intro"></p>
-<div class="row" id="system"></div><nav></nav><div id="tray" class="row"></div><dialog id="modal"></dialog><dialog id="settings"></dialog><div id="guide"></div><section id="view"></section><div id="after"></div><footer></footer>
+<div class="row" id="system"></div><nav></nav><div id="tray" class="row"></div><dialog id="modal"></dialog><dialog id="settings"></dialog><div id="guide"></div><section id="view"></section><div id="after"></div><div id="quickCheck"></div><footer></footer>
   <!-- ===== share ===== -->
   <section id="share">
     <div class="share-box">
@@ -837,12 +953,19 @@ const label=(name,key,min,max,inc=1)=>'<label>'+row(t(name),'<output id="'+key+'
 const v={traffic:3,labRate:90,splitAt:50,a:7,b:5,zoom:9,serial:0,cpu:8,gpu:64,setup:8};
 let page=0, en=false, power=false, booting=false, frame, anim, timer, bootTimer;
 let installed=[1,2,1,1], activeBuild='A', memo='',disk='',editor=false,lost=false;
-let counts=[0,0,0,0,0,0], music=false, snapshot='', traffic=3;
-const titles=['桌面|Desktop','看裡面|Inside','多工|Tasks','模擬遊戲|Game','指令|Code','像素|Pixels','快取|Cache','組裝|Build','做實驗|Labs','珍奶店|Tea shop'];
+let counts=[0,0,0,0,0,0], music=false, traffic=3;
+const titles=['桌面|Desktop','看裡面|Inside','多工|Tasks','模擬遊戲|Game','指令|Code','像素|Pixels','快取|Cache','組裝|Build','做實驗|Labs','珍奶店|Tea shop','SSD 容量|Storage'];
 const apps=[['網頁分頁|Web tabs',2,1,.25,.05,1],['影片|Video',7,8,.75,.25,1],['繪圖|Paint',15,8,3,1,8],['模擬遊戲|Game',0,0,5,4,8],['剪輯|Editing',43,30,8,3,46],['本機 AI|Local AI',17,55,5,6,9]];
 const caps=([a,g,r,d])=>[[65,100,145][a],[24,60,100,145][g],8*2**r,[0,4,8,16][g],[512,1000,2000][d]];
-function layout(title,scene,aside,note){
- $('view').innerHTML='<div class="split"><div class="stage"><div class="row"><small class="red">YUE OS　/　'+(power?t(titles[page]):'POWER')+'</small><small>'+ (power?'● ONLINE':'○ OFFLINE')+'</small></div>'+scene+'</div><div class="side"><h2>'+t(title)+'</h2>'+aside+'</div></div><div class="foot"><span>'+t(note)+'</span></div>';
+function layout(title,scene,aside,note,keepInputs=false){
+ const html='<div class="split"><div class="stage"><div class="row"><small class="red">YUE OS　/　'+(power?t(titles[page]):'POWER')+'</small><small>'+ (power?'● ONLINE':'○ OFFLINE')+'</small></div>'+scene+'</div><div class="side"><h2>'+t(title)+'</h2>'+aside+'</div></div><div class="foot"><span>'+t(note)+'</span></div>';
+ if(!keepInputs){$('view').innerHTML=html;return}
+ const next=document.createElement('template');next.innerHTML=html;
+ const inputs=document.querySelector('.cpuInputs');
+ const side=next.content.querySelector('.side');
+ document.querySelector('#view .stage').replaceWith(next.content.querySelector('.stage'));
+ while(inputs.nextSibling)inputs.nextSibling.remove();
+ inputs.after(...Array.from(side.children).slice(2));
 }
 function model(build=installed,opt=settingsGame){
  const [cpu,gpu,ram,vr]=caps(build);
@@ -886,7 +1009,7 @@ function metrics(){
  }).join('')+'</div><div class="mini">'+(counts[3]?'<b>'+m.fps+' FPS</b>　':'')+
  (m.swap?t('模型假設 RAM 不足時需反覆從 SSD 交換資料。|This model assumes repeated paging to SSD. '):'')+
  (m.spill?t('顯存不足，假設需要額外搬移資料。|Extra transfers assumed for insufficient VRAM. '):'')+
- t('長條表示需求占容量的比例，最多填滿一條。|Bars show demand against capacity, capped at full.')+'</div>';
+ t('長條最多填滿一條。SSD 百分比代表讀寫有多忙，剩餘空間請看「我的檔案」。|Bars stop at full. SSD % shows read/write demand. Check Files for free space.')+'</div>';
 }
 function explainDemand(){
  const m=model();
@@ -933,7 +1056,8 @@ function report(before,after){
  ['GPU · '+t('負載|Load'),loadText(a,1),loadText(b,1)],
  [t('RAM 缺口|RAM shortfall'),num(a.swap)+' GB',num(b.swap)+' GB'],
  [t('顯存缺口|VRAM shortfall'),num(a.spill)+' GB',num(b.spill)+' GB'],
- [t('SSD 容量|SSD size'),caps(before)[4]+' GB',caps(after)[4]+' GB']
+ [t('SSD 容量|SSD size'),caps(before)[4]+' GB',caps(after)[4]+' GB'],
+ [t('SSD 可用|SSD free'),gbText(storageState(before).free),gbText(storageState(after).free)]
  ];
  for(const i of [0,1]){
   if(a.raw[i]>a.limit[i]||b.raw[i]>b.limit[i])lines.push([resourceNames[i]+t(' 超額量／秒| excess/s'),num(Math.max(0,a.raw[i]-a.limit[i])),num(Math.max(0,b.raw[i]-b.limit[i]))]);
@@ -981,11 +1105,11 @@ const lessons=[
  '先做獨立濾鏡，再選相依拖影重跑。哪一種比較能分工？|Compare an independent filter and a chain blur. Which can use more lanes?',
  '互不依賴的工作能同時運算。若下一步得等上一步，更多單元也幫不上忙。兩種處理器都能平行運算。|Independent work can run concurrently. More lanes cannot remove a dependency. CPUs and GPUs both support parallelism.'],
  ['快取與延遲|Cache and latency','為什麼小桌子很有用？|How can a tiny counter help?',
- '在茶舖用兩格和三格各做一次同樣的訂單，再按「電腦也這樣嗎？」。|Run the same tea orders with two slots and three. Reveal the computer analogy.',
+ '完成八杯後按「比較同單自動替換 LRU」，再用三格重跑。|Finish eight drinks, compare automatic LRU, then try three slots.',
  '常用的資料副本留在離處理器近的快取，下次找到就能少等。實際快取通常由硬體管理。|A nearby cached copy can reduce waiting on reuse. Hardware usually manages processor caches.'],
  ['效能與取捨|Performance trade-offs','該先升級哪個零件？|What should I upgrade?',
  '增加畫面精細度，記下 GPU 時間。點「調整硬體」只升一級 GPU，再比較 FPS。|Raise detail and note GPU time. Change only the GPU in Hardware. Compare FPS.',
- '瓶頸是限制整體表現的環節。如果 CPU 花更久，或遊戲已到 上限，升級 GPU 可能看不出差異。|A bottleneck limits throughput. If CPU time dominates or the game hits its cap, faster graphics may make no visible difference.']
+ '瓶頸是限制整體表現的環節。如果 CPU 花更久，或遊戲已達幀率上限，升級 GPU 可能看不出差異。|A bottleneck limits throughput. If CPU time dominates or the game hits its cap, faster graphics may make no visible difference.']
 ];
 let guide=-1;
 function atlas(){
@@ -1060,16 +1184,154 @@ function openWin(id){
 }
 function closeWin(id){
  windows=windows.filter(w=>w.id!==id);
- if(id===0){editor=false;memo=disk}
+ if(id===0){editor=false;memo=disk;draftName=files[fileId]?.name||''}
  if(id===1){counts[0]=0;tab=0}
  if(id===2&&music)toggleMusic();
  if(id===3)counts[2]=0;
  if(id===4){counts[3]=0;resetDrive()}
 }
+// Virtual files keep stable slot numbers. Only simulated content enters this store.
+const utfSize=text=>new TextEncoder().encode(text).length;
+const blocks=bytes=>Math.ceil(bytes/4096);
+const fileBytes=f=>f?.bytes??0;
+const fileList=trash=>files.filter(f=>f&&f.trash===trash);
+const allocation=items=>items.reduce((total,f)=>total+blocks(f.bytes),0);
+let binView=false,fileEvent=null;
+function uniqueName(raw,except=null){
+ const base=raw.trim()||t('未命名|Untitled');
+ const taken=new Set(files.filter((f,i)=>f&&!f.trash&&i!==except).map(f=>f.name));
+ let name=base;
+ for(let j=2;taken.has(name);j++)name=base+' ('+j+')';
+ return name;
+}
+function eventText(){
+ if(!fileEvent)return t('建立範例，再移到回收筒。可用空間變了嗎？|Create a sample and move it to the bin. Has free space changed?');
+ const {what,delta}=fileEvent;
+ return t(what)+' · '+t('配置變化 |Allocation ')+(delta>0?'+':'')+delta*4+' KiB';
+}
 function saveNote(){
- const name=$('filename')?.value.trim()||draftName.trim()||t('未命名|Untitled');
- if(fileId===null)fileId=files.length;
- files[fileId]={name,text:memo};draftName=name;disk=memo;route=1;
+ const name=uniqueName(draftName,fileId),bytes=utfSize(memo),fresh=fileId===null;
+ const delta=blocks(bytes)-blocks(fileBytes(files[fileId]));
+ if(fresh)fileId=files.length;
+ files[fileId]={name,text:memo,bytes,trash:false,asm:files[fileId]?.asm};draftName=name;disk=memo;route=1;
+ fileEvent={what:fresh?'新增檔案|New file':'更新檔案|Updated file',delta};binView=false;
+}
+function fileAction(k,i){
+ const f=files[i];
+ if(k==='sampleFile'){
+  const text='YUE OS · 04\n'+'A'.repeat(4096);
+  files.push({name:uniqueName('YUE-04.txt'),text,bytes:utfSize(text),trash:false});
+  fileEvent={what:'建立超過 4 KiB 的範例|Sample larger than 4 KiB',delta:blocks(utfSize(text))};
+  binView=false;return;
+ }
+ if(!f)return;
+ if(k==='copyFile'&&!f.trash){
+  files.push({...f,name:uniqueName(f.name)});
+  fileEvent={what:'複製出獨立副本|Copied independently',delta:blocks(f.bytes)};
+ }else if(k==='trashFile'&&!f.trash){
+  const keepDraft=fileId===i&&editor&&noteDirty();
+  if(fileId===i){
+   fileId=null;disk='';
+   if(!keepDraft)draftName=memo='';
+  }
+  f.trash=true;
+  fileEvent={what:keepDraft?'已移入回收筒，記事本保留草稿|Moved to bin. Draft retained':'移入回收筒，仍占空間|In bin, still allocated',delta:0};
+  binView=true;
+ }else if(k==='recover'&&f.trash){
+  f.name=uniqueName(f.name);f.trash=false;binView=false;
+  fileEvent={what:'還原檔案|Restored',delta:0};
+ }else if(k==='purge'&&f.trash){
+  files[i]=null;
+  fileEvent={what:'永久刪除，空間可再利用|Deleted. Space reusable',delta:-blocks(f.bytes)};
+ }
+}
+// Decimal drive capacity, binary file allocation. The desktop reserves a fixed
+// illustrative 64 GB for the OS and installed apps. Never query the host disk.
+const GB=1e9,systemBytes=64*GB;
+const digits=n=>n.toLocaleString('en-US');
+function gbText(bytes){
+ if(bytes>0&&bytes<1e7)return '&lt; 0.01 GB';
+ const value=bytes/GB;
+ return (bytes%GB?'≈ ':'')+value.toLocaleString('en-US',{maximumFractionDigits:2})+' GB';
+}
+function storageState(build=installed){
+ const total=caps(build)[4]*GB;
+ const live=allocation(fileList(false))*4096,held=allocation(fileList(true))*4096;
+ const used=systemBytes+live+held;
+ return {total,live,held,used,free:total-used};
+}
+function diskMeter(d,extra=[]){
+ const segments=[systemBytes,d.live,d.held,...extra];
+ const scale=Math.max(d.total,segments.reduce((a,b)=>a+b,0));
+ return '<div class="spaceBar" aria-hidden="true">'+segments.map((n,i)=>'<i class="space'+i+'" style="width:'+100*n/scale+'%"></i>').join('')+
+ (scale>d.total?'<span class="spaceLimit" style="left:'+100*d.total/scale+'%"></span>':'')+'</div>';
+}
+function diskCard(){
+ const d=storageState(),count=(d.live+d.held)/4096;
+ return '<div class="diskCard"><div class="row"><b>'+t('虛擬 SSD · 總容量|Virtual SSD · Total')+'</b><b>'+gbText(d.total)+'</b></div>'+
+ '<div class="spaceNumbers"><span>'+t('已用|Used')+' <b>'+gbText(d.used)+'</b></span><span>'+t('可用|Free')+' <b>'+gbText(d.free)+'</b></span></div>'+
+ diskMeter(d)+'<small>'+t('系統與程式假設占 64 GB。小文件占比太小，圖上可能看不見。|System and apps assume 64 GB. Tiny files may be invisible at this scale.')+'</small>'+
+ '<div class="diskLegend"><span>▣ '+t('文件 |Files ')+digits(d.live/1024)+' KiB</span><span>▣ '+t('回收筒 |Bin ')+digits(d.held/1024)+' KiB</span></div>'+
+ '<div class="fileEvent" role="status">'+eventText()+'</div>'+
+ '<div class="row"><details class="exactDisk"><summary>'+t('精確用量與配置格|Exact bytes and blocks')+'</summary>'+
+ row(t('已用|Used'),digits(d.used)+' B')+row(t('可用|Free'),digits(d.free)+' B')+
+ '<small>'+t('文件放大圖 · 每格 4 KiB，共 |Files magnified · 4 KiB each, ')+digits(count)+t(' 格| blocks')+'</small>'+
+ '<div class="clusterMap" aria-hidden="true">'+rep(16,j=>'<i class="'+(j<d.live/4096?'used':j<count?'held':'')+'"></i>')+'</div>'+
+ '<small>'+t('只顯示前 16 格，不代表整顆 SSD。|First 16 file blocks only, independent of disk size.')+'</small></details>'+
+ btn('試放大檔 ↗|Try large files ↗','page:10')+'</div></div>';
+}
+let planDisk=-1;
+Object.assign(v,{photos:5000,movies:30,games:5});
+function storageLab(){
+ layout('放得下嗎？|Will it fit?',
+ '<div class="panel"><h3>'+t('幫社團整理一台電腦|Plan the club computer')+'</h3><p>'+t('把照片、影片和遊戲放在同一顆 SSD。先選 512 GB，再想辦法留出 100 GB 給下次活動。|Store photos, videos and games together. Try 512 GB first and leave 100 GB for the next event.')+'</p>'+
+ '<div class="flex compact">'+choices(['目前硬碟|Installed',...partOptions[3]],'planDisk',planDisk+1)+'</div>'+
+ '<div id="packing"></div></div><div class="mini">'+t('只試算容量，不建立檔案。假設系統、程式與你的虛擬文件一起搬到所選硬碟。|Capacity preview only. The selected disk includes the system, apps and virtual files. No files are created.')+'</div>',
+ label('照片張數 · 每張 4 MB|Photos · 4 MB each','photos',0,50000,500)+
+ label('影片部數 · 每部 5 GB|Videos · 5 GB each','movies',0,200)+
+ label('遊戲款數 · 每款 80 GB|Games · 80 GB each','games',0,25)+
+ '<div class="flex">'+btn('恢復範例|Reset example','resetPacking')+btn('我的檔案|Files','open:5')+'</div>'+
+ '<div id="packHint" class="teaLog" role="status"></div>',
+ '容量使用十進位，1 GB = 1,000 MB。檔案配置使用二進位，1 KiB = 1,024 B。檔案大小皆為範例，試算略過大型檔案的配置尾差。|Disk units use 1 GB = 1,000 MB. Allocation uses 1 KiB = 1,024 B. Sample file sizes ignore block rounding for large files.');
+ showPacking();
+}
+function showPacking(){
+ const build=[...installed];if(planDisk>=0)build[3]=planDisk;
+ const d=storageState(build),sizes=[v.photos*4e6,v.movies*5*GB,v.games*80*GB];
+ const total=d.used+sizes.reduce((x,y)=>x+y,0),left=d.total-total,short=100*GB-left;
+ const rows=[['系統與程式|System and apps',systemBytes],['文件與回收筒|Files and bin',d.live+d.held],['照片|Photos',sizes[0]],['影片|Videos',sizes[1]],['遊戲|Games',sizes[2]]];
+ $('packing').innerHTML='<div class="spaceNumbers"><b>'+t('需要 |Required ')+gbText(total)+'</b><b>'+t('總共 |Total ')+gbText(d.total)+'</b></div>'+diskMeter({...d,live:d.live+d.held,held:0},sizes)+
+ (left<0?'<small>'+t('白線是硬碟上限，右側的資料放不下。|The white line marks disk capacity. Data to its right will not fit.')+'</small>':'')+
+ rows.map(([title,val],i)=>row('<i class="spaceDot space'+[0,1,3,4,5][i]+'"></i>'+t(title),i===1?digits(val/1024)+' KiB':gbText(val))).join('')+
+ '<div class="packResult '+(left<0?'red':'')+'">'+t(left<0?'超出容量 |Over by ':'還可使用 |Free ')+gbText(Math.abs(left))+'</div>';
+ const biggest=Math.max(...sizes);
+ const cuts=sizes.map((size,i)=>{
+  const n=Math.ceil(short/[4e6,5*GB,80*GB][i]);
+  return n<=[v.photos,v.movies,v.games][i]?digits(n)+t([' 張照片| photos',' 部影片| videos',' 款遊戲| games'][i]):null;
+ }).filter(Boolean);
+ $('packHint').innerHTML='<b>'+t(short<=0?'✓ 已留出至少 100 GB|✓ At least 100 GB free':'距離目標還差 |To reach the goal, free ')+(short>0?gbText(short):'')+'</b>'+
+ (short>0?'<p>'+ (cuts.length?t('可以少放 |Remove ')+cuts.join(t('，或 | or '))+t('，就能達標。| to meet the goal.'):t('試著同時減少幾種檔案，或換大一點的硬碟。|Reduce several categories or try a larger drive.'))+'</p>':'')+
+ (biggest?t('目前試放的資料以 |Largest trial category · ')+t(rows[2+sizes.indexOf(biggest)][0])+t(' 最占空間。|. '):'')+
+ t('少裝一款遊戲能多放 16 部影片，或 20,000 張照片。換大硬碟可以多存資料，CPU 的運算速度不會跟著增加。|One game takes the space of 16 videos or 20,000 photos. A larger drive stores more without changing CPU speed.');
+}
+function fileManager(){
+ const rows=files.map((f,i)=>{
+  if(!f||f.trash!==binView)return '';
+  const actions=binView?btn('還原|Restore','recover:'+i)+btn('永久刪除|Delete forever','confirmPurge:'+i):
+   (f.asm?btn('載入 CPU|Load CPU','loadCPU:'+i):'')+btn('複製|Copy','copyFile:'+i)+btn('刪除|Delete','trashFile:'+i);
+  return '<div class="fileRow"><div><button class="openFile" data-do="doc:'+i+'" '+(binView?'disabled':'')+'><span id="file'+i+'"></span>'+(binView?'':' ↗')+'</button>'+
+   '<small>'+f.bytes.toLocaleString('en-US')+' B · '+t('配置 |allocated ')+blocks(f.bytes)*4+' KiB</small></div><div class="flex">'+actions+'</div></div>';
+ }).join('');
+ return '<div class="flex">'+btn('＋ 新文件|＋ New document','doc:-1',null,false,'primary')+btn('建立範例|Create sample','sampleFile')+'</div>'+
+ diskCard()+'<div class="flex compact">'+choices([t('文件|Files')+' ('+fileList(false).length+')',t('資源回收筒|Recycle bin')+' ('+fileList(true).length+')'],'folder',Number(binView))+'</div>'+
+ (rows||'<div class="emptyFiles">'+t(binView?'回收筒是空的。|Bin empty.':'尚無文件。在記事本按儲存，或建立範例。|Save in Notes or create a sample.')+'</div>')+
+ '<details class="mini"><summary>'+t('為什麼只有 1 B，卻占 4 KiB？|Why does 1 B take 4 KiB?')+'</summary>'+
+ t('這個檔案系統每次配置一整格 4,096 B。空檔案用 0 格，4,097 B 用 2 格。移到回收筒仍可還原，永久刪除才釋放配置，不保證實體資料立即抹除。只計文件內容，忽略檔名、索引及壓縮。重整網頁會清空全部模擬檔案。|This model allocates 4,096 B at a time. Empty files take zero blocks, 4,097 B takes two. Recycled files retain blocks. Permanent deletion frees them without guaranteeing immediate physical erasure. Metadata and compression are excluded. Reload clears all virtual files.')+'</details>';
+}
+function draftStats(){
+ const bytes=utfSize(memo),saved=fileBytes(files[fileId]);
+ return '<div class="draftStats">'+row(t('編輯中 · UTF-8|Draft · UTF-8'),bytes+' B')+row(t('SSD 已存內容|Saved on SSD'),saved+' B')+
+ '<small>'+t('儲存後配置 |Allocation after save ')+blocks(bytes)*4+' KiB · '+t('目前 |Now ')+blocks(saved)*4+' KiB</small></div>';
 }
 let draftName='';
 function noteDirty(){
@@ -1090,7 +1352,8 @@ function protect(action){
 }
 function dirty(){
  byteReadout();
- if($('dirty'))$('dirty').textContent=noteDirty()?t('● 尚未儲存|● Unsaved'):fileId===null?t('新文件|New'):t('✓ 已存入虛擬 SSD|✓ Saved to virtual SSD');
+ if($('draftStats'))$('draftStats').innerHTML=draftStats();
+ if($('dirty'))$('dirty').textContent=noteDirty()?t('● 尚未儲存|● Unsaved'):fileId===null?t('新草稿 · 尚未建立檔案|Draft · No file yet'):t('✓ 已存入虛擬 SSD|✓ Saved to virtual SSD');
 }
 function landscape(){
  return '<svg class="landscape" viewBox="0 0 1050 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">'+
@@ -1109,13 +1372,13 @@ function landscape(){
 }
 function winBody(id){
  switch(id){
- case 0:return '<div class="mini">'+t('關機會自動存檔，拔電會失去未存的修改。|Shutdown auto-saves. Cutting power loses unsaved edits.')+'</div><div class="flex"><input id="filename" type="text" aria-label="File name" placeholder="'+t('文件名稱|File name')+'">'+btn('新建|New','doc:-1')+btn('儲存|Save','save',true)+'</div><textarea id="memo" autocomplete="off" spellcheck="false" aria-label="Notes" placeholder="'+t('寫一句話，儲存後再改幾個字，試試拔電。|Write, save, edit again, then cut power.')+'"></textarea><code id="bytes"></code>'+row('<span id="dirty"></span>','<div class="flex">'+btn('看打字過程|Trace typing','trace:0')+btn('看存檔|Trace save','trace:1')+'</div>');
+ case 0:return '<div class="mini">'+t('關機會自動存檔，拔電會失去未存的修改。|Shutdown auto-saves. Cutting power loses unsaved edits.')+'</div><div class="flex"><input maxlength="100" autocomplete="off" id="filename" type="text" aria-label="File name" placeholder="'+t('文件名稱|File name')+'">'+btn('新建|New','doc:-1')+btn('儲存|Save','save',true)+'</div><textarea id="memo" autocomplete="off" spellcheck="false" aria-label="Notes" placeholder="'+t('寫一句話，儲存後再改幾個字，試試拔電。|Write, save, edit again, then cut power.')+'"></textarea><code id="bytes"></code><div id="draftStats"></div>'+row('<span id="dirty"></span>','<div class="flex">'+btn('我的檔案|Files','open:5')+btn('看打字過程|Trace typing','trace:0')+btn('看存檔|Trace save','trace:1')+'</div>');
  case 1:return '<div class="row">'+btn('＋ 分頁|＋ Tab','more',true,counts[0]>=60)+btn('＋ 10','ten',null,counts[0]>=60)+btn('關閉目前分頁|Close tab','less')+'</div><div class="tabs">'+rep(counts[0],i=>btn(String(i+1),'tab:'+i,i===tab))+'</div><div class="tile"><h3>'+t('模擬瀏覽器|Simulated browser')+' · '+(tab+1)+'</h3><p>'+t('試著多開十個分頁，觀察記憶體需求。每個分頁假設需要 0.25 GB，不會連上外部網站。|Add ten tabs and watch RAM demand. Each tab uses a fictional 0.25 GB. No external browsing.')+'</p></div>'+btn('打開工作管理|Open tasks','open:6');
  case 2:return '<div class="record '+(music?'playing':'')+'"></div><h3 class="center">Mountain Loop</h3>'+btn(music?'Ⅱ 停止|Ⅱ Stop':'▶ 播放|▶ Play','music',true)+btn('聲音怎麼來？|Trace sound','trace:3');
  case 3:return '<canvas id="paintpad" width="720" height="400" aria-label="Paint"></canvas><div class="flex">'+['#b33e26','#193953','#188278','#d79124','#ffffff'].map((c,i)=>'<button data-do="ink:'+c+'" style="background:'+c+';border:3px solid '+(ink===c?'#8795a7':'#eee')+'" aria-label="'+c+'"></button>').join('')+btn('復原|Undo','undo')+btn('清空|Clear','erase')+'</div>'+t('用手指或滑鼠畫圖，關機後畫面會清空。|Draw with touch or mouse. Power off to clear.');
  case 4:return gameHTML(true);
- case 5:return btn('＋ 新文件|＋ New document','doc:-1')+(files.length?files.map((f,i)=>'<button data-do="doc:'+i+'" style="overflow-wrap:anywhere"><span id="file'+i+'"></span>　↗</button>').join(''):t('還沒有存檔。先到記事本寫一行字吧。|No files. Save a line in Notes.'))+'<span class="mini">'+t('資料只留在此分頁，重整後消失。|Files disappear on reload.')+'</span>';
- case 6:return metrics()+'<div class="grid">'+apps.map((a,i)=>row(t(a[0])+' '+counts[i],btn('−','minus:'+i,null,!counts[i]))).join('')+'</div>'+btn('多工實驗室|More controls','page:2');
+ case 5:return fileManager();
+ case 6:return metrics()+diskCard()+'<div class="grid">'+apps.map((a,i)=>row(t(a[0])+' '+counts[i],btn('−','minus:'+i,null,!counts[i]))).join('')+'</div>'+btn('多工實驗室|More controls','page:2');
  }
 }
 function paintInit(){
@@ -1143,14 +1406,15 @@ function positionWindows(){
 }
 window.addEventListener('resize',positionWindows);
 function desktop(){
+ const space=storageState();
  const note=hint?'<div id="postit">'+btn('×','hide')+'<h3>'+t('第一次玩？|New here?')+'</h3><div class="mini">'+t('點圖示開啟程式，從下方工作列切換。|Launch apps and switch from the taskbar.')+'</div>'+btn('從課本到操作　↗|Learning map　↗','atlas')+btn('01　存檔後拔電|01　Save, then unplug','open:0')+btn('02　一邊開車一邊聽歌|02　Drive with music','combo')+btn('03　經營珍奶店|03　Run a tea shop','page:9')+'</div>':'';
  const visible=windows.filter(w=>!w.hidden);
  $('view').innerHTML='<div id="workspace">'+landscape()+'<div id="shortcuts">'+appNames.map((name,i)=>btn(icon(i)+t(name),'open:'+i)).join('')+'</div>'+note+
- visible.map(w=>'<div class="window" id="win'+w.id+'" style="width:'+(w.max?'100%':[415,397,296,425,460,340,375][w.id]+'px')+';height:'+(w.max?'100%':'auto')+'"><div class="winhead"><span>'+t(appNames[w.id])+'</span>'+btn('−','min:'+w.id)+btn(w.max?'❐':'□','max:'+w.id)+btn('×','x:'+w.id)+'</div><div class="winbody">'+winBody(w.id)+'</div></div>').join('')+'</div>'+
+ visible.map(w=>'<div class="window" id="win'+w.id+'" style="width:'+(w.max?'100%':[455,397,296,425,460,460,400][w.id]+'px')+';height:'+(w.max?'100%':'auto')+'"><div class="winhead"><span>'+t(appNames[w.id])+'</span>'+btn('−','min:'+w.id)+btn(w.max?'❐':'□','max:'+w.id)+btn('×','x:'+w.id)+'</div><div class="winbody">'+winBody(w.id)+'</div></div>').join('')+'</div>'+
  '<div class="dock">'+btn('岳','showdesk')+[...windows].sort((a,b)=>a.id-b.id).map(w=>btn(t(appNames[w.id]),'task:'+w.id,false)).join('')+'<code>YUE OS</code>'+btn(wall?'☀':'☾','wall')+'</div>'+
- '<div class="row" id="status"><div class="flex"><b>'+t('模擬負載|Model load')+'</b>'+compactLoad()+'</div><div class="flex">'+btn('為何滿載？|What is full load?','page:2')+btn('調整硬體|Hardware','settings')+'</div></div>';
+ '<div class="row" id="status"><div class="flex"><b>'+t('模擬負載|Model load')+'</b>'+compactLoad()+'<code>SSD '+t('可用 |free ')+gbText(space.free)+' / '+gbText(space.total)+'</code></div><div class="flex">'+btn('為何滿載？|What is full load?','page:2')+btn('調整硬體|Hardware','settings')+'</div></div>';
  if($('memo')){$('memo').value=memo;$('filename').value=draftName;dirty()}
- files.forEach((f,i)=>{if($('file'+i))$('file'+i).textContent=f.name});
+ files.forEach((f,i)=>{if(f&&$('file'+i))$('file'+i).textContent=f.name});
  if($('paintpad'))paintInit();
  if($('road'))drawRoad();
  positionWindows();
@@ -1426,6 +1690,8 @@ function taskRecord(){
  const show=r=>r.tabs+t(' 分頁| tabs')+' · '+r.ram+' GB · '+(r.fps==null?'—':r.fps+' FPS');
  return '<div class="traceDemo">'+row(t('分頁數 · RAM 需求 · 遊戲幀率|Tabs · RAM demand · Game FPS'),'')+
  (baselineTask?row(t('記錄|Saved'),show(baselineTask))+row(t('目前|Now'),show(now)):'')+
+ (baselineTask?'<b>'+t('RAM 需求變化 |RAM demand change ')+(now.ram>baselineTask.ram?'+':'')+num(now.ram-baselineTask.ram)+' GB'+
+ (now.fps!=null&&baselineTask.fps!=null?' · '+(now.fps>baselineTask.fps?'+':'')+(now.fps-baselineTask.fps)+' FPS':'')+'</b>':'')+
  btn(baselineTask?'更新記錄|Update snapshot':'記錄目前狀態|Take snapshot','takeTask')+
  '<small>'+t('開啟模擬遊戲後記錄，再加 10 個分頁比較。破折號表示遊戲未開啟。|Start the game, take a snapshot and add ten tabs. A dash means the game is closed.')+'</small></div>';
 }
@@ -1558,8 +1824,10 @@ function labMenu(){
  [3,'遊戲為什麼卡？|Why the stutter?','開車上山，改變車流和畫質。|Change traffic and graphics on the road.',4],
  [4,'能指揮 CPU 嗎？|Command a CPU','排列指令，看數字去哪了。|Arrange instructions and trace values.',1],
  [5,'人多一定快嗎？|Are more hands faster?','畫張圖，讓兩種處理器比賽。|Draw and race two processors.',3],
- [7,'三萬元怎麼花？|Build a PC','配兩台電腦，挑一台帶回桌面。|Compare two builds and take one home.',5]];
- $('view').innerHTML='<div class="labmenu">'+cards.map(([id,name,desc,i],n)=>btn((n?icon(i):jarArt('C'))+'<small class="red">LAB 0'+(n+1)+'</small><strong>'+t(name)+'</strong><span>'+t(desc)+'</span>','page:'+id)).join('')+'</div>';
+ [7,'三萬元怎麼花？|Build a PC','配兩台電腦，挑一台帶回桌面。|Compare two builds and take one home.',5],
+ [10,'硬碟放得下嗎？|Will it fit?','為社團挑硬碟，留下 100 GB。|Save 100 GB for the next event.',2],
+ [6,'快取多一格呢？|One more slot?','同樣的資料，少跑幾趟？|Replay the same reads with more slots.',7]];
+ $('view').innerHTML='<div class="row" style="padding:15px 20px 0"><b>'+t('自由探索 · 每關下方都有一道「想一想」|Explore · Try the quick check below each lab')+'</b><span>'+t('已答對 |Solved ')+cards.filter(([id])=>answers[id]===checks[id][2]).length+' / '+cards.length+'</span></div><div class="labmenu">'+cards.map(([id,name,desc,i],n)=>btn((id===10?'<svg viewBox="0 0 110 90" aria-hidden="true"><rect x="9" y="23" width="92" height="44" rx="5" fill="#43847d" stroke="#162d3e" stroke-width="3"/><path d="M14 27v36" stroke="#ffcd75" stroke-width="8" stroke-dasharray="3 2"/><path d="M33 32v26m22-26v26m22-26v26" stroke="#172c38" stroke-width="18"/><circle cx="94" cy="45" r="4" fill="#efecdc"/></svg>':id===6?'<svg viewBox="0 0 110 90" aria-hidden="true">'+rep(3,j=>'<rect x="'+(3+j*36)+'" y="26" width="32" height="38" rx="5" fill="'+(j?'#316c79':'#b34c29')+'"/><text x="'+(12+j*36)+'" y="52" font-size="20" fill="white">'+'ABC'[j]+'</text>')+'</svg>':n?icon(i):jarArt('C'))+'<small class="red">LAB 0'+(n+1)+(answers[id]===checks[id][2]?' ✓':'')+'</small><strong>'+t(name)+'</strong><span>'+t(desc)+'</span>','page:'+id)).join('')+'</div>';
 }
 const ingredients={A:'紅茶|Tea',B:'牛奶|Milk',C:'珍珠|Boba'};
 function jarArt(key){
@@ -1694,7 +1962,7 @@ function startScreen(){
  .replace('class="path"','visibility="hidden"').replace('<circle cx="460"','<circle id="tower" data-do="boot" cx="460"');
  layout(booting?'載入系統中…|Loading…':'從電源鍵開始|Press power',art,
  '<p>'+t(booting?'韌體初始化硬體，啟動載入程式把作業系統核心載入 RAM，再交給 CPU 執行。|Firmware initializes devices. A boot loader loads the kernel into RAM and transfers control to it.':lost?'剛才未儲存的變更已消失。開機後到記事本看看。|Unsaved edits are gone. Check Notes after boot.':'按下紅色電源鍵。開機後，從「學習地圖」試試一個字怎麼變成資料、程式怎麼一起跑，還有電腦為什麼變慢。|Power up and open Learn to see how text becomes data, how apps share resources and why a PC slows down.')+'</p>'+
- '<div class="tile">'+row('RAM',t('未保留草稿|No retained draft'))+row('SSD',files.length?t('已存檔|Saved'):t('無文字|Empty'))+'</div>'+btn('⏻　開機|⏻　Power on','boot',true,booting),
+ '<div class="tile">'+row('RAM',t('未保留草稿|No retained draft'))+row('SSD',files.some(Boolean)?t('已存檔|Saved'):t('無文字|Empty'))+'</div>'+btn('⏻　開機|⏻　Power on','boot',true,booting),
  '一般電腦的 DRAM 需要持續供電。SSD 的快閃記憶體可在斷電後保留已完成寫入的資料。|Typical DRAM needs power. SSD flash retains data that has been durably written.');
 }
 
@@ -1702,7 +1970,7 @@ function tasks(){
  layout('把電腦弄慢，再救回來|Find the bottleneck',
  '<div class="panel compact">'+apps.map((a,i)=>row(t(a[0]),'<span class="flex">'+btn('−','minus:'+i,null,!counts[i])+'<code>'+counts[i]+'</code>'+btn('+','plus:'+i,null,counts[i]>=[60,6,1,1,1,1][i])+'</span>')).join('')+
  row(t('音樂|Music'),btn(music?'停止|Stop':'播放|Play','music'))+'</div><div class="flex compact">'+btn('＋10 分頁|+10 tabs','ten',null,counts[0]>=60)+btn('−10 分頁|−10 tabs','fewer',null,!counts[0])+btn('結束工作|End tasks','close')+btn('看遊戲|Drive','drive')+'</div>'+explainDemand(),
- metrics()+taskRecord()+btn('調整硬體，預覽差異|Try a hardware change','settings')+'<div class="tile mini">'+t('試試每次只結束一個工作。若 CPU 和 GPU 還有餘裕，檢查是否要頻繁搬移記憶體資料。|End one task at a time. If both processors have headroom, look for memory pressure.')+'</div>'+btn('記錄目前負載|Snapshot','snap')+'<small>'+snapshot+'</small>',
+ metrics()+taskRecord()+btn('調整硬體，預覽差異|Try a hardware change','settings')+'<div class="tile mini">'+t('試試每次只結束一個工作。若 CPU 和 GPU 還有餘裕，檢查是否要頻繁搬移記憶體資料。|End one task at a time. If both processors have headroom, look for memory pressure.')+'</div>',
  '試著開啟模擬遊戲，再加分頁。遊戲依同步設定以螢幕更新率或 240 FPS 上限估算需求。|Start Game and add tabs. Demand targets the refresh rate with sync or 240 FPS without.');
 }
 // Perspective road mesh. Coordinates are metres in a camera-aligned world.
@@ -2262,82 +2530,234 @@ function drawRoad(){
  }
  show(last);
 }
-let program=['A','B','ADD','OUT'],pc=0,registers=[],result=null,fault=false,binary=false,missing=[],logCPU=[],pendingResult=false;
-const ops=['A','B','ADD','SUB','MUL','CMP','OUT'];
-const fmt=n=>n==null?'—':binary?n.toString(2).padStart(8,'0'):n;
-function rewind(){
- pc=0;registers=[];result=null;fault=false;missing=[];pendingResult=false;logCPU=[];clearInterval(timer);timer=null;
+// YUE-8 is a small teaching ISA. Only parsed operations below can execute.
+const examples=[
+ ['加法|Add','LOAD R1, A\nLOAD R2, B\nADD\nOUT R3',7,5,'先按兩次單步。兩個數字都載入了，R3 為什麼還是空的？|Step twice. Both inputs are loaded. Why is R3 still empty?'],
+ ['溢位|Overflow','LOAD R1, A\nLOAD R2, B\nADD\nOUT R3',255,1,'猜猜 255 + 1 放進 8 位元會變成多少。|Predict 255 + 1 in eight bits.'],
+ ['比較|Compare','LOAD R1, A\nLOAD R2, B\nCMP >\nOUT R3',3,9,'試著讓 A 大於、等於、小於 B，觀察輸出。|Try A above, equal to and below B.'],
+ ['記憶體|Memory','LOAD R1, A\nLOAD R2, B\nMUL\nSTORE [0], R3\nSUB\nREAD R3, [0]\nOUT R3',8,3,'減法改寫了 R3。試著找出哪一行把乘積找回來。|SUB overwrites R3. Which line recovers the product?'],
+ ['倒數迴圈|Countdown','LOAD R1, A\nloop: OUT R1\nDEC R1\nJNZ R1, loop\nHALT',3,1,'觀察第 4 行。R1 不為零就跳回 loop，變成零才繼續往下。|Watch line 4. Jump back to loop while R1 is nonzero.'],
+ ['只試 OUT R3|Try OUT alone','OUT R3',7,5,'直接讀取尚未寫入的暫存器會發生什麼？|What happens when you read an unset register?']
+];
+const buttons=['LOAD R1, A','LOAD R2, B','ADD','SUB','MUL','CMP >','OUT R3','STORE [0], R3','READ R3, [0]','HALT'];
+let program=examples[0][1].split('\n'),sampleCPU=0,binary=false,editingCPU=false,sourceCPU='',syntaxError=null,paceCPU=1;
+let pc=0,registers=[],memoryCPU=[],outputs=[],logCPU=[],fault=null,halted=false,compiled=[],breaks=new Set(),atBreak=false;
+const limitCPU=256;
+const fmt=n=>n==null?'—':binary?n.toString(2).padStart(8,'0'):String(n);
+const escCPU=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+function assemble(lines){
+ const labels=new Map(),code=[];
+ const error=(line,msg)=>({error:{line,msg}});
+ if(lines.length>32)return error(33,'最多 32 行。|Maximum 32 instructions.');
+ for(const [index,line] of lines.entries()){
+  let text=line.toUpperCase().trim();
+  const prefix=text.match(/^([A-Z_][A-Z0-9_]*):\s*/);
+  if(prefix){
+   if(labels.has(prefix[1]))return error(index+1,'標籤重複，請換名字。|Use a unique label.');
+   labels.set(prefix[1],index);text=text.slice(prefix[0].length);
+  }
+  let match;
+  const ins={op:text,reads:[],to:-1};
+  if((match=text.match(/^LOAD\s+R([123])\s*,\s*([AB]|\d{1,3})$/))){
+   if(+match[2]>255)return error(index+1,'常數範圍是 0 到 255。|Constants range from 0 to 255.');
+   Object.assign(ins,{op:'LOAD',to:+match[1]-1,src:match[2]});
+  }else if(/^(ADD|SUB|MUL|CMP\s*>)$/.test(text)){
+   Object.assign(ins,{op:text.startsWith('CMP')?'CMP':text,reads:[0,1],to:2});
+  }else if((match=text.match(/^(DEC|OUT)\s+R([123])$/))){
+   Object.assign(ins,{op:match[1],reads:[+match[2]-1],to:match[1]==='DEC'?+match[2]-1:-1});
+  }else if((match=text.match(/^STORE\s+\[([0-3])\]\s*,\s*R([123])$/))){
+   Object.assign(ins,{op:'STORE',addr:+match[1],reads:[+match[2]-1]});
+  }else if((match=text.match(/^READ\s+R([123])\s*,\s*\[([0-3])\]$/))){
+   Object.assign(ins,{op:'READ',addr:+match[2],to:+match[1]-1});
+  }else if((match=text.match(/^JNZ\s+R([123])\s*,\s*([A-Z_][A-Z0-9_]*)$/))){
+   Object.assign(ins,{op:'JNZ',reads:[+match[1]-1],label:match[2]});
+  }else if(text!=='HALT')return error(index+1,'請核對指令、逗號和參數。標籤要跟指令同一行，暫存器限 R1～R3，記憶體限 [0]～[3]。|Check syntax and commas. Put labels on instruction lines. Use R1–R3 and [0]–[3].');
+  code.push(ins);
+ }
+ for(const [i,ins] of code.entries())if(ins.op==='JNZ'){
+  if(!labels.has(ins.label))return error(i+1,'找不到跳轉標籤。請在目標指令前加上同名標籤。|Unknown target. Prefix the destination instruction with the matching label.');
+  ins.target=labels.get(ins.label);
+ }
+ return {code};
 }
-function needed(op){
- if(!op)return [];
- const required=op==='OUT'?[2]:op==='A'||op==='B'?[]:[0,1];
- return required.filter(k=>registers[k]==null);
+function rewind(){
+ clearInterval(timer);timer=null;pc=0;registers=[];memoryCPU=[];outputs=[];fault=null;logCPU=[];halted=atBreak=false;
+ const parsed=assemble(program);compiled=parsed.code||[];syntaxError=parsed.error;
+}
+function loadProgram(lines,id=-1){
+ program=lines;sampleCPU=id;editingCPU=false;breaks.clear();rewind();
+}
+function exampleCPU(id){
+ const [,source,a,b]=examples[id];v.a=a;v.b=b;loadProgram(source.split('\n'),id);
+}
+function nextAction(ins){
+ if(!ins)return '';
+ const r='R'+(ins.reads[0]+1),dest='R'+(ins.to+1);
+ switch(ins.op){
+ case 'LOAD':return t('載入數字|Load value')+'　'+dest+' ← '+(ins.src==='A'?v.a:ins.src==='B'?v.b:ins.src);
+ case 'OUT':return r+' → '+t('輸出裝置|Output device');
+ case 'READ':return 'RAM['+ins.addr+'] → '+dest;
+ case 'STORE':return r+' → RAM['+ins.addr+']';
+ case 'JNZ':return r+' ≠ 0 → '+t('跳至第 |Jump to line ')+(ins.target+1)+t(' 行，否則往下。|, else continue.');
+ case 'HALT':return t('停止執行|Stop execution');
+ case 'DEC':return r+' ← '+r+' − 1';
+ default:return 'R3 ← R1 '+({ADD:'+',SUB:'−',MUL:'×',CMP:'>'})[ins.op]+' R2'+(ins.op==='CMP'?t('（成立 1，否則 0）| (true 1, false 0)'):'');
+ }
 }
 function cycle(){
- const op=program[pc],[a,b,c]=registers;
- if(!op||fault)return;
- missing=needed(op);
- fault=missing.length>0;
- if(!fault){
-  const writes=op==='A'?0:op==='B'?1:op==='OUT'?-1:2;
-  const value=({A:v.a,B:v.b,ADD:a+b,SUB:a-b,MUL:a*b,CMP:Number(a>b),OUT:c})[op];
-  logCPU.push({op,line:pc+1,old:registers[writes],writes,value,a,b});
-  if(writes===-1){result=c;pendingResult=false}
-  else {registers[writes]=value&255;if(writes===2)pendingResult=true}
-  pc++;
+ if(!compiled[pc]||halted||fault||logCPU.length>=limitCPU)return;
+ const ins=compiled[pc],{op,to,reads,addr}=ins;
+ atBreak=false;
+ const missing=reads.filter(r=>registers[r]==null);
+ if(missing.length||op==='READ'&&memoryCPU[addr]==null){fault={missing,addr};return}
+ const before={pc,registers:[...registers],memory:[...memoryCPU],outputLength:outputs.length};
+ const [a,b]=registers,x=registers[reads[0]];
+ let value,detail='',next=pc+1;
+ switch(op){
+ case 'LOAD':value=ins.src==='A'?v.a:ins.src==='B'?v.b:+ins.src;break;
+ case 'ADD':value=a+b;break;
+ case 'SUB':value=a-b;break;
+ case 'MUL':value=a*b;break;
+ case 'CMP':value=Number(a>b);break;
+ case 'DEC':value=x-1;break;
+ case 'STORE':memoryCPU[addr]=x;detail='RAM['+addr+'] ← '+x;break;
+ case 'READ':value=memoryCPU[addr];break;
+ case 'OUT':outputs.push(x);detail='OUT ← '+x;break;
+ case 'JNZ':if(x!==0)next=ins.target;detail=x+(x?' ≠ 0':' = 0')+' → '+(next<compiled.length?'PC '+(next+1):'END');break;
+ case 'HALT':halted=true;detail='HALT';break;
  }
- if(fault||pc===program.length){clearInterval(timer);timer=null}
+ if(to>=0){
+  registers[to]=value&255;
+  const expression={ADD:a+' + '+b,SUB:a+' − '+b,MUL:a+' × '+b,CMP:a+' > '+b,DEC:x+' − 1'}[op];
+  detail=(expression?expression+' → ':'')+'R'+(to+1)+' ← '+registers[to];
+ }
+ logCPU.push({...before,detail,value,to});pc=next;
+}
+function backCPU(){
+ if(fault){fault=null;return}
+ const old=logCPU.pop();if(!old)return;
+ pc=old.pc;registers=old.registers;memoryCPU=old.memory;outputs.length=old.outputLength;halted=atBreak=false;
+}
+function cpuDone(){return halted||pc>=compiled.length}
+function playCPU(){
+ const tick=()=>{
+  cycle();
+  atBreak=!fault&&!cpuDone()&&breaks.has(pc);
+  if(atBreak||fault||cpuDone()||logCPU.length>=limitCPU){clearInterval(timer);timer=null}
+  cpuLab();
+ };
+ timer=setInterval(tick,[1500,800,280][paceCPU]);cpuLab();
 }
 function repairPlan(){
- if(!program.length)return ['A','B','ADD','OUT'];
- const loads=[0,1].filter(i=>registers[i]==null).map(i=>i?'B':'A');
- return program[pc]==='OUT'?[...loads,'ADD']:loads;
+ if(!fault)return [];
+ if(!fault.missing.length)return [...(registers[0]==null?['LOAD R1, A']:[]),'STORE ['+fault.addr+'], R1'];
+ const load=new Set(fault.missing);
+ if(load.has(2)){
+  if(registers[0]==null)load.add(0);
+  if(registers[1]==null)load.add(1);
+ }
+ return [load.has(0)&&'LOAD R1, A',load.has(1)&&'LOAD R2, B',load.has(2)&&'ADD'].filter(Boolean);
 }
-function cpuAdvice(cmds){
- if(!program.length)return '<p>'+t('程式還是空的。先加一條 LOAD，把數字放進暫存器。|No instructions yet. Add LOAD to put a number in a register.')+'</p>'+btn('加入範例|Insert example','example');
+function cpuAdvice(){
+ if(syntaxError)return '<div role="alert" class="cpuWarning">'+t('第 |Line ')+syntaxError.line+' · '+t(syntaxError.msg)+'</div>';
+ if(!program.length)return t('先加入 LOAD，或選上方範例。|Add LOAD or choose an example.');
  if(fault){
- const plan=repairPlan();
- return '<div role="alert" class="cpuWarning"><b>'+t('停在第 |Paused at line ')+(pc+1)+t(' 行 | ')+cmds[ops.indexOf(program[pc])]+'</b><p>'+missing.map(k=>'R'+(k+1)).join('、')+t(' 還沒寫入數值。| has no assigned value. ')+
- t(program[pc]==='OUT'?'OUT 只讀取 R3，不會自己計算。先把運算結果寫入 R3。|OUT reads R3. It does not calculate a value. First store a result in R3.':'這條指令需要讀取 R1 和 R2。|This instruction reads both R1 and R2.')+'</p><p>'+t('可在這一行前加入 |Insert before this line: ')+plan.map(k=>cmds[ops.indexOf(k)]).join(' → ')+'</p>'+
- (plan.length+program.length<=10?btn('補上缺少的指令|Insert missing steps','fixCPU'):t('已達十行上限，請先刪減指令。|Remove instructions to stay within ten lines.'))+'</div>';
+  const plan=repairPlan();
+  const need=fault.missing.length?fault.missing.map(n=>'R'+(n+1)).join(', '):'RAM['+fault.addr+']';
+  return '<div role="alert" class="cpuWarning"><b>'+t('第 |Line ')+(pc+1)+' · '+need+t(' 尚無值。| is unset.')+'</b><p>'+
+   t(compiled[pc].op==='OUT'?'OUT 只能讀出已經算好的值。|OUT only displays an existing value.':'執行前要先寫入所需資料。|Write the required data before reading it.')+
+   t(' 一種補法是在前面加上 | One possible fix is ')+plan.join(' → ')+'</p>'+
+   (plan.length+program.length<=32?btn('插入這組指令並重設|Insert and rewind','fixCPU'):t('請先精簡程式。|Shorten the program first.'))+'</div>';
  }
- if(pc===program.length){
- if(pendingResult)return '<p>'+t('計算完成！最新結果在 R3，尚未送到輸出裝置。|Done. R3 holds a new result that has not been sent to the output.')+'</p>'+btn('＋ OUT R3','add:6',null,program.length>=10);
- return t(result===null?'執行完畢。數字已載入，還沒有運算或輸出。|Finished loading. No calculation or output yet.':'已完成。最後一次 OUT 的值仍在輸出裝置。|Done. The output shows the last OUT value.');
+ if(cpuDone()){
+  const lastWrite=logCPU.findLastIndex(step=>step.to===2),lastOut=logCPU.findLastIndex(step=>compiled[step.pc].op==='OUT'&&compiled[step.pc].reads[0]===2);
+  const tail=lastWrite>lastOut&&lastWrite>=0;
+  return '<b>'+t('執行完畢|Finished')+'</b> · '+logCPU.length+t(' 步| steps')+
+   (tail?t('。最新的 R3 尚未輸出。| Latest R3 was not output.')+btn('＋ OUT R3','appendOut',null,program.length>=32):
+   !outputs.length?t('。程式沒有輸出。| No output.'):t('。試試退一步再看變化。| Step back and compare.'));
  }
- return t('▶ 指向下一條指令。每步取出、解碼、執行一條指令，視需要寫回結果。|▶ marks the next instruction. Each step fetches, decodes and executes, writing back if needed.');
+ if(logCPU.length>=limitCPU)return t('已達 256 步保護上限。檢查迴圈中的數值是否會變成零，再重設。|256-step limit. Check whether the loop counter can reach zero, then rewind.');
+ return '<b>'+t(atBreak?'停在中斷點|Breakpoint':timer?'執行中|Running':'下一步|Next')+' · PC '+(pc+1)+'</b><div>'+nextAction(compiled[pc])+'</div>';
 }
-function cpuTrace(){
- if(!logCPU.length)return t('R1、R2、R3 是 CPU 內暫時放數字的位置。按「單步」觀察一次，再用 ↑ 移動指令。|R1, R2 and R3 are registers. Step once to watch them, or use ↑ to move an instruction.');
- return logCPU.map(({op,line,old,writes,value,a,b})=>{
- const expr=writes===2?a+' '+({ADD:'+',SUB:'−',MUL:'×',CMP:'>'})[op]+' '+b+' → ':'';
- const wrap=value<0||value>255;
- const bits=value<0?(value&255).toString(2).padStart(8,'0'):value.toString(2).padStart(9,'0');
- return '<div class="logStep"><code>'+line+'　'+expr+(writes<0?'OUT':'R'+(writes+1))+' ← '+(value&255)+'</code>'+
- (old!=null?'　'+t('覆寫舊值 |Replaced ')+old:'')+
- (wrap?'<div class="wrapBits">'+value+'　→　'+(value<0?' + 256 → ':'<s>'+bits.slice(0,-8)+'</s> ')+'<b>'+bits.slice(-8)+'</b>　= '+(value&255)+'<br>'+t('超出 0–255，只保留低 8 位。|Outside 0–255. Keep the low eight bits.')+'</div>':'')+'</div>';
+function cpuFlow(last){
+ if(!last)return '<small>'+t('按單步，觀察數字從哪裡來、寫到哪裡。|Step to trace data from source to destination.')+'</small>';
+ const ins=compiled[last.pc];
+ const from=ins.op==='LOAD'?ins.src:ins.op==='READ'?'['+ins.addr+']':ins.reads.map(n=>'R'+(n+1)).join(', ')||'—';
+ const to=ins.to>=0?'R'+(ins.to+1):ins.op==='STORE'?'['+ins.addr+']':ins.op==='JNZ'?'PC':ins.op==='OUT'?'OUT':'END';
+ const cell=(label,val)=>'<div><small>'+t(label)+'</small><code>'+val+'</code></div>';
+ return '<div class="cpuFlow">'+cell('來源|Source',from)+'<span>→</span>'+cell('剛執行|Last',ins.op)+'<span>→</span>'+cell('目的地|Target',to)+'</div>';
+}
+function cpuLab(keepInputs=false){
+ const last=logCPU.at(-1),running=!!timer,locked=running||editingCPU;
+ const bits=last?.to>=0?registers[last.to].toString(2).padStart(8,'0'):'';
+ const bitView=bits?'<div><small>R'+(last.to+1)+' · '+t('位元權重|Bit weights')+'</small><div class="bitCells">'+[...bits].map((bit,j)=>'<span class="'+(bit==='1'?'one':'')+'"><small>'+2**(7-j)+'</small>'+bit+'</span>').join('')+'</div></div>':'';
+ const controls='<div class="flex compact">'+btn(running?'Ⅱ 暫停|Ⅱ Pause':cpuDone()?'↻ 再跑一次|↻ Replay':pc?'▶ 繼續|▶ Resume':'▶ 執行|▶ Run','run',true,editingCPU||!!syntaxError||!program.length||!!fault||(!cpuDone()&&logCPU.length>=limitCPU))+
+ btn('單步|Step','step',null,locked||!!fault||cpuDone()||logCPU.length>=limitCPU)+btn('退一步|Back','backCPU',null,locked||(!last&&!fault))+btn('重設|Rewind','rewind',null,editingCPU)+
+ btn('二進位|Binary','bin',binary,locked)+'</div>';
+ const guide='<details class="cpuRef"><summary>'+t('指令表與語法|Instructions and syntax')+'</summary>'+
+ [['LOAD R1, A','A、B 或 0～255 → 指定暫存器|A, B or 0–255 → register'],['ADD / SUB / MUL','R1 加、減或乘 R2 → R3|R1 +, − or × R2 → R3'],['CMP >','R1 大於 R2 時 R3 = 1，否則為 0|R3 = 1 if R1 > R2, else 0'],['STORE [0], R3','寫入 RAM 的第 0 格|Write RAM cell 0'],['READ R3, [0]','從 RAM 讀回 R3|Read cell 0 into R3'],['DEC R1','減 1，0 減 1 會得到 255|Subtract 1. Zero wraps to 255'],['loop: OUT R1','標記這一行並輸出 R1|Label this line and output R1'],['JNZ R1, loop','R1 不為零才跳到 loop|Jump to loop if R1 is nonzero'],['HALT','停止執行|Stop']].map(([n,d])=>'<div><code>'+n+'</code>　'+t(d)+'</div>').join('')+
+ '<p>'+t('每行一條，最多 32 行，空行略過。R1～R3 各 8 位元，RAM 有 [0]～[3]。標籤用英文字母或底線開頭。|One instruction per line, up to 32. Blank lines are ignored. R1–R3 hold eight bits. RAM has cells [0]–[3]. Start labels with a letter or underscore.')+'</p></details>';
+ const editorView='<textarea aria-label="YUE-8" id="asmSource" maxlength="2400" spellcheck="false" autocapitalize="off"></textarea>'+
+ '<div class="flex">'+btn('套用程式|Apply code','compileCPU',true)+btn('取消|Cancel','cancelCPU')+'</div>';
+ const lines=program.map((op,i)=>'<div class="asmLine '+(i===pc&&!halted?(fault?'badLine':'activeLine'):'')+'">'+
+ '<button aria-label="'+t('中斷點 |Breakpoint ')+(i+1)+'" aria-pressed="'+breaks.has(i)+'" data-do="breakCPU:'+i+'">'+(breaks.has(i)?'●':i===pc&&!halted?'▶':i+1)+'</button>'+
+ '<code>'+escCPU(op)+'</code><div>'+btn('↑','up:'+i,null,!i||running)+btn('↓','down:'+i,null,i===program.length-1||running)+btn('×','remove:'+i,null,running)+'</div></div>').join('');
+ const panel='<div class="asmPanel">'+row('YUE–8　/　'+t('程式|Program'),editingCPU?'':'<div class="flex">'+btn('存到我的檔案|Save to Files','saveCPU',null,running||!program.length||!!syntaxError)+btn('編輯文字|Edit code','editCPU',null,running)+'</div>')+
+ (editingCPU?editorView:'<div id="asmLines">'+lines+'</div><small>'+t('點行號設中斷點，執行時會在抵達該行後、執行前暫停。|Click line numbers to pause on arrival, before execution.')+'</small>'+
+ '<details id="addOps"><summary>'+t('＋ 加入指令|＋ Append instructions')+'</summary><div class="flex compact">'+buttons.map((name,i)=>btn('+ '+name,'add:'+i,null,program.length>=32||running)).join('')+'</div></details>')+guide+'</div>';
+ const trace=logCPU.slice(-6).reverse().map((entry,j)=>{
+  const wrap=entry.value<0||entry.value>255;
+  return '<div class="logStep"><small>#'+(logCPU.length-j)+'　L'+(entry.pc+1)+'</small>　<code>'+entry.detail+'</code>'+
+  (wrap?'<div class="wrapBits">'+entry.value+' → '+(entry.value&255).toString(2).padStart(8,'0')+' → '+(entry.value&255)+' · '+t('只保留低 8 位元|Low eight bits kept')+'</div>':'')+'</div>';
  }).join('');
+ const regs=rep(3,i=>'<div class="regCell '+(fault?.missing.includes(i)?'badLine':last?.to===i?'changed':'')+'"><small>R'+(i+1)+'</small><code>'+fmt(registers[i])+'</code></div>');
+ const ram=rep(4,i=>'<span class="'+(last&&compiled[last.pc].op==='STORE'&&compiled[last.pc].addr===i?'changed':'')+'">['+i+'] '+fmt(memoryCPU[i])+'</span>');
+ const inputs=['a','b'].map(key=>'<label>'+key.toUpperCase()+' <input type="number" aria-label="'+key.toUpperCase()+'" min="0" max="255" id="'+key+'" value="'+v[key]+'" '+(locked?'disabled':'')+'></label>').join('');
+ layout('CPU 實驗台|CPU workbench',
+ '<div class="flex compact asmSamples">'+examples.map(([title],i)=>btn(title,'example:'+i,i===sampleCPU,locked,'pick')).join('')+'</div>'+
+ '<div class="mini">'+t(sampleCPU>=0?examples[sampleCPU][4]:'自訂程式。編輯會重設執行狀態。|Custom program. Edits reset execution.')+'</div>'+
+ panel+'<div class="tile mini"><b>'+t('執行紀錄 · 最近六步，十進位|Last six steps · decimal')+'</b>'+(trace||'<p>'+t('按單步看第一筆資料寫入 R1。|Step to trace the first instruction.')+'</p>')+'</div>',
+ '<div class="cpuInputs"><b>'+t('輸入 0–255|Inputs 0–255')+'</b>'+inputs+'</div>'+
+ '<div class="cpuAction" role="status">'+(editingCPU&&!syntaxError?t('套用程式後可開始執行。|Apply code to begin.'):cpuAdvice())+'</div>'+
+ controls+'<div class="flex compact"><small>'+t('執行速度|Run speed')+'</small>'+choices(['慢|Slow','中|Mid','快|Fast'],'cpuSpeed',paceCPU)+'</div>'+
+ '<div class="regBoard">'+cpuFlow(last)+'<div class="row"><b>'+t('暫存器|Registers')+'</b><code>PC　'+(cpuDone()?'END':pc+1)+'</code></div><div class="regs">'+regs+'</div>'+bitView+
+ '<small>'+t('RAM · 四格練習記憶體|RAM · Four practice cells')+'</small><div class="cpuRam">'+ram+'</div>'+
+ '<small>'+t('輸出紀錄|Output stream')+'</small><div class="outputStrip">'+(outputs.map(fmt).join(' → ')||'—')+'</div></div>'+
+ '<small>'+t('PC 是下一行編號，亮格是上一步寫入的位置。「—」代表還沒寫入。改輸入或指令會重設進度。|PC marks the next line. Highlighted cells were written last. A dash means unset. Editing inputs or instructions rewinds.')+'</small>',
+ 'YUE-8 是自訂的 8 位元無號教學指令集。每步執行一條指令，步數不等於處理器時脈週期。退一步會還原模擬狀態。|YUE-8 is a fictional unsigned 8-bit instruction set. Each step is one instruction, not one clock cycle. Back restores a simulator snapshot.',keepInputs);
+ if(editingCPU){$('asmSource').value=sourceCPU;if(syntaxError)$('asmSource').setAttribute('aria-invalid','true')}
+ const active=document.querySelector('.asmLine.activeLine,.asmLine.badLine');
+ if(active)$('asmLines').scrollTop=Math.max(0,active.offsetTop-100);
+ const stream=document.querySelector('.outputStrip');stream.scrollTop=stream.scrollHeight;
 }
-function cpuLab(){
- const cmds=['LOAD R1, '+v.a,'LOAD R2, '+v.b,'ADD','SUB','MUL','CMP >','OUT R3'];
- layout('自己寫個程式|Program a CPU',
- '<div class="panel">'+program.map((op,i)=>'<div class="row codeblock '+(i===pc?(fault?'badLine':'activeLine'):'')+'"><span>'+(i===pc?'▶ ':'')+(i+1)+'　'+cmds[ops.indexOf(op)]+'</span><span>'+btn('↑','up:'+i,null,!i)+btn('×','remove:'+i)+'</span></div>').join('')+
- '<div class="flex compact">'+cmds.map((name,i)=>btn('+ '+name,'add:'+i,null,program.length>=10)).join('')+'</div><div class="flex compact">'+btn('還原範例|Restore example','example')+btn('只試 OUT R3|Try OUT alone','alone')+'</div></div><div class="tile mini">'+cpuTrace()+'</div>',
- label('輸入 A → R1|Input A → R1','a',0,255)+label('輸入 B → R2|Input B → R2','b',0,255)+
- '<div class="tile"><b>'+t('暫存器 · 8 位元|Registers · 8 bits')+'</b>'+rep(3,i=>row('R'+(i+1),'<code class="'+(missing.includes(i)?'badLine':'')+'">'+fmt(registers[i])+'</code>'))+row(t('輸出|Output'),'<big>'+fmt(result)+'</big>')+'</div>'+
- '<div class="flex">'+btn('執行|Run','run',true,!program.length||!!timer)+btn('單步|Step','step',null,!!timer||fault||pc>=program.length)+btn('重設|Rewind','rewind')+btn('二進位|Binary','bin',binary)+'</div>'+
- '<div aria-live="polite">'+cpuAdvice(cmds)+'</div>',
- '教學用 8 位元無號模型。LOAD 載入常數，ADD、SUB、MUL 依序代表加、減、乘，CMP 判斷 R1 > R2。結果寫入 R3，OUT 顯示 R3。此處攔截未賦值的讀取，真實硬體不一定警告。|Toy unsigned 8-bit model. LOAD sets a constant. ADD, SUB and MUL add, subtract and multiply. CMP tests R1 > R2. Results go to R3 and OUT displays it. Real hardware may allow reads before assignment.');
-}
+rewind();
 
 let teaComparison=null;
 let capacity=3,queue='ABCABCABC',requests=[],cache=[],hits=0;
 function resetCache(){requests=[];cache=[];hits=0}
 function access(x){
- const idx=cache.indexOf(x);
- if(idx>=0){hits++;cache.splice(idx,1)}
- cache.unshift(x);cache.length=Math.min(capacity,cache.length);
- requests.push({x,hit:idx>=0});
+ const found=touchBlock(cache,x,capacity);
+ if(found)hits++;
+ requests.push({x,hit:found});
+}
+function touchBlock(list,x,size){
+ const idx=list.indexOf(x);
+ if(idx>=0)list.splice(idx,1);
+ list.unshift(x);list.length=Math.min(size,list.length);
+ return idx>=0;
+}
+function cacheReplay(){
+ if(!requests.length)return '<div class="teaLog">'+t('先猜猜，讀 A、B、A，只有一格和有兩格各會命中幾次？|Predict the hits for A, B, A with one slot and with two.')+btn('試讀 A B A|Try A B A','aba')+'</div>';
+ const results=[1,2,3,4].map(size=>{
+  const list=[];let misses=0;
+  for(const {x} of requests){
+   if(!touchBlock(list,x,size))misses++;
+  }
+  return misses;
+ });
+ return '<div class="teaLog"><b>'+t('同一串讀取，從空快取重跑|Replay from empty')+'</b>'+
+ results.map((n,i)=>row((capacity===i+1?'▶ ':'')+(i+1)+t(' 格| slot(s)'),t('讀 RAM |RAM reads ')+n+t(' 次|'))+bar(n/requests.length*100)).join('')+
+ t('從 1 格增加到 4 格，少讀 RAM |Going from 1 to 4 slots saves ')+(results[0]-results[3])+t(' 次。試著連按同一個字母。| RAM reads. Try repeating one letter.')+'</div>';
 }
 function cacheLab(){
  const n=requests.length;
@@ -2354,7 +2774,7 @@ function cacheLab(){
  '<div class="flex">'+requests.slice(-18).map(r=>'<code class="'+(r.hit?'red':'')+'">'+r.x+(r.hit?'✓':'×')+'</code>').join('')+'</div><big>'+hits+' / '+n+'　'+(n?(100*hits/n).toFixed(1)+'%':'—')+'</big>'+t('命中次數 / 總讀取次數 · 命中率（上方列出最近 18 次）|Hits / reads · hit rate (last 18 shown above)')+'</div>'+
  '<div class="tile">'+row(t('放大等待時間|Scale the wait'),'<span id="scale"></span>')+label('放大 10 的幾次方|Power of ten','zoom',0,9)+'<small>'+t('原始延遲 → 放大後的時間。ns 奈秒、µs 微秒、ms 毫秒、s 秒。|Original → scaled delay. ns, µs, ms and s mean nanoseconds, microseconds, milliseconds and seconds.')+'</small><div class="panel" id="lat"></div></div>',
  summary+'<b>'+t('快取格數 · 切換會清空|Cache slots · resets on change')+'</b><div class="flex">'+choices(['1','2','3','4'],'cap',capacity-1)+'</div><p>'+t('點字母或執行同一批要求。留意左邊是最近用的資料，最右邊先被換掉。|Tap letters or run the batch. The leftmost item was just used. Evict the rightmost when full.')+'</p>'+
- btn(t('▶ 依序讀取 |▶ Read ')+queue,'sequence',true)+btn('清空快取|Clear','flush')+
+ btn(t('▶ 依序讀取 |▶ Read ')+queue,'sequence',true)+btn('清空快取|Clear','flush')+cacheReplay()+
  '<p>'+t('每個字母代表一個資料區塊。找不到就從 RAM 載入。滿了先換掉最久未使用的區塊。|Each letter is a block. On a miss, load from RAM. When full, evict the least recently used block.')+'</p>'+
  '<p>'+t('近期資料常被重用稱為時間區域性，附近資料常被用到稱為空間區域性。延遲看一次等待，頻寬看每秒傳輸量。|Temporal locality means reuse. Spatial locality means nearby accesses. Latency measures a wait, bandwidth the data rate.')+'</p>',
  '空快取起跑、全相聯 LRU、只讀，假設資料都在 RAM。時間圖為獨立示意，對數刻度，網路採往返時間。|Cold, fully associative LRU, reads only, RAM resident. Separate latency illustration on a log scale, with network round trip.');
@@ -2492,41 +2912,89 @@ function times(){
 const components=['CPU','GPU','RAM','SSD'];
 const prices=[[3500,6000,9500],[0,5500,10000,15000],[900,1600,3000,5600],[1200,2100,3900]];
 const configs=[[1,2,1,1],[2,1,2,1]];
-let slot=0,job=2, tested=false;
+let slot=1,job=2, tested=false;
 const jobs=['文書|Office','多分頁|Many tabs','3D 遊戲|3D game','4K 剪輯|4K editing','本機 AI|Local AI'];
 // CPU, GPU, RAM, VRAM and required storage, including project files
 const needs=[[30,10,6,1,80],[60,15,24,1,100],[85,95,14,6,180],[120,90,30,6,800],[50,115,14,12,200]];
 const cost=c=>5000+c.reduce((sum,x,i)=>sum+prices[i][x],0);
+let editPart=1,showSolution=false;
+const missions=[
+ '打報告、看講義。試試看，省下整張獨立顯示卡的錢，還能達標嗎？|Write a report and read slides. Can you skip a dedicated graphics card?',
+ '查資料時同時開很多網頁。先讓使用中的資料都能放進記憶體。|Keep many pages open for research. Can their working data fit in memory?',
+ 'B 原本的 CPU 比 A 強，為什麼遊戲還會卡？試著只換顯示卡。|B starts with a fast CPU. Why might the game stutter? Try changing just the graphics card.',
+ '剪一部畢業影片。素材要存得下，剪輯時還要放得下正在處理的畫面。|Edit a graduation film. You need space for footage and memory for active frames.',
+ '把模型放進獨立顯示卡的記憶體，在自己的電腦上生成文字。|Generate text locally with the model fitting in dedicated graphics memory.'
+];
+function assess(c,j){
+ const have=caps(c),need=[...needs[j]];
+ if(!c[1]){need[2]+=need[3];need[3]=0}
+ const ratios=need.map((n,i)=>n?have[i]/n:Infinity);
+ const pct=Math.floor(Math.min(1,...ratios)*100);
+ return {have,need,ratios,pct,ok:pct===100&&cost(c)<=30000};
+}
+function cheapest(j){
+ let best=null;
+ function visit(c){
+  if(c.length===4){
+   if(assess(c,j).ok&&(!best||cost(c)<cost(best)))best=c;
+  }else prices[c.length].forEach((_,i)=>visit([...c,i]));
+ }
+ visit([]);
+ return best;
+}
+const summarizeParts=c=>c.map((x,i)=>components[i]+' '+t(partOptions[i][x])).join(' · ');
 function build(){
- const tier=['入門|Entry','中階|Mid','高階|High'];
- const opts=[tier,['內顯|Integrated',...tier],['8 GB','16 GB','32 GB','64 GB'],['512 GB','1 TB','2 TB']];
- const c=configs[slot];
- const select=(names,index,key)=>'<select aria-label="'+key+'" data-key="'+key+'">'+names.map((o,i)=>'<option value="'+i+'" '+(i===index?'selected':'')+'>'+t(o)+'</option>').join('')+'</select>';
- const results=configs.map((conf,k)=>{
-  return '<div class="tile"><b>'+['A','B'][k]+' · $'+cost(conf)+'</b><p>'+conf.map((x,i)=>t(opts[i][x])).join(' / ')+'</p></div>';
+ const c=configs[slot],left=30000-cost(c),{have,need,ratios,ok}=assess(c,job);
+ const labels=['CPU','GPU','RAM','VRAM','SSD'];
+ const weak=labels.filter((_,i)=>ratios[i]<1);
+ const target=showSolution?cheapest(job):null;
+ const explanations=[
+ '處理器來不及完成這份工作的指令。增加硬碟容量也無法分擔運算。|The CPU needs more processing capacity. Disk space cannot run instructions.',
+ '圖形處理器來不及完成計算。換顯示卡時，也要留意卡上的記憶體。|The GPU needs more computing power. Check its video memory too.',
+ '正在使用的資料放不下，電腦可能得反覆搬資料。試著增加 RAM。|Active data may need frequent transfers. Try more RAM.',
+ '顯示卡上的工作空間不夠。請看選項裡的 VRAM 容量。|The graphics card lacks working space. Compare VRAM sizes.',
+ '系統和專案無法一起存進硬碟。再多 RAM 也不能當作永久儲存空間。|The system and project need more disk space. RAM loses data without power.'
+ ];
+ const reason=ok?t('每項都夠了！能再省一點錢嗎？|Everything fits. Can you save more?'):
+ left<0?t('超過三萬元。先降低有餘裕的零件等級。|Over budget. Downgrade a part with room to spare.'):t(explanations[ratios.indexOf(Math.min(...ratios))]);
+ const part=i=>[0,1,2,1,3][i];
+ const unit=i=>i<2?t(' 點| pts'):' GB';
+ const fit=weak.length?t('還缺 |Short on ')+weak.join(en?', ':'、'):left<0?t('效能達標，請降低成本|Requirements met. Cut costs.'):t('✓ 任務達成|✓ Challenge solved');
+ const options=partOptions[editPart].map((name,i)=>{
+  const alt=[...c];alt[editPart]=i;
+  const spec=caps(alt),over=cost(alt)-30000;
+  return btn('<b>'+t(name)+'</b><span>$'+digits(prices[editPart][i])+'</span>'+
+   (editPart<2?'<small>'+spec[editPart]+unit(0)+(editPart===1?(i?' · '+spec[3]+' GB VRAM':t(' · 共用 RAM| · Shared RAM')):'')+'</small>':'')+
+   '<small>'+(over>0?t('超支 $|Over $')+digits(over):t('需求滿足 |Coverage ')+assess(alt,job).pct+'%')+'</small>',
+   'buy:'+i,c[editPart]===i,false,'pick');
  }).join('');
- layout('三萬元怎麼配？|Build for NT$30,000','<div class="grid">'+results+'</div><div class="panel">'+'<b>'+t('選擇任務|Choose a task')+'</b>'+select(jobs,job,'task')+'<div id="tests">'+t('選擇任務，測試兩套配置。|Choose a task and test both builds.')+'</div>'+btn('▶ 測試 A / B|▶ Test A / B','test',true)+'</div>',
- '<div class="flex"><b>'+t('編輯配置|Edit build')+'</b>'+choices(['A','B'],'slot',slot)+' NT$ '+cost(c).toLocaleString('en-US')+'</div>'+bar(cost(c)/300,cost(c)>30000)+
- '<strong class="red">'+(cost(c)>30000?t('超支 |Over by '):t('剩餘 |Left '))+'$'+Math.abs(30000-cost(c))+'</strong>'+
- components.map((n,i)=>row(n,select(opts[i].map((x,j)=>t(x)+' · $'+prices[i][j]),c[i],n))).join('')+
- btn('套用到桌面|Apply to desktop','install',true,cost(c)>30000)+'<p>'+t('含主機板、電源等固定成本 $5,000。假設各 CPU 支援內顯，獨顯依序配 4、8、16 GB 顯存。|Includes $5,000 for board, power and other parts. All CPUs support integrated graphics. Dedicated cards include 4, 8 or 16 GB.')+'</p>',
- '虛構價格與需求。分數取最低資源滿足率，100 代表符合目標。SSD 僅檢查容量。此處任務需求與即時駕駛情境分開設定。CPU 三級為 65、100、145 單位，GPU 四級為 24、60、100、145。內顯的顯存需求計入 RAM。非採購建議。|Fictional costs and demands. Lowest resource coverage sets the score. 100 meets the target. SSD checks space only. Demands here differ from the live driving scene. CPU tiers offer 65/100/145 units, GPU tiers 24/60/100/145. Integrated graphics use RAM for VRAM demand. Not buying advice.');
- if(tested)testBuild();
+ layout('三萬元挑戰|NT$30,000 challenge',
+ '<div class="flex compact">'+choices(jobs,'mission',job)+'</div><b>'+t(missions[job])+'</b>'+
+ '<div class="row"><div class="flex">'+t('編輯|Edit')+choices(['A','B'],'slot',slot)+'</div><b>NT$ '+digits(cost(c))+' · <span class="'+(left<0?'red':'')+'">'+t(left<0?'超支 |Over ':'剩餘 |Left ')+digits(Math.abs(left))+'</span></b></div>'+
+ '<div class="rig">'+components.map((name,i)=>btn('<b>'+name+'</b> '+t(partOptions[i][c[i]])+'<small>$'+digits(prices[i][c[i]])+'</small>','module:'+i,i===editPart,false,'chip')).join('')+'</div>'+
+ '<small>'+t('點上方零件更換。另含主機板、電源等 $5,000。|Select a part above. Board, power and other parts add $5,000.')+'</small>'+
+ '<div class="fitHeader" role="status"><b>'+fit+'</b><br>'+reason+'</div>'+
+ '<div class="panel"><b>'+t(partNames[editPart])+'</b><div class="partShelf">'+options+'</div><span>'+t(partTips[editPart])+'</span></div>'+
+ '<div class="flex compact">'+btn('重設這台|Reset build','resetRig')+btn('查看最低價解法|Cheapest solution','solution',showSolution)+btn('套用到桌面|Apply to desktop','install',true,left<0)+'</div>'+
+ (showSolution?'<div class="teaLog"><b>NT$ '+digits(cost(target))+'</b>'+summarizeParts(target)+'</div>':''),
+ '<span>'+t('看哪一項還不夠，點它就能換零件。長條填滿代表符合這項需求。|Select a resource to swap parts. A full bar means that requirement is met.')+'</span>'+
+ row(t('資源|Resource'),t('配備 / 需求|Have / Need'))+
+ '<div class="panel">'+labels.map((name,i)=>btn(row(name,need[i]?have[i]+' / '+need[i]+unit(i):t('已併入 RAM|Shared RAM'))+
+ (need[i]?bar(100*ratios[i],ratios[i]<1):'')+(ratios[i]<1?'<small class="red">'+t('還差 |Need ')+(need[i]-have[i])+unit(i)+t('，調整 | more · change ')+components[part(i)]+'</small>':''),'resource:'+i,null,false,'fitRow')).join('')+'</div>'+
+ '<div id="tests"></div>'+btn('比較全部任務|Compare all tasks','test',tested)+
+ '<small>'+t('100% 表示每項資源都夠。CPU、GPU 各用自己的模擬點數，不能互相比大小。|100% means all needs are met. CPU and GPU points use separate scales.')+'</small>',
+ '教學模擬，非採購建議。SSD 需求含系統與專案，獨立於桌面檔案。假設各 CPU 支援內顯。套用後才會改變桌面，遊戲幀率另行模擬。|Fictional prices and targets. SSD needs include system and project, independent of desktop files. All CPUs support integrated graphics. Apply to change the desktop. Game FPS is modeled separately.');
+ testBuild();
 }
 function testBuild(){
- tested=true;
- $('tests').innerHTML=configs.map((conf,k)=>{
-  const g=conf[1];
-  const limits=caps(conf);
-  const req=[...needs[job]];
-  if(!g){req[2]+=req[3];req[3]=0}
-  const coverage=req.map((n,i)=>n?limits[i]/n:Infinity);
-  const min=Math.min(...coverage),index=coverage.indexOf(min);
-  const problem=cost(conf)>30000?t('超支，請調整|Over budget'):coverage[4]<1?t('SSD 空間不足|SSD too small'):'';
-  return row(['A','B'][k],problem||(min>=1?t('達標 100%|Meets target 100%'):['CPU','GPU','RAM','VRAM'][index]+t(' 滿足 | coverage ')+Math.floor(min*100)+'%'))+bar(problem?0:100*min,min<1);
- }).join('<br>')+'<p>'+t('需求（CPU／GPU 示意單位、RAM／VRAM／SSD 以 GB 計）|Target (CPU/GPU units, RAM/VRAM/SSD in GB)')+' '+needs[job].join(' / ')+'</p>';
+ const line=j=>'<div class="scoreLine"><b>'+t(jobs[j])+'</b>'+configs.map(c=>{
+  const r=assess(c,j);
+  return '<span class="'+(r.ok?'':'red')+'">'+(cost(c)>30000?t('超支|Over'):r.pct+'%')+'</span>';
+ }).join('')+'</div>';
+ $('tests').innerHTML='<div class="scoreLine"><b>'+t('需求滿足率|Coverage')+'</b>'+configs.map((c,i)=>'<b>'+['A','B'][i]+'<br>$'+digits(cost(c))+'</b>').join('')+'</div>'+
+ (tested?jobs.map((_,j)=>line(j)).join(''):line(job));
 }
-const pages=[desktop,inspect,tasks,drive,cpuLab,parallel,cacheLab,build,labMenu,teaShop];
+const pages=[desktop,inspect,tasks,drive,cpuLab,parallel,cacheLab,build,labMenu,teaShop,storageLab];
 function stopWork(){
  cancelAnimationFrame(netFrame);net.busy=false;
  clearTimeout(flowTimer);cancelAnimationFrame(scanFrame);gameKeys.clear();
@@ -2534,6 +3002,7 @@ function stopWork(){
 }
 const fieldNotes=[
  [
+ ['我的檔案 → 複製與刪除|Files → Copy and delete','建立範例，複製一份，移進回收筒再還原。永久刪除才會釋放配置。這是文件占用量，和工作管理中的 SSD 讀寫負載是不同的量。|Create a sample, copy it, recycle it and restore it. Permanent deletion frees blocks. Space used differs from SSD activity in Tasks.'],
  ['記事本 → 儲存|Notes → Save','先存一句，再多打一個字並拔電。開機後打開檔案，比較哪個字消失了。編輯中的變更在 RAM，完成寫入的版本能留在 SSD。|Save a sentence, add a letter, then cut power. Reopen the file after boot. Edits in RAM disappear while the saved SSD version remains.'],
  ['關機與拔電|Shut down and cut power','這台虛擬電腦關機時會自動儲存記事本。真實程式的行為各有不同，突然斷電也可能破壞正在寫入的檔案。|This PC saves Notes during shutdown. Real apps vary. Sudden power loss can corrupt a write in progress.'],
  ['瀏覽器、音樂與工作管理|Browser, Music and Tasks','開分頁後再播放音樂，看看 RAM 和 CPU 的需求。縮小視窗後程式仍可工作，關閉才會釋放這裡模擬的資源。|Open tabs, play music and inspect RAM and CPU demand. Minimizing keeps work alive. Closing frees modeled resources.'],
@@ -2558,6 +3027,9 @@ const fieldNotes=[
  ['左右比較與模型限制|Split view and limits','兩側共用車況，右欄保留原設定。模型每超出 1 GB RAM 或 VRAM，分別多等 4 或 6 ms。這些是假設值，網頁更新速度另受實機影響。|Both views share a road. The panel keeps your settings. Each excess GB of RAM or VRAM adds a fictional 4 or 6 ms. Browser speed depends on your device.']
  ],
  [
+ ['存到我的檔案|Save to Files','把程式存成 .asm，再到我的檔案按「載入 CPU」。檔案存的是文字指令，另保留 A、B 設定。載入會重設實驗，不會自動執行。|Save an .asm file, then select Load CPU in Files. The text stores the instructions. A and B are retained separately. Loading resets the lab without running it.'],
+ ['程式計數器 PC 與中斷點|PC and breakpoints','PC 在這裡指向下一行。試試倒數迴圈，在第 4 行點行號，觀察 JNZ 怎麼決定下一個位置。實際 CPU 用指令位址，除錯器可設定中斷點。|The PC points to the next line here. Break on line 4 in Countdown and see how JNZ selects the next line. Real CPUs use instruction addresses.'],
+ ['STORE 與 READ|STORE and READ','暫存器數量有限。STORE 把值複製到練習 RAM，READ 再讀回指定暫存器。換成記憶體範例，在 SUB 前後比較 [0]。|STORE copies to practice RAM. READ brings a value back to a register. Compare cell [0] before and after SUB in Memory.'],
  ['LOAD 與暫存器|LOAD and registers','改 A、B 再按單步。LOAD 把數字放進 CPU 內的小儲存格 R1 或 R2。箭頭指向下一條指令。|Change A and B, then step. LOAD puts a value in register R1 or R2 inside the CPU. The arrow marks the next instruction.'],
  ['ADD、SUB、MUL、CMP|ADD, SUB, MUL and CMP','依序代表加、減、乘和比較。此處比較 R1 是否大於 R2。結果都放進 R3，等 OUT 顯示。|Add, subtract, multiply or test whether R1 exceeds R2. Each writes R3 for OUT to display.'],
  ['只試 OUT R3|Try OUT alone','R3 還沒收到結果。這個模型會停下來提醒，真實處理器讀取未初始化資料時不一定警告。|R3 has no result yet. This simulator warns you. Real processors may read an uninitialized value without warning.'],
@@ -2578,7 +3050,7 @@ const fieldNotes=[
  [
  ['編輯 A 或 B|Edit A or B','試著只換一項零件，觀察總價和剩餘預算。內顯會共用 RAM，獨顯另有顯存。|Change one part and check the budget. Integrated graphics shares RAM. A discrete GPU has its own VRAM.'],
  ['選擇任務|Choose a task','同一台電腦先跑文書，再跑遊戲。每項工作需要的算力、記憶體和儲存空間都不同。|Run office work and gaming on the same PC. Tasks need different compute, memory and storage.'],
- ['測試 A / B|Test A / B','取滿足比例最低的項目。若需要 16 GB 卻只有 8 GB，該項只能滿足 50%。100% 表示達標。SSD 只檢查裝不裝得下。|The lowest coverage wins. 8 GB covers 50% of a 16 GB need. 100% meets the target. SSD checks space only.'],
+ ['比較全部任務|Compare all tasks','取滿足比例最低的項目。若需要 16 GB 卻只有 8 GB，該項只能滿足 50%。100% 表示達標。SSD 只檢查裝不裝得下。|The lowest coverage wins. 8 GB covers 50% of a 16 GB need. 100% meets the target. SSD checks space only.'],
  ['套用到桌面|Apply to desktop','套用會改變模擬電腦。價格與任務需求是教學設定，遊戲的即時模型另算。|Applying changes the simulated desktop. Prices and requirements are fictional. The driving model is separate.']
  ],
  [
@@ -2593,6 +3065,33 @@ const fieldNotes=[
  ['收起與換桌|Put away and resize','滿桌時，留著快要再用的材料。換三格重玩同一單，三種罐子就能全放下。換桌會重算成績。|Keep jars you will need soon. Replay with three slots to hold all three jars. Resizing restarts the run.'],
  ['比較同單自動替換 LRU|Compare automatic LRU','做完八杯後，用相同順序和容量試試自動替換。LRU 用過去的取用紀錄決定移除哪罐。真實快取也可能採用其他策略。|Finish eight drinks and compare the same requests and capacity. LRU uses past accesses to evict a jar. Real caches may use other policies.']
  ]
+];
+// Questions stay independent from the simulation so answering never resets a lab.
+const checks=[
+ ['這個檔案系統中，4,097 B 的文件移到回收筒，還占多少空間？|How much space does a 4,097 B file still occupy in this recycle bin?',['0 B','4 KiB','8 KiB'],2,'每格 4,096 B，多出的 1 B 需要第二格。還能還原的檔案會保留這兩格。|One byte spills into a second 4,096-byte block. Both remain allocated until permanent deletion.'],
+ ['把 1080p 換成 4K UHD，單幀 RGB 資料量變成幾倍？|How much RGB data does 4K UHD need compared with 1080p?',['2×','4×','8×'],1,'寬、高都變兩倍，每像素仍是三個位元組。到螢幕面板比對數字。|Both dimensions double while each pixel still takes three bytes. Check the display panel.'],
+ ['RAM 足夠、GPU 每幀花最久時，哪個動作最有機會提高遊戲幀率？|With ample RAM and a GPU bottleneck, which change is most likely to raise FPS?',['加大 SSD|Larger SSD','降低畫質|Lower quality','加大 RAM|More RAM'],1,'降低畫質能減少每幀繪圖量。若達到幀率上限，數字也可能不變。|Lower quality reduces rendering work. A frame cap may still hold the rate steady.'],
+ ['60 Hz 螢幕，GPU 每幀 20 ms，忽略其他等待。每秒最多完成幾幀？|At 60 Hz and 20 ms per GPU frame, how many frames can the GPU finish per second?',['50','60','80'],0,'一秒有 1,000 ms，除以 20 是 50。更新次數和繪圖幀數可以不同。|1,000 ms divided by 20 gives 50. Display refreshes and new frames can differ.'],
+ ['R1 是 7、R2 是 5。執行 ADD 後，還需要哪一條才能看到結果？|R1 is 7 and R2 is 5. After ADD, which instruction displays the sum?',['OUT R1','STORE [0], R3','OUT R3'],2,'ADD 把 12 放進 R3。STORE 複製到記憶體，OUT 才把數值送到輸出。|ADD writes 12 to R3. STORE copies it to memory. OUT sends it to output.'],
+ ['每格都得等待上一格的結果，多加工作單元能縮短這條相依鏈嗎？|If each pixel needs its predecessor, can more lanes shorten that dependency chain?',['可以|Yes','無法縮短|No'],1,'串接的部分要依序做。調高相依比例，再比較兩邊完成的拍數。|The chain must run in order. Increase the chained fraction and compare ticks.'],
+ ['兩格空快取，依序讀 A、B、A、C。LRU 會先移除誰？|Two empty slots. Read A, B, A, C. Which block does LRU evict?',['A','B','C'],1,'第三次讀取剛用過 A，所以 B 最久沒用。按清空快取後親手驗證。|The third access refreshes A, making B the least recent. Clear the cache and try it.'],
+ ['遊戲需要 16 GB RAM，只有 8 GB，其他都足夠。模型的需求滿足率是多少？|With 8 GB for a 16 GB task and everything else sufficient, what is the modeled coverage?',['50%','80%','100%'],0,'8 ÷ 16 等於一半。這是需求滿足率，不能直接換算成實際遊戲速度。|8 divided by 16 is half. Coverage cannot directly predict real game speed.'],
+ null,
+ ['連續取紅茶兩次，第一次跑腿，第二次直接拿。總共花幾秒？|Fetch tea once and reuse it once. How much model time passes?',['2 秒|2 s','5 秒|5 s','8 秒|8 s'],1,'第一次取用 1 秒加跑腿 3 秒，第二次命中只要 1 秒。|First use costs 1 second plus 3 for the trip. The hit takes just 1 second.']
+];
+checks[10]=['少裝一款 80 GB 遊戲，可以多放幾部 5 GB 的影片？|How many 5 GB videos fit in the space of one 80 GB game?',['4','16','80'],1,'80 ÷ 5 = 16。試著少一款遊戲、多 16 部影片，看看可用空間。|80 ÷ 5 = 16. Remove a game and add 16 videos. Check free space.'];
+const answers=[];
+function checkpoint(){
+ const q=checks[page];
+ if(!power||!q)return '';
+ const [question,options,right,reason]=q,a=answers[page];
+ return '<div class="checkpoint"><b class="red">'+t('想一想|Quick check')+'</b><strong>'+t(question)+'</strong><div class="flex compact">'+choices(options,'answer',a)+'</div><div aria-live="polite">'+(a==null?'':(a===right?t('✓ 答對了。|✓ Correct. '):t('再試一次。|Try again. '))+t(reason))+'</div></div>';
+}
+
+fieldNotes[10]=[
+ ['硬碟標示的容量|Drive labels','1 TB = 1,000 GB。若以 1 GiB = 1,073,741,824 B 換算，同一顆硬碟約有 931 GiB。單位換了，位元組總數相同。|1 TB is 1,000 GB. At 1,073,741,824 bytes per GiB, that same drive is about 931 GiB. The byte count stays the same.'],
+ ['文件怎麼看不見？|Where are the files?','316 KiB 是 323,584 B，只占 1 TB 約 0.000032%。打開「我的檔案」的精確用量，可以看見每次配置的變化。|316 KiB is 323,584 bytes, about 0.000032% of 1 TB. Open exact usage in Files to see small changes.'],
+ ['預留空間|Leave room','100 GB 是社團下次活動的需求。實際要留多少取決於更新、暫存檔和接下來的工作。|100 GB is the club’s goal. Real needs depend on updates, temporary files and future projects.']
 ];
 function pageNotes(){
  const items=power?(page===1?[...fieldNotes[1],...insideNotes]:fieldNotes[page]):[
@@ -2622,15 +3121,17 @@ function render(){
  $('guide').innerHTML=lessonCard();
  $('after').innerHTML=power?comparison():'';
  if(power)pages[page]();else startScreen();
+ $('quickCheck').innerHTML=checkpoint();
  document.querySelector('footer').innerHTML=pageNotes()+'<p>'+t('虛擬電腦 · 重新整理會清空所有檔案。文字只留在此分頁，請勿輸入個資。數據為示意需求，非真實使用率。|Virtual PC · Reload clears files. Text stays in this tab. Avoid private data. Figures show simulated demand, not real utilization.')+'</p>';
 }
 function shutdown(cut){
  lost=cut&&noteDirty();
  if(!cut&&noteDirty())saveNote();
+ binView=false;fileEvent=null;
  baseline=null;
  windows=[];strokes=[];fileId=null;draftName='';disk='';hint=true;
  if(music)toggleMusic();
- memo='';editor=false;power=false;page=0;counts.fill(0);rewind();resetCache();snapshot='';resetDrive();screenLine=pendingKeys='';usbCopy=usbMounted=usbRead=false;net.previous=net.last=baselineTask=null;net.online=true;
+ memo='';editor=false;power=false;page=0;counts.fill(0);rewind();resetCache();resetDrive();screenLine=pendingKeys='';usbCopy=usbMounted=usbRead=false;net.previous=net.last=baselineTask=null;net.online=true;
 }
 function launchPC(){
  if(booting||power)return;
@@ -2642,6 +3143,8 @@ document.querySelector('main').onclick=e=>{
  const [k,x]=b.dataset.do.split(':'),i=Number(x);
  let execute=false;
  switch(k){
+ case 'answer':answers[page]=i;$('quickCheck').innerHTML=checkpoint();
+  $('quickCheck').querySelectorAll('button')[i].focus({preventScroll:true});return;
  case 'atlas':atlas();return;
  case 'lesson':
   $('settings').close();startLesson(i);break;
@@ -2670,7 +3173,32 @@ document.querySelector('main').onclick=e=>{
  if(w===windows.filter(a=>!a.hidden).at(-1))w.hidden=true;else raise(w);
  break}
  case 'x':if(i===0)protect(()=>closeWin(0));else closeWin(i);break;
- case 'doc':protect(()=>changeDoc(i));break;
+ case 'doc':if(i>=0&&i===fileId)openWin(0);else protect(()=>changeDoc(i));break;
+ case 'folder':binView=!!i;break;
+ case 'saveCPU':{
+  const text=program.join('\n'),bytes=utfSize(text);
+  files.push({name:uniqueName('YUE-8.asm'),text,bytes,trash:false,asm:{a:v.a,b:v.b}});
+  fileEvent={what:'已儲存指令與輸入設定|Saved code and inputs',delta:blocks(bytes)};
+  binView=false;openWin(5);break;
+ }
+ case 'loadCPU':{
+  const f=files[i];if(!f?.asm||f.trash)return;
+  const lines=f.text.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  page=4;
+  const parsed=assemble(lines);
+  if(parsed.error||f.text.length>2400){
+   sourceCPU=f.text;editingCPU=true;syntaxError=parsed.error||{line:1,msg:'請縮短到 2400 字元內。|Shorten to 2400 characters.'};
+  }else{v.a=f.asm.a;v.b=f.asm.b;loadProgram(lines)}
+  break;
+ }
+ case 'sampleFile':case 'copyFile':case 'trashFile':case 'recover':fileAction(k,i);break;
+ case 'confirmPurge':{
+  const dialog=$('modal');
+  dialog.innerHTML='<h3>'+t('永久刪除此虛擬檔案？|Permanently delete this virtual file?')+'</h3><p id="deleteName"></p><p>'+t('無法還原。將釋放 |Cannot be restored. Frees ')+blocks(files[i].bytes)*4+' KiB</p><div class="flex">'+btn('取消|Cancel','cancelDelete')+btn('永久刪除|Delete forever','purge:'+i)+'</div>';
+  $('deleteName').textContent=files[i].name;dialog.showModal();return;
+ }
+ case 'cancelDelete':$('modal').close();return;
+ case 'purge':$('modal').close();fileAction(k,i);break;
  case 'resolve':
  $('modal').close();
  if(i!==2){if(i===1)saveNote();pending()}
@@ -2736,9 +3264,26 @@ document.querySelector('main').onclick=e=>{
  case 'deliver':cupReady=false;ticketIssued=turn<batch().length;break;
  case 'cancelSwap':waiting=false;break;
  case 'tips':tip=!tip;break;
- case 'alone':rewind();program=['OUT'];break;
- case 'example':rewind();program=['A','B','ADD','OUT'];v.a=7;v.b=5;break;
- case 'fixCPU':program.splice(pc,0,...repairPlan());rewind();break;
+ case 'example':exampleCPU(i);break;
+ case 'editCPU':editingCPU=true;sourceCPU=program.join('\n');syntaxError=null;break;
+ case 'cancelCPU':editingCPU=false;syntaxError=assemble(program).error;break;
+ case 'compileCPU':{
+  const lines=sourceCPU.split(/\r?\n/).map(line=>line.trim()).filter(Boolean);
+  const parsed=assemble(lines);
+  if(parsed.error)syntaxError=parsed.error;
+  else loadProgram(lines);
+  break;
+ }
+ case 'fixCPU':{
+  const plan=repairPlan();
+  const label=program[pc].match(/^([A-Za-z_][A-Za-z0-9_]*:)\s*/);
+  if(label){plan[0]=label[1]+' '+plan[0];program[pc]=program[pc].slice(label[0].length)}
+  program.splice(pc,0,...plan);loadProgram(program);break;
+ }
+ case 'appendOut':program.splice(halted?pc-1:program.length,0,'OUT R3');loadProgram(program);break;
+ case 'breakCPU':if(i===pc)atBreak=false;if(breaks.has(i))breaks.delete(i);else breaks.add(i);cpuLab();return;
+ case 'cpuSpeed':paceCPU=i;if(timer){clearInterval(timer);playCPU();return}break;
+ case 'backCPU':backCPU();break;
  case 'hint':help(i);return;
  case 'side':side=[16,32,64][i];break;
  case 'tempo':tempo=i;break;
@@ -2765,18 +3310,21 @@ document.querySelector('main').onclick=e=>{
  case 'plus':counts[i]++;break;
  case 'minus':counts[i]--;if(!counts[i]&&[0,2,3].includes(i))closeWin([1,0,3,4][i]);tab=Math.max(0,Math.min(tab,counts[0]-1));break;
  case 'close':[1,3,4].forEach(closeWin);counts.fill(0);if(music)toggleMusic();break;
- case 'snap':snapshot=caps(installed)[2]+' GB RAM · '+counts[0]+' '+t('分頁|tabs')+' · '+(counts[3]?model().fps+' FPS':'—');break;
+
 
 
 
  case 'quit':closeWin(4);page=0;break;
- case 'run':rewind();execute=true;break;
+ case 'run':if(!timer){if(cpuDone())rewind();execute=true}break;
  case 'step':cycle();break;
  case 'rewind':rewind();break;
  case 'bin':binary=!binary;break;
- case 'add':program.push(ops[i]);rewind();break;
- case 'remove':program.splice(i,1);rewind();break;
- case 'up':[program[i-1],program[i]]=[program[i],program[i-1]];rewind();break;
+ case 'add':loadProgram([...program,buttons[i]]);break;
+ case 'remove':program.splice(i,1);loadProgram(program);break;
+ case 'up':case 'down':{
+  const j=i+(k==='up'?-1:1);[program[i],program[j]]=[program[j],program[i]];loadProgram(program);break;
+ }
+ case 'aba':resetCache();for(const x of 'ABA')access(x);break;
  case 'cap':capacity=i+1;resetCache();break;
  case 'read':access(x);break;
  case 'flush':resetCache();break;
@@ -2784,8 +3332,15 @@ document.querySelector('main').onclick=e=>{
  case 'pattern':pattern=i;break;
  case 'race':startRace();return;
  case 'clear':Object.assign(v,{serial:0,cpu:8,gpu:64,setup:8});side=32;pattern=filterMode=0;tempo=1;break;
+ case 'planDisk':planDisk=i-1;break;
+ case 'resetPacking':planDisk=-1;Object.assign(v,{photos:5000,movies:30,games:5});break;
+ case 'mission':job=i;showSolution=false;break;
+ case 'module':editPart=i;break;
+ case 'resource':editPart=[0,1,2,1,3][i];break;
+ case 'buy':configs[slot][editPart]=i;break;
+ case 'resetRig':configs[slot]=slot?[2,1,2,1]:[1,2,1,1];showSolution=false;break;
  case 'slot':slot=i;break;
- case 'test':testBuild();return;
+ case 'test':tested=!tested;break;
  case 'install':
   if(cost(configs[slot])>30000)return;
   applyBuild(configs[slot],['A','B'][slot]);page=0;break;
@@ -2803,9 +3358,11 @@ document.querySelector('main').onclick=e=>{
   if(k==='part')document.querySelector('#view .side h2').scrollIntoView({block:'center'});
   if(k==='resumeTrace'&&selectedPart===null)$('schematic').scrollIntoView({block:'center'});
  }
- if(execute){
-  timer=setInterval(()=>{cycle();cpuLab()},600);
- }
+ if(k==='resource')document.querySelector('.fitHeader').scrollIntoView({block:'center'});
+ if(execute)playCPU();
+ if(k==='add')$('addOps').open=true;
+ if(k==='editCPU')$('asmSource').focus({preventScroll:true});
+ if(k==='loadCPU'||k==='saveCPU')$('view').scrollIntoView({block:'nearest'});
  if(k==='lesson'){
   const bounds=$('guide').getBoundingClientRect();
   if(bounds.top<document.querySelector('header').offsetHeight||bounds.bottom>innerHeight)
@@ -2821,9 +3378,16 @@ $('view').oninput=e=>{
  if(e.target.dataset.rgb!==undefined){rgb[+e.target.dataset.rgb]=+e.target.value;drawRGB();return}
  if(k==='filename'){draftName=e.target.value;dirty();return}
  if(k==='memo'){memo=e.target.value;route=0;dirty();return}
+ if(k==='asmSource'){sourceCPU=e.target.value;return}
+ if(page===4&&(k==='a'||k==='b')){
+  v[k]=clamp(Math.floor(Number(e.target.value)||0),0,255);rewind();
+  if(e.target.value!==''&&Number(e.target.value)!==v[k])e.target.value=v[k];
+  cpuLab(true);
+  return;
+ }
  if(!Object.hasOwn(v,k))return;
  v[k]=+e.target.value;$(k+'Val').value=v[k];
- if(page===4){rewind();document.querySelectorAll('.codeblock').forEach((el,i)=>{const op=program[i];if(op==='A'||op==='B')el.firstChild.textContent=(i+1)+'　LOAD R'+(op==='A'?1:2)+', '+v[op.toLowerCase()]})}
+ if(page===10)showPacking();
  if(page===6)times();
  if(page===5){resetRace();document.querySelectorAll('[data-do^="mode:"]').forEach((b,i)=>b.setAttribute('aria-pressed',v.serial===100*i))}
  if(page===3){
@@ -2835,14 +3399,18 @@ $('view').oninput=e=>{
 $('view').onchange=e=>{
  const key=e.target.dataset.key;
  if(!key){
- if(page===4){const id=e.target.id;render();$(id)?.focus({preventScroll:true})}
+ if(page===4&&['a','b'].includes(e.target.id)){
+  const id=e.target.id;
+  v[id]=clamp(Math.floor(Number(e.target.value)||0),0,255);
+  e.target.value=v[id];
+ }
  return;
  }
- if(key==='task')job=+e.target.value;
- else configs[slot][components.indexOf(key)]=+e.target.value;
- render();document.querySelector('[data-key="'+key+'"]').focus({preventScroll:true});
 };
 document.addEventListener('keydown',e=>{
+ if(power&&page===0&&(e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='s'&&$('win0')?.classList.contains('front')&&!document.querySelector('dialog[open]')){
+  e.preventDefault();const pos=$('memo').selectionStart;saveNote();render();$('memo').focus({preventScroll:true});$('memo').setSelectionRange(pos,pos);return;
+ }
  if(power&&page===1&&!document.querySelector('dialog[open]')){
   if(e.target.closest('[data-part]')&&['Enter',' '].includes(e.key)){e.preventDefault();e.target.dispatchEvent(new MouseEvent('click',{bubbles:true}));return}
   if((route===0||selectedPart===11)&&!e.ctrlKey&&!e.altKey&&!e.metaKey&&!e.repeat&&/^[a-zA-Z]$/.test(e.key)){
