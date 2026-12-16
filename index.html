@@ -348,6 +348,7 @@
       #card-song { --card-accent: var(--violet); }
       #card-photo { --card-accent: var(--amber); }
       #card-computer { --card-accent: var(--teal); }
+      #card-gps { --card-accent: #2bb3a3; }
       .card::before, .card::after {
         content: ""; position: absolute; width: 14px; height: 14px; z-index: 2;
         pointer-events: none; transition: border-color 0.25s ease;
@@ -383,6 +384,7 @@
       .visual-song { background-color: var(--violet-soft); }
       .visual-photo { background-color: var(--amber-soft); }
       .visual-computer { background-color: var(--teal-soft); }
+      .visual-gps { background: radial-gradient(120% 160% at 50% 0%, #16324f 0%, #0a1a2e 70%); }
       .card-body { padding: 1.35rem 1.4rem 1.45rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
       .card-no {
         font-family: "JetBrains Mono", monospace; font-size: 0.68rem; font-weight: 500;
@@ -423,6 +425,7 @@
       .btn-violet { background: var(--violet); }
       .btn-amber { background: var(--btn-amber-bg); color: var(--btn-amber-ink); }
       .btn-teal { background: var(--teal); }
+      .btn-gps { background: #0e7c86; color: #fff; }
       .status { flex: 1 1 100%; font-size: 0.83rem; color: var(--ink-soft); min-height: 1.45em; }
       .card-title-link { text-decoration: none; }
       .card-title-link:hover { color: var(--accent); text-decoration: underline; text-underline-offset: 4px; }
@@ -601,6 +604,34 @@
       }
       @media (max-width: 720px) {
         .computer-stage { transform: scale(0.87); }
+      }
+
+
+      /* gps teaser */
+      .gps-stage { width: min(420px, 100%); position: relative; }
+      .gps-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+      .gps-land { animation: gps-drift 26s linear infinite; }
+      @keyframes gps-drift { from { transform: translateX(0); } to { transform: translateX(-104px); } }
+      .gps-sat { animation: gps-bob 3.4s ease-in-out infinite alternate; }
+      .gps-sat.s2 { animation-delay: 1.1s; } .gps-sat.s3 { animation-delay: 2s; }
+      @keyframes gps-bob { from { transform: translateY(-2px); } to { transform: translateY(2.5px); } }
+      .gps-signal { stroke-dasharray: 5 6; opacity: 0; transition: opacity 0.4s ease; }
+      .card.located .gps-signal { opacity: 0.95; animation: gps-flow 0.9s linear infinite; }
+      @keyframes gps-flow { to { stroke-dashoffset: -22; } }
+      .gps-dot { opacity: 0; transform-origin: 207px 60px; transform: scale(0.3); transition: all 0.45s cubic-bezier(.2,1.6,.4,1) 0.55s; }
+      .card.located .gps-dot { opacity: 1; transform: scale(1); }
+      .gps-ring { opacity: 0; transform-origin: 207px 60px; }
+      .card.located .gps-ring { animation: gps-ripple 1.9s ease-out infinite 0.8s; }
+      .card.located .gps-ring.r2 { animation-delay: 1.45s; }
+      @keyframes gps-ripple { 0% { opacity: 0.75; transform: scale(0.35); } 100% { opacity: 0; transform: scale(2.6); } }
+      .gps-soon {
+        position: absolute; top: 0.7rem; right: 0.8rem; z-index: 2;
+        font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.16em;
+        color: #bfe9e2; border: 1px solid rgba(191,233,226,0.45); border-radius: 999px;
+        padding: 0.16rem 0.6rem; background: rgba(10,26,46,0.55);
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .gps-land, .gps-sat, .card.located .gps-signal, .card.located .gps-ring { animation: none; }
       }
 
       /* ---------- journey 03: a photo (its own page view) ---------- */
@@ -1099,7 +1130,7 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">4 段旅程</span>
+        <span class="count" data-i18n="worksCount">4 段旅程 · 第 5 段準備中</span>
       </div>
 
       <section class="cards">
@@ -1255,6 +1286,70 @@
               <button type="button" class="play-btn btn-teal" id="computer-btn" aria-pressed="false" data-i18n="computerBtn">試試開機</button>
               <a class="enter-link" href="./computer/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
               <span class="status" id="computer-status" role="status"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- GPS teaser -->
+        <article class="card teaser" id="card-gps">
+          <div class="card-visual visual-gps">
+            <span class="gps-soon" data-i18n="gpsSoon">COMING SOON · 敬請期待</span>
+            <div class="gps-stage" aria-hidden="true">
+              <svg viewBox="0 0 360 150" role="img">
+                <defs>
+                  <clipPath id="gps-earth-clip"><circle cx="180" cy="80" r="52" /></clipPath>
+                  <radialGradient id="gps-ocean" cx="38%" cy="32%" r="85%">
+                    <stop offset="0%" stop-color="#3d7dc4" /><stop offset="60%" stop-color="#1d4e89" /><stop offset="100%" stop-color="#12325c" />
+                  </radialGradient>
+                </defs>
+                <g fill="#cfe6ff">
+                  <circle cx="26" cy="24" r="1.4" opacity="0.8"/><circle cx="70" cy="52" r="1.1" opacity="0.6"/>
+                  <circle cx="318" cy="30" r="1.5" opacity="0.85"/><circle cx="292" cy="96" r="1.1" opacity="0.55"/>
+                  <circle cx="44" cy="112" r="1.2" opacity="0.6"/><circle cx="336" cy="126" r="1.3" opacity="0.7"/>
+                  <circle cx="120" cy="14" r="1" opacity="0.5"/><circle cx="248" cy="16" r="1.1" opacity="0.6"/>
+                </g>
+                <ellipse cx="180" cy="80" rx="128" ry="40" fill="none" stroke="rgba(120,200,220,0.35)" stroke-width="1.2" stroke-dasharray="3 5" transform="rotate(-14 180 80)" />
+                <ellipse cx="180" cy="80" rx="128" ry="40" fill="none" stroke="rgba(120,200,220,0.18)" stroke-width="1.2" stroke-dasharray="3 5" transform="rotate(18 180 80)" />
+                <circle cx="180" cy="80" r="52" fill="url(#gps-ocean)" />
+                <g clip-path="url(#gps-earth-clip)">
+                  <g class="gps-land" fill="#57b08a">
+                    <path d="M140 44 q18 -10 30 2 q10 10 -2 18 q-14 9 -26 0 q-12 -9 -2 -20Z"/>
+                    <path d="M196 96 q16 -6 24 6 q6 12 -6 18 q-13 6 -21 -4 q-7 -12 3 -20Z"/>
+                    <path d="M244 44 q18 -10 30 2 q10 10 -2 18 q-14 9 -26 0 q-12 -9 -2 -20Z"/>
+                    <path d="M300 96 q16 -6 24 6 q6 12 -6 18 q-13 6 -21 -4 q-7 -12 3 -20Z"/>
+                    <path d="M118 96 q12 -5 18 5 q4 10 -6 14 q-10 4 -16 -4 q-5 -9 4 -15Z"/>
+                    <path d="M222 96 q12 -5 18 5 q4 10 -6 14 q-10 4 -16 -4 q-5 -9 4 -15Z"/>
+                  </g>
+                  <ellipse cx="158" cy="56" rx="26" ry="8" fill="#ffffff" opacity="0.35"/>
+                  <ellipse cx="206" cy="112" rx="30" ry="9" fill="#ffffff" opacity="0.28"/>
+                </g>
+                <circle cx="180" cy="80" r="52" fill="none" stroke="rgba(160,215,255,0.55)" stroke-width="1.4" />
+                <g stroke="#2bb3a3" stroke-width="1.8" fill="none" stroke-linecap="round">
+                  <path class="gps-signal" d="M84 34 L207 60" />
+                  <path class="gps-signal" d="M276 30 L207 60" />
+                  <path class="gps-signal" d="M310 104 L207 60" />
+                </g>
+                <g class="gps-sat"><g transform="translate(84 34) rotate(-18)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#e8eef5"/><rect x="-19" y="-3.5" width="12" height="7" rx="1.5" fill="#3d7dc4"/><rect x="7" y="-3.5" width="12" height="7" rx="1.5" fill="#3d7dc4"/><circle cx="0" cy="0" r="2" fill="#e4572e"/></g></g>
+                <g class="gps-sat s2"><g transform="translate(276 30) rotate(14)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#e8eef5"/><rect x="-19" y="-3.5" width="12" height="7" rx="1.5" fill="#3d7dc4"/><rect x="7" y="-3.5" width="12" height="7" rx="1.5" fill="#3d7dc4"/><circle cx="0" cy="0" r="2" fill="#e4572e"/></g></g>
+                <g class="gps-sat s3"><g transform="translate(310 104) rotate(-8)"><rect x="-5" y="-5" width="10" height="10" rx="2" fill="#e8eef5"/><rect x="-19" y="-3.5" width="12" height="7" rx="1.5" fill="#3d7dc4"/><rect x="7" y="-3.5" width="12" height="7" rx="1.5" fill="#3d7dc4"/><circle cx="0" cy="0" r="2" fill="#e4572e"/></g></g>
+                <circle class="gps-ring" cx="207" cy="60" r="9" fill="none" stroke="#4da3ff" stroke-width="2" />
+                <circle class="gps-ring r2" cx="207" cy="60" r="9" fill="none" stroke="#4da3ff" stroke-width="2" />
+                <g class="gps-dot"><circle cx="207" cy="60" r="7" fill="#2f7bff" stroke="#ffffff" stroke-width="2.5" /></g>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 05</span>
+            <h3><span data-i18n="gpsTitle">手機怎麼知道我在哪裡？</span><span class="en-sub">HOW DOES MY PHONE KNOW WHERE I AM?</span></h3>
+            <p class="desc" data-i18n="gpsDesc">你沒有告訴手機你在哪裡，地圖上卻有一個代表你的藍點。衛星只負責廣播「我在哪裡、現在幾點」，算出你位置的，其實是你的手機。</p>
+            <div class="tags">
+              <span class="tag" data-i18n="gpsTag1">衛星定位</span>
+              <span class="tag" data-i18n="gpsTag2">光速與時間</span>
+              <span class="tag" data-i18n="gpsTag3">位置隱私</span>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-gps" id="gps-btn" aria-pressed="false" data-i18n="gpsBtn">試試定位</button>
+              <span class="status" id="gps-status" role="status"></span>
             </div>
           </div>
         </article>
@@ -1512,7 +1607,7 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "4 段旅程",
+          worksCount: "4 段旅程 · 第 5 段準備中",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -1545,6 +1640,14 @@
           computerBooting: "嗶！螢幕掀開，系統醒來中…",
           computerOn: "桌面就緒，進入旅程試試看！",
           computerOff: "",
+          gpsSoon: "COMING SOON · 敬請期待",
+          gpsTitle: "手機怎麼知道我在哪裡？",
+          gpsDesc: "你沒有告訴手機你在哪裡，地圖上卻有一個代表你的藍點。衛星只負責廣播「我在哪裡、現在幾點」，算出你位置的，其實是你的手機。",
+          gpsTag1: "衛星定位", gpsTag2: "光速與時間", gpsTag3: "位置隱私",
+          gpsBtn: "試試定位",
+          gpsBtnAgain: "再定位一次",
+          gpsSearching: "接收衛星訊號中…",
+          gpsFound: "找到你了！藍點出現——完整旅程敬請期待。",
           backHome: "← 回到小作品",
           pjDocTitle: "一張照片的旅程 · 岳讀AI",
           pjTitle: "一張照片的旅程",
@@ -1611,7 +1714,7 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "4 journeys",
+          worksCount: "4 journeys · No. 5 in the works",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -1644,6 +1747,14 @@
           computerBooting: "Beep! The lid opens, the system is waking…",
           computerOn: "Desktop ready! Enter the journey to try it.",
           computerOff: "",
+          gpsSoon: "COMING SOON",
+          gpsTitle: "How Does My Phone Know Where I Am?",
+          gpsDesc: "You never told your phone where you are, yet a blue dot marks you on the map. Satellites only broadcast “here I am, and here is the time” — your phone does the math.",
+          gpsTag1: "Satellite positioning", gpsTag2: "Light speed & time", gpsTag3: "Location privacy",
+          gpsBtn: "Try locating",
+          gpsBtnAgain: "Locate again",
+          gpsSearching: "Receiving satellite signals…",
+          gpsFound: "Found you! The blue dot appears — full journey coming soon.",
           backHome: "← Back to works",
           pjDocTitle: "The Journey of a Photo · YUE Reads AI",
           pjTitle: "The Journey of a Photo",
@@ -1702,7 +1813,7 @@
 
       var lang = "zh";
       var currentView = "home";
-      var state = { msg: "idle", song: "idle", photo: false, computer: "idle" };
+      var state = { msg: "idle", song: "idle", photo: false, computer: "idle", gps: "idle" };
 
       function t(key) { return I18N[lang][key]; }
 
@@ -1723,6 +1834,11 @@
         document.getElementById("computer-status").textContent =
           state.computer === "booting" ? t("computerBooting") :
           state.computer === "on" ? t("computerOn") : t("computerOff");
+        document.getElementById("gps-btn").textContent =
+          state.gps === "found" ? t("gpsBtnAgain") : t("gpsBtn");
+        document.getElementById("gps-status").textContent =
+          state.gps === "searching" ? t("gpsSearching") :
+          state.gps === "found" ? t("gpsFound") : "";
         if (window.__pjRefresh) window.__pjRefresh();
         if (window.__shareRefresh) window.__shareRefresh();
       }
@@ -2040,6 +2156,25 @@
           computerBtn.setAttribute("aria-pressed", "false");
           refreshDynamic();
         }
+      });
+
+
+      /* ---- gps teaser ---- */
+      var gpsCard = document.getElementById("card-gps");
+      var gpsBtn = document.getElementById("gps-btn");
+      var gpsTimer = null;
+      gpsBtn.addEventListener("click", function () {
+        if (state.gps === "searching") return;
+        state.gps = "searching";
+        gpsCard.classList.remove("located");
+        gpsBtn.setAttribute("aria-pressed", "false");
+        refreshDynamic();
+        gpsTimer = setTimeout(function () {
+          state.gps = "found";
+          gpsCard.classList.add("located");
+          gpsBtn.setAttribute("aria-pressed", "true");
+          refreshDynamic();
+        }, reduced ? 80 : 650);
       });
 
       /* ---- journey 03: a photo ---- */
