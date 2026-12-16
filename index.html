@@ -2731,7 +2731,7 @@
                 return res.blob();
               })
               .then(function (blob) {
-                ogFile = new File([blob], "og-image.png?v=2", { type: blob.type || "image/png" });
+                ogFile = new File([blob], "og-image.png", { type: blob.type || "image/png" });
                 return ogFile;
               })
               .catch(function () { ogPromise = null; return null; });
