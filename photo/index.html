@@ -15,13 +15,13 @@
 <meta property="og:description" content="從 CMOS 像素、JPEG 壓縮到 EXIF 位置資訊，互動看懂一張照片從快門到朋友螢幕的旅程。岳讀AI · 岳朝泉 Brady（Chao-Cyuan Yue）。" />
 <meta property="og:url" content="https://yuereadsai.github.io/photo/" />
 <meta property="og:locale" content="zh_TW" />
-<meta property="og:image" content="https://yuereadsai.github.io/og-image.png" />
+<meta property="og:image" content="https://yuereadsai.github.io/og-photo.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="一張照片的旅程 · 岳讀AI｜岳朝泉 Brady" />
 <meta name="twitter:description" content="從 CMOS 像素、JPEG 壓縮到 EXIF 位置資訊，互動看懂一張照片從快門到朋友螢幕的旅程。岳讀AI · 岳朝泉 Brady（Chao-Cyuan Yue）。" />
-<meta name="twitter:image" content="https://yuereadsai.github.io/og-image.png" />
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-photo.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700;900&family=Noto+Sans+TC:wght@400;500;700&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -300,6 +300,24 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;colo
 .foot-links{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:16px}
 .foot-links a{border:1px solid var(--line);background:var(--panel);padding:8px 16px;text-decoration:none;font-weight:700;color:var(--ink);min-height:40px;display:inline-flex;align-items:center}
 .foot-links a:hover{border-color:var(--accent);color:var(--accent)}
+
+/* share box + usage dialog */
+.share-box{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);padding:clamp(20px,3.5dvh,28px);text-align:center}
+.share-box h2{font-size:clamp(20px,3vw,26px);margin-bottom:16px}
+.share-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.share-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink);min-height:44px}
+.share-btn:hover{border-color:var(--accent);color:var(--accent)}
+.share-btn svg{width:17px;height:17px;flex:none}
+.share-hint{margin:12px 0 0;color:var(--muted);font-size:14px}
+.share-hint:empty{display:none}
+.usage-link{color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13px;padding:2px 0;min-height:0}
+.usage-link:hover{color:var(--accent)}
+.usage-dialog{border:1px solid var(--line);background:var(--panel);color:var(--ink);box-shadow:var(--shadow);padding:26px 28px;width:min(520px,calc(100vw - 32px))}
+.usage-dialog::backdrop{background:rgba(20,16,12,.55)}
+.usage-dialog h2{font-size:24px;margin-bottom:14px}
+.usage-dialog ul{margin:0 0 20px;padding-left:20px;display:grid;gap:10px;font-size:15px;line-height:1.7}
+.usage-dialog a{color:var(--accent);font-weight:700}
+.usage-close{display:block;margin-left:auto}
 
 /* keep the unified header on one row on smaller laptops */
 @media (max-width:1080px) and (min-width:861px){
@@ -637,6 +655,32 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;colo
     </div>
   </section>
 
+  <!-- ===== share ===== -->
+  <section id="share">
+    <div class="share-box">
+      <h2 data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+      <div class="share-btns">
+        <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fphoto%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z" fill="currentColor"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="share-btn" id="shareThreads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fyuereadsai.github.io%2Fphoto%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c0 2.8 1.2 4.5 3 4.5 2.3 0 3.3-2.4 3.3-4.9C21.5 7 17.6 3.5 12 3.5 6.8 3.5 3 7.3 3 12s3.8 8.5 9 8.5c2.4 0 4.4-.8 5.9-2.2"/></svg>
+          <span>Threads</span>
+        </a>
+        <button class="share-btn" id="shareIg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="shareIg">IG 限動</span>
+        </button>
+        <button class="share-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+          <span id="copyLabel" data-i18n="shareCopy">複製連結</span>
+        </button>
+      </div>
+      <p class="share-hint" id="shareHint" aria-live="polite"></p>
+    </div>
+  </section>
+
   <footer>
     <div class="foot-links">
       <a href="https://yuereadsai.github.io/" data-i18n="fHome">岳讀AI 首頁</a>
@@ -644,9 +688,20 @@ footer{border-top:1px solid var(--line);margin-top:48px;padding:28px 0 40px;colo
       <a href="https://yuereadsai.github.io/song/" data-i18n="fSong">一首歌的旅程</a>
     </div>
     <div data-i18n="fNote">岳讀AI / YUE Reads AI · AI Vibe Code by Brady Yue。這一頁的照片是頁面即時畫出來的示範圖，沒有使用任何私人照片；所有互動都在你的瀏覽器裡完成。</div>
-    <div style="margin-top:10px;font-size:13px">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</div>
+    <div style="margin-top:10px;font-size:13px">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue) · <button class="usage-link" id="usageBtn" type="button" data-i18n="usageLink">使用說明</button></div>
   </footer>
 </main>
+
+<dialog class="usage-dialog" id="usageDialog" aria-labelledby="usageTitle">
+  <h2 id="usageTitle" data-i18n="usageTitle">使用說明</h2>
+  <ul>
+    <li data-i18n="usage1">本站是純靜態網站，不儲存任何用戶資料；你在頁面上的輸入，只在自己的瀏覽器裡執行。</li>
+    <li data-i18n="usage2">本站託管在 GitHub Pages。</li>
+    <li data-i18n="usage3">內容由作者與 AI 協作完成，僅供學習參考，請自行辨別正確性。</li>
+    <li><span data-i18n="usage4a">如發現錯誤，歡迎透過 Instagram </span><a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a><span data-i18n="usage4b"> 回報作者。</span></li>
+  </ul>
+  <button class="bigbtn usage-close" id="usageClose" type="button" data-i18n="usageClose">關閉</button>
+</dialog>
 <script>
 (function(){
 "use strict";
@@ -706,6 +761,14 @@ p3t:"照片帶著資訊",p3b:"時間、裝置、甚至 GPS 都寫在檔案裡。
 p4t:"先小圖、後清晰",p4b:"伺服器備好多種尺寸、放在離你近的節點，所以照片先糊後清、滑起來不卡。",
 fHome:"岳讀AI 首頁",fMsg:"一句訊息的旅程",fSong:"一首歌的旅程",
 fNote:"岳讀AI / YUE Reads AI · AI Vibe Code by Brady Yue。這一頁的照片是頁面即時畫出來的示範圖，沒有使用任何私人照片；所有互動都在你的瀏覽器裡完成。",
+shareTitle:"如果覺得還不錯，歡迎分享給朋友",shareIg:"IG 限動",shareCopy:"複製連結",shareCopied:"已複製 ✓",
+shareIgHint:"已複製連結，貼到 IG 限動的連結貼紙就可以了。",
+shareText:"一張照片的旅程 · 岳讀AI｜岳朝泉 Brady",
+usageLink:"使用說明",usageTitle:"使用說明",
+usage1:"本站是純靜態網站，不儲存任何用戶資料；你在頁面上的輸入，只在自己的瀏覽器裡執行。",
+usage2:"本站託管在 GitHub Pages。",
+usage3:"內容由作者與 AI 協作完成，僅供學習參考，請自行辨別正確性。",
+usage4a:"如發現錯誤，歡迎透過 Instagram ",usage4b:" 回報作者。",usageClose:"關閉",
 stepWord:"STEP",factWord:"知識點"},
 en:{personal:"Personal site",kicker:"YUE Reads AI · Journey 03",title:"The Journey of a Photo",
 lede:"You press the shutter, and seconds later your friend scrolls past the photo. In between, light became numbers, the numbers were retouched, compressed, and copied into several sizes. Let's walk the whole trip, step by step.",
@@ -759,6 +822,14 @@ p3t:"Photos carry information",p3b:"Time, device, even GPS are written into the 
 p4t:"Small first, sharp later",p4b:"Servers prepare several sizes and keep them on nodes near you, so photos start blurry, then sharpen, and feeds don't stutter.",
 fHome:"YUE Reads AI home",fMsg:"The Journey of a Message",fSong:"The Journey of a Song",
 fNote:"YUE Reads AI · AI Vibe Code by Brady Yue. The photo on this page is a demo scene drawn live by the page — no private photos are used, and every interaction stays in your browser.",
+shareTitle:"If you enjoyed it, feel free to share it with friends",shareIg:"IG Story",shareCopy:"Copy link",shareCopied:"Copied ✓",
+shareIgHint:"Link copied — paste it into the link sticker in your IG Story.",
+shareText:"The Journey of a Photo · YUE Reads AI | Brady Yue",
+usageLink:"About this site",usageTitle:"About this site",
+usage1:"This is a purely static website. It does not store any user data — everything you type or tap runs only in your own browser.",
+usage2:"The site is hosted on GitHub Pages.",
+usage3:"The content was created by the author together with AI and is for learning reference only. Please check its accuracy for yourself.",
+usage4a:"Found a mistake? Please report it to the author on Instagram ",usage4b:".",usageClose:"Close",
 stepWord:"STEP",factWord:"Key idea"}
 };
 function t(k){return T[lang][k]||k}
@@ -1607,7 +1678,7 @@ function applyLang(){
   });
   document.getElementById("langZh").classList.toggle("on",lang==="zh");
   document.getElementById("langEn").classList.toggle("on",lang==="en");
-  renderStep();renderPixelLab();updateCompression();renderExif();renderLaneNames();
+  renderStep();renderPixelLab();updateCompression();renderExif();renderLaneNames();updateShareLinks();
   if(!raceRAF&&rankCount===0)raceStatus("raceWait");
 }
 document.getElementById("langZh").addEventListener("click",function(){lang="zh";applyLang()});
@@ -1618,6 +1689,77 @@ document.getElementById("themeBtn").addEventListener("click",function(){
     (!root.dataset.theme&&window.matchMedia("(prefers-color-scheme: dark)").matches);
   root.dataset.theme=dark?"light":"dark";
 });
+
+/* ============ share + usage dialog ============ */
+var SHARE_URL="https://yuereadsai.github.io/photo/";
+var SHARE_IMG="https://yuereadsai.github.io/og-photo.png";
+function updateShareLinks(){
+  document.getElementById("shareFb").href="https://www.facebook.com/sharer/sharer.php?u="+encodeURIComponent(SHARE_URL);
+  document.getElementById("shareThreads").href="https://www.threads.net/intent/post?text="+encodeURIComponent(t("shareText")+"\n"+SHARE_URL);
+  document.getElementById("shareHint").textContent="";
+}
+function copyShareLink(){
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    return navigator.clipboard.writeText(SHARE_URL).then(function(){return true},function(){return false});
+  return new Promise(function(resolve){
+    var ta=document.createElement("textarea");ta.value=SHARE_URL;
+    ta.style.position="fixed";ta.style.opacity="0";
+    document.body.appendChild(ta);ta.select();
+    var ok=false;try{ok=document.execCommand("copy")}catch(e){}
+    document.body.removeChild(ta);resolve(ok);
+  });
+}
+var copyTimer=null;
+document.getElementById("copyBtn").addEventListener("click",function(){
+  copyShareLink().then(function(){
+    var label=document.getElementById("copyLabel");
+    label.textContent=t("shareCopied");
+    if(copyTimer)clearTimeout(copyTimer);
+    copyTimer=setTimeout(function(){label.textContent=t("shareCopy")},2200);
+  });
+});
+var igFilePromise=null;
+function loadIgFile(){
+  if(!igFilePromise){
+    igFilePromise=fetch(SHARE_IMG).then(function(r){
+      if(!r.ok)throw new Error("share image unavailable");
+      return r.blob();
+    }).then(function(blob){
+      return new File([blob],"og-photo.png",{type:blob.type||"image/png"});
+    });
+    igFilePromise.catch(function(){igFilePromise=null});
+  }
+  return igFilePromise;
+}
+var igBtn=document.getElementById("shareIg");
+["pointerenter","focus","touchstart"].forEach(function(ev){
+  igBtn.addEventListener(ev,function(){
+    if(navigator.share&&navigator.canShare&&window.fetch)loadIgFile();
+  },{passive:true});
+});
+igBtn.addEventListener("click",function(){
+  function fallback(){
+    copyShareLink().then(function(){
+      document.getElementById("shareHint").textContent=t("shareIgHint");
+    });
+  }
+  if(!navigator.share||!navigator.canShare||!window.fetch){fallback();return}
+  loadIgFile().then(function(file){
+    var data={files:[file],title:t("shareText"),text:t("shareText")+"\n"+SHARE_URL};
+    if(!navigator.canShare(data))throw new Error("file sharing unsupported");
+    return navigator.share(data);
+  }).catch(function(err){
+    if(err&&err.name==="AbortError")return; /* user cancelled the share sheet */
+    fallback();
+  });
+});
+var usageDialog=document.getElementById("usageDialog");
+document.getElementById("usageBtn").addEventListener("click",function(){
+  if(usageDialog.showModal)usageDialog.showModal();
+  else usageDialog.setAttribute("open","");
+});
+document.getElementById("usageClose").addEventListener("click",function(){usageDialog.close()});
+usageDialog.addEventListener("click",function(e){if(e.target===usageDialog)usageDialog.close()});
 
 /* init */
 applyLang();

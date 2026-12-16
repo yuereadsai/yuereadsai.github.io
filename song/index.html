@@ -14,12 +14,12 @@
 <meta property="og:title" content="一首歌的旅程 · 岳讀AI｜岳朝泉 Brady" />
 <meta property="og:description" content="按下播放後，一首歌如何一塊一塊下載、先存進緩衝再邊播邊補？岳讀AI 的互動教學：親手切換網路情境與音質，看串流緩衝水位漲落、歌曲為什麼卡住轉圈圈。作者：岳朝泉 Brady (Chao-Cyuan Yue)。" />
 <meta property="og:url" content="https://yuereadsai.github.io/song/" />
-<meta property="og:image" content="https://yuereadsai.github.io/og-image.png" />
+<meta property="og:image" content="https://yuereadsai.github.io/og-song.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta property="og:locale" content="zh_TW" />
 <meta name="twitter:card" content="summary_large_image" />
-<meta name="twitter:image" content="https://yuereadsai.github.io/og-image.png" />
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-song.png" />
 <meta name="twitter:title" content="一首歌的旅程 · 岳讀AI｜岳朝泉 Brady" />
 <meta name="twitter:description" content="按下播放後，一首歌如何一塊一塊下載、先存進緩衝再邊播邊補？岳讀AI 的互動教學：親手切換網路情境與音質，看串流緩衝水位漲落、歌曲為什麼卡住轉圈圈。作者：岳朝泉 Brady (Chao-Cyuan Yue)。" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -388,8 +388,44 @@
     border:1px solid var(--line); background:var(--panel); padding:8px 14px; border-radius:999px; color:var(--ink); min-height:40px;}
   .foot-ig:hover{border-color:#dc2743; color:#dc2743}
 
+  /* ---------- share + usage ---------- */
+  .share{margin-top:56px; background:var(--panel); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow-sm);
+    padding:26px 22px 18px; text-align:center;}
+  .share h2{margin:0 0 18px; font-size:1.3rem; font-weight:900; line-height:1.4}
+  .share-btns{display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px;
+    max-width:680px; margin:0 auto;}
+  @media (max-width:640px){ .share-btns{grid-template-columns:repeat(2,minmax(0,1fr))} }
+  .share-btn{font:inherit; font-weight:700; font-size:.95rem; min-height:48px;
+    display:inline-flex; align-items:center; justify-content:center; gap:8px;
+    padding:10px 12px; border-radius:999px; cursor:pointer; text-decoration:none;
+    border:1px solid var(--line); background:var(--panel-2); color:var(--ink);
+    transition:border-color .15s ease, transform .15s ease; white-space:nowrap;}
+  .share-btn:hover{border-color:var(--accent); transform:translateY(-1px)}
+  .share-btn svg{width:18px; height:18px; flex:0 0 auto}
+  .share-btn.fb svg{color:#1877f2}
+  .share-btn.ig svg{color:#dc2743}
+  .share-btn.copy svg{color:var(--accent)}
+  .share-btn .threads-at{font-weight:900; font-size:1.05rem; line-height:1}
+  .share-status{min-height:1.6em; margin:12px auto 0; max-width:560px;
+    font-size:.9rem; color:var(--ink-soft);}
+  .usage-link{font:inherit; font-size:.82rem; background:none; border:none; cursor:pointer;
+    color:var(--accent); text-decoration:underline; text-underline-offset:3px;
+    padding:6px 2px; margin-top:2px;}
+  .usage-link:hover{color:var(--accent-deep)}
+  dialog.usage-dialog{border:1px solid var(--line); border-radius:var(--radius);
+    background:var(--panel); color:var(--ink); box-shadow:var(--shadow);
+    width:min(520px, calc(100vw - 32px)); max-height:calc(100dvh - 48px);
+    padding:26px 26px 22px; margin:auto;}
+  dialog.usage-dialog::backdrop{background:rgba(12,9,24,.55); backdrop-filter:blur(3px)}
+  .usage-dialog h2{margin:0 0 14px; font-size:1.3rem; font-weight:900}
+  .usage-dialog ul{margin:0 0 20px; padding-left:1.25em; color:var(--ink-soft);
+    display:grid; gap:10px; font-size:.96rem;}
+  .usage-dialog ul strong{color:var(--ink)}
+  .usage-dialog .usage-close{width:100%; justify-content:center}
+
   @media (prefers-reduced-motion: reduce){
-    .topbar .brand-mark,.topbar .ig-btn,.topbar .theme-btn{transition:none}
+    .topbar .brand-mark,.topbar .ig-btn,.topbar .theme-btn,.share-btn{transition:none}
     .disc.spinning,.spinner,.status-dot,.node.active .pulse-ring,.chunk-dot.fly{animation:none}
     html{scroll-behavior:auto}
   }
@@ -750,10 +786,35 @@
     </div>
   </section>
 
+  <!-- ======== SHARE ======== -->
+  <section class="share" aria-labelledby="shareTitle">
+    <h2 id="shareTitle" data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+    <div class="share-btns">
+      <a class="share-btn fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fsong%2F" target="_blank" rel="noopener">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z"/></svg>
+        <span>Facebook</span>
+      </a>
+      <a class="share-btn threads" id="shareThreads" href="https://www.threads.net/intent/post?text=%E4%B8%80%E9%A6%96%E6%AD%8C%E7%9A%84%E6%97%85%E7%A8%8B%20%C2%B7%20%E5%B2%B3%E8%AE%80AI%EF%BD%9C%E5%B2%B3%E6%9C%9D%E6%B3%89%20Brady%0Ahttps%3A//yuereadsai.github.io/song/" target="_blank" rel="noopener">
+        <span class="threads-at" aria-hidden="true">@</span>
+        <span>Threads</span>
+      </a>
+      <button class="share-btn ig" id="shareIg" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="shareIg">IG 限動</span>
+      </button>
+      <button class="share-btn copy" id="shareCopy" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+        <span id="shareCopyLabel" data-i18n="copyLink">複製連結</span>
+      </button>
+    </div>
+    <p class="share-status" id="shareStatus" aria-live="polite"></p>
+  </section>
+
   <footer>
     <div>
       <p data-i18n="footerNote">本頁的網路速度與緩衝秒數是示意值，用來感受相對關係；實際 App 的每一塊大小、緩衝上限與自動降級策略各家不同，但原理相同。</p>
       <p class="foot-byline">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</p>
+      <button class="usage-link" id="usageBtn" type="button" data-i18n="usageLink">使用說明</button>
     </div>
     <a class="foot-ig" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
@@ -761,6 +822,18 @@
     </a>
   </footer>
 </div>
+
+<!-- ======== USAGE DIALOG ======== -->
+<dialog class="usage-dialog" id="usageDialog" aria-labelledby="usageTitle">
+  <h2 id="usageTitle" data-i18n="usageTitle">使用說明</h2>
+  <ul data-i18n-html="usageBody">
+    <li>本站是<strong>純靜態網站</strong>，不儲存任何用戶資料；你在頁面上的輸入與操作，只在自己的瀏覽器裡執行。</li>
+    <li>網站託管在 <strong>GitHub Pages</strong>。</li>
+    <li>內容由作者與 <strong>AI 協作</strong>完成，僅供學習參考，請自行辨別正確性。</li>
+    <li>如發現錯誤，歡迎透過 Instagram <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a> 回報作者。</li>
+  </ul>
+  <button class="btn primary usage-close" id="usageClose" type="button" data-i18n="usageClose">關閉</button>
+</dialog>
 
 <script>
 (function(){
@@ -887,6 +960,11 @@
     qa4a:"Yes. After decoding, the phone repacks the sound in a Bluetooth format (SBC, AAC, LDAC\u2026) to send it to the earbuds — <strong>compressed twice</strong> in total. That's why the same song often sounds finer wired: one less hand-off. Newer Bluetooth formats have shrunk the gap a lot, though.",
     qa5q:"How much data does an hour of music use?",
     qa5a:"From the numbers above: high quality at 320 kbps is about <strong>144 MB per hour</strong>; low quality at 96 kbps is about <strong>43 MB per hour</strong>. Out on mobile data, quality isn't just about how it sounds — it's about the bill, too.",
+    shareTitle:"Enjoyed it? Feel free to share it with a friend",
+    shareIg:"IG Story", copyLink:"Copy link",
+    usageLink:"About this site", usageTitle:"About this site",
+    usageBody:'<li>This is a <strong>purely static website</strong>. It stores no user data; anything you type or tap here runs only in your own browser.</li><li>The site is hosted on <strong>GitHub Pages</strong>.</li><li>The content was created by the author <strong>in collaboration with AI</strong> and is for learning purposes only — please check facts for yourself.</li><li>Spotted an error? Please let the author know on Instagram: <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a>.</li>',
+    usageClose:"Close",
     footerNote:"Network speeds and buffer sizes on this page are illustrative, meant to show the relative relationships. Real apps differ in chunk size, buffer limits and auto-downgrade strategy, but the principle is the same.",
     footerIg:"Find me on Instagram @yue_cyuan"
   };
@@ -912,7 +990,11 @@
       noteStalled:"<b>卡住了！</b>緩衝見底，播放被迫停下來等水重新存滿。現在把音質切到「低音質」，看它怎麼提早恢復、之後也不再卡。",
       noteEnded:"<b>播完了。</b>注意已下載的 MB 數：整首歌其實在播放結束前很久就全部到齊了。按「重來」換個組合再試一次。",
       roNote8000:"電話語音的水準", roNote22050:"勉強及格，悶悶的", roNote44100:"CD 音質的標準",
-      waitApprox:function(s){return "約 "+s+" 秒";}
+      waitApprox:function(s){return "約 "+s+" 秒";},
+      copied:"已複製", copyLinkLabel:"複製連結",
+      igHint:"連結已複製 — 打開 Instagram 限動，貼上連結貼紙即可分享。",
+      copyFailed:"複製失敗，請手動複製：https://yuereadsai.github.io/song/",
+      shareText:"一首歌的旅程 · 岳讀AI｜岳朝泉 Brady"
     },
     en:{
       idle:"Ready — press play", connecting:"Finding the nearest server\u2026",
@@ -934,7 +1016,11 @@
       noteStalled:"<b>Stalled!</b> The buffer ran dry and playback has to wait for a refill. Now switch quality to \u201clow\u201d and watch it recover sooner — and not stall again.",
       noteEnded:"<b>Finished.</b> Notice the downloaded MB: the entire song arrived long before playback ended. Hit \u201crestart\u201d and try another combination.",
       roNote8000:"Telephone-voice level", roNote22050:"Passable, but dull", roNote44100:"The CD standard",
-      waitApprox:function(s){return "\u2248 "+s+" s";}
+      waitApprox:function(s){return "\u2248 "+s+" s";},
+      copied:"Copied", copyLinkLabel:"Copy link",
+      igHint:"Link copied — open an Instagram Story and paste it into a link sticker to share.",
+      copyFailed:"Copy failed. Please copy it manually: https://yuereadsai.github.io/song/",
+      shareText:"The Journey of a Song \u00b7 YUE Reads AI | Brady Yue (Chao-Cyuan Yue)"
     }
   };
 
@@ -1421,7 +1507,7 @@
     els.muteBtn.innerHTML = (muted ? "🔇 " : "🔊 ") + "<span>" +
       (muted ? S().soundOff : S().soundOn) + "</span>";
     renderSteps(); renderStatus(); renderPlayBtn(); render(); updateNote();
-    renderSamples(); renderBitrate();
+    renderSamples(); renderBitrate(); updateShareLinks();
     document.querySelectorAll(".qa-item").forEach(function(it){ it._syncQa(); });
   }
   $("langZhBtn").addEventListener("click", function(){ setLang("zh"); });
@@ -1446,9 +1532,115 @@
   if (darkQuery.addEventListener) darkQuery.addEventListener("change", syncThemeBtn);
   syncThemeBtn();
 
+  /* ================= share + usage dialog ================= */
+  var SHARE_URL = "https://yuereadsai.github.io/song/";
+  var SHARE_IMG = "https://yuereadsai.github.io/og-song.png";
+  var copyTimer = null;
+
+  function updateShareLinks(){
+    var threads = $("shareThreads");
+    if (threads) threads.href = "https://www.threads.net/intent/post?text=" +
+      encodeURIComponent(S().shareText + "\n" + SHARE_URL);
+    var status = $("shareStatus");
+    if (status) status.textContent = "";
+    var label = $("shareCopyLabel");
+    if (label) label.textContent = S().copyLinkLabel;
+  }
+  function copyText(text){
+    if (navigator.clipboard && navigator.clipboard.writeText){
+      return navigator.clipboard.writeText(text).then(function(){ return true; },
+        function(){ return copyFallback(text); });
+    }
+    return Promise.resolve(copyFallback(text));
+  }
+  function copyFallback(text){
+    try{
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select(); ta.setSelectionRange(0, text.length);
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    }catch(e){ return false; }
+  }
+  $("shareCopy").addEventListener("click", function(){
+    copyText(SHARE_URL).then(function(ok){
+      if (ok){
+        $("shareCopyLabel").textContent = S().copied;
+        $("shareStatus").textContent = S().copied;
+        clearTimeout(copyTimer);
+        copyTimer = setTimeout(function(){
+          $("shareCopyLabel").textContent = S().copyLinkLabel;
+          $("shareStatus").textContent = "";
+        }, 2200);
+      } else {
+        $("shareStatus").textContent = S().copyFailed;
+      }
+    });
+  });
+
+  var igFilePromise = null;
+  function loadIgFile(){
+    if (!igFilePromise){
+      igFilePromise = fetch(SHARE_IMG).then(function(res){
+        if (!res.ok) throw new Error("image " + res.status);
+        return res.blob();
+      }).then(function(blob){
+        return new File([blob], "og-song.png", { type: blob.type || "image/png" });
+      }).catch(function(){ igFilePromise = null; return null; });
+    }
+    return igFilePromise;
+  }
+  function igFallback(){
+    copyText(SHARE_URL).then(function(ok){
+      $("shareStatus").textContent = ok ? S().igHint : S().copyFailed;
+    });
+  }
+  var shareIgBtn = $("shareIg");
+  ["pointerdown", "mouseenter", "focus"].forEach(function(ev){
+    shareIgBtn.addEventListener(ev, function(){
+      if (navigator.share && navigator.canShare) loadIgFile();
+    });
+  });
+  shareIgBtn.addEventListener("click", function(){
+    if (!(navigator.share && navigator.canShare)){ igFallback(); return; }
+    loadIgFile().then(function(file){
+      if (file && navigator.canShare({ files:[file] })){
+        return navigator.share({
+          files:[file],
+          title:S().shareText,
+          text:S().shareText + "\n" + SHARE_URL,
+          url:SHARE_URL
+        });
+      }
+      igFallback();
+      return null;
+    }).catch(function(err){
+      if (err && err.name === "AbortError") return; // user closed the share sheet
+      igFallback();
+    });
+  });
+
+  var usageDialog = $("usageDialog");
+  function closeUsage(){
+    if (typeof usageDialog.close === "function") usageDialog.close();
+    else usageDialog.removeAttribute("open");
+  }
+  $("usageBtn").addEventListener("click", function(){
+    if (typeof usageDialog.showModal === "function") usageDialog.showModal();
+    else usageDialog.setAttribute("open", "");
+    $("usageClose").focus();
+  });
+  $("usageClose").addEventListener("click", closeUsage);
+  usageDialog.addEventListener("click", function(e){
+    if (e.target === usageDialog) closeUsage();
+  });
+
   /* ================= init ================= */
   renderSteps(); renderStatus(); renderPlayBtn(); render(); updateNote();
-  renderSamples(); renderBitrate();
+  renderSamples(); renderBitrate(); updateShareLinks();
   requestAnimationFrame(loop);
 })();
 </script>

@@ -860,6 +860,126 @@
         .phone-chip { font-size: 0.6rem; }
       }
 
+      /* ---------- share ---------- */
+      .share {
+        margin-top: 3.2rem; background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.5rem 1.5rem 1.35rem;
+        position: relative;
+      }
+      .share::before, .share::after {
+        content: ""; position: absolute; width: 14px; height: 14px;
+        pointer-events: none;
+      }
+      .share::before {
+        top: 8px; left: 8px;
+        border-top: 1.5px solid var(--line-strong);
+        border-left: 1.5px solid var(--line-strong);
+      }
+      .share::after {
+        bottom: 8px; right: 8px;
+        border-bottom: 1.5px solid var(--line-strong);
+        border-right: 1.5px solid var(--line-strong);
+      }
+      .share h2 {
+        font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.3rem;
+        letter-spacing: 0.05em; margin: 0; line-height: 1.45;
+      }
+      .share h2 .hl { color: var(--accent); }
+      .share-btns { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.05rem; }
+      .share-btn {
+        display: inline-flex; align-items: center; gap: 0.45rem;
+        min-height: 2.5rem; padding: 0.48rem 0.95rem;
+        border: 1px solid var(--line-strong); border-radius: 4px;
+        background: transparent; color: var(--ink);
+        font-weight: 700; font-size: 0.9rem; text-decoration: none; white-space: nowrap;
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .share-btn:hover { border-color: var(--accent); color: var(--accent-deep); }
+      .share-btn svg { width: 17px; height: 17px; flex: 0 0 auto; color: var(--accent); }
+      .share-status {
+        margin: 0.75rem 0 0; min-height: 1.5em;
+        font-size: 0.85rem; color: var(--ink-soft); line-height: 1.6;
+      }
+      .share-status:empty { margin-top: 0; min-height: 0; }
+      .share ~ footer { margin-top: 1.7rem; }
+
+      /* ---------- guide dialog ---------- */
+      .guide-dialog {
+        border: 1px solid var(--line-strong); border-radius: 8px;
+        background: var(--panel); color: var(--ink); padding: 0;
+        width: min(540px, calc(100vw - 2rem));
+        max-height: calc(100dvh - 3rem);
+        overflow: auto;
+      }
+      .guide-dialog::backdrop {
+        background: rgba(10, 12, 18, 0.55);
+        backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px);
+      }
+      .guide-dialog[open] { animation: guide-in 0.28s ease; }
+      @keyframes guide-in {
+        from { opacity: 0; transform: translateY(10px); }
+        to { opacity: 1; transform: none; }
+      }
+      .guide-inner { padding: 1.6rem 1.6rem 1.45rem; }
+      .guide-head { display: flex; align-items: center; gap: 0.7rem; }
+      .guide-seal {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 4px;
+        display: grid; place-items: center;
+        font-family: "Noto Serif TC", serif; font-weight: 900; font-size: 1.05rem;
+        background: var(--seal); color: var(--seal-ink);
+      }
+      .guide-head h2 {
+        font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.35rem;
+        letter-spacing: 0.06em; margin: 0; line-height: 1.35; flex: 1; min-width: 0;
+      }
+      .guide-x {
+        flex: 0 0 auto; width: 2.35rem; height: 2.35rem; padding: 0;
+        display: inline-flex; align-items: center; justify-content: center;
+        border: 1px solid var(--line-strong); border-radius: 4px;
+        background: transparent; color: var(--ink-soft);
+        transition: border-color 0.2s, color 0.2s;
+      }
+      .guide-x:hover { border-color: var(--accent); color: var(--accent-deep); }
+      .guide-x svg { width: 16px; height: 16px; }
+      .guide-list { list-style: none; margin: 1.15rem 0 0; padding: 0; }
+      .guide-list li {
+        position: relative; padding: 0.8rem 0 0.8rem 1.35rem;
+        border-top: 1px solid var(--line);
+        color: var(--ink-soft); line-height: 1.85; font-size: 0.95rem;
+      }
+      .guide-list li::before {
+        content: ""; position: absolute; left: 0.15rem; top: 1.42rem;
+        width: 7px; height: 7px; border-radius: 2px; background: var(--accent);
+        transform: rotate(45deg);
+      }
+      .guide-list strong { color: var(--ink); }
+      .guide-list a { color: var(--accent-deep); font-weight: 700; text-underline-offset: 3px; }
+      .guide-list a:hover { color: var(--accent); }
+      .guide-close {
+        margin-top: 1.25rem; width: 100%;
+        border: 0; border-radius: 4px; padding: 0.62rem 1rem;
+        background: var(--accent); color: #fff;
+        font-weight: 700; font-size: 0.95rem; min-height: 2.7rem;
+        transition: opacity 0.18s ease;
+      }
+      .guide-close:hover { opacity: 0.9; }
+      footer .foot-guide {
+        border: 0; background: transparent; color: var(--ink-soft);
+        font-size: 0.8rem; padding: 0.3rem 0.2rem; min-height: 2.25rem;
+        text-decoration: underline; text-underline-offset: 4px;
+        text-decoration-color: var(--line-strong);
+      }
+      footer .foot-guide:hover { color: var(--accent-deep); }
+      @media (max-width: 560px) {
+        .share { padding: 1.25rem 1.1rem 1.1rem; }
+        .share-btn { flex: 1 1 calc(50% - 0.3rem); justify-content: center; }
+        .guide-inner { padding: 1.3rem 1.15rem 1.2rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .guide-dialog[open] { animation: none; }
+        .share-btn, .guide-x, .guide-close { transition: none; }
+      }
+
       footer {
         margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--line);
         display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap;
@@ -1316,10 +1436,46 @@
         </div>
       </section>
 
+      <section class="share" aria-labelledby="share-title">
+        <h2 id="share-title" data-i18n="shareTitle">如果覺得還不錯，<span class="hl">歡迎分享給朋友</span></h2>
+        <div class="share-btns">
+          <a class="share-btn" id="share-fb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2F" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+              <path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z" />
+            </svg>
+            <span data-i18n="shareFb">分享到 Facebook</span>
+          </a>
+          <a class="share-btn" id="share-threads" href="https://www.threads.net/intent/post" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3.2" />
+              <path d="M15.2 12c0 2.5 1 4 2.8 4 2.3 0 3.5-2 3.5-4.6C21.5 6.9 17.3 3.5 12 3.5 6.9 3.5 3 7.3 3 12s3.9 8.5 9 8.5c2.2 0 4.2-.7 5.7-2" />
+            </svg>
+            <span data-i18n="shareThreads">分享到 Threads</span>
+          </a>
+          <button type="button" class="share-btn" id="share-ig">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+              <circle cx="12" cy="12" r="4.2" />
+              <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+            </svg>
+            <span data-i18n="shareIg">IG 限動分享</span>
+          </button>
+          <button type="button" class="share-btn" id="share-copy">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+              <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+            </svg>
+            <span id="share-copy-label" data-i18n="shareCopy">複製連結</span>
+          </button>
+        </div>
+        <p class="share-status" id="share-status" aria-live="polite"></p>
+      </section>
+
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
         <span data-i18n="footLine">三段旅程，一段敬請期待，繼續往前走。</span>
         <span class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</span>
+        <button type="button" class="foot-guide" id="guide-open" data-i18n="guideLink">使用說明</button>
         <span class="spacer"></span>
         <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener" aria-label="IG @yue_cyuan">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
@@ -1331,6 +1487,27 @@
         </a>
       </footer>
     </main>
+
+    <dialog class="guide-dialog" id="guide-dialog" aria-labelledby="guide-title">
+      <div class="guide-inner">
+        <div class="guide-head">
+          <span class="guide-seal" aria-hidden="true">岳</span>
+          <h2 id="guide-title" data-i18n="guideTitle">使用說明</h2>
+          <button type="button" class="guide-x" id="guide-x" aria-label="關閉使用說明" data-i18n-aria="guideCloseAria">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <path d="M5 5l14 14M19 5L5 19" />
+            </svg>
+          </button>
+        </div>
+        <ul class="guide-list">
+          <li data-i18n="guideP1"><strong>純靜態網站，不儲存任何用戶資料。</strong>你在這裡輸入的內容只在自己的瀏覽器裡執行，不會被傳送或保存。</li>
+          <li data-i18n="guideP2"><strong>網站託管在 GitHub Pages。</strong>它只是靜態頁面，沒有伺服器在背後收集資料。</li>
+          <li data-i18n="guideP3"><strong>內容由作者與 AI 協作完成，僅供學習參考。</strong>請自行辨別正確性，不要把這裡的說明當成唯一依據。</li>
+          <li data-i18n="guideP4"><strong>發現錯誤，歡迎回報作者。</strong>透過 Instagram <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a> 告訴我，我會盡快修正。</li>
+        </ul>
+        <button type="button" class="guide-close" id="guide-close" data-i18n="guideClose">知道了，開始逛逛</button>
+      </div>
+    </dialog>
 
     <script>
       var I18N = {
@@ -1413,7 +1590,25 @@
           recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
           recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "三段旅程，一段敬請期待，繼續往前走。"
+          footLine: "三段旅程，一段敬請期待，繼續往前走。",
+          shareTitle: '如果覺得還不錯，<span class="hl">歡迎分享給朋友</span>',
+          shareFb: "分享到 Facebook",
+          shareThreads: "分享到 Threads",
+          shareIg: "IG 限動分享",
+          shareCopy: "複製連結",
+          shareCopied: "已複製",
+          shareCopiedMsg: "連結已複製，貼給朋友吧。",
+          shareIgHint: "連結已複製——打開 IG 限動，貼上連結貼紙就可以了。",
+          shareCopyFail: "複製沒有成功，請手動複製這個連結：https://yuereadsai.github.io/",
+          shareText: "岳讀AI / YUE Reads AI——把看不見的旅程，讀給你聽。https://yuereadsai.github.io/",
+          guideLink: "使用說明",
+          guideTitle: "使用說明",
+          guideClose: "知道了，開始逛逛",
+          guideCloseAria: "關閉使用說明",
+          guideP1: "<strong>純靜態網站，不儲存任何用戶資料。</strong>你在這裡輸入的內容只在自己的瀏覽器裡執行，不會被傳送或保存。",
+          guideP2: "<strong>網站託管在 GitHub Pages。</strong>它只是靜態頁面，沒有伺服器在背後收集資料。",
+          guideP3: "<strong>內容由作者與 AI 協作完成，僅供學習參考。</strong>請自行辨別正確性，不要把這裡的說明當成唯一依據。",
+          guideP4: '<strong>發現錯誤，歡迎回報作者。</strong>透過 Instagram <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a> 告訴我，我會盡快修正。'
         },
         en: {
           docTitle: "岳讀AI / YUE Reads AI｜岳朝泉 Brady 的 AI 互動小網站",
@@ -1494,7 +1689,25 @@
           recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
           recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "Three journeys, one coming soon — still walking."
+          footLine: "Three journeys, one coming soon — still walking.",
+          shareTitle: 'Enjoyed it? <span class="hl">Share it with a friend</span>',
+          shareFb: "Share on Facebook",
+          shareThreads: "Share on Threads",
+          shareIg: "Share to IG Stories",
+          shareCopy: "Copy link",
+          shareCopied: "Copied",
+          shareCopiedMsg: "Link copied — pass it on.",
+          shareIgHint: "Link copied — open IG Stories and paste it into a link sticker.",
+          shareCopyFail: "Copy didn't work. Please copy this link manually: https://yuereadsai.github.io/",
+          shareText: "YUE Reads AI / 岳讀AI — the invisible journeys, read for you. https://yuereadsai.github.io/",
+          guideLink: "About this site",
+          guideTitle: "About this site",
+          guideClose: "Got it — let's explore",
+          guideCloseAria: "Close",
+          guideP1: "<strong>A purely static site that stores no user data.</strong> Anything you type here runs only in your own browser; it is never sent or saved.",
+          guideP2: "<strong>Hosted on GitHub Pages.</strong> These are static pages only — there is no server behind them collecting data.",
+          guideP3: "<strong>Content is made by the author together with AI, for learning and reference only.</strong> Please judge its correctness for yourself and don't treat it as your only source.",
+          guideP4: '<strong>Spotted an error? Please tell the author.</strong> Reach me on Instagram at <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a> and I\'ll fix it as soon as I can.'
         }
       };
 
@@ -1522,6 +1735,7 @@
           state.computer === "booting" ? t("computerBooting") :
           state.computer === "on" ? t("computerOn") : t("computerOff");
         if (window.__pjRefresh) window.__pjRefresh();
+        if (window.__shareRefresh) window.__shareRefresh();
       }
 
       function setLang(next) {
@@ -2180,8 +2394,157 @@
       }
       window.addEventListener("hashchange", route);
 
+      /* ---- share row + guide dialog ----
+         Sharing always points at the public home page, wherever the
+         reader is. The IG button prefers the system share sheet with
+         the share image attached (so it can land in Stories); where
+         that is unavailable it copies the link and says where to
+         paste it. The guide opens once when the home page loads —
+         nothing is stored, so it cannot remember being read — and
+         the footer link reopens it any time. */
+      (function () {
+        var SITE_URL = "https://yuereadsai.github.io/";
+        var OG_URL = "https://yuereadsai.github.io/og-image.png";
+        var threadsBtn = document.getElementById("share-threads");
+        var igBtn = document.getElementById("share-ig");
+        var copyBtn = document.getElementById("share-copy");
+        var copyLabel = document.getElementById("share-copy-label");
+        var status = document.getElementById("share-status");
+        var copyTimer = null;
+
+        window.__shareRefresh = function () {
+          threadsBtn.href = "https://www.threads.net/intent/post?text=" +
+            encodeURIComponent(t("shareText"));
+          status.textContent = "";
+          if (copyTimer) { clearTimeout(copyTimer); copyTimer = null; }
+        };
+
+        function copyLink() {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(SITE_URL);
+          }
+          return new Promise(function (resolve, reject) {
+            var ta = document.createElement("textarea");
+            ta.value = SITE_URL;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            var ok = false;
+            try { ok = document.execCommand("copy"); } catch (e) { ok = false; }
+            document.body.removeChild(ta);
+            if (ok) resolve(); else reject(new Error("copy failed"));
+          });
+        }
+
+        copyBtn.addEventListener("click", function () {
+          copyLink().then(function () {
+            copyLabel.textContent = t("shareCopied");
+            status.textContent = t("shareCopiedMsg");
+            if (copyTimer) clearTimeout(copyTimer);
+            copyTimer = setTimeout(function () {
+              copyLabel.textContent = t("shareCopy");
+              copyTimer = null;
+            }, 2200);
+          }, function () {
+            status.textContent = t("shareCopyFail");
+          });
+        });
+
+        /* Prefetch the share image where file sharing exists, so the
+           tap can open the share sheet without waiting on the network
+           (some browsers only allow it right after the tap). */
+        var ogFile = null;
+        var ogPromise = null;
+        function loadOgFile() {
+          if (!ogPromise) {
+            ogPromise = fetch(OG_URL)
+              .then(function (res) {
+                if (!res.ok) throw new Error("og image " + res.status);
+                return res.blob();
+              })
+              .then(function (blob) {
+                ogFile = new File([blob], "og-image.png", { type: blob.type || "image/png" });
+                return ogFile;
+              })
+              .catch(function () { ogPromise = null; return null; });
+          }
+          return ogPromise;
+        }
+        if (navigator.share && navigator.canShare) {
+          if (window.requestIdleCallback) requestIdleCallback(loadOgFile);
+          else setTimeout(loadOgFile, 1200);
+        }
+
+        function igFallback() {
+          copyLink().then(function () {
+            status.textContent = t("shareIgHint");
+          }, function () {
+            status.textContent = t("shareCopyFail");
+          });
+        }
+
+        igBtn.addEventListener("click", function () {
+          if (!navigator.share) { igFallback(); return; }
+          var shareData = function (file) {
+            var data = { title: t("docTitle"), text: t("shareText"), url: SITE_URL };
+            if (file) data.files = [file];
+            return data;
+          };
+          var attempt = function (file) {
+            var data = shareData(file);
+            if (file && navigator.canShare && !navigator.canShare(data)) {
+              data = shareData(null);
+            }
+            return navigator.share(data);
+          };
+          var done = function () { status.textContent = ""; };
+          var failed = function (err) {
+            if (err && err.name === "AbortError") return; /* reader cancelled */
+            igFallback();
+          };
+          if (ogFile) {
+            attempt(ogFile).then(done, failed);
+          } else {
+            loadOgFile().then(function (file) {
+              attempt(file).then(done, failed);
+            });
+          }
+        });
+
+        var dialog = document.getElementById("guide-dialog");
+        var lastOpener = null;
+        function openGuide(opener) {
+          lastOpener = opener || null;
+          if (typeof dialog.showModal === "function") {
+            if (!dialog.open) dialog.showModal();
+          } else {
+            dialog.setAttribute("open", "");
+          }
+        }
+        function closeGuide() {
+          if (typeof dialog.close === "function" && dialog.open) dialog.close();
+          else dialog.removeAttribute("open");
+        }
+        document.getElementById("guide-open").addEventListener("click", function () {
+          openGuide(this);
+        });
+        document.getElementById("guide-close").addEventListener("click", closeGuide);
+        document.getElementById("guide-x").addEventListener("click", closeGuide);
+        dialog.addEventListener("click", function (e) {
+          if (e.target === dialog) closeGuide(); /* backdrop tap */
+        });
+        dialog.addEventListener("close", function () {
+          if (lastOpener && document.contains(lastOpener)) lastOpener.focus();
+          lastOpener = null;
+        });
+        window.__openGuide = openGuide;
+      })();
+
       setLang("zh");
       route();
+      if (currentView === "home" && window.__openGuide) window.__openGuide(null);
     </script>
   </body>
 </html>

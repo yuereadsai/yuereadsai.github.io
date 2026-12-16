@@ -16,13 +16,13 @@
 <meta property="og:url" content="https://yuereadsai.github.io/message/" />
 <meta property="og:locale" content="zh_TW" />
 <meta property="og:locale:alternate" content="en_US" />
-<meta property="og:image" content="https://yuereadsai.github.io/og-image.png" />
+<meta property="og:image" content="https://yuereadsai.github.io/og-message.png" />
 <meta property="og:image:width" content="1200" />
 <meta property="og:image:height" content="630" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="一句訊息的旅程 · 岳讀AI｜岳朝泉 Brady" />
 <meta name="twitter:description" content="一句訊息的旅程是岳讀AI的互動教學頁：跟著一句話走完傳送全程，親手玩訊息加密、網路延遲賽跑與 UTF-8 編碼實驗室。由岳朝泉 Brady（Chao-Cyuan Yue）製作。" />
-<meta name="twitter:image" content="https://yuereadsai.github.io/og-image.png" />
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-message.png" />
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700;900&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
@@ -353,6 +353,32 @@
   .foot-ig{display:inline-flex; align-items:center; gap:7px; font-weight:700; text-decoration:none; white-space:nowrap;
     border:1px solid var(--line); background:var(--panel); padding:8px 14px; border-radius:999px; color:var(--ink)}
   .foot-ig:hover{border-color:var(--accent); color:var(--accent)}
+
+  /* ---------- share block + usage dialog ---------- */
+  .share-block{margin-top:52px; border:1px solid var(--line); background:var(--panel);
+    border-radius:14px; box-shadow:var(--shadow); padding:24px 22px; text-align:center}
+  .share-block h2{font-family:var(--serif); font-size:1.28rem; font-weight:900; margin:0 0 16px}
+  .share-btns{display:flex; gap:10px; flex-wrap:wrap; justify-content:center}
+  .share-btn{display:inline-flex; align-items:center; gap:8px; font-weight:700; font-size:.93rem;
+    min-height:44px; padding:9px 18px; border-radius:999px; cursor:pointer; text-decoration:none;
+    border:1px solid var(--line-strong); background:var(--panel-2); color:var(--ink)}
+  .share-btn svg{color:var(--accent); flex:0 0 auto}
+  .share-btn:hover{border-color:var(--accent); color:var(--accent)}
+  .share-status{min-height:1.5em; margin:12px 0 0; font-size:.88rem; font-weight:700; color:var(--accent)}
+  .usage-link{background:none; border:none; padding:4px 2px; margin-top:4px; cursor:pointer;
+    font-size:.8rem; color:var(--ink-soft); text-decoration:underline; text-underline-offset:3px; min-height:0}
+  .usage-link:hover{color:var(--accent)}
+  dialog.usage-dialog{border:1px solid var(--line-strong); border-radius:14px; background:var(--panel);
+    color:var(--ink); padding:0; width:min(520px, calc(100vw - 32px)); box-shadow:var(--shadow)}
+  dialog.usage-dialog::backdrop{background:rgba(20,14,8,.45); backdrop-filter:blur(3px)}
+  .usage-in{padding:24px 24px 20px}
+  .usage-in h2{font-family:var(--serif); font-size:1.3rem; font-weight:900; margin:0 0 14px}
+  .usage-in ul{margin:0 0 18px; padding-left:1.25em; color:var(--ink-soft); font-size:.95rem}
+  .usage-in li{margin-bottom:9px}
+  .usage-in li strong{color:var(--ink)}
+  .usage-close{font-weight:900; font-size:.95rem; min-height:44px; padding:9px 26px; border-radius:9px;
+    border:none; cursor:pointer; color:#fff8f2; background:var(--accent)}
+  .usage-close:hover{background:var(--accent-deep)}
 
   @media (max-width:920px){
     .stage-grid{grid-template-columns:1fr}
@@ -831,10 +857,30 @@
   </section>
 
 
+  <section class="share-block" aria-label="分享 Share">
+    <h2 data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+    <div class="share-btns">
+      <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fmessage%2F" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2.1-.1-2.1 0-3.6 1.3-3.6 3.7V11H8.2v3h2.5v7h2.8Z"/></svg>
+        <span>Facebook</span></a>
+      <a class="share-btn" id="shareThreads" href="https://www.threads.net/intent/post?text=%E4%B8%80%E5%8F%A5%E8%A8%8A%E6%81%AF%E7%9A%84%E6%97%85%E7%A8%8B%20%C2%B7%20%E5%B2%B3%E8%AE%80AI%20https%3A%2F%2Fyuereadsai.github.io%2Fmessage%2F" target="_blank" rel="noopener">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.4"/><path d="M15.4 12v1.6a2.8 2.8 0 0 0 5.6 0V12a9 9 0 1 0-3.2 6.9"/></svg>
+        <span>Threads</span></a>
+      <button class="share-btn" id="shareIg" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
+        <span data-i18n="shareIgLabel">IG 限動</span></button>
+      <button class="share-btn" id="shareCopy" type="button">
+        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+        <span id="shareCopyLabel" data-i18n="shareCopyLabel">複製連結</span></button>
+    </div>
+    <p class="share-status" id="shareStatus" aria-live="polite"></p>
+  </section>
+
   <footer>
     <div>
       <p data-i18n="footerNote">本頁的毫秒數是示意值，用來感受每一步的相對速度；實際時間會依網路訊號、距離與服務商而不同。</p>
       <p class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</p>
+      <button class="usage-link" id="usageOpen" type="button" data-i18n="usageLink">使用說明</button>
     </div>
     <a class="foot-ig" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">
       <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.6" cy="6.4" r="1.15" fill="currentColor" stroke="none"/></svg>
@@ -842,6 +888,19 @@
     </a>
   </footer>
 </div>
+
+<dialog class="usage-dialog" id="usageDialog" aria-labelledby="usageTitle">
+  <div class="usage-in">
+    <h2 id="usageTitle" data-i18n="usageTitle">使用說明</h2>
+    <ul>
+      <li data-i18n-html="usage1">本站是<strong>純靜態網站，不儲存任何用戶資料</strong>；你在頁面上的輸入只在自己的瀏覽器裡執行，不會被傳送或記錄。</li>
+      <li data-i18n-html="usage2">本站託管在 <strong>GitHub Pages</strong>。</li>
+      <li data-i18n-html="usage3">內容由作者與 AI 協作完成，<strong>僅供學習參考</strong>，請自行辨別正確性。</li>
+      <li data-i18n-html="usage4">如發現錯誤，歡迎透過 Instagram <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a> 回報作者。</li>
+    </ul>
+    <button class="usage-close" id="usageClose" type="button" data-i18n="usageClose">知道了</button>
+  </div>
+</dialog>
 
 <script>
 (function(){
@@ -984,7 +1043,14 @@
     sum5t:"Push notifications knock",
     sum5p:"APNs / FCM wake your friend's phone so the app can fetch the message; the read receipt then travels back the same way.",
     footerNote:"The millisecond figures on this page are illustrative, meant to give a feel for how fast each step is relative to the others; real times vary with signal, distance, and provider.",
-    footerIg:"Find me on Instagram @yue_cyuan"
+    footerIg:"Find me on Instagram @yue_cyuan",
+    shareTitle:"If you enjoyed it, feel free to share it with a friend",
+    shareIgLabel:"IG Story", shareCopyLabel:"Copy link",
+    usageLink:"About this site", usageTitle:"About this site", usageClose:"Got it",
+    usage1:"This is a <strong>purely static website and stores no user data</strong>; anything you type on the page runs only in your own browser and is never sent or recorded.",
+    usage2:"The site is hosted on <strong>GitHub Pages</strong>.",
+    usage3:"The content was created by the author in collaboration with AI and is <strong>for learning reference only</strong> — please judge its accuracy for yourself.",
+    usage4:'If you spot an error, please let the author know on Instagram <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a>.'
   }};
   var DYN = {
     zh:{ send:"傳送 ➤", prev:"← 上一步", next:"下一步 →", play:"▶ 自動播放",
@@ -1713,6 +1779,107 @@
   render();
   resetRace();
   refreshLabs();
+})();
+</script>
+<script>
+(function(){
+  "use strict";
+  var PAGE_URL = "https://yuereadsai.github.io/message/";
+  var OG_IMAGE = "https://yuereadsai.github.io/og-message.png";
+  function isEn(){ return document.documentElement.lang === "en"; }
+  function shareTitle(){ return isEn() ? "The Journey of a Message · YUE Reads AI" : "一句訊息的旅程 · 岳讀AI"; }
+  var status = document.getElementById("shareStatus");
+  var copyLabel = document.getElementById("shareCopyLabel");
+  var resetTimer = null;
+  function setStatus(msg){ status.textContent = msg; }
+  function flashCopied(){
+    copyLabel.textContent = isEn() ? "Copied!" : "已複製 ✓";
+    clearTimeout(resetTimer);
+    resetTimer = setTimeout(function(){
+      copyLabel.textContent = isEn() ? "Copy link" : "複製連結";
+    }, 2400);
+  }
+  function copyLink(){
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(PAGE_URL);
+    }
+    return new Promise(function(resolve, reject){
+      var ta = document.createElement("textarea");
+      ta.value = PAGE_URL;
+      ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      try { document.execCommand("copy"); resolve(); }
+      catch (e) { reject(e); }
+      document.body.removeChild(ta);
+    });
+  }
+
+  /* Threads link follows the current language */
+  var threads = document.getElementById("shareThreads");
+  function syncThreads(){
+    threads.href = "https://www.threads.net/intent/post?text=" +
+      encodeURIComponent(shareTitle() + " " + PAGE_URL);
+  }
+  syncThreads();
+  ["langZhBtn", "langEnBtn"].forEach(function(id){
+    document.getElementById(id).addEventListener("click", function(){
+      setStatus("");
+      copyLabel.textContent = isEn() ? "Copy link" : "複製連結";
+      syncThreads();
+    });
+  });
+
+  document.getElementById("shareCopy").addEventListener("click", function(){
+    copyLink().then(function(){
+      flashCopied();
+      setStatus(isEn() ? "Link copied — paste it anywhere to share." : "連結已複製，貼到任何地方就能分享。");
+    }).catch(function(){
+      setStatus(PAGE_URL);
+    });
+  });
+
+  /* IG Story: share the cover image file via the system sheet when possible;
+     otherwise copy the link and point to the Story link sticker. */
+  document.getElementById("shareIg").addEventListener("click", function(){
+    function fallback(){
+      copyLink().then(function(){
+        flashCopied();
+        setStatus(isEn()
+          ? "Link copied — paste it into the link sticker on your IG Story to share."
+          : "連結已複製，貼到 IG 限動的連結貼紙就可以分享囉。");
+      }).catch(function(){ setStatus(PAGE_URL); });
+    }
+    if (!navigator.share || !navigator.canShare) { fallback(); return; }
+    fetch(OG_IMAGE).then(function(res){
+      if (!res.ok) throw new Error("image fetch failed");
+      return res.blob();
+    }).then(function(blob){
+      var file = new File([blob], "og-message.png", {type: blob.type || "image/png"});
+      var data = {files: [file], title: shareTitle(), text: shareTitle() + " " + PAGE_URL, url: PAGE_URL};
+      if (navigator.canShare(data)) {
+        return navigator.share(data);
+      }
+      fallback();
+    }).catch(function(err){
+      if (err && err.name === "AbortError") return; /* user closed the sheet */
+      fallback();
+    });
+  });
+
+  /* usage dialog: opens only when the footer link is tapped */
+  var dialog = document.getElementById("usageDialog");
+  document.getElementById("usageOpen").addEventListener("click", function(){
+    if (typeof dialog.showModal === "function") dialog.showModal();
+    else dialog.setAttribute("open", "");
+  });
+  document.getElementById("usageClose").addEventListener("click", function(){
+    if (typeof dialog.close === "function") dialog.close();
+    else dialog.removeAttribute("open");
+  });
+  dialog.addEventListener("click", function(e){
+    if (e.target === dialog) dialog.close();
+  });
 })();
 </script>
 </body>
