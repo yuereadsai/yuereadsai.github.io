@@ -335,7 +335,7 @@
         font-family: "JetBrains Mono", monospace; font-size: 0.72rem; color: var(--ink-soft); white-space: nowrap;
       }
 
-      .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: stretch; }
+      .cards { display: grid; grid-auto-rows: 1fr; grid-template-columns: 1fr 1fr; gap: 1.25rem; align-items: stretch; }
       .card {
         background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
         overflow: hidden; height: 100%;
@@ -434,22 +434,6 @@
         transition: border-color 0.2s, color 0.2s;
       }
       .enter-link:hover { border-color: var(--card-accent, var(--ink)); color: var(--card-accent, var(--ink)); }
-      .badge-soon { z-index: 3;
-        position: absolute; top: 0.85rem; right: 0.85rem;
-        font-size: 0.72rem; font-weight: 700; letter-spacing: 0.1em;
-        padding: 0.22rem 0.65rem; border-radius: 3px;
-        background: var(--panel); border: 1px solid var(--line-strong); color: var(--amber);
-        transition: opacity 0.35s ease, transform 0.35s ease;
-      }
-      #card-computer .badge-soon { color: var(--teal); }
-      /* Once the lid opens, the badge steps aside so it never sits
-         on top of the boot screen (narrow cards especially); the
-         desktop itself carries the COMING SOON wording, and the
-         badge returns when the laptop powers down. */
-      #card-computer.booted .badge-soon {
-        opacity: 0; transform: translateY(-6px); pointer-events: none;
-      }
-
       /* message visual */
       .msg-stage { width: min(360px, 100%); }
       .msg-stage svg { display: block; width: 100%; height: auto; overflow: visible; }
@@ -581,8 +565,7 @@
       .desktop-window .dots i:nth-child(3) { background: #57a773; }
       .desktop-window .line { height: 5px; border-radius: 3px; background: #c3cede; margin-top: 4px; }
       .desktop-window .line.short { width: 62%; }
-      /* Clock bottom-right, dock bottom-left: the COMING SOON text
-         gets its own corner and never overlaps the dock icons. */
+      /* Keep the desktop label clear of the dock. */
       .desktop-clock {
         position: absolute; right: 12px; bottom: 12px; text-align: right;
         font-size: 0.6rem; letter-spacing: 0.1em; color: #ffffff; white-space: nowrap;
@@ -1029,7 +1012,6 @@
         .hero h1 .rd-char.lit { transform: none; }
         .hero h1 .yue.seal.lit { transform: rotate(-2deg); }
         .photo-frame svg, .aperture, .bubble-in { transition-duration: 0.01s; }
-        .badge-soon { transition: none; }
         .laptop-lid { transition-duration: 0.01s; }
         .card.booted .screen-boot { display: none; }
         .card.booted .screen-desktop { animation: none; opacity: 1; }
@@ -1117,7 +1099,7 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">3 段旅程 · 1 段敬請期待</span>
+        <span class="count" data-i18n="worksCount">4 段旅程</span>
       </div>
 
       <section class="cards">
@@ -1227,9 +1209,8 @@
           </div>
         </article>
 
-        <!-- Computer (coming soon) -->
+        <!-- Computer -->
         <article class="card" id="card-computer">
-          <span class="badge-soon" data-i18n="soonBadge">敬請期待</span>
           <div class="card-visual visual-computer">
             <div class="computer-stage" aria-hidden="true">
               <div class="laptop">
@@ -1251,7 +1232,7 @@
                         <div class="line short"></div>
                         <div class="line"></div>
                       </div>
-                      <span class="desktop-clock">04<br />COMING SOON</span>
+                      <span class="desktop-clock">04<br />YUE OS</span>
                       <span class="desktop-dock"><i></i><i></i><i></i><i></i></span>
                     </div>
                   </div>
@@ -1263,15 +1244,16 @@
           </div>
           <div class="card-body">
             <span class="card-no">JOURNEY 04</span>
-            <h3><span data-i18n="computerTitle">一台電腦的日常</span><span class="en-sub">A DAY INSIDE A COMPUTER</span></h3>
-            <p class="desc" data-i18n="computerDesc">按下電源之後，一台電腦如何醒來、載入系統，再陪你過完一天？這段旅程正在製作中，先開機偷看一下。</p>
+            <h3><a class="card-title-link" href="./computer/"><span data-i18n="computerTitle">一台電腦的日常</span></a><span class="en-sub">A DAY INSIDE A COMPUTER</span></h3>
+            <p class="desc" data-i18n="computerDesc">開一台虛擬電腦，追蹤按鍵如何變成文字，再試著換零件，找出遊戲卡頓的原因。</p>
             <div class="tags">
               <span class="tag" data-i18n="computerTag1">電腦</span>
-              <span class="tag" data-i18n="computerTag2">開機</span>
-              <span class="tag" data-i18n="computerTag3">製作中</span>
+              <span class="tag" data-i18n="computerTag2">硬體</span>
+              <span class="tag" data-i18n="computerTag3">快取</span>
             </div>
             <div class="card-foot">
-              <button type="button" class="play-btn btn-teal" id="computer-btn" aria-pressed="false" data-i18n="computerBtn">開機偷看一下</button>
+              <button type="button" class="play-btn btn-teal" id="computer-btn" aria-pressed="false" data-i18n="computerBtn">試試開機</button>
+              <a class="enter-link" href="./computer/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
               <span class="status" id="computer-status" role="status"></span>
             </div>
           </div>
@@ -1473,7 +1455,7 @@
 
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
-        <span data-i18n="footLine">三段旅程，一段敬請期待，繼續往前走。</span>
+        <span data-i18n="footLine">四段旅程，繼續往前走。</span>
         <span class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</span>
         <button type="button" class="foot-guide" id="guide-open" data-i18n="guideLink">使用說明</button>
         <span class="spacer"></span>
@@ -1523,7 +1505,7 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "3 段旅程 · 1 段敬請期待",
+          worksCount: "4 段旅程",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -1548,14 +1530,13 @@
           photoBtnHide: "收起顯影",
           photoShown: "顯影完成——點「進入這段旅程」，走完整段路。",
           photoHidden: "",
-          soonBadge: "敬請期待",
           computerTitle: "一台電腦的日常",
-          computerDesc: "按下電源之後，一台電腦如何醒來、載入系統，再陪你過完一天？這段旅程正在製作中，先開機偷看一下。",
-          computerTag1: "電腦", computerTag2: "開機", computerTag3: "製作中",
-          computerBtn: "開機偷看一下",
+          computerDesc: "開一台虛擬電腦，追蹤按鍵如何變成文字，再試著換零件，找出遊戲卡頓的原因。",
+          computerTag1: "電腦", computerTag2: "硬體", computerTag3: "快取",
+          computerBtn: "試試開機",
           computerBtnOff: "先關機休息",
           computerBooting: "嗶！螢幕掀開，系統醒來中…",
-          computerOn: "開機完成，桌面出現了！完整旅程敬請期待。",
+          computerOn: "桌面就緒，進入旅程試試看！",
           computerOff: "",
           backHome: "← 回到小作品",
           pjDocTitle: "一張照片的旅程 · 岳讀AI",
@@ -1590,7 +1571,7 @@
           recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
           recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "三段旅程，一段敬請期待，繼續往前走。",
+          footLine: "四段旅程，繼續往前走。",
           shareTitle: '如果覺得還不錯，<span class="hl">歡迎分享給朋友</span>',
           shareFb: "分享到 Facebook",
           shareThreads: "分享到 Threads",
@@ -1622,7 +1603,7 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "3 journeys · 1 coming soon",
+          worksCount: "4 journeys",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -1647,14 +1628,13 @@
           photoBtnHide: "Hide the print",
           photoShown: "Developed — enter the journey to walk the full road.",
           photoHidden: "",
-          soonBadge: "Coming soon",
           computerTitle: "A Day Inside a Computer",
-          computerDesc: "After you press power, how does a computer wake up, load its system, and spend the day with you? This journey is in the works — power it on for a peek.",
-          computerTag1: "Computer", computerTag2: "Booting up", computerTag3: "In the works",
-          computerBtn: "Peek — power it on",
+          computerDesc: "Boot a virtual PC, trace a keystroke to the screen and swap parts to find out why games stutter.",
+          computerTag1: "Computer", computerTag2: "Hardware", computerTag3: "Cache",
+          computerBtn: "Power on",
           computerBtnOff: "Power it down",
           computerBooting: "Beep! The lid opens, the system is waking…",
-          computerOn: "Booted — there's the desktop! The full journey is coming soon.",
+          computerOn: "Desktop ready! Enter the journey to try it.",
           computerOff: "",
           backHome: "← Back to works",
           pjDocTitle: "The Journey of a Photo · YUE Reads AI",
@@ -1689,7 +1669,7 @@
           recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
           recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "Three journeys, one coming soon — still walking.",
+          footLine: "Four journeys and counting.",
           shareTitle: 'Enjoyed it? <span class="hl">Share it with a friend</span>',
           shareFb: "Share on Facebook",
           shareThreads: "Share on Threads",
@@ -2029,7 +2009,7 @@
         refreshDynamic();
       });
 
-      /* ---- computer teaser: peek + boot ---- */
+      /* ---- computer boot preview ---- */
       var computerCard = document.getElementById("card-computer");
       var computerBtn = document.getElementById("computer-btn");
       var bootTimer = null;
