@@ -8,7 +8,7 @@
     <title>岳讀AI / YUE Reads AI｜岳朝泉 Brady 的 AI 互動小網站</title>
     <meta
       name="description"
-      content="岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常，走完日常背後看不見的那段路。"
+      content="岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。"
     />
     <meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)" />
     <link rel="canonical" href="https://yuereadsai.github.io/" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="岳讀AI / YUE Reads AI" />
     <meta
       property="og:description"
-      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常，走完日常背後看不見的那段路。"
+      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。"
     />
     <meta property="og:url" content="https://yuereadsai.github.io/" />
     <meta property="og:image" content="https://yuereadsai.github.io/og-image.png?v=2" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="岳讀AI / YUE Reads AI" />
     <meta
       name="twitter:description"
-      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常，走完日常背後看不見的那段路。"
+      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。"
     />
     <script type="application/ld+json">
       {
@@ -40,7 +40,7 @@
         "alternateName": "YUE Reads AI",
         "url": "https://yuereadsai.github.io/",
         "inLanguage": ["zh-Hant", "en"],
-        "description": "岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常，走完日常背後看不見的那段路。",
+        "description": "岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。",
         "author": {
           "@type": "Person",
           "name": "岳朝泉",
@@ -373,8 +373,8 @@
       .card:hover .photo-frame { outline-color: var(--card-accent); }
       /* teaser cards sit side by side like the journey cards;
          taller visual so the AI probability bars are never clipped */
-      .card.teaser .card-visual, #card-gps .card-visual { height: 212px; }
-      .card.teaser h3, #card-gps h3 { font-size: 1.32rem; }
+      .card.teaser .card-visual, #card-gps .card-visual, #card-ai .card-visual { height: 212px; }
+      .card.teaser h3, #card-gps h3, #card-ai h3 { font-size: 1.32rem; }
       .card-visual {
         position: relative; height: 178px; flex: 0 0 auto;
         display: grid; place-items: center; padding: 1.1rem;
@@ -1176,7 +1176,7 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">4 段旅程 · 第 5、6 段準備中</span>
+        <span class="count" data-i18n="worksCount">6 段旅程</span>
       </div>
 
       <section class="cards">
@@ -1402,18 +1402,17 @@
           </div>
         </article>
 
-        <!-- AI teaser -->
-        <article class="card teaser" id="card-ai">
+        <!-- AI journey -->
+        <article class="card" id="card-ai">
           <div class="card-visual visual-ai">
             <div class="ai-stage" aria-hidden="true">
-              <span class="ai-soon" data-i18n="aiSoon">COMING SOON · 敬請期待</span>
               <div class="ai-sentence"><span id="ai-sent">今天天氣很好，我想去</span><span class="ai-cursor"></span></div>
               <div class="ai-cands" id="ai-cands"></div>
             </div>
           </div>
           <div class="card-body">
             <span class="card-no">JOURNEY 06</span>
-            <h3><span data-i18n="aiTitle">AI 怎麼回答我？</span><span class="en-sub">HOW DOES AI ANSWER ME?</span></h3>
+            <h3><a class="card-title-link" href="./ai/"><span data-i18n="aiTitle">AI 怎麼回答我？</span></a><span class="en-sub">HOW DOES AI ANSWER ME?</span></h3>
             <p class="desc" data-i18n="aiDesc">你問它一個問題，它幾秒內寫出一整段話。它不是先想好再打出來，而是每一步都在猜「下一個字最可能是什麼」——所以它很會說話，也因此會說錯話。</p>
             <div class="tags">
               <span class="tag" data-i18n="aiTag1">下一個字預測</span>
@@ -1422,6 +1421,7 @@
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-ai" id="ai-btn" aria-pressed="false" data-i18n="aiBtn">猜下一個字</button>
+              <a class="enter-link" href="./ai/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
               <span class="status" id="ai-status" role="status"></span>
             </div>
           </div>
@@ -1623,7 +1623,7 @@
 
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
-        <span data-i18n="footLine">四段旅程，繼續往前走。</span>
+        <span data-i18n="footLine">六段旅程，繼續往前走。</span>
         <span class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</span>
         <button type="button" class="foot-guide" id="guide-open" data-i18n="guideLink">使用說明</button>
         <span class="spacer"></span>
@@ -1708,7 +1708,7 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "4 段旅程 · 第 5、6 段準備中",
+          worksCount: "6 段旅程",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -1755,7 +1755,7 @@
           aiBtn: "猜下一個字",
           aiBtnAgain: "再猜一次",
           aiPicked: "AI 擲骰子選了「{w}」",
-          aiDone: "一句話就這樣一字一字猜出來了——完整旅程敬請期待。",
+          aiDone: "一句話就這樣一字一字猜出來了——進入旅程，透視它的腦袋。",
           backHome: "← 回到小作品",
           pjDocTitle: "一張照片的旅程 · 岳讀AI",
           pjTitle: "一張照片的旅程",
@@ -1789,7 +1789,7 @@
           recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
           recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "四段旅程，繼續往前走。",
+          footLine: "六段旅程，繼續往前走。",
           shareTitle: '如果覺得還不錯，<span class="hl">歡迎分享給朋友</span>',
           shareFb: "分享到 Facebook",
           shareThreads: "分享到 Threads",
@@ -1823,7 +1823,7 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "4 journeys · Nos. 5 and 6 in the works",
+          worksCount: "6 journeys",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -1870,7 +1870,7 @@
           aiBtn: "Guess the next token",
           aiBtnAgain: "Guess again",
           aiPicked: "The AI rolled the dice and picked “{w}”",
-          aiDone: "A sentence, guessed one token at a time — full journey coming soon.",
+          aiDone: "A sentence, guessed one token at a time — enter the journey to see inside its head.",
           backHome: "← Back to works",
           pjDocTitle: "The Journey of a Photo · YUE Reads AI",
           pjTitle: "The Journey of a Photo",
@@ -1904,7 +1904,7 @@
           recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
           recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "Four journeys and counting.",
+          footLine: "Six journeys and counting.",
           shareTitle: 'Enjoyed it? <span class="hl">Share it with a friend</span>',
           shareFb: "Share on Facebook",
           shareThreads: "Share on Threads",
