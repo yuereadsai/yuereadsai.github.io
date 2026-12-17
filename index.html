@@ -390,15 +390,18 @@
       .visual-computer { background-color: var(--teal-soft); }
       .visual-gps { background: radial-gradient(120% 160% at 50% 0%, #16324f 0%, #0a1a2e 70%); }
 
-      #card-wifi .card-visual { height: 212px; }
+      #card-wifi .card-visual { height: 212px; padding: .8rem .9rem .55rem; }
       #card-wifi h3 { font-size: 1.32rem; }
       .visual-wifi { background: radial-gradient(120% 160% at 50% 0%, #3a2115 0%, #21130c 72%); place-items: stretch; }
-      .wifi-stage { position: relative; width: min(520px,100%); margin: 0 auto; height: 100%; min-height: 178px; }
-      .wifi-room { position:absolute; border:2.5px solid rgba(245,234,217,.85); border-radius:4px; color:#f5ead9; font-size:.72rem; padding:.3rem .45rem; }
-      .wifi-heat { position:absolute; width:190px; height:190px; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(224,90,55,.75), rgba(232,138,90,.35) 55%, rgba(232,138,90,0) 72%); transition:left .7s ease, top .7s ease; pointer-events:none; }
-      .wifi-router { position:absolute; transform:translate(-50%,-50%); font-size:1.7rem; transition:left .7s ease, top .7s ease; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
-      .wifi-phone { position:absolute; right:9%; top:16%; font-size:1.35rem; }
-      .wifi-badge { position:absolute; right:5%; top:44%; background:#fdf6e9; color:#c23a26; font-weight:700; font-size:.72rem; border-radius:999px; padding:.18rem .6rem; }
+      .wifi-stage { position: relative; width: 100%; height: 100%; }
+      .wifi-plan { position:absolute; inset:0 0 1.15rem 0; width:100%; height:calc(100% - 1.15rem); }
+      .wifi-room-label { fill:#f5ead9; font-size:13px; font-weight:600; }
+      .wifi-heat { transition: cx .7s ease, cy .7s ease; }
+      #wifi-router { cursor:grab; touch-action:none; transition: transform .7s ease; }
+      #wifi-router:active { cursor:grabbing; }
+      #wifi-path { transition: all .7s ease; }
+      .wifi-badge { position:absolute; right:4%; bottom:1.45rem; background:#140b06; color:#f5ead9; font-weight:700; font-size:.78rem; letter-spacing:.02em; border:1px solid rgba(245,234,217,.25); border-radius:999px; padding:.28rem .8rem; }
+      .wifi-hint { position:absolute; right:1%; bottom:0; color:rgba(245,234,217,.75); font-size:.68rem; }
       .visual-ai { background: linear-gradient(180deg, #f7f2e7, #efe6d4); place-items: stretch; }
       [data-theme="dark"] .visual-ai { background: linear-gradient(180deg, #241f18, #1a1611); }
       .card-body { padding: 1.35rem 1.4rem 1.45rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
@@ -1440,22 +1443,49 @@
         <!-- Wi-Fi journey -->
         <article class="card" id="card-wifi">
           <div class="card-visual visual-wifi">
-            <div class="wifi-stage" aria-hidden="true">
-              <div class="wifi-heat" id="wifi-heat" style="left:16%;top:80%"></div>
-              <div class="wifi-room" style="left:2%;top:3%;width:31%;height:42%"><span data-i18n="wifiRoom1">臥室</span></div>
-              <div class="wifi-room" style="left:35%;top:3%;width:29%;height:42%"><span data-i18n="wifiRoom2">書房</span></div>
-              <div class="wifi-room" style="left:66%;top:3%;width:32%;height:42%"><span data-i18n="wifiRoom3">浴室</span> 🚿</div>
-              <div class="wifi-room" style="left:2%;top:47%;width:62%;height:50%"><span data-i18n="wifiRoom4">客廳</span></div>
-              <div class="wifi-room" style="left:66%;top:47%;width:32%;height:50%"><span data-i18n="wifiRoom5">廚房</span></div>
-              <div class="wifi-router" id="wifi-router" style="left:16%;top:80%">🛜</div>
-              <div class="wifi-phone">📱</div>
-              <div class="wifi-badge" id="wifi-badge">-71 dBm</div>
+            <div class="wifi-stage" id="wifi-stage">
+              <svg class="wifi-plan" viewBox="0 0 440 168" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <pattern id="wifi-grid" width="22" height="22" patternUnits="userSpaceOnUse">
+                    <path d="M22 0H0v22" fill="none" stroke="rgba(245,234,217,.13)" stroke-width="1"/>
+                  </pattern>
+                  <radialGradient id="wifi-heatg"><stop offset="0%" stop-color="#e05a37" stop-opacity=".55"/><stop offset="60%" stop-color="#e88a5a" stop-opacity=".22"/><stop offset="100%" stop-color="#e88a5a" stop-opacity="0"/></radialGradient>
+                </defs>
+                <rect x="4" y="4" width="432" height="160" rx="10" fill="url(#wifi-grid)"/>
+                <circle class="wifi-heat" id="wifi-heat" cx="70" cy="132" r="86" fill="url(#wifi-heatg)"/>
+                <g fill="none" stroke="rgba(245,234,217,.8)" stroke-width="2">
+                  <rect x="10" y="10" width="128" height="68" rx="5"/>
+                  <rect x="146" y="10" width="128" height="68" rx="5"/>
+                  <rect x="282" y="10" width="148" height="68" rx="5"/>
+                  <rect x="10" y="86" width="264" height="72" rx="5"/>
+                  <rect x="282" y="86" width="148" height="72" rx="5"/>
+                </g>
+                <text class="wifi-room-label" x="20" y="30" data-i18n="wifiRoom1">臥室</text>
+                <text class="wifi-room-label" x="156" y="30" data-i18n="wifiRoom2">書房</text>
+                <text class="wifi-room-label" x="292" y="30" data-i18n="wifiRoom3">浴室</text>
+                <text class="wifi-room-label" x="20" y="106" data-i18n="wifiRoom4">客廳</text>
+                <text class="wifi-room-label" x="292" y="106" data-i18n="wifiRoom5">廚房</text>
+                <g font-size="15"><text x="24" y="66">🛏️</text><text x="158" y="66">🖥️</text><text x="296" y="66">🚿</text><text x="24" y="148">🛋️</text><text x="296" y="148">🍳</text></g>
+                <line id="wifi-path" x1="70" y1="132" x2="386" y2="34" stroke="#f0b496" stroke-width="2.4" stroke-dasharray="7 6" stroke-linecap="round"/>
+                <g id="wifi-phone">
+                  <rect x="368" y="14" width="36" height="42" rx="8" fill="#140b06" stroke="rgba(245,234,217,.5)"/>
+                  <text x="377" y="42" font-size="17">📱</text>
+                </g>
+                <g id="wifi-router" transform="translate(70 132)">
+                  <circle r="21" fill="#fdf6e9"/>
+                  <g stroke="#33261a" stroke-width="2.6" stroke-linecap="round"><path d="M-9 6 L-13 -11"/><path d="M0 5 L0 -14"/><path d="M9 6 L13 -11"/></g>
+                  <rect x="-12" y="5" width="24" height="8" rx="3" fill="#c8452c"/>
+                  <circle cx="-6" cy="9" r="1.8" fill="#fdf6e9"/><circle cx="0" cy="9" r="1.8" fill="#fdf6e9"/><circle cx="6" cy="9" r="1.8" fill="#fdf6e9"/>
+                </g>
+              </svg>
+              <div class="wifi-badge" id="wifi-badge">-71 dBm · 35 Mbps</div>
+              <div class="wifi-hint" data-i18n="wifiHint">也可以直接拖路由器 ↔</div>
             </div>
           </div>
           <div class="card-body">
             <span class="card-no">JOURNEY 07</span>
             <h3><a class="card-title-link" href="./wifi/"><span data-i18n="wifiTitle">Wi-Fi 為什麼有時候這麼慢？</span></a><span class="en-sub">WHY IS MY WI-FI SO SLOW?</span></h3>
-            <p class="desc" data-i18n="wifiDesc">走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——在一間可以自由布置的虛擬住宅裡，親手拖路由器、穿牆、搶頻寬，把答案玩出來。</p>
+            <p class="desc" data-i18n="wifiDesc">走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——把路由器拖來拖去，親手找出答案。</p>
             <div class="tags">
               <span class="tag" data-i18n="wifiTag1">訊號與牆壁</span>
               <span class="tag" data-i18n="wifiTag2">頻段與頻道</span>
@@ -1463,8 +1493,8 @@
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-wifi" id="wifi-btn" data-i18n="wifiBtn">把路由器搬到家中央</button>
-              <a class="enter-link" href="./wifi/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
               <span class="status" id="wifi-status" role="status"></span>
+              <a class="enter-link" href="./wifi/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
             </div>
           </div>
         </article>
@@ -1799,13 +1829,14 @@
           aiPicked: "AI 擲骰子選了「{w}」",
           aiDone: "一句話就這樣一字一字猜出來了——進入旅程，透視它的腦袋。",
           wifiTitle: "Wi-Fi 為什麼有時候這麼慢？",
-          wifiDesc: "走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——在一間可以自由布置的虛擬住宅裡，親手拖路由器、穿牆、搶頻寬，把答案玩出來。",
+          wifiDesc: "走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——把路由器拖來拖去，親手找出答案。",
+          wifiHint: "也可以直接拖路由器 ↔",
           wifiTag1: "訊號與牆壁", wifiTag2: "頻段與頻道", wifiTag3: "頻寬分配",
           wifiRoom1: "臥室", wifiRoom2: "書房", wifiRoom3: "浴室", wifiRoom4: "客廳", wifiRoom5: "廚房",
-          wifiBtn: "把路由器搬到家中央", wifiBtn2: "再靠近浴室一點", wifiBtn3: "搬回角落，再玩一次",
-          wifiStat1: "浴室 -71 dBm，影片轉圈圈…搬近一點試試。",
-          wifiStat2: "家中央 -64 dBm，順多了！",
-          wifiStat3: "浴室門口 -55 dBm，4K 順暢——進入旅程自己布置。",
+          wifiBtn: "把路由器搬到家中央", wifiBtn2: "再搬到浴室門口", wifiBtn3: "搬回角落",
+          wifiStat1: "浴室手機：轉圈圈中…",
+          wifiStat2: "浴室手機：順多了，影片開始播了",
+          wifiStat3: "浴室手機：4K 順暢播放中",
           backHome: "← 回到小作品",
           pjDocTitle: "一張照片的旅程 · 岳讀AI",
           pjTitle: "一張照片的旅程",
@@ -1922,13 +1953,14 @@
           aiPicked: "The AI rolled the dice and picked “{w}”",
           aiDone: "A sentence, guessed one token at a time — enter the journey to see inside its head.",
           wifiTitle: "Why Is My Wi-Fi So Slow?",
-          wifiDesc: "No signal in the bathroom, full bars but pages won't load, lag when family downloads — drag the router, cross walls and share bandwidth in a virtual home to find out why.",
+          wifiDesc: "No signal in the bathroom, full bars but pages won't load, lag when family downloads — drag the router around and find the answer yourself.",
+          wifiHint: "You can also drag the router ↔",
           wifiTag1: "Signal & walls", wifiTag2: "Bands & channels", wifiTag3: "Bandwidth sharing",
           wifiRoom1: "Bedroom", wifiRoom2: "Study", wifiRoom3: "Bathroom", wifiRoom4: "Living room", wifiRoom5: "Kitchen",
-          wifiBtn: "Move the router to the centre", wifiBtn2: "A little closer to the bathroom", wifiBtn3: "Back to the corner — play again",
-          wifiStat1: "Bathroom -71 dBm, video buffering… move it closer.",
-          wifiStat2: "Centre of home -64 dBm, much smoother!",
-          wifiStat3: "Bathroom door -55 dBm, 4K smooth — enter and arrange it yourself.",
+          wifiBtn: "Move the router to the centre", wifiBtn2: "Now to the bathroom door", wifiBtn3: "Back to the corner",
+          wifiStat1: "Bathroom phone: buffering…",
+          wifiStat2: "Bathroom phone: smoother, video is playing",
+          wifiStat3: "Bathroom phone: 4K playing smoothly",
           backHome: "← Back to works",
           pjDocTitle: "The Journey of a Photo · YUE Reads AI",
           pjTitle: "The Journey of a Photo",
@@ -2764,30 +2796,58 @@
       }
       window.addEventListener("hashchange", route);
 
-      /* ---- Wi-Fi card: three router moves ---- */
+      /* ---- Wi-Fi card: three router moves + drag ---- */
       (function () {
         var stages = [
-          { x: "16%", y: "80%", dbm: "-71 dBm", btn: "wifiBtn", stat: "wifiStat1" },
-          { x: "50%", y: "55%", dbm: "-64 dBm", btn: "wifiBtn2", stat: "wifiStat2" },
-          { x: "70%", y: "48%", dbm: "-55 dBm", btn: "wifiBtn3", stat: "wifiStat3" }
+          { x: 70, y: 132, badge: "-71 dBm · 35 Mbps", btn: "wifiBtn", stat: "wifiStat1" },
+          { x: 220, y: 92, badge: "-64 dBm · 180 Mbps", btn: "wifiBtn2", stat: "wifiStat2" },
+          { x: 308, y: 80, badge: "-55 dBm · 420 Mbps", btn: "wifiBtn3", stat: "wifiStat3" }
         ];
-        var i = 0;
+        var i = 0, dragging = false;
         var btn = document.getElementById("wifi-btn");
+        var stage = document.getElementById("wifi-stage");
         var router = document.getElementById("wifi-router");
         var heat = document.getElementById("wifi-heat");
+        var path = document.getElementById("wifi-path");
         var badge = document.getElementById("wifi-badge");
         var status = document.getElementById("wifi-status");
-        if (!btn) return;
+        if (!btn || !router) return;
+        function place(x, y) {
+          router.setAttribute("transform", "translate(" + x + " " + y + ")");
+          heat.setAttribute("cx", x); heat.setAttribute("cy", y);
+          path.setAttribute("x1", x); path.setAttribute("y1", y);
+        }
         function render() {
           var st = stages[i];
-          router.style.left = st.x; router.style.top = st.y;
-          heat.style.left = st.x; heat.style.top = st.y;
-          badge.textContent = st.dbm;
+          place(st.x, st.y);
+          badge.textContent = st.badge;
           btn.textContent = t(st.btn);
           status.textContent = t(st.stat);
         }
         window.__wifiRefresh = render;
         btn.addEventListener("click", function () { i = (i + 1) % stages.length; render(); });
+        function toSvg(e) {
+          var svg = router.ownerSVGElement, r = svg.getBoundingClientRect();
+          return { x: Math.max(24, Math.min(416, (e.clientX - r.left) / r.width * 440)),
+                   y: Math.max(24, Math.min(150, (e.clientY - r.top) / r.height * 168)) };
+        }
+        router.addEventListener("pointerdown", function (e) {
+          dragging = true; router.style.transition = "none";
+          if (router.setPointerCapture) router.setPointerCapture(e.pointerId);
+          e.preventDefault();
+        });
+        router.addEventListener("pointermove", function (e) {
+          if (!dragging) return;
+          var p = toSvg(e); place(p.x, p.y);
+          var d = Math.hypot(386 - p.x, 34 - p.y);
+          var dbm = Math.round(-45 - d / 9);
+          var mbps = dbm >= -58 ? 420 : dbm >= -66 ? 180 : dbm >= -73 ? 35 : 12;
+          badge.textContent = dbm + " dBm · " + mbps + " Mbps";
+          status.textContent = t(dbm >= -60 ? "wifiStat3" : dbm >= -68 ? "wifiStat2" : "wifiStat1");
+        });
+        function endDrag() { dragging = false; router.style.transition = ""; }
+        router.addEventListener("pointerup", endDrag);
+        router.addEventListener("pointercancel", endDrag);
         render();
       })();
       /* ---- share row + guide dialog ----
