@@ -575,6 +575,12 @@ details .dbody{line-height:1.85;max-width:72ch}
   .live-nums{gap:8px}
   .tab .tt{line-height:1.35}
 }
+
+/* ===== v7: task 3 — every device gets its own link line ===== */
+.devlink,.devhalo{stroke-linecap:round;fill:none}
+#linkHalo{stroke-linecap:round;fill:none}
+#queueTag text{font-family:"Noto Sans TC",sans-serif;font-weight:900}
+.legend .link-sw{height:0;border-top:3px dashed #c23a26;border-radius:0;vertical-align:middle}
 </style>
 </head>
 <body>
@@ -735,10 +741,34 @@ details .dbody{line-height:1.85;max-width:72ch}
 <g transform="translate(67.9 56) rotate(-90)"><rect x="-5.5" y="-1.8" width="11" height="3.6" rx="1.8" fill="rgba(36,18,7,.94)" stroke="rgba(255,240,210,.92)" stroke-width="0.24"/><text class="wall-db" x="0" y="0.82" text-anchor="middle" font-size="2.05" font-weight="900" fill="#fff3df">−3.5 dB</text></g>
 </svg>
         <svg id="linkline" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+<!-- Task 3 device links: baked-in static SVG (same lesson as the walls —
+     JS-injected SVG did not paint on every browser); JS only updates
+     attributes. One dashed line + packets per family device, so the
+     house shows everyone connected at once, taking turns. -->
+<line class="devhalo" data-devhalo="tv" x1="48" y1="38.5" x2="20" y2="36.4" stroke="rgba(36,18,7,.6)" stroke-width="1.25" stroke-dasharray="1.8 1.1" opacity="0"/>
+<line class="devhalo" data-devhalo="mom" x1="48" y1="38.5" x2="17" y2="13.3" stroke="rgba(36,18,7,.6)" stroke-width="1.12" stroke-dasharray="1.4 1.2" opacity="0"/>
+<line class="devhalo" data-devhalo="brother" x1="48" y1="38.5" x2="81" y2="47.6" stroke="rgba(36,18,7,.6)" stroke-width="2.05" stroke-dasharray="2.2 1" opacity="0"/>
+<line class="devhalo" data-devhalo="cam" x1="48" y1="38.5" x2="93" y2="5.6" stroke="rgba(36,18,7,.6)" stroke-width="1.09" stroke-dasharray="1.4 1.2" opacity="0"/>
+<line class="devlink" data-devlink="tv" x1="48" y1="38.5" x2="20" y2="36.4" stroke="#b84a2e" stroke-width=".65" stroke-dasharray="1.8 1.1" opacity="0"/>
+<line class="devlink" data-devlink="mom" x1="48" y1="38.5" x2="17" y2="13.3" stroke="#b97a1e" stroke-width=".52" stroke-dasharray="1.4 1.2" opacity="0"/>
+<line class="devlink" data-devlink="brother" x1="48" y1="38.5" x2="81" y2="47.6" stroke="#7c2413" stroke-width="1.45" stroke-dasharray="2.2 1" opacity="0"/>
+<line class="devlink" data-devlink="cam" x1="48" y1="38.5" x2="93" y2="5.6" stroke="#4f6582" stroke-width=".49" stroke-dasharray="1.4 1.2" opacity="0"/>
+<line id="linkHalo" x1="12" y1="57.4" x2="82" y2="12.6" stroke="#fff3df" stroke-width="1.35" stroke-dasharray="1.7 1" opacity="0"/>
 <line id="linkSeg" x1="12" y1="57.4" x2="82" y2="12.6" stroke="#e8a33d" stroke-width=".5" stroke-dasharray="1.6 1.1" opacity=".95"/>
+<circle class="devpacket" data-devpacket="tv" r=".95" fill="#ffe9d6" stroke="#b84a2e" stroke-width=".3" opacity="0"><animateMotion dur="1.55s" begin="0s" repeatCount="indefinite" path="M48 38.5 L20 36.4"/></circle>
+<circle class="devpacket" data-devpacket="tv" r=".95" fill="#ffe9d6" stroke="#b84a2e" stroke-width=".3" opacity="0"><animateMotion dur="1.55s" begin="-0.78s" repeatCount="indefinite" path="M48 38.5 L20 36.4"/></circle>
+<circle class="devpacket" data-devpacket="mom" r=".75" fill="#fff3df" stroke="#b97a1e" stroke-width=".3" opacity="0"><animateMotion dur="1.9s" begin="-0.45s" repeatCount="indefinite" path="M48 38.5 L17 13.3"/></circle>
+<circle class="devpacket" data-devpacket="brother" r="1.1" fill="#ffd9c4" stroke="#7c2413" stroke-width=".32" opacity="0"><animateMotion dur="1.15s" begin="-0.15s" repeatCount="indefinite" path="M48 38.5 L81 47.6"/></circle>
+<circle class="devpacket" data-devpacket="brother" r="1.1" fill="#ffd9c4" stroke="#7c2413" stroke-width=".32" opacity="0"><animateMotion dur="1.15s" begin="-0.53s" repeatCount="indefinite" path="M48 38.5 L81 47.6"/></circle>
+<circle class="devpacket" data-devpacket="brother" r="1.1" fill="#ffd9c4" stroke="#7c2413" stroke-width=".32" opacity="0"><animateMotion dur="1.15s" begin="-0.91s" repeatCount="indefinite" path="M48 38.5 L81 47.6"/></circle>
+<circle class="devpacket" data-devpacket="cam" r=".7" fill="#e6edf5" stroke="#4f6582" stroke-width=".3" opacity="0"><animateMotion dur="2.2s" begin="-0.8s" repeatCount="indefinite" path="M93 5.6 L48 38.5"/></circle>
 <circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="0s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
-<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="0.57s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
-<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="1.14s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
+<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="-0.57s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
+<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="-1.14s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
+<g id="queueTag" opacity="0">
+<rect id="queueRect" x="-11" y="-2.1" width="22" height="4.2" rx="2.1" fill="rgba(36,18,7,.94)" stroke="rgba(240,180,90,.95)" stroke-width="0.28"/>
+<text id="queueText" x="0" y="0.78" text-anchor="middle" font-size="2.05" fill="#fff3df"></text>
+</g>
 </svg>
         <div id="devices"></div>
         <div id="neighbors"></div>
@@ -754,6 +784,7 @@ details .dbody{line-height:1.85;max-width:72ch}
         <span><i class="sw" style="background:rgba(194,58,38,.75)"></i><span data-t="legStrong">訊號強</span></span>
         <span><i class="sw" style="background:rgba(90,110,140,.35)"></i><span data-t="legWeak">微弱</span></span>
         <span id="wallLegend"></span>
+        <span id="linkLegend"></span>
       </div>
     </section>
 
@@ -859,7 +890,7 @@ var T={
  dragRouter:{zh:"路由器可以拖曳",en:"The router is draggable"},
  dragPhone:{zh:"拿著手機走走看",en:"Drag the phone around"},
  dragBoth:{zh:"路由器和節點都可以拖曳",en:"Drag the router and nodes"},
- watchHouse:{zh:"開關裝置，看即時條的變化",en:"Toggle devices and watch the live strip"},
+ watchHouse:{zh:"開關裝置，看每條線和即時條的變化",en:"Toggle devices — watch each line and the live strip"},
 };
 function t(k){return (T[k]&&T[k][S.lang])||k;}
 
@@ -1141,24 +1172,134 @@ function renderTokens(){
   });
   html+=tokenHTML("phone",S.phone,t("phone"),dragPhone,phoneHTML(phoneStats()));
   $("tokens").innerHTML=html;
-  /* link line phone -> serving AP, with packets + wall-loss labels.
-     Static SVG nodes updated by attribute (no SVG innerHTML). */
+  /* Link lines, static SVG nodes updated by attribute (no SVG
+     innerHTML). Other tasks: one line, phone -> serving AP. Task 3:
+     every family device gets its own line to the router, so the house
+     shows everyone connected at once — thickness follows each device's
+     share of the airtime, packets are phase-offset so they visibly
+     take turns, and my (thin, latency-sensitive) line stays the most
+     prominent via a cream halo + vermillion core. */
   var st=phoneStats();
   var ap=st.from?st.from.pos:S.router;
   var cut=(S.task===5&&!S.wan);
   var x1=ap.x,y1=ap.y*0.7,x2=S.phone.x,y2=S.phone.y*0.7;
-  var seg=$("linkSeg");
-  seg.setAttribute("x1",x1);seg.setAttribute("y1",y1);
-  seg.setAttribute("x2",x2);seg.setAttribute("y2",y2);
-  seg.setAttribute("stroke",cut?"#c23a26":"#e8a33d");
   var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  Array.prototype.forEach.call(document.querySelectorAll("#linkline .packet"),function(c){
-    c.style.display=(reduced||cut)?"none":"";
-    var am=c.querySelector("animateMotion");
-    if(am)am.setAttribute("path","M"+x1+" "+y1+" L"+x2+" "+y2);
+  var zh=S.lang==="zh";
+  var seg=$("linkSeg"),halo=$("linkHalo");
+  [seg,halo].forEach(function(el){
+    el.setAttribute("x1",x1);el.setAttribute("y1",y1);
+    el.setAttribute("x2",x2);el.setAttribute("y2",y2);
   });
+  var hogging=S.task===3&&S.devices.brother&&S.devices.game&&!S.qos;
+  var qosFirst=S.task===3&&S.devices.brother&&S.devices.game&&S.qos;
+  if(S.task===3&&!S.devices.game){
+    /* my PC is off: my line fades to a faint dotted trace, no packets */
+    seg.setAttribute("stroke","#8a7a68");seg.setAttribute("stroke-width",".32");
+    seg.setAttribute("stroke-dasharray",".7 1.3");seg.setAttribute("opacity",".2");
+    halo.setAttribute("opacity","0");
+  }else if(S.task===3){
+    seg.setAttribute("stroke","#c23a26");seg.setAttribute("stroke-width",".7");
+    seg.setAttribute("stroke-dasharray","1.7 1");seg.setAttribute("opacity",".98");
+    halo.setAttribute("stroke-width","1.55");halo.setAttribute("opacity",".9");
+  }else{
+    seg.setAttribute("stroke",cut?"#c23a26":"#e8a33d");
+    seg.setAttribute("stroke-width",".5");
+    seg.setAttribute("stroke-dasharray","1.6 1.1");seg.setAttribute("opacity",".95");
+    halo.setAttribute("opacity","0");
+  }
+  Array.prototype.forEach.call(document.querySelectorAll("#linkline .packet"),function(c,i){
+    var hide=reduced||cut||(S.task===3&&(!S.devices.game||i===2));
+    c.style.display=hide?"none":"";
+    var am=c.querySelector("animateMotion");
+    if(!am)return;
+    am.setAttribute("path","M"+x1+" "+y1+" L"+x2+" "+y2);
+    if(hogging){
+      /* my packets crawl a little way out, wait in the queue while the
+         download hogs the airtime, then finally get through */
+      am.setAttribute("dur","3.4s");am.setAttribute("calcMode","linear");
+      am.setAttribute("keyPoints","0;0.14;0.14;1");
+      am.setAttribute("keyTimes","0;0.12;0.68;1");
+    }else{
+      am.setAttribute("dur",qosFirst?"1.3s":S.task===3?"1.5s":"1.7s");
+      am.removeAttribute("calcMode");
+      am.removeAttribute("keyPoints");am.removeAttribute("keyTimes");
+    }
+  });
+  renderDeviceLinks(reduced);
+  /* queue / QoS tag under the router (task 3 only) */
+  var tag=$("queueTag");
+  if(hogging||qosFirst){
+    var label=hogging?(zh?"我的封包排隊中…":"My packets are queueing…")
+                     :(zh?"QoS：我的封包先走":"QoS: my packets go first");
+    var w=zh?(hogging?22:24):29;
+    var cx=Math.max(w/2+1,Math.min(99-w/2,S.router.x));
+    tag.setAttribute("transform","translate("+cx+" "+(S.router.y*0.7+8.2)+")");
+    tag.setAttribute("opacity","1");
+    var rect=$("queueRect");
+    rect.setAttribute("x",-w/2);rect.setAttribute("width",w);
+    rect.setAttribute("stroke",hogging?"rgba(255,138,92,.95)":"rgba(240,180,90,.95)");
+    $("queueText").textContent=label;
+  }else tag.setAttribute("opacity","0");
+  $("linkLegend").innerHTML=S.task===3
+    ?'<i class="sw link-sw"></i>'+esc(zh?"每條線＝一台裝置在連，越粗用量越大，封包輪流走"
+                                        :"Each line is a device; thicker = more usage, packets take turns")
+    :"";
   /* per-wall loss is labelled on the walls themselves; no duplicate
      tags on the link line (they overlapped room names) */
+}
+/* Task 3 only: one dashed line + flowing packets per family device.
+   Thickness scales with the device's allocated Mbps (contention model,
+   unchanged); off devices keep only a faint dotted trace. The camera
+   uploads, so its packets run device -> router. */
+function renderDeviceLinks(reduced){
+  var on3=S.task===3;
+  var alloc=on3?contention().alloc:{};
+  var rx=S.router.x,ry=S.router.y*0.7;
+  DEVICES.forEach(function(d){
+    if(d.id==="game")return; /* my line is the main linkSeg above */
+    var line=document.querySelector('[data-devlink="'+d.id+'"]');
+    var halo=document.querySelector('[data-devhalo="'+d.id+'"]');
+    if(!line)return;
+    var dx=d.x,dy=d.y*0.7,isOn=on3&&S.devices[d.id];
+    [line,halo].forEach(function(el){
+      if(!el)return;
+      el.setAttribute("x1",rx);el.setAttribute("y1",ry);
+      el.setAttribute("x2",dx);el.setAttribute("y2",dy);
+    });
+    if(!on3){line.setAttribute("opacity","0");if(halo)halo.setAttribute("opacity","0");}
+    else if(isOn){
+      var w=0.34+Math.sqrt(Math.max(0,alloc[d.id]||0))*0.062;
+      var dash=d.id==="brother"?"2.2 1":d.id==="tv"?"1.8 1.1":"1.4 1.2";
+      line.setAttribute("stroke",{tv:"#b84a2e",mom:"#b97a1e",brother:"#7c2413",cam:"#4f6582"}[d.id]);
+      line.setAttribute("stroke-width",w.toFixed(2));
+      line.setAttribute("stroke-dasharray",dash);
+      line.setAttribute("opacity",d.id==="brother"?".95":".9");
+      if(halo){ /* dark underlay so warm lines read against the heat map */
+        halo.setAttribute("stroke-width",(w+0.6).toFixed(2));
+        halo.setAttribute("stroke-dasharray",dash);
+        halo.setAttribute("opacity",".45");
+      }
+    }else{
+      line.setAttribute("stroke","#8a7a68");line.setAttribute("stroke-width",".32");
+      line.setAttribute("stroke-dasharray",".7 1.3");line.setAttribute("opacity",".16");
+      if(halo)halo.setAttribute("opacity","0");
+    }
+    var packets=document.querySelectorAll('[data-devpacket="'+d.id+'"]');
+    Array.prototype.forEach.call(packets,function(c,i){
+      /* brother's download floods the airtime with three big packets;
+         QoS caps it back to two slower ones */
+      var show=isOn&&!reduced&&!(d.id==="brother"&&S.qos&&i===2);
+      c.setAttribute("opacity",show?"1":"0");
+      c.style.display=show?"":"none";
+      var am=c.querySelector("animateMotion");
+      if(!am)return;
+      am.setAttribute("path",d.id==="cam"
+        ?"M"+dx+" "+dy+" L"+rx+" "+ry
+        :"M"+rx+" "+ry+" L"+dx+" "+dy);
+      am.setAttribute("dur",d.id==="brother"?(S.qos?"1.7s":"1.15s")
+        :d.id==="tv"?"1.55s":d.id==="mom"?"1.9s":"2.2s");
+    });
+  });
 }
 function renderDevices(){
   if(S.task!==3){$("devices").innerHTML="";return;}
@@ -1327,10 +1468,10 @@ function guideText(st){
     return zh?"發現了嗎？遠處穿牆之後，2.4 GHz 反而比 5 GHz 穩。把手機拖回路由器旁邊，再看一次近距離的排名。"
       :"See it? Far away, through walls, 2.4 GHz holds up better than 5 GHz. Drag the phone back next to the router and check the ranking up close.";
    case 3:
-    if(!S.flags.lag)return zh?"先確認「我的電腦」遊戲開著，再把「哥哥的電腦」下載打開——盯著延遲數字，看會發生什麼事。"
-      :"Make sure your game is on, then switch on your brother's big download — and watch the latency number.";
-    if(!S.flags.fixed)return zh?"遊戲延遲爆了！試著打開「QoS 優先權」，或先暫停哥哥的下載，讓延遲降回 40 ms 以下。"
-      :"Your game latency exploded! Turn on QoS, or pause the download, and get latency back under 40 ms.";
+    if(!S.flags.lag)return zh?"住宅裡每條線都是一台裝置在連路由器，大家輪流用同一段傳輸時間。先確認「我的電腦」遊戲開著，再打開「哥哥的電腦」下載——盯著延遲數字和我的封包。"
+      :"Every line in the house is a device connected to the router, all taking turns with the same airtime. Make sure your game is on, then switch on your brother's download — watch the latency and your packets.";
+    if(!S.flags.fixed)return zh?"遊戲延遲爆了！看我的封包在路由器旁排隊——哥哥那條粗線把傳輸時間塞滿了。打開「QoS 優先權」或暫停下載，讓延遲降回 40 ms 以下。"
+      :"Your game latency exploded! See your packets queueing by the router — your brother's thick line is hogging the airtime. Turn on QoS, or pause the download, and get latency back under 40 ms.";
     return zh?"延遲降回來了。QoS 不是變出更多頻寬，而是讓怕延遲的封包先走。也可以拉拉看方案速度，算算 1 Gbps 到底等於多少 MB/s。"
       :"Latency is back. QoS doesn't create bandwidth — it lets delay-sensitive packets go first. Try the plan-speed slider: how many MB/s is 1 Gbps, really?";
    case 4:
@@ -1367,9 +1508,12 @@ function whatText(st){
   var matName=zh?MAT[S.material].zh:MAT[S.material].en;
   if(S.task===3){
     var c=contention();
-    if(S.devices.brother&&!S.qos)return zh?
+    if(S.devices.brother&&!S.qos&&S.devices.game)return zh?
       "哥哥的下載把共享的無線傳輸時間塞滿了。你的遊戲封包用量很小，卻要在後面排隊——所以不是「頻寬不夠」，是「等待太久」，延遲衝到 "+c.gameLatency+" ms。"
       :"Your brother's download fills the shared airtime. Your game packets are tiny but queue behind them — it's not lack of bandwidth, it's waiting. Latency is up to "+c.gameLatency+" ms.";
+    if(S.devices.brother&&!S.qos)return zh?
+      "哥哥那條最粗的線把共享的無線傳輸時間塞滿了。把「我的電腦」遊戲打開，看看你的小封包會不會被迫排隊。"
+      :"Your brother's thick line fills the shared airtime. Switch your game on and see whether your tiny packets get stuck queueing.";
     if(S.devices.brother&&S.qos)return zh?
       "QoS 讓遊戲、視訊這類怕延遲的封包優先通過，下載被限速但照樣在跑。總量沒變，順序變了，體感就完全不同。"
       :"QoS lets delay-sensitive packets (game, calls) go first; the download is capped but still running. Same total, different order, totally different feel.";
