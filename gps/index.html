@@ -1,0 +1,1734 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<meta name="description" content="拖動地圖上的小人，接收衛星訊號，試試手機怎麼定位、藍點為什麼會偏，以及網站什麼時候能取得位置。">
+<link rel="canonical" href="https://yuereadsai.github.io/gps/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://yuereadsai.github.io/gps/">
+<meta property="og:title" content="手機怎麼知道我在哪裡？ · 岳讀AI">
+<meta property="og:description" content="拖動地圖上的小人，接收衛星訊號，試試手機怎麼定位、藍點為什麼會偏，以及網站什麼時候能取得位置。">
+<meta property="og:image" content="https://yuereadsai.github.io/og-gps.png?v=8">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="手機怎麼知道我在哪裡？ · 岳讀AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="手機怎麼知道我在哪裡？ · 岳讀AI">
+<meta name="twitter:description" content="拖動地圖上的小人，接收衛星訊號，試試手機怎麼定位、藍點為什麼會偏，以及網站什麼時候能取得位置。">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-gps.png?v=8">
+<meta name="twitter:image:alt" content="手機怎麼知道我在哪裡？ · 岳讀AI">
+<title>手機怎麼知道你在哪裡？ · 岳讀AI｜岳朝泉 Brady</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f5f7;
+        --panel: #ffffff;
+        --panel-soft: #eceef1;
+        --ink: #171a21;
+        --ink-soft: #5c6470;
+        --line: #dde0e6;
+        --line-strong: #b9bfca;
+        --accent: #b3402a;
+        --accent-deep: #93331f;
+        --accent-soft: #f3e2dc;
+        --seal: #92240f;
+        --seal-ink: #fff6ee;
+        --blue: #2f4a7a;
+        --blue-soft: #e3e9f2;
+        --violet: #5b4a7a;
+        --violet-soft: #eae6f0;
+        --coral: #b3402a;
+        --coral-soft: #f6e6e1;
+        --amber: #9a6a1f;
+        --amber-soft: #f2ead8;
+        --teal: #2f6f6a;
+        --grid: rgba(23, 26, 33, 0.05);
+        --btn-ink: #ffffff;
+        --btn-amber-bg: #8a5a17;
+        --btn-amber-ink: #ffffff;
+        --topbar-bg: rgba(244, 245, 247, 0.94);
+        --shadow: none;
+        --shadow-sm: none;
+        --radius: 6px;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --bg: #0d0f14;
+          --panel: #14171f;
+          --panel-soft: #10131a;
+          --ink: #ece9e2;
+          --ink-soft: #9aa0ad;
+          --line: #262b36;
+          --line-strong: #3d4454;
+          --accent: #e07856;
+          --accent-deep: #eda183;
+          --accent-soft: #33201a;
+          --seal: #f5855c;
+          --seal-ink: #fff6ee;
+          --blue: #7d9cc4;
+          --blue-soft: #1a2434;
+          --violet: #a493c4;
+          --violet-soft: #231e30;
+          --coral: #e07856;
+          --coral-soft: #2e1d18;
+          --amber: #d9a441;
+          --amber-soft: #2c2414;
+          --teal: #5fa8a0;
+          --grid: rgba(236, 233, 226, 0.045);
+          --btn-ink: #0d0f14;
+          --btn-amber-bg: #d9a441;
+          --btn-amber-ink: #241a02;
+          --topbar-bg: rgba(13, 15, 20, 0.94);
+          --shadow: none;
+          --shadow-sm: none;
+        }
+      }
+      :root[data-theme="dark"] {
+          --bg: #0d0f14;
+          --panel: #14171f;
+          --panel-soft: #10131a;
+          --ink: #ece9e2;
+          --ink-soft: #9aa0ad;
+          --line: #262b36;
+          --line-strong: #3d4454;
+          --accent: #e07856;
+          --accent-deep: #eda183;
+          --accent-soft: #33201a;
+          --seal: #f5855c;
+          --seal-ink: #fff6ee;
+          --blue: #7d9cc4;
+          --blue-soft: #1a2434;
+          --violet: #a493c4;
+          --violet-soft: #231e30;
+          --coral: #e07856;
+          --coral-soft: #2e1d18;
+          --amber: #d9a441;
+          --amber-soft: #2c2414;
+          --teal: #5fa8a0;
+          --grid: rgba(236, 233, 226, 0.045);
+          --btn-ink: #0d0f14;
+          --btn-amber-bg: #d9a441;
+          --btn-amber-ink: #241a02;
+          --topbar-bg: rgba(13, 15, 20, 0.94);
+          --shadow: none;
+          --shadow-sm: none;
+      }
+      :root[data-theme="light"] { color-scheme: light; }
+      :root[data-theme="dark"] { color-scheme: dark; }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
+      body { overflow-x: clip; }
+      body {
+        margin: 0;
+        font-family: "Noto Sans TC", system-ui, -apple-system, "PingFang TC", "Microsoft JhengHei", sans-serif;
+        color: var(--ink);
+        background-color: var(--bg);
+        background-image:
+          linear-gradient(var(--grid) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+        background-size: 44px 44px;
+        line-height: 1.65;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      button { font: inherit; cursor: pointer; min-height: 2.25rem; }
+      a { color: inherit; }
+      :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 8px; }
+
+      /* ---------- top bar ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 20;
+        background: var(--topbar-bg);
+        backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+      .topbar-inner {
+        max-width: 1080px; margin: 0 auto; padding: 0.55rem 1.1rem;
+        display: flex; align-items: center; gap: 0.75rem;
+      }
+      .brand { display: flex; align-items: center; gap: 0.6rem; min-width: 0; margin-right: auto; text-decoration: none; }
+      .brand-mark {
+        flex: 0 0 auto; width: 34px; height: 34px; border-radius: 4px;
+        display: grid; place-items: center;
+        font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 1.05rem;
+        color: var(--bg); background: var(--ink);
+        transition: background-color 0.2s, transform 0.2s;
+      }
+      /* The whole brand block is the home link (on this page: back to
+         the top); hovering presses the seal into the vermilion accent
+         so it reads as clickable. */
+      .brand:hover .brand-mark, .brand:focus-visible .brand-mark { background: var(--accent); }
+      .brand:active .brand-mark { transform: translateY(1px); }
+      .brand-text { display: flex; flex-direction: column; line-height: 1.25; min-width: 0; }
+      .brand-name { font-family: "Noto Serif TC", serif; font-weight: 700; font-size: 0.98rem; white-space: nowrap; transition: color 0.2s; }
+      .brand:hover .brand-name, .brand:focus-visible .brand-name { color: var(--accent-deep); }
+      .brand-name .brand-en { font-weight: 600; color: var(--ink-soft); font-size: 0.86rem; }
+      .brand-sub {
+        font-family: "JetBrains Mono", monospace; font-size: 0.62rem; letter-spacing: 0.04em;
+        color: var(--ink-soft); white-space: nowrap;
+      }
+      .lang-toggle {
+        display: flex; flex: 0 0 auto; padding: 3px; gap: 2px;
+        border: 1px solid var(--line-strong); border-radius: 4px; background: transparent;
+      }
+      .lang-toggle button {
+        border: 0; background: transparent; color: var(--ink-soft);
+        padding: 0.28rem 0.72rem; border-radius: 3px; font-size: 0.85rem; font-weight: 700;
+        min-height: 2rem; min-width: 2.4rem;
+      }
+      .lang-toggle button[aria-pressed="true"] { background: var(--accent); color: #fff; }
+      .ig-btn {
+        flex: 0 0 auto; display: inline-flex; align-items: center; gap: 0.42rem;
+        min-height: 2.35rem; padding: 0.34rem 0.8rem;
+        border: 1px solid var(--line-strong); border-radius: 4px;
+        background: transparent; text-decoration: none;
+        font-family: "JetBrains Mono", monospace; font-size: 0.8rem; font-weight: 700;
+        transition: border-color 0.2s;
+      }
+      .ig-btn:hover { border-color: var(--ink); }
+      .ig-btn svg { width: 17px; height: 17px; color: var(--coral); flex: 0 0 auto; }
+      .site-btn { font-family: inherit; font-size: 0.85rem; white-space: nowrap; }
+      .site-btn svg { color: var(--accent); }
+      .site-btn:hover { border-color: var(--accent); }
+      .theme-btn {
+        flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+        width: 2.35rem; height: 2.35rem; padding: 0;
+        border: 1px solid var(--line-strong); border-radius: 4px;
+        background: transparent; color: var(--amber);
+        transition: border-color 0.2s;
+      }
+      .theme-btn:hover { border-color: var(--ink); }
+      .theme-btn svg { width: 17px; height: 17px; }
+      .theme-btn .icon-sun { display: none; }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) .theme-btn .icon-sun { display: block; }
+        :root:not([data-theme="light"]) .theme-btn .icon-moon { display: none; }
+      }
+      :root[data-theme="dark"] .theme-btn .icon-sun { display: block; }
+      :root[data-theme="dark"] .theme-btn .icon-moon { display: none; }
+      :root[data-theme="light"] .theme-btn .icon-sun { display: none; }
+      :root[data-theme="light"] .theme-btn .icon-moon { display: block; }
+      @media (max-width: 640px) {
+        /* Small screens: brand gets its own row so the full name and
+           subtitle are never squeezed; controls sit on the row below. */
+        .topbar-inner { flex-wrap: wrap; justify-content: flex-end; row-gap: 0.45rem; }
+        .brand { flex: 1 1 100%; margin-right: 0; }
+        .ig-btn .ig-handle { display: none; }
+        .ig-btn { padding: 0.3rem 0.62rem; }
+        .site-btn { padding: 0.3rem 0.75rem; }
+      }
+      @media (max-width: 430px) {
+        .topbar-inner { padding: 0.5rem 0.75rem; gap: 0.5rem; }
+        .brand { gap: 0.5rem; }
+        .brand-mark { width: 30px; height: 30px; font-size: 0.95rem; border-radius: 3px; }
+        .brand-name { font-size: 0.88rem; }
+        .brand-name .brand-en { font-size: 0.76rem; }
+        .brand-sub { font-size: 0.55rem; }
+        .lang-toggle button { padding: 0.24rem 0.55rem; min-width: 2.1rem; font-size: 0.8rem; }
+      }
+
+main{max-width:1080px;margin:auto;padding:30px 18px 60px;font-size:15px}
+main *{min-width:0}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:"Noto Serif TC",serif;line-height:1.35}
+h1{font-size:clamp(32px,4vw,48px);font-weight:900;margin:6px 0}
+:root{--sea:light-dark(#006d72,#72ded2);--wash:light-dark(#dff1ee,#103335)}
+.topbar-inner{flex-wrap:wrap}
+main{padding-top:23px}
+h1{font-size:clamp(26px,4vw,44px)}
+h1 em{font-style:normal;color:var(--sea)}
+small,.dim,footer{font-size:13px;color:var(--ink-soft)}
+.tag{color:var(--sea);font:bold 12px monospace;letter-spacing:1.6px}
+main button,dialog button{color:var(--ink);border:1px solid var(--line-strong);border-radius:8px;background:var(--panel);font-weight:650;font-size:14px;padding:6px 12px;transition:background .16s}
+main button:disabled{opacity:.5;cursor:not-allowed}
+main button:hover{border-color:var(--sea)}
+main button[aria-pressed=true]{background:var(--wash);color:var(--sea);border-color:var(--sea)}
+main button.solid{background:var(--sea);color:var(--bg);border-color:transparent}
+nav{scroll-margin-top:110px;display:grid;grid-template-columns:repeat(3,1fr);margin:20px 0 14px;border-block:1px solid var(--line-strong)}
+nav button,nav button[aria-pressed=true]{border:0;border-radius:0;background:none;padding:12px 4px;font-size:16px}
+nav button[aria-pressed=true]{box-shadow:inset 0 -3px var(--sea)}
+.row,.flex{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.row{justify-content:space-between}
+#body{scroll-margin-top:110px}
+.board{display:grid;grid-template-columns:1.94fr 1fr;border-radius:15px;border:1px solid var(--line-strong);background:var(--panel);overflow:hidden}
+.stage{padding:15px;display:flex;flex-direction:column;gap:13px;background:color-mix(in srgb,var(--panel) 62%,var(--bg))}
+aside{border-left:1px solid var(--line);padding:21px;display:flex;flex-direction:column;gap:14px}
+h2{font-size:24px}
+#art svg{display:block;width:100%;border-radius:10px;background:#122c40;user-select:none}
+#art.move svg{touch-action:none;cursor:crosshair}
+#art text{font-family:system-ui,sans-serif;font-weight:700}
+.hint{border-radius:10px;background:var(--wash);padding:13px;line-height:1.65;font-size:14px}
+.hint b,.value{color:var(--sea)}
+.value{font:700 24px monospace}
+.switch{display:flex;align-items:center;justify-content:space-between;width:100%;text-align:left;gap:8px}
+.switch i{flex:none;width:34px;height:19px;border-radius:14px;background:var(--ink-soft);padding:3px}
+.switch i:before{content:"";display:block;border-radius:50%;background:var(--panel);width:13px;height:13px}
+.switch[aria-pressed=true] i{background:var(--sea)}
+.switch[aria-pressed=true] i:before{margin-left:auto}
+.stack{display:grid;gap:8px}
+.metric{border-block:1px solid var(--line);padding:10px 0;display:grid;gap:7px}
+input{accent-color:var(--sea);width:100%;margin:10px 0;cursor:pointer}
+details{background:var(--panel);border:1px solid var(--line);padding:14px 18px;border-radius:10px;margin-top:14px}
+summary{font-weight:700;cursor:pointer;color:var(--sea)}
+details p{margin:9px 0}
+.player,.bench{padding:13px 15px;background:var(--panel);border-radius:12px;border:1px solid var(--line)}
+.player input{display:block;margin:12px 0 6px}
+.player .dim{font-size:13px}
+.player b{font-size:14px;color:var(--sea)}
+.modes button{border:0;padding:4px 9px;font-size:13px}
+.stage{gap:10px}
+#art.move svg{cursor:grab}
+#art.move:active svg{cursor:grabbing}
+#art:focus:not(:focus-visible){outline:none}
+#out{display:grid;gap:12px}
+.note{font-size:14px;color:var(--ink-soft)}
+.bench{margin-top:14px}
+aside .bench{margin:0;padding:10px}
+aside .bench .note{font-size:13px}
+aside .cards{grid-template-columns:1fr;gap:5px}
+aside .cards>div{padding:7px 10px}
+aside .cards strong{font-size:14px;margin:0}
+aside .cards small{font-size:12px}
+aside .cards .tag{float:right;font-size:10px}
+@media(min-width:731px){aside .bench{margin-top:auto}}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:10px}
+.cards>div{padding:12px 16px;border-radius:9px;background:var(--panel-soft);overflow-wrap:anywhere}
+.cards>div:last-child{background:var(--wash)}
+.cards strong{display:block;margin:4px 0;font-size:17px}
+.cards small{color:var(--ink-soft)}
+.tinyPerson{width:21px;height:28px;vertical-align:middle}
+.keyline{display:flex;gap:8px;align-items:center;flex-wrap:wrap;font-size:14px}
+.keyline b{color:var(--sea)}
+@media(max-width:550px){.cards{gap:6px}.cards>div{padding:10px}.cards strong{font-size:14px}.bench,.player{padding:10px}.player .row{gap:4px}.player .flex{gap:3px}.player b{font-size:12px}.modes button{padding:3px 6px}.modes{gap:3px}.stage{gap:7px}.keyline{font-size:12px}}
+
+footer{margin:28px auto 0;text-align:center}
+footer button{border:none;background:none;text-decoration:underline}
+dialog{max-width:min(92%,470px);background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:12px}
+dialog::backdrop{background:#11233299}
+.labs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:14px}
+.labs button{padding:12px;text-align:left;display:grid;gap:7px;align-content:start}
+.labs svg{width:100%;border-radius:7px}
+.labs strong{font-size:17px}
+.labs small{font-weight:400}
+.dot{display:inline-block;border-radius:50%;width:12px;height:12px;margin-right:4px}
+.path{stroke-dasharray:6 9;animation:send 1.1s linear infinite}
+@keyframes send{to{stroke-dashoffset:-30}}
+@media(prefers-reduced-motion:reduce){.path{animation:none}}
+@media(max-width:860px){.labs{grid-template-columns:repeat(2,1fr)}.board{grid-template-columns:1.55fr 1fr}aside{padding:14px}}
+@media(max-width:730px){.board{display:block}.stage,aside{padding:11px;gap:10px}aside{border-left:none;border-top:1px solid var(--line)}main{padding:16px 10px 32px}nav{margin:13px 0}nav button{font-size:14px}.flex{gap:5px}main button{padding:6px 8px;font-size:13px}.labs{gap:7px}.labs button{padding:8px}.labs strong{font-size:15px}.stack{grid-template-columns:1fr 1fr}.switch{flex-wrap:wrap}h2{font-size:21px}.tag{font-size:11px}#art.move svg{max-height:64svh}}
+@media(max-width:410px){.topbar-inner{justify-content:center}.brand{flex-basis:100%;justify-content:center}}
+.scatter{display:flex;align-items:center;gap:14px;padding:6px 0;font-size:14px}
+.scatter svg{width:112px;border-radius:9px;background:#13293c}
+#measurements{min-height:34px}
+.sampleTools{display:flex;gap:6px;flex-wrap:wrap}
+.sampleTools button{flex:1}
+.signalTabs{display:grid;grid-template-columns:repeat(3,1fr);gap:5px}
+.signalTabs button{padding:8px 2px}
+.signalTabs button[aria-pressed=true]{background:var(--sea);color:var(--bg)}
+#signalStatus .hint{min-height:105px}
+#out .numbers{margin:0;padding:10px;font-size:13px}
+#out .numbers p{font-family:monospace}
+#out .hint{min-height:86px}
+aside .metric{gap:2px;padding:5px 0}
+aside{gap:11px}
+aside .hint{font-size:14px}
+#signalStage{padding:9px 12px;border-left:3px solid var(--sea);background:var(--wash)}
+#signalStage b{display:block;color:var(--sea)}
+#clockAction{display:flex;gap:7px;flex-wrap:wrap}
+#clockAction button{flex:1}
+@media(max-width:730px){.signalTabs button{font-size:12px}.sampleTools button{padding:5px}.clockBoard .stage,.signalBoard .stage{padding-bottom:4px}.clockBoard aside,.signalBoard aside{border:0}.clockBoard aside h2,.signalBoard aside .tag{display:none}}
+.bearing{display:flex;align-items:center;gap:9px}.bearing svg{width:72px;flex:none}.bearing b{color:var(--sea)}
+aside .bench{margin-top:3px}
+.signalBoard aside{min-height:375px}
+@media(max-width:730px){.signalBoard aside{min-height:0}.clockBoard aside h2{display:block}}
+main .word{display:inline-flex;align-items:center;gap:5px;vertical-align:middle;min-height:30px;font-size:14px;line-height:1.35;color:var(--sea);background:none;border:0;padding:3px;cursor:help;border-radius:5px}
+main .word:hover,main .word[aria-expanded=true]{background:var(--wash);text-decoration:underline}
+.word span{border:1.5px solid currentColor;border-radius:50%;width:18px;height:18px;font:bold 14px/15px Georgia,serif;flex:none}
+#wordCard{position:fixed;z-index:100;box-sizing:border-box;width:min(340px,calc(100vw - 20px));max-height:calc(100dvh - 16px);overflow:auto;color:var(--ink);background:var(--panel);border:1px solid var(--sea);box-shadow:0 14px 44px #06162344;border-radius:13px;padding:16px;font-size:15px;line-height:1.65}
+#wordCard b{color:var(--sea)}
+#wordCard h3{font-size:18px;margin:4px 0}
+#wordCard p{margin:8px 0}
+#wordCard div{background:var(--wash);padding:9px 11px;border-radius:8px;font-size:14px}
+#wordCard button{float:right;padding:0;min-height:32px;width:32px;background:var(--panel-soft);border:0;color:inherit;border-radius:50%;font-size:20px}
+.intro{border-left:3px solid var(--sea);padding:3px 12px;line-height:1.55}
+.intro h2{font-size:20px;margin-bottom:4px}
+.intro div{font-size:14px}
+.terms{display:flex;gap:4px 12px;align-items:center;flex-wrap:wrap}
+.terms small{font-weight:700}
+.start,.takeaway{border-radius:10px;background:var(--wash);padding:14px 16px}
+.start>div{flex:1 1 360px}
+.start b,.takeaway b{color:var(--sea)}
+.start p,.takeaway p{font-size:14px}
+.takeaway p{margin:5px 0}
+.takeaway button{margin-top:6px}
+.groupHead{font-size:21px;margin-top:22px}
+.labs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.labs button{gap:6px;padding:12px}
+.labs button:hover{background:var(--wash)}
+.labs svg{aspect-ratio:2.5;max-height:140px}
+.labs strong{line-height:1.4}
+.meter4{height:6px;border-radius:4px;background:var(--line);margin:5px 0}
+.meter4 i{display:block;background:var(--sea);height:100%;border-radius:4px}
+#out .hint{min-height:auto}
+@media(max-width:730px){.labs{grid-template-columns:1fr}.labs button{grid-template-columns:30% 1fr;column-gap:12px;align-items:center}.labs svg{grid-row:1/4;aspect-ratio:1.48}.terms{gap:2px 8px}.intro h2{font-size:18px}.intro div{font-size:13px}main .word{min-height:34px}.labs strong{font-size:16px}.labs button{padding:9px}.intro{padding:1px 9px}}
+#art [data-site]{cursor:pointer}
+#art [data-site]:hover rect{fill:#24495d}
+.launch,.picks{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.picks{grid-template-columns:repeat(3,minmax(0,1fr))}
+.launch button,.picks button{min-height:52px}
+.picks small{display:block;font:13px monospace;color:inherit}
+.experiment{display:grid;gap:9px}
+aside details{margin:0;padding:9px 11px;font-size:14px}
+aside label{display:block;margin-top:8px}
+aside .terms{border-top:1px solid var(--line);padding-top:10px;gap:2px 10px}
+aside .terms small{display:none}
+aside .solid[data-a^=l]{margin-top:auto;background:transparent;color:var(--sea);border-color:var(--line-strong)}
+.bench .flex{margin:12px 0}
+#measurements:empty{display:none}
+aside:has(.launch),aside:has(.picks){gap:16px}
+.rulers{margin-top:18px;font-size:14px}
+.rulers .row{margin-top:10px}
+@media(max-width:730px){aside:has(.launch),aside:has(.picks){gap:10px}.launch button{min-height:44px}}
+.radio{cursor:pointer}
+.radio:hover circle{stroke:#fff;stroke-width:3}
+.signalBoard aside .flex button{flex:1;min-height:44px}
+.signalBoard aside [data-a=restoreScene]{margin-top:auto}
+@media(prefers-reduced-motion:no-preference){#art .resolved{animation:resolve .48s ease-out}@keyframes resolve{from{opacity:.25;transform:translateY(-12px)}to{opacity:1;transform:translateY(0)}}}
+aside .manual .stack{margin:12px 0}
+aside .stack>.flex button{flex:1}
+#art.move svg{touch-action:none}
+.ask{display:grid;gap:10px;border:1px solid var(--sea);padding:14px;border-radius:12px;background:var(--wash)}
+.ask h3{margin:0;font-size:17px;line-height:1.6}
+.share-box{border:1px solid var(--line);background:var(--panel);box-shadow:var(--shadow);padding:clamp(20px,3.5dvh,28px);text-align:center}
+.share-box h2{font-size:clamp(20px,3vw,26px);margin-bottom:16px}
+.share-btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.share-btn{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);background:var(--panel);padding:9px 18px;font-weight:700;font-size:14.5px;text-decoration:none;color:var(--ink);min-height:44px}
+.share-btn:hover{border-color:var(--accent);color:var(--accent)}
+.share-btn svg{width:17px;height:17px;flex:none}
+.share-hint{margin:12px 0 0;color:var(--ink-soft);font-size:14px}
+.share-hint:empty{display:none}
+#share{margin-top:28px}
+.share-box{border:0}
+.share-btn{border-radius:7px}
+.share-hint{overflow-wrap:anywhere}
+@media(max-width:540px){.share-btn{flex:1 1 44%;padding:8px;justify-content:center}}
+#share .share-box{border:1px solid var(--line);border-radius:12px}#share h2{font-size:18px}</style>
+  </head>
+  <body>
+    <header class="topbar" id="top">
+      <div class="topbar-inner">
+        <a class="brand" href="https://yuereadsai.github.io/" aria-label="岳讀AI 首頁" data-i18n-aria="brandAria">
+          <span class="brand-mark" aria-hidden="true">岳</span>
+          <span class="brand-text">
+            <span class="brand-name">岳讀AI <span class="brand-en">/ YUE Reads AI</span></span>
+            <span class="brand-sub">AI Vibe Code by Brady Yue</span>
+          </span>
+        </a>
+        <div class="lang-toggle" role="group" aria-label="Language / 語言">
+          <button type="button" id="lang-zh" aria-pressed="true">中</button>
+          <button type="button" id="lang-en" aria-pressed="false">EN</button>
+        </div>
+        <button type="button" class="theme-btn" id="theme-btn" aria-pressed="false"
+                aria-label="切換亮色／暗色模式" data-i18n-aria="themeAria">
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.2 13.6A8.6 8.6 0 1 1 10.4 3.8a7 7 0 0 0 9.8 9.8z" />
+          </svg>
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2.5v2.4M12 19.1v2.4M2.5 12h2.4M19.1 12h2.4M5 5l1.7 1.7M17.3 17.3L19 19M19 5l-1.7 1.7M6.7 17.3L5 19" />
+          </svg>
+        </button>
+        <a class="ig-btn site-btn" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" aria-label="個人網頁（chaocyuanyue.github.io）" data-i18n-aria="personalSiteAria">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="9" />
+            <path d="M3 12h18M12 3c2.5 2.6 3.8 5.7 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.7-3.8-9S9.5 5.6 12 3z" />
+          </svg>
+          <span data-i18n="personalSite">個人網頁</span>
+        </a>
+        <a class="ig-btn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener" aria-label="IG @yue_cyuan">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" />
+            <circle cx="12" cy="12" r="4.2" />
+            <circle cx="17.4" cy="6.6" r="0.6" fill="currentColor" stroke="none" />
+          </svg>
+          <span class="ig-handle">@yue_cyuan</span>
+        </a>
+      </div>
+    </header>
+<main>
+<div class="row"><span class="tag">05　/　LOCATION</span><small id="safe"></small></div>
+<h1 id="title"></h1><p id="lead"></p>
+<nav></nav><div id="body"></div>
+  <section id="share">
+    <div class="share-box">
+      <h2 data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+      <div class="share-btns">
+        <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fgps%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z" fill="currentColor"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="share-btn" id="shareThreads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fyuereadsai.github.io%2Fgps%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c0 2.8 1.2 4.5 3 4.5 2.3 0 3.3-2.4 3.3-4.9C21.5 7 17.6 3.5 12 3.5 6.8 3.5 3 7.3 3 12s3.8 8.5 9 8.5c2.4 0 4.4-.8 5.9-2.2"/></svg>
+          <span>Threads</span>
+        </a>
+        <button class="share-btn" id="shareIg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="shareIg">IG 限動</span>
+        </button>
+        <button class="share-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+          <span id="copyLabel" data-i18n="shareCopy">複製連結</span>
+        </button>
+      </div>
+      <p class="share-hint" id="shareHint" aria-live="polite"></p>
+    </div>
+  </section>
+<footer></footer><dialog id="info"></dialog>
+</main>
+<script>
+'use strict';
+const $=id=>document.getElementById(id),q=s=>document.querySelector(s);
+const dark=matchMedia('(prefers-color-scheme: dark)');
+const isDark=()=>document.documentElement.dataset.theme?document.documentElement.dataset.theme==='dark':dark.matches;
+function sync(){ $('theme-btn').setAttribute('aria-pressed',isDark()) }
+dark.onchange=sync;
+$('theme-btn').onclick=()=>{document.documentElement.dataset.theme=isDark()?'light':'dark';sync()};
+let en=false,page=0,zoom=0;
+const T=s=>s.split('|')[+en]??s,rep=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('');
+const btn=(s,a,on=null,c='')=>'<button class="'+c+'" data-a="'+a+'" '+(on===null?'':'aria-pressed="'+on+'"')+'>'+T(s)+'</button>';
+// A short definition and a concrete example for every term, in both languages.
+const words={
+ gnss:['GNSS','全球導航衛星系統|Global Navigation Satellite System','用衛星訊號找位置的各套系統，合稱 GNSS。手機可以同時接收好幾套系統的訊號。|GNSS is the general name for systems that use satellites to locate you. A phone can listen to several systems.','GPS 是其中一套，其他還有 Galileo 和北斗。|GPS is one example. Galileo and BeiDou are others.'],
+ gps:['GPS','全球定位系統|Global Positioning System','美國的衛星導航系統。衛星一直向外廣播，手機接收訊號後自己計算位置。|A US satellite navigation system. Satellites broadcast signals and the receiver calculates its location.','就像聽廣播，手機不必先告訴衛星自己在哪裡。|Like a radio listener, your phone need not tell the satellite where it is.'],
+ wifi:['Wi-Fi','用附近的無線網路找位置|Wi-Fi positioning','裝置能掃描附近無線基地台的識別資訊，再和已知位置的資料庫比對。|A device can compare identifiers of nearby Wi-Fi access points with a database of known locations.','看得到哪些基地台就是線索，不一定要連上那些網路。這裡假設查資料庫需要連網。|The list of nearby access points is a clue even without joining them. This model uses an online lookup.'],
+ cell:['行動網路|Cell network','基地台定位|Cell positioning','手機知道自己能收到哪些基地台的訊號。結合基地台位置與其他量測，可以推估手機所在區域。|A phone can use cell tower identities, locations and measurements to estimate its area.','只知道連上哪一座基地台，通常還無法分辨你在街道的哪一側。|A tower identity alone rarely tells which side of a street you are on.'],
+ error:['定位誤差|Position error','藍點離你有多遠|How far the estimate misses','本圖把小人腳下當成真實位置。從那裡量到藍點中心的直線距離，就是這一次的平面定位誤差。|Here we know where the walker stands. The horizontal distance from the feet to the blue dot is the error in this fix.','現實中要先知道真實位置，才能算出這個誤差。|In real life you need a known reference position to measure this error.'],
+ radius:['估計範圍|Uncertainty','為什麼有淡藍色的圈？|Why a shaded circle?','裝置未必知道自己偏了多少，只能估計位置有多不確定。圈越大，表示可能的位置範圍越廣。|The device generally does not know its actual error. A larger circle indicates greater uncertainty.','圈的半徑和藍點實際偏離的距離可以不同。人也可能在圈外。|The radius may differ from the actual error. You can even be outside the circle.'],
+ coord:['座標|Coordinates','用數字寫下位置|A location in numbers','就像用排數和座號找座位，地圖可以用緯度和經度標出地球上的一個位置。|Like row and seat numbers, latitude and longitude identify a location on Earth.','地圖沒載入，裝置仍可能知道座標。|A device may have coordinates before a map loads.'],
+ orbit:['軌道資料|Orbit data','衛星自己在哪裡？|Where is the satellite?','衛星在移動。手機利用廣播中的軌道資料，算出訊號發出時衛星所在的位置。|Satellites move. A receiver uses broadcast orbit data to calculate where a satellite was when it transmitted.','知道地標的位置，再知道離它多遠，才有辦法縮小自己的位置範圍。|You need the location of a landmark as well as your distance from it.'],
+ block:['遮蔽|Blockage','訊號被擋住了|A blocked path','牆面或屋頂可能擋住衛星直接傳到手機的訊號。衛星仍然在廣播。|A wall or roof can block a direct signal even as the satellite continues broadcasting.','畫面上的橘色叉號標出這條路徑碰到屋頂的位置。|An orange cross marks where a direct path meets a roof.'],
+ tri:['三邊定位|Trilateration','用距離找交點|Position from distances','知道自己離圖書館 50 公尺，就能把範圍縮小到以它為中心、半徑 50 公尺的圓周上。|If you are 50 m from the library on a flat map, you are somewhere on a circle of radius 50 m around it.','加上其他地標的距離，找共同交點。這裡假設距離完全準確。|Add distances from other landmarks to find a shared intersection. Here distances are exact.'],
+ time:['ms · µs · ns','毫秒、微秒、奈秒|Milliseconds, microseconds, nanoseconds','一秒分成一千份是毫秒，分成一百萬份是微秒，分成十億份是奈秒。|One millisecond is a thousandth of a second, a microsecond a millionth and a nanosecond a billionth.','1 ms = 1,000 µs = 1,000,000 ns。光在真空中每奈秒約走 30 公分。|1 ms = 1,000 µs = 1,000,000 ns. Light travels about 30 cm in a nanosecond in vacuum.'],
+ bias:['鐘差|Clock bias','兩個時鐘沒有對準|Clocks out of sync','這裡指手機時鐘和衛星系統標準時間的差。手機的鐘快了，算出的訊號傳播時間就會偏長。|Here clock bias is the difference between the receiver clock and system time. A fast receiver clock inflates apparent travel time.','同一時刻，這個偏差會一起影響手機量到的每條距離。|At the same instant the offset affects all ranges for this system.'],
+ pseudo:['偽距|Pseudorange','從時間差推算出的距離|Distance inferred from timing','用接收時刻減去發送時刻，再乘上光速。兩端的鐘可能沒對準，大氣也會造成延遲，所以結果不一定等於直線距離。|Multiply reception time minus transmission time by light speed. Clock offsets and atmospheric delays can make the result differ from straight-line distance.','手機快 1 微秒，每筆偽距多約 300 公尺。最後的位置不一定偏 300 公尺。|A clock 1 µs fast adds about 300 m to each range. The final position error need not be 300 m.'],
+ xyz:['X、Y、Z|X, Y, Z','描述空間位置的三個數字|Three numbers for a 3D position','想像在房間裡找一顆氣球。除了左右、前後，還需要知道高度。|Finding a balloon in a room takes three directions, including height.','這裡的三條軸以地球中心為原點，跟房間一樣需要三個數字。|This lab uses three axes starting at the center of Earth.'],
+ hdop:['HDOP','水平精度衰減因子|Horizontal Dilution of Precision','它描述衛星排法會怎樣放大測距誤差，進而影響地圖上的水平位置。條件相同時，數字越小通常越有利。|HDOP describes how satellite geometry amplifies range errors in horizontal positioning. Lower is generally better under equal conditions.','它沒有單位。HDOP 為 2，不能解讀成藍點偏了 2 公尺。|It has no units. HDOP 2 does not mean an error of 2 meters.'],
+ angle:['方位角與仰角|Sky angles','看哪個方向，抬頭多高|Direction and elevation','方位角表示面向哪裡，從正北順時針量。仰角表示從地平線往上看多少度。|Azimuth is direction clockwise from north. Elevation is the angle above the horizon.','天空圖的中心是頭頂，外圈是地平線。拖曳衛星只改變它的方位。|The center is overhead and the rim is the horizon. Dragging changes direction only.'],
+ multi:['多路徑|Multipath','同一個訊號走了不同的路|One signal, several paths','跟山谷裡的回音相似。手機可能先收到直達訊號，又收到牆面反射的同一個訊號。|Like an echo, a reflected copy of a radio signal can arrive after the direct signal.','訊號重疊會干擾時間量測。繞路長度不等於最後定位偏差。|Overlapping copies can distort timing. Extra path length is not the final position error.'],
+ ip:['IP 位址|IP address','網路通訊用的位址|An address on a network','網站可以根據連線使用的公開 IP 位址，查詢它可能對應的地理區域。|A website can look up the likely geographical area associated with a connection’s public IP address.','學校裡很多電腦可能共用同一個網路出口。光靠 IP 很難判斷你在哪一間教室。|Many school computers can share one internet exit. IP alone rarely identifies a classroom.'],
+ permission:['定位權限|Location permission','誰能向瀏覽器取得位置？|Who gets a location?','網站一般需要安全連線和使用者許可，才可以透過瀏覽器的定位功能取得位置。|Normally a site needs a secure context and your permission to get a position through browser geolocation.','允許後也可能定位失敗。本頁的開關全是模擬，不會讀取你的真實位置。|Permission alone cannot guarantee a fix. These switches do not access your actual location.']
+};
+const glossary=document.createElement('div');
+glossary.id='wordCard';glossary.hidden=true;
+glossary.setAttribute('role','region');
+document.body.append(glossary);
+const term=(k,name)=>'<button type="button" class="word" data-word="'+k+'" aria-controls="wordCard" aria-expanded="false" aria-label="'+T('解釋 |Explain ')+T(words[k][0])+'">'+T(name||words[k][0])+'<span aria-hidden="true">i</span></button>';
+let trigger=null,pinned=false,closing;
+function closeWord(back=false){
+ clearTimeout(closing);
+ const b=trigger;trigger=null;pinned=false;glossary.hidden=true;
+ if(b){b.removeAttribute('aria-describedby');b.setAttribute('aria-expanded','false');if(back&&b.isConnected)b.focus({preventScroll:true})}
+}
+function dockWord(){
+ if(!trigger)return;
+ if(!trigger.isConnected){closeWord();return}
+ const a=trigger.getBoundingClientRect(),box=glossary.getBoundingClientRect();
+ const left=clamp(a.left+a.width/2-box.width/2,10,innerWidth-box.width-10);
+ const above=a.top-box.height-6;
+ const top=a.bottom+box.height+12<innerHeight?a.bottom+6:above;
+ glossary.style.left=left+'px';glossary.style.top=clamp(top,8,innerHeight-box.height-8)+'px';
+}
+function openWord(b,lock){
+ clearTimeout(closing);
+ if(b===trigger&&lock&&pinned){closeWord();return}
+ if(pinned&&!lock)return;
+ closeWord();trigger=b;pinned=lock;
+ const [name,title,meaning,example]=words[b.dataset.word].map(T);
+ b.setAttribute('aria-expanded','true');b.setAttribute('aria-describedby','wordCard');
+ glossary.setAttribute('aria-label',name);
+ glossary.innerHTML='<button aria-label="'+T('關閉說明|Close definition')+'">×</button><b>'+name+'</b><h3>'+title+'</h3><p>'+meaning+'</p><div>'+example+'</div>';
+ glossary.hidden=false;dockWord();
+}
+function later(){if(!pinned)closing=setTimeout(closeWord,220)}
+document.addEventListener('pointerover',e=>{
+ if(e.pointerType!=='mouse')return;
+ const b=e.target.closest('[data-word]');
+ if(b&&b!==trigger)openWord(b,false);
+ if((b&&b===trigger)||glossary.contains(e.target))clearTimeout(closing);
+});
+document.addEventListener('pointerout',e=>{
+ if(e.pointerType==='mouse'&&trigger&&(trigger.contains(e.target)||glossary.contains(e.target)))later();
+});
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-word]');
+ if(b){openWord(b,true);return}
+ if(glossary.contains(e.target)){if(e.target.closest('button'))closeWord(true);return}
+ closeWord();
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&trigger){e.preventDefault();closeWord(true)}
+ if(e.key==='Tab')closeWord();
+});
+window.addEventListener('scroll',dockWord,{passive:true});
+window.addEventListener('resize',dockWord);
+
+const choices=(a,key,j)=>'<div class="flex">'+a.map((s,i)=>btn(s,key+i,i===j)).join('')+'</div>';
+const line=(a,b)=>'<div class="row"><span>'+T(a)+'</span><b>'+T(b+'')+'</b></div>';
+const note=(a,b='')=>'<div class="hint">'+(b?'<b>'+T(a)+'</b><br>'+T(b):T(a))+'</div>';
+const svg=(s,w=640,h=430)=>'<svg viewBox="0 0 '+w+' '+h+'" aria-hidden="true">'+s+'</svg>';
+const group=(x,y,s,k=1)=>'<g transform="translate('+x+' '+y+') scale('+k+')">'+s+'</g>';
+const path=(d,stroke,width=2,extra='')=>'<path d="'+d+'" fill="none" stroke="'+stroke+'" stroke-width="'+width+'" '+extra+'/>';
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>';
+const dot=(x,y,r,c,s='none',w=2)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+const txt=(x,y,s,c='#fff',n=17)=>'<text x="'+x+'" y="'+y+'" fill="'+c+'" font-size="'+n+'" text-anchor="middle">'+T(s+'')+'</text>';
+const tag=(x,y,s,w=96)=>group(x,y,rect(-w/2,-16,w,30,'#132f40ed',8)+txt(0,5,s,'white',16));
+const blue='#216aff',gold='#ffb34d',mint='#60e6cd',ink='#163344';
+const places=['公園|Park','高樓區|Towers','商場內|Mall','隧道|Tunnel'];
+const pins=[[141,127],[351,155],[516,316],[152,350]];
+let x=141,y=127;
+const light=.299792458;
+const defaults={gps:true,wifi:true,net:true,offline:false,share:false,allow:false,ip:true,tower:true};
+let sw={...defaults},v={clock:500,bias:0,spread:90,height:36,count:3,delay:21000/(1000*light),distanceKm:21000},circles=[true,false,false],guess=null;
+const toggle=(key,s)=>btn('<span>'+T(s)+'</span><i></i>','s'+key,sw[key],'switch');
+const range=(key,label,min,max,unit,step=1)=>'<label>'+line(label,'<output id="'+key+'">'+v[key]+unit+'</output>')+'<input type="range" min="'+min+'" max="'+max+'" value="'+v[key]+'" step="'+step+'" data-v="'+key+'" data-unit="'+unit+'"></label>';
+function tree(a,b,k=1){
+ return group(a,b,dot(6,4,12,'#225c5136')+rect(-2,-4,4,12,'#735142')+dot(0,-7,11,'#28836b')+dot(-3,-11,9,'#4aa578')+dot(-5,-14,5,'#96c979'),k);
+}
+function house(a,b,w,h,z,c='#eac798'){
+ return group(a,b,rect(8,8,w+6,h,'#19364125',5)+rect(0,-z,w,h+z,'#667d89',3)+
+ rep(Math.floor(z/10),i=>rep(Math.floor((w-5)/12),j=>rect(5+j*12,h-z+4+i*10,8,6,i%3?'#a6ccce':'#f5d992',1)))+
+ rect(0,-z,w,h,c,3)+rect(4,4-z,w-8,h-8,'#fff8df90',2)+rect(8,8-z,w*.4,h*.47,'#486e81',2)+rect(w-17,9-z,9,9,'#afb1a9',1));
+}
+function city(){
+ const road='M-10 220H660M245 -5V450M422 -5V450M245 157H430M-10 350H245';
+ const river='M545 -20Q457 86 582 150T654 365L680 460';
+ return rect(0,0,640,430,'#ede6ce')+rect(12,10,209,189,'#acda9c',20)+
+ path('M5 89L165 89Q190 89 190 124V209M84 202V17M0 160H224','#f5edd1',11)+
+ rect(22,33,109,50,'#6abec2',24)+path('M39 55h30m12 12h24m-36 3h9','#cff6e7',3)+
+ path(river,'#a0ceac',113)+path(river,'#69bfc9',89)+path(river,'#c6f3ee',2,'stroke-dasharray="18 15"')+
+ rect(0,242,220,188,'#93bf8b',15)+rep(38,i=>tree(12+i*43%204,258+i*71%160,.85))+
+ path(road,'#fffcf0',44)+path(road,'#7e9296',32)+path(road,'#f7e6bc',2,'stroke-dasharray="10 9"')+
+ [245,422].map(a=>rep(6,i=>rect(a-15+i*5,192,3,9,'white')+rect(a-15+i*5,239,3,9,'white'))).join('')+
+ rep(6,i=>tree(20+i*35,191,.8)+tree(209,25+i*23,.73)+tree(266+i*27,410,.84))+
+ rep(4,i=>tree(29+i*39,113,.8))+tree(21,22)+tree(158,32)+tree(184,55)+
+ house(273,82,57,46,65,'#9dc2cd')+house(345,66,54,62,48)+house(287,181,93,16,11,'#91c0d3')+
+ house(452,99,42,52,66,'#ffbb87')+house(457,175,60,24,21)+
+ house(278,278,54,40,20)+house(348,290,42,30,40,'#9bcbd9')+house(270,369,110,23,27,'#c3c6d8')+
+ rect(452,254,160,131,'#bfc4b7',10)+house(458,281,145,91,19,'#e39a78')+
+ rep(5,i=>rect(467+26*i,339,22,14,i%2?'#fff5c7':'#d66852'))+
+ rect(35,311,163,76,'#536c68',20)+rep(7,i=>rect(49+20*i,313,12,72,'#647e75',5))+
+ rep(4,i=>tree(55+i*37,315,.94))+tree(469,406)+tree(589,410)+
+ [[60,210],[321,225],[460,209],[203,341]].map(([a,b],i)=>group(a,b,rect(0,1,24,12,'#35475066',4)+rect(0,0,23,11,['#fff','#f77750','#ffdc74','#91d7df'][i],4)+rect(6,1,12,9,ink,2))).join('')+
+ tag(65,44,places[0],82)+tag(311,53,places[1],86)+tag(551,371,places[2],90)+tag(115,380,places[3],84)+
+ group(604,36,dot(0,0,22,ink)+txt(0,-3,'N','white',12)+path('M-6 10L0 1L6 10','white',3));
+}
+const mapArt=[city()];en=true;mapArt.push(city());en=false;
+const clamp=(a,lo,hi)=>Math.max(lo,Math.min(hi,a));
+const zone=(a=x,b=y)=>a>445&&a<615&&b>250&&b<390?2:a<200&&a>32&&b>310&&b<390?3:a>260&&a<510&&b<203?1:0;
+let sample=2,batch=null,sampleTimer;
+function locate(a=x,b=y,radio=sw,index=sample){
+ const z=zone(a,b),sat=radio.gps?[9,5,2,0][z]:0;
+ const source=sat>=4?1:radio.wifi&&radio.net&&z!==3?2:radio.net&&z!==3?3:0;
+ // Smooth spatial variation and repeatable observations. The bias near
+ // towers illustrates correlated errors. No probabilistic guarantee.
+ const r=source===1?(z===1?72:30):source===2?52:105;
+ const phi=a*.023+b*.029+index*2.39+source*.81+Math.sin(a*.052-b*.027+index)*.85;
+ const len=r*(.12+.44*(1+Math.sin(a*.062+b*.022+index*1.711)));
+ const u=len*Math.cos(phi)+(z===1?18:0),w=len*Math.sin(phi)+(z===1?-9:0);
+ return {z,sat,source,dx:a+u>628||a+u<12?-u:u,dy:b+w>418||b+w<12?-w:w,r};
+}
+function clearBatch(){
+ clearInterval(sampleTimer);sampleTimer=null;batch=null;
+}
+function measure(ten){
+ if(!locate().source)return;
+ pause();clearBatch();viewMode=0;trail=false;
+ if(!ten){sample++;render();return}
+ batch=[];
+ const take=()=>{
+  const {dx,dy}=locate(x,y,sw,++sample);
+  batch.push({dx,dy,d:Math.hypot(dx,dy)/2});
+  if(batch.length===10){clearInterval(sampleTimer);sampleTimer=null}
+  refresh();
+ };
+ render();take();sampleTimer=setInterval(take,330);
+}
+function batchResult(){
+ const run=$('measurements');if(!run)return;
+ const live=!!locate().source;
+ for(const key of ['again','batch'])q('[data-a="'+key+'"]').disabled=!live;
+ if(!batch?.length){run.innerHTML=live?'':'<small>'+T('沒有定位訊號。先到戶外或打開位置來源。|No fix. Move outdoors or enable a source.')+'</small>';return}
+ const ds=batch.map(b=>b.d),scale=50/60;
+ const plot=path('M14 66H118M66 14V118','#486076',1)+dot(66,66,50,'none','#486076')+dot(66,66,25,'none','#355065')+
+ batch.map(({dx,dy},i)=>dot(66+dx*.5*scale,66+dy*.5*scale,4,i===ds.length-1?gold:'#83d4ff')).join('')+
+ path('M60 66h12M66 60v12','white',3);
+ run.innerHTML='<div class="scatter">'+svg(plot,132,132)+'<div><b>'+T('原地取樣 |Same spot ')+ds.length+'/10</b><br>'+
+ T('平均偏離 |Mean error ')+(ds.reduce((a,b)=>a+b,0)/ds.length).toFixed(1)+' m<br>'+T('最近 |Nearest ')+Math.min(...ds).toFixed(1)+' m<br>'+T('最遠 |Farthest ')+Math.max(...ds).toFixed(1)+' m</div></div><small>'+
+ T('十字是你，黃點是最新估計，淺藍是先前結果。外圈半徑 60 m。|Cross = you. Gold = latest. Blue = previous readings. Ring radius 60 m.')+'</small>'+compareSpot();
+}
+function walker(step=0){
+ return '<g stroke-linejoin="round" stroke-linecap="round">'+
+ path('M-5 -12L'+(-5-step)+' -3M5 -12L'+(5+step)+' -3',ink,6)+
+ '<path d="M-12 -12Q-12 -28 0 -28Q12 -28 12 -12Z" stroke="white" stroke-width="2.5" fill="#ec5820"/>'+
+ rect(-12,-38,24,18,'#613d30',8)+rect(-9,-35,18,14,'#ffd1a1',6)+
+ path('M-4 -29v2M4 -29v2',ink,2.6)+
+ '<path d="M-13 -33Q-12 -46 0 -46T13 -33L16 -31H-13Z" fill="#f46220" stroke="white" stroke-width="2.5"/>'+
+ path('M-11 -34H12','#a93819',2)+'</g>';
+}
+function marker(a,b){return group(a,b,walker(),.87)}
+function estimate(u,w,r,ring=true){
+ return (ring?dot(u,w,r,'#216aff27',blue,1.8):'')+dot(u,w,10,blue,'white',3);
+}
+const route=[pins[0],[190,127],[190,160],[245,160],pins[1],[422,155],[422,316],pins[2],[422,316],[422,220],[245,220],[245,350],pins[3]];
+const stops=[0,4,7,12];
+let progress=0,playing=false,frame,lastTick=0,viewMode=0,ring=false,trail=false,pace=1;
+function point(t){
+ const j=Math.min(11,Math.floor(t)),f=t-j;
+ return route[j].map((n,k)=>n+f*(route[j+1][k]-n));
+}
+function world(liveOnly=false){
+ const {source,dx,dy,r}=locate(),u=x+dx,w=y+dy;
+ const showYou=viewMode!==1,showBlue=source&&viewMode!==2;
+ const routePath='M'+route.map(p=>p.join(' ')).join('L');
+ const routeLayer=trail?path(routePath,'#ffffffbd',7)+path(routePath,'#0c6c66',3,'stroke-dasharray="7 6"'):'';
+ // Only the foreground changes while walking.
+ const side=dx>0?1:-1;
+ const tx=clamp(u+side*55,45,595),ty=clamp(w+(w>380?-30:dy>0?29:-27),18,410);
+ const icon=group(x,y,walker(playing?Math.sin(progress*17)*3:0));
+ const past=trail&&viewMode!==2&&showTrail?tracePath():'';
+
+ const badge=(a,b,s,c,width)=>group(a,b,rect(-width/2,-14,width,28,c,9)+txt(0,6,s,'white',17));
+ const labelY=y<82?y+21:y-60;
+ return (liveOnly?'':'<g id="base">'+mapArt[+en]+group(553,403,rect(-37,-14,102,26,'#fffef0da',5)+path('M-28 -5v9h40v-9',ink,2)+txt(38,4,'20 m',ink,13))+'</g>')+
+ '<g id="live">'+routeLayer+past+
+ (showBlue&&ring?dot(u,w,r,'#216aff29',blue,2):'')+
+ (showBlue&&showYou?path('M'+x+' '+y+'L'+u+' '+w,ink,2.5,'stroke-dasharray="4 3"'):'')+
+ (showYou?icon:'')+(showBlue?estimate(u,w,r,false):'')+
+ (showYou?badge(clamp(x-side*24,25,615),labelY,'你|You','#ae3912',48):'')+
+ (showBlue?badge(tx,ty,'手機估計|Estimate','#174bc6',85):!source&&viewMode!==2?tag(320,213,'暫時無法定位|No fresh fix',165):'')+'</g>';
+}
+let showTrail=true;
+function tracePath(){
+ let d='',pen=false,last=0;
+ for(let step=0;step<=Math.ceil(progress*12);step++){
+  const [a,b]=point(Math.min(step/12,progress)),fix=locate(a,b,sw);
+  if(!fix.source){pen=false;continue}
+  d+=(pen&&last===fix.source?'L':'M')+(a+fix.dx)+' '+(b+fix.dy);
+  pen=true;last=fix.source;
+ }
+ return path(d,'#ffffffaa',6)+path(d,blue,3.5);
+}
+function playBar(){
+ return '<div class="player"><div class="row">'+btn('▶ 自動散步|▶ Walk','walk',null,'solid')+
+ '<b id="where"></b><div class="flex">'+btn('1×','rate')+btn('↺ '+T('重走|Restart'),'restart')+'</div></div>'+
+ '<input aria-label="'+T('沿路線移動|Seek walk')+'" id="seek" type="range" min="0" max="12" step=".01" value="'+progress+'">'+
+ '<div class="row dim">'+btn('藍色估計路線|Blue trace','trace',showTrail)+'<span>'+T('虛線為散步路線，藍線依目前設定重算。|Dashed = walk. Blue = estimates with current settings.')+'</span></div></div>';
+}
+function syncWalk(){
+ if(!$('seek'))return;
+ $('seek').value=progress;
+ q('[data-a="walk"]').textContent=T(playing?'Ⅱ 暫停|Ⅱ Pause':progress===12?'▶ 再走一次|▶ Replay':progress?'▶ 繼續走|▶ Resume':'▶ 自動散步|▶ Walk');
+ q('[data-a="rate"]').textContent=pace+'×';
+ $('where').textContent=T(!trail?'自由移動|Free roam':progress===12?'抵達隧道|Arrived':zone()?places[zone()]:progress<2?'公園|Park':'沿街散步|On the street');
+}
+function pause(){
+ playing=false;cancelAnimationFrame(frame);syncWalk();
+}
+function seek(t){
+ clearBatch();
+ progress=clamp(t,0,12);trail=true;[x,y]=point(progress);refresh();
+}
+function tick(now){
+ if(!playing)return;
+ const delta=Math.min(100,now-lastTick);if(delta>=40){
+  lastTick=now;
+  seek(progress+pace*delta/1300);
+  if(progress>=12){pause();return}
+ }
+ frame=requestAnimationFrame(tick);
+}
+function walk(){
+ clearBatch();
+ if(playing){pause();refresh();return}
+ if(!trail||progress===12)seek(progress===12?0:progress);
+ playing=true;syncWalk();lastTick=performance.now();frame=requestAnimationFrame(tick);
+}
+const mapMode=()=>'<div class="row modes">'+choices(['一起看|Both','只看手機|Phone','只看你|You'],'m',viewMode)+btn('◯ '+T('顯示範圍|Uncertainty'),'ring',ring)+'</div>';
+const labs=[
+ ['消失的同學|Find a friend','打開三個地標的圓，找出同學的藏身處。|Use three circles to find a friend.'],
+ ['訊號飛行計時|Time the signal','拖動衛星，量量訊號要飛多久。|Time a near and a distant signal.'],
+ ['第四顆衛星|Why four?','先從直路兩端量距離，再到太空試四顆衛星。|Start with two stations, then try four satellites.'],
+ ['星空排排看|Arrange the sky','移動四顆衛星，試著縮小橘圈。|Rearrange four satellites to shrink the ring.'],
+ ['大樓的回音|City echoes','同時出發，看看反射訊號晚到多久。|Race a reflection against the direct signal.'],
+ ['離線旅行|Offline trip','關掉網路，把地圖和定位分開試。|Try the map and positioning separately.'],
+ ['電腦在哪裡？|Locate a laptop','看看筆電能從附近的網路得到什麼線索。|Explore nearby networks as clues.'],
+ ['誰看得到我？|Who can see me?','決定要把位置交給誰。|Control who receives a position.']
+];
+const about=[
+ ['先找藍點|Find the blue dot','小人的雙腳之間是你的位置。藍點是手機估計的位置。打開「顯示範圍」，藍色區域代表估計的不確定範圍，實際位置也可能落在外面。|Your position is between the walker’s feet. Enable Uncertainty to see the shaded area. The blue dot is an estimate. The circle illustrates uncertainty and may miss the true position.','這台虛擬手機優先使用四顆以上的可用衛星，其次以連網的 Wi-Fi 資料庫、行動網路估計。隧道中假設完全斷訊。真實系統可能融合多種訊號、沿用舊位置或依移動推算。偏移由示意公式產生，高樓區特別加入同方向的偏差。畫面邊緣會折返以保留藍點。衛星數與取樣結果不代表真實設備表現。Wi-Fi 掃描與行動數據分開控制。圖上使用預先載入的街道。|Our model prioritizes four or more usable satellites, then an online Wi-Fi lookup, then cellular data. The tunnel blocks all signals. Real devices can fuse sources, reuse a fix or estimate motion. Offsets include a directional bias near towers and reflect at map edges. Counts and offsets are illustrative.'],
+ ['從太空到網站|From space to a site','全球導航衛星系統簡稱 GNSS。美國 GPS、歐盟 Galileo、中國北斗及俄羅斯 GLONASS 都是例子。手機支援哪些星系取決於硬體。|GNSS includes GPS (US), Galileo (EU), BeiDou (China) and GLONASS (Russia). Support depends on hardware.','一般衛星定位只需要接收廣播。裝置可以用網路取得輔助資料來加快定位，稱為 A-GNSS。把座標傳給朋友又是另一個步驟。|Basic GNSS positioning uses broadcast reception. A-GNSS can use network assistance for faster fixes. Sharing coordinates with a friend is a separate step.'],
+ ['圓代表等距|Circles of equal distance','一個圓上的每一點都離圓心一樣遠。兩個圓可能相交於兩點，第三條線索能排除其中一個。這種利用距離的方法叫三邊定位。|All points on a circle are equally far from its center. Two circles may intersect twice. A third distance can distinguish the points. This is trilateration.','這裡假設平面、地標已知且距離無誤差。真實觀測常有誤差，可能沒有共同交點，需要估計最符合量測的位置。|This model assumes known landmarks and exact planar distances. Noisy observations may lack a common intersection and require a best-fit estimate.'],
+ ['距離與時間|Distance and time','飛行動畫放慢約 24 倍，圖中距離未按比例繪製。真空光速為每秒 299,792,458 公尺。訊號走了多久乘以光速，可以估算傳播距離。斜向距離與衛星離地高度可以不同。|The animation slows time by 24×. The drawing is not to scale. Light travels at 299,792,458 m/s in vacuum. Multiply travel time by this speed for an ideal range. Slant range differs from orbital altitude.','1 毫秒是千分之一秒，1 微秒是百萬分之一秒，1 奈秒是十億分之一秒。時鐘誤差換算成的距離偏差，不能直接當成最後的位置誤差。|A millisecond, microsecond and nanosecond are thousandths, millionths and billionths of a second. A range bias does not directly predict position error.'],
+ ['為什麼要四顆衛星？|Why four satellites?','直路是教學模型。兩站時鐘同步，手機在中間，訊號同速，手機的鐘快約 0.5 微秒，讓每條距離多算 150 公尺。真實世界裡，一般單一星系的三維單點定位要估計 X、Y、Z 與接收器時鐘偏差。沒有其他限制時，通常至少要四顆幾何分布合適的衛星。|On the road, two synchronized stations bracket the phone. A clock lead of roughly 0.5 µs adds 150 m to both ranges. Unconstrained single-system 3D positioning estimates X, Y, Z and receiver clock bias. It generally needs at least four suitably placed satellites.','偽距是根據收發時刻差換算的距離，包含時鐘偏差。圖中的橫線把一系列三維推算位置攤開方便比較，並非真實道路。前三筆量測搭配不同校時量會得到不同位置。四顆衛星可互換角色。接收第四顆後，用四個模擬衛星位置和未四捨五入的偽距，用迭代法同時求解四個未知數。真實接收器還要考慮衛星運動、衛星鐘差、大氣和雜訊。|Pseudoranges include clock error. The horizontal track represents a family of 3D estimates from three measurements and different clock offsets. It is not a road. Any satellite can play that role. For the four-signal fix, four synthetic satellite positions and unrounded ranges feed an iterative solver for all four unknowns. Real receivers account for satellite motion, satellite clocks, atmosphere and noise.'],
+ ['水平精度衰減因子 HDOP|Horizontal dilution of precision','橘圈半徑是水平誤差的均方根（HDOP × 2 公尺），不保證每次都落在圈內。超出圖框時以最大圈表示。天空圖中央是頭頂，外圈是地平線。改變方位分布時，四顆衛星的仰角保持在 20°、38°、57°、72°。|The orange radius shows horizontal RMS error (HDOP × 2 m), not a bound. Oversized rings are capped. Sky plot center is overhead, rim is the horizon. The four elevations remain 20°, 38°, 57° and 72° as azimuths change.','假設各偽距誤差獨立、平均為零、標準差為 2 公尺。以東、北、上和鐘差建立幾何矩陣 G，取 (GᵀG)⁻¹ 的東、北對角項相加再開根號。HDOP 沒有單位，越小通常代表幾何條件越好，不是公尺數。|For independent equal-variance pseudoranges, form G from east, north, up and clock terms. HDOP is the square root of the sum of east and north diagonal terms of (GᵀG)⁻¹. Lower is generally better. It is dimensionless.'],
+ ['反射與遮蔽|Reflection and blockage','同一訊號經多條路徑抵達，叫多路徑傳播。直達路徑被擋住，只收到反射訊號，則是非直視接收。|Multipath means the same signal arrives via several paths. A blocked direct path with only reflected reception is non-line-of-sight reception.','街道剖面只畫接近手機的一段。遠方衛星的訊號近似平行，兩個光點從同一波面出發。假設仰角 45°、外牆垂直，反射比直達多走約 1.414 倍的水平牆距。多走的距離不等於最終定位誤差。|This street cross section shows the final segment only. Parallel rays start on one wavefront. At 45° elevation a vertical facade adds √2 times the horizontal wall distance. Extra path length is not the final position error.'],
+ ['定位、地圖、路線|Fix, map and route','衛星接收器可獨立算出位置。地圖需要資料，導航還需要路網和路線演算法。部分應用程式支援離線路線規劃。|GNSS can work independently. A map requires data. Routing needs a road graph and an algorithm. Some apps offer offline routing.','假設戶外訊號良好、已取得衛星資料，且沒有其他快取。切斷網路後，離線地圖仍可顯示，但即時路況通常需要連線。|Assume good outdoor reception, acquired satellite data and no other cache. Downloaded maps still work offline. Live traffic generally needs a connection.'],
+ ['電腦的位置線索|Laptop clues','可利用附近 Wi-Fi 基地台識別資料比對位置資料庫。IP 定位可能只反映網路出口，甚至在另一座城市。|Nearby access point identifiers can be matched to a location database. An IP estimate may describe a network exit in another city.','這台電腦假設使用有線網路，沒有衛星接收器。模擬服務先嘗試查詢附近 Wi-Fi，找不到才查 IP。不同系統的策略可能不同。|This laptop uses Ethernet and has no GNSS receiver. Our service tries Wi-Fi lookup before IP. Policies vary by system.'],
+ ['網站能取得什麼？|What can a site get?','標準網頁定位介面需要安全環境與使用者許可。成功時可取得經緯度、以公尺表示的水平精度半徑及時間戳記。取得許可後仍可能失敗。|The web Geolocation API requires a secure context and permission. A fix can include coordinates, horizontal accuracy radius in meters and a timestamp. Permission cannot guarantee success.','標準介面不揭露衛星清單或實際定位來源。高精度選項是提示。拒絕定位後，網站仍可能從連線 IP 推估區域。網站取得座標後如何使用，取決於其實作與政策。|The standard interface does not report satellites or the source. High accuracy is a hint. Even after denial, IP may suggest a region. A site’s handling of coordinates depends on its code and policy.']
+];
+const rad=Math.PI/180;
+// Gauss-Jordan elimination with partial pivoting. Each row ends with one or more RHS columns.
+function eliminate(m){
+ for(let i=0;i<4;i++){
+  for(let j=i+1;j<4;j++)if(Math.abs(m[j][i])>Math.abs(m[i][i]))[m[j],m[i]]=[m[i],m[j]];
+  const d=m[i][i];if(Math.abs(d)<1e-12)return null;
+  m[i]=m[i].map(n=>n/d);
+  for(let j=0;j<4;j++)if(i!==j)m[j]=m[j].map((n,k)=>n-m[j][i]*m[i][k]);
+ }
+ return m;
+}
+// Synthetic Earth-centered frame (meters), stationary satellites at one epoch.
+// Use truth only to generate pseudoranges, never in the estimator.
+const truth=[6378137,0,0];
+const satellites=[[18500,19000,0],[20000,0,17500],[15300,-21000,-5200],[25900,2000,-5300]].map(r=>r.map(n=>n*1000));
+const distance=(a,b)=>Math.hypot(...a.map((n,j)=>n-b[j]));
+const observations=ns=>satellites.map(a=>distance(a,truth)+ns*light);
+function solve(ranges){
+ if(ranges.length!==4)return null;
+ const state=[0,0,0,0];
+ for(let n=0;n<15;n++){
+  const system=satellites.map((s,i)=>{
+   const d=distance(s,state);
+   return [...s.map((v,j)=>(state[j]-v)/d),1,ranges[i]-d-state[3]];
+  });
+  if(!eliminate(system))return null;
+  const step=system.map(r=>r[4]);
+  step.forEach((v,k)=>state[k]+=v);
+  if(Math.hypot(...step)<1e-5)return state;
+ }
+ return null;
+}
+let custom=null,dragSat=-1;
+function sky(spacing=null){
+ const angles=[20,38,57,72].map((el,i)=>[el*rad,spacing==null&&custom?custom[i]:(i-1.5)*(spacing??v.spread)*rad]);
+ const G=angles.map(([e,a])=>[-Math.cos(e)*Math.sin(a),-Math.cos(e)*Math.cos(a),-Math.sin(e),1]);
+ const m=G[0].map((_,i)=>G[0].map((_,j)=>G.reduce((s,r)=>s+r[i]*r[j],0)).concat(G[0].map((_,j)=>+(i===j))));
+ if(!eliminate(m))return {angles,dop:Infinity};
+ return {angles,dop:Math.sqrt(m[0][4]+m[1][5])};
+}
+const satIcon=rect(-38,-11,76,22,'#4088bc',3)+rep(9,i=>path('M'+(i*9-36)+' -10v20','#97dbff',1))+rect(-11,-15,22,30,gold,3)+path('M-14 15Q0 32 14 15Z','#fff',3);
+const stars=rep(84,i=>dot(i*317%640,i*i*67%430,i%3*.58+.4,'#d2e8ff80'));
+let showCrossings=true;
+const anchors=[[200,215,200,'A','#ffd379'],[440,215,200,'B','#78f4d3'],[416,183,160,'C','#fc9fbc']];
+let target=[320,55],round=0;
+function newRound(index){
+ round=index;
+ target=[[320,55],[192,303],[450,116],[258,122],[481,313],[330,343]][round];
+ anchors.forEach(a=>a[2]=Math.hypot(a[0]-target[0],a[1]-target[1]));
+ circles=[true,false,false];guess=null;delete saved[2];
+}
+function crossings(){
+ const hits=[];
+ anchors.forEach(([x,y,r],i)=>anchors.slice(i+1).forEach(([u,w,t],k)=>{
+  if(!circles[i]||!circles[i+k+1])return;
+  const d=Math.hypot(u-x,w-y);
+  if(!d||d>r+t+1e-7||d<Math.abs(r-t)-1e-7)return;
+  const a=(r*r-t*t+d*d)/(2*d),h=Math.sqrt(Math.max(0,r*r-a*a));
+  for(const sign of [-1,1]){
+   const X=x+(a*(u-x)-sign*h*(w-y))/d,Y=y+(a*(w-y)+sign*h*(u-x))/d;
+   if(anchors.every(([cx,cy,R],j)=>!circles[j]||Math.abs(Math.hypot(X-cx,Y-cy)-R)<1e-6)&&hits.every(([p,q])=>Math.hypot(p-X,q-Y)>.01))hits.push([X,Y]);
+  }
+ }));
+ return hits;
+}
+function campus(){
+ return rect(0,0,640,430,'#153a42')+rep(16,i=>path('M'+40*i+' 0V430M0 '+40*i+'H640','#25505a',1))+
+ anchors.map(([a,b,r,n,c],i)=>(circles[i]?dot(a,b,r,c+'11',c,3):'')+dot(a,b,17,c)+txt(a,b+6,n,ink,18)).join('')+
+ (showCrossings?crossings().map(([a,b])=>dot(a,b,12,'#d3fffa33','white',3)+dot(a,b,4,'white')).join(''):'')+
+ (guess?anchors.map(([a,b,r,n,c],i)=>circles[i]?path('M'+a+' '+b+'L'+guess.join(' '),c,2,'stroke-dasharray="5 5"'):'').join('')+marker(...guess):'');
+}
+// Four rays share one cross section. A tower blocks a ray when its roof
+// reaches the line at the wall nearest the receiver.
+const transmitters=[[55,113],[224,57],[418,57],[583,113]];
+const pathState={height:144,wide:false,selected:0,place:0,request:'idle',last:null,watch:false,watchPending:false};
+function beams(){
+ const half=pathState.wide?192:112;
+ return transmitters.map(([a,b],j)=>{
+  const limit=332-pathState.height;
+  const pass=Math.abs(a-320)<half||332-(332-b)*half/Math.abs(a-320)<limit;
+  const stop=pass?1:(limit-b)/(332-b);
+  return {a,b,j,pass,endX:a+(320-a)*stop,endY:b+(332-b)*stop};
+ });
+}
+function phone(ok){
+ return rect(-22,-69,44,70,'#ecf7fb',8)+rect(-18,-63,36,54,ink,5)+
+ (ok?dot(0,-36,10,blue,'white',3):txt(0,-27,'?',gold,27));
+}
+const heard=new Set();
+// The panel is a local slice through the solved 3D point, at fixed ECEF X.
+// Show only the near arcs of the four range spheres, 5 m per drawing unit.
+let fixMode='listen',locationIndex=0;
+const demoColors=[mint,gold,'#f6a2d0','#bfafff'];
+function fixData(){
+ const [east,north]=[[0,0],[380,-200],[-450,150]][locationIndex];
+ const ranges=satellites.map(s=>distance(s,[6378137,east,north])+500*light);
+ return {ranges,solution:solve(ranges)};
+}
+function fixView(){
+ const {ranges,solution:[X,Y,Z,b]}=fixData(),correct=fixMode==='fix';
+ const px=320+Y/5,py=208-Z/5;
+ const arcs=satellites.map(([a,y,z],i)=>{
+  const r=Math.sqrt((ranges[i]-(correct?b:0))**2-(X-a)**2),theta=Math.atan2(Z-z,Y-y);
+  let d='';
+  for(let j=-10;j<=10;j++){
+   const t=theta+j*300/r;
+   d+=(j===-10?'M':'L')+(320+(y+r*Math.cos(t))/5)+' '+(208-(z+r*Math.sin(t))/5);
+  }
+  return path(d,demoColors[i],4);
+ }).join('');
+ return '<defs><clipPath id="lens">'+rect(12,68,616,278,'#fff',14)+'</clipPath></defs>'+
+ txt(320,40,correct?'校時後 · 四條線交在同一點|Corrected · one common point':'未校時 · 四條線對不起來|Uncorrected · no common point',correct?mint:gold,23)+
+ '<g clip-path="url(#lens)">'+rect(12,68,616,278,'#183747')+rep(13,i=>path('M'+(i*56)+' 68V346M12 '+(i*56)+'H628','#29485a',8))+
+ rect(75,90,127,96,'#214f50',8)+rect(455,211,91,79,'#54454a',6)+arcs+
+ (correct?dot(px,py,29,'#4886ff55')+dot(px,py,13,blue,'white',4):'')+'</g>'+
+ rep(4,i=>dot(59+i*150,388,7,demoColors[i])+txt(98+i*150,395,'S'+(i+1),'white',20));
+}
+function receptionUI(){
+ if(heard.size<4)return btn(heard.size?'再接收一顆 →|Receive another →':'接收第一顆衛星 →|Receive first →','receive',null,'solid');
+ return (fixMode==='listen'?btn('把四條距離畫出來 →|Plot the four ranges →','plot',null,'solid'):
+ fixMode==='raw'?btn('一起解算位置和鐘差 →|Solve position and clock →','calibrate',null,'solid'):
+ btn('移動手機，再算一次|Move the phone and solve again','relocate',null,'solid')+btn('比較未校時的結果|Compare before correction','plot'))+
+ btn('從接收訊號重來|Restart signals','receive');
+}
+function receptionNote(){
+ if(!heard.size)return note('衛星只管廣播，手機負責算。|Satellites broadcast. Your phone calculates.','每顆衛星傳出時間和軌道資料。手機用它們推算訊號從哪裡出發、飛了多久。|Time and orbit data tell the phone where a signal left from and how long it took.');
+ const j=pathState.selected,{ranges,solution}=fixData();
+ if(fixMode==='raw')return note('一條線代表一筆距離。|One line per range.','離衛星一樣遠的點組成球面。放大看切面，圓弧看起來像直線。手機的鐘快了，四筆都量得太遠，找不到共同交點。|Points at the same distance from a satellite form a sphere. Zoom in on a slice and its arc looks straight. A fast clock makes every range too long to share one point.');
+ if(fixMode==='fix')return note('藍點同時符合四筆距離。|All four ranges fit here.','手機算出自己的鐘快了 0.5 微秒。每筆扣掉約 150 公尺後，四條線交在同一點。|The clock is 0.5 µs fast. Correcting each range by about 150 m brings the four together.')+
+ line('相對圖中心 · 東、北|From center · east, north',Math.round(solution[1])+' m, '+Math.round(solution[2])+' m');
+ return line('S'+(j+1)+T(' 收發時刻差| elapsed reading'),(ranges[j]/(light*1e6)).toFixed(3)+' ms')+
+ line(term('pseudo'),Math.round(ranges[j]/1000).toLocaleString('en-US')+' km')+
+ note([null,'時刻差乘光速，得到一筆估計距離。它還不能告訴你方向。|Time difference × light speed gives a range estimate. It gives no direction.',
+ '想像你離兩座車站各有一段距離。現在，兩個條件都要滿足，可能的位置就變少了。|Two distances must hold at once. Fewer locations fit both.',
+ '要算三個位置座標，還有手機的鐘差。三筆量測通常不夠。|We need three coordinates plus clock offset. Three measurements generally fall short.',
+ '四筆線索到齊。試著把它們疊在同一張圖上，看看能不能找到共同的位置。|Plot all four together and look for a shared position.'][heard.size]);
+}
+function broadcast(){
+ if(fixMode!=='listen')return fixView();
+ const {ranges}=fixData(),n=heard.size;
+ const ok=n===4;
+ return stars+dot(320,560,340,'#214d75','#4babc8',5)+
+ transmitters.map(([a,b],j)=>{
+  const d='M'+a+' '+b+'L320 254',on=heard.has(j),c=on?mint:gold;
+  return (on?path(d,c,3,'stroke-dasharray="6 7"')+(!reduced()?'<circle r="7" fill="#ffca6f"><animateMotion dur="1.8s" repeatCount="indefinite" path="'+d+'"/></circle>':''):'')+
+   '<g data-a="radio'+j+'" class="radio">'+dot(a,b,42,on?'#30626e':'#ffc86b26',c)+group(a,b,satIcon,.87)+
+   txt(a,b+65,'S'+(j+1)+(on?' ✓':' +'),c,20)+'</g>';
+ }).join('')+group(320,281,phone(false))+
+ rect(13,294,614,121,'#091d32',15)+txt(320,329,ok?'手機算出四筆估計距離|Phone calculated four ranges':n+T(' / 4　·　手機收到的距離線索| / 4  ·  Range clues collected'),ok?mint:'white',22)+
+ ranges.map((r,j)=>group(94+j*150,363,txt(0,0,'S'+(j+1),mint,18)+txt(0,32,heard.has(j)?Math.round(r/1000).toLocaleString('en-US')+' km':'—','white',19))).join('');
+}
+function siteView(){
+ const {place,last,request,watch}=pathState;
+ const live=watch&&request==='sent',stale=last!==null&&last!==place;
+ const road=rect(20,76,600,254,'#18384a',18)+rep(14,i=>rect(43+i%7*81,92+Math.floor(i/7)*154,68,65,i%3?'#315368':'#376257',7))+
+ rect(0,177,640,50,'#486276')+path('M0 202H640','#c4d0c7',3,'stroke-dasharray="14 12"')+
+ rep(2,i=>group(140+i*360,185,rect(-66,-95,132,76,i?'#b47450':'#317f72',10)+txt(0,-50,i?'學校|School':'公園|Park','white',23)+
+ path('M0 48v42','white',4)+rect(-25,49,50,34,'#f6e8c6',6)+rect(-17,56,34,13,ink,3)+dot(-13,83,4,ink)+dot(13,83,4,ink)));
+ const pos=i=>140+360*i;
+ return stars+txt(320,43,live?'網站正在接收更新|Site receives updates':last===null?'網站還沒有你的位置|The site has no fix':stale?'你走了，網站還停在上一站|You moved. The site has the old stop.':'網站收到這次的位置|The site got this fix',mint,23)+road+
+ (last===null?'':dot(pos(last),202,29,'#ffbc5233',gold,5)+path('M'+pos(last)+' 231v18',gold,5))+
+ dot(pos(place),202,14,blue,'white',4)+
+ dot(62,378,10,blue,'white',3)+txt(144,385,'手機現在|Phone now','white',18)+
+ dot(296,378,13,'none',gold,4)+txt(454,385,T('網站記錄 · |Site · ')+T(last===null?'無|None':last?'學校站|School stop':'公園站|Park stop'),gold,20);
+}
+function permissionUI(){
+ const {request,place,watchPending,watch,last}=pathState;
+ if(request==='ask')return '<div class="ask"><small>'+T('模擬請求，不讀取真實位置|Simulation · no device access')+'</small><h3>'+T(watchPending?'讓公車網站接收移動更新？|Allow updates as you walk?':'讓公車網站查一次位置？|Let the bus site check once?')+'</h3>'+btn('允許|Allow','permit',null,'solid')+btn('拒絕|Decline','deny')+'</div>';
+ const move=btn(place?'走回公園 →|Walk to park →':'走到學校 →|Walk to school →','travel',null,request==='sent'||request==='stopped'?'solid':'');
+ if(watch)return move+btn('停止更新|Stop updates','stopWatch');
+ if(last===null)return btn('找最近的站牌 · 查一次|Nearest stop · one fix','requestStop',null,'solid');
+ if(request==='sent'||request==='stopped')return move;
+ return btn('找最近的站牌 · 查一次|Nearest stop · one fix','requestStop',null,'')+btn('沿路更新站牌|Update stops as I walk','requestWatch',null,'solid')+move;
+}
+function permissionNote(){
+ const {request,last,watch,place}=pathState;
+ if(request==='ask')return note('這是瀏覽器的模擬提示。|Simulated browser prompt.','拒絕後，手機仍然知道位置。網站無法透過這次請求取得新座標。|Declining blocks this request. Your phone still has its own position.');
+ if(request==='stopped')return note('更新已停止，橘圈留在原地。|Updates stopped. The ring stays.','再走一次，看看網站留下的是哪一站的位置。|Walk again and see which stop the site remembers.');
+ if(request==='denied')return note(last===null?'網站無法用你的座標找站牌。|No coordinates for the site.':'沒有傳送新座標。|No new coordinates.','拒絕這次請求不會刪除先前分享的資料。|Declining does not erase data already shared.');
+ if(watch)return note('這次網站持續接收更新。|Updates are active.','走到另一站，橘圈也會移動。試試停止更新後再走一次。|Walk to move both markers. Stop updates, then walk again.');
+ if(request==='sent')return note('兩個標記疊在一起了。|The markers overlap.','這次網站只查了一次。走到另一站，看看橘圈有沒有跟著你。|The site took one snapshot. Walk and watch the orange ring.');
+ if(last!==null)return note(last===place?'網站保留上一次的記錄。|The site kept its last fix.':'你和網站記錄的位置不同了。|The site has an old location.','查一次只會取得一筆。試試「沿路更新站牌」，允許後再走一次。|One request gives one fix. Enable updates and walk again.');
+ return note('你要找最近的公車站。|Find the nearest bus stop.','藍點是手機的位置。讓網站查一次，橘圈就會標出網站收到的位置。|Blue is your phone. Allow a single request to see the website’s orange ring.');
+}
+function signalScene(){
+ if(zoom===0)return broadcast();
+ if(zoom===2)return siteView();
+ const rays=beams(),count=rays.filter(s=>s.pass).length;
+ const h=pathState.height,w=pathState.wide?98:178;
+ function block(x){
+  return group(x,332-h,rect(0,0,w,h,'#25405b',3)+rect(0,0,w,6,'#80a1b4')+
+    rep(Math.max(0,Math.floor((h-10)/21)),i=>rep(Math.floor(w/21),j=>rect(9+j*21,13+i*21,13,12,(i*7+j*3)%5<2?'#ecc37d':'#507996',2))));
+ }
+ return '<defs><linearGradient id="night" x2="0" y2="1"><stop stop-color="#07152f"/><stop offset=".75" stop-color="#305976"/><stop offset="1" stop-color="#f69f7d"/></linearGradient></defs>'+
+ rect(0,0,640,430,'url(#night)')+stars+dot(320,85,25,'#ffffdf')+dot(331,77,24,'#122945')+
+ rep(19,i=>rect(35*i,250+i*27%61,33,97,'#122a41aa',3))+
+ block(30)+block(610-w)+rect(0,332,640,98,'#102333')+
+ path('M0 337H640','#9dbaca',4)+path('M0 345H640','#537582',2)+
+ rays.map(({a,b,pass,endX,endY,j})=>path('M'+a+' '+b+'L'+endX+' '+endY,pass?mint:gold,3,'class="path"')+
+ (!pass?path('M'+(endX-8)+' '+(endY-8)+'l16 16m0 -16l-16 16',gold,5):'')+
+ group(a,b,satIcon,.85)+txt(a,b-28,'S'+(j+1),pass?mint:gold,18)).join('')+
+ group(320,332,phone(count===4))+
+ txt(320,397,count+' / 4　·　'+T(count===4?'藍點回來了|Position found':'線索不足，無新位置|Too few signals for a fix'),count===4?mint:gold,24);
+}
+function signalControls(){
+ const {height,wide}=pathState;
+ const actions=[
+ receptionUI(),
+ choices(['小巷|Narrow street','大馬路|Wide street'],'road',+wide)+
+ '<label>'+line('兩旁樓高|Building height','<output id="floors">'+height/12+T(' 層| floors')+'</output>')+'<input type="range" min="2" max="15" value="'+height/12+'" id="buildings"></label>',
+ permissionUI()
+ ];
+ const extra=[
+ '單一星系獨立求三維位置與鐘差，通常至少要四顆分布合適的衛星。若高度已知，有時三顆就夠。距離限制在空間中是球面。這裡用解算位置所在的平面切過球面，放大後圓弧近似直線。這是解算結果的示意，計算本身使用完整三維座標。真實量測有雜訊，通常只能找最符合的位置。|Standalone 3D positioning and clock offset generally require four well-placed satellites. A known altitude can sometimes reduce that to three. Each range defines a sphere. A slice through the solution shows arcs that look straight when magnified. We solve in 3D. Real noisy readings usually give a best fit.',
+ '這裡只用四顆 GPS 衛星解算三維位置和手機鐘差。圖是剖面示意，真實手機還可能收到其他衛星、反射訊號或利用其他定位方式。|This cross section assumes four GPS satellites for 3D position and clock offset. Other satellites, reflections and alternative sources are omitted.',
+ '單次查詢和持續更新是兩種網頁功能，與瀏覽器記住授權多久是兩件事。真實瀏覽器可能沿用先前授權或回傳快取位置。這裡假設每次都詢問、允許後立即取得位置。停止更新不會刪掉舊資料，拒絕定位後網站仍可能用 IP 粗估區域。|One-shot requests and watching for updates are distinct from permission duration. Browsers may reuse permission or cached fixes. This simulation prompts every time and assumes immediate success when allowed. Stopping does not erase old data. IP can still suggest an area.'
+ ];
+ return actions[zoom]+'<div id="signalStatus" aria-live="polite">'+signalStatus()+'</div>'+
+ (zoom<2?btn(zoom?'接著看網站拿到什麼 →|See what the site gets →':'到城市找訊號 →|Try the city →','znext',null,!zoom&&fixMode!=='fix'?'':'solid'):btn('試試分享給朋友 →|Try sharing with a friend →','l7'))+
+ (!zoom&&heard.size>=3?btn('為什麼要算鐘差？ ↗ LAB 06|Why the clock matters ↗ LAB 06','l2'):'')+
+ (zoom===1?btn("看大樓反射訊號 ↗ LAB 08|Explore reflections ↗ LAB 08","l4"):"")+
+ '<details class="extra"><summary>'+T('這張圖怎麼看？|Reading the diagram')+'</summary><p>'+T(extra[zoom])+'</p></details>'+(zoom?btn('還原場景|Restore scene','restoreScene'):'');
+}
+function signalStatus(){
+ if(!zoom)return receptionNote();
+ if(zoom===1)return beams().every(s=>s.pass)?note('四條路都通了|All four paths are open','樓頂低於訊號路徑，手機能收到四條線索。試著加高樓層，或換到小巷。|The rays clear the roofs. Try taller buildings or a narrower street.'):
+ note('S1、S4 被大樓擋住了|Buildings block S1 and S4',pathState.height>156?'把樓降到六層，讓訊號越過樓頂。|Lower the buildings to six floors to clear the roofs.':'只剩兩條線索。換到大馬路，看看訊號能不能越過樓頂。|Two ranges remain. Try a wider street to clear the roofs.');
+ return permissionNote();
+}
+// Hold the receiver clock fixed at a trial value. Fit XYZ to S1–S3,
+// then use S4 as an independent consistency check.
+v.trial=0;
+function trialFit(lead=v.trial){
+ const ranges=observations(v.clock);
+ const state=[0,0,0,lead*light];
+ for(let n=0;n<15;n++){
+  const system=satellites.slice(0,3).map((s,i)=>{
+   const d=distance(s,state);
+   return [...s.map((p,j)=>(state[j]-p)/d),1,ranges[i]-d-state[3]];
+  });
+  system.push([0,0,0,1,0]);
+  eliminate(system);
+  const step=system.map(r=>r[4]);
+  step.forEach((a,j)=>state[j]+=a);
+  if(Math.hypot(...step)<1e-5)break;
+ }
+ const errors=satellites.map((s,i)=>distance(s,state)+state[3]-ranges[i]);
+ return {state,errors,match:v.count===4&&Math.abs(errors[3])<.001};
+}
+let flown=0,flightFrame=0;
+function fly(ms){
+ if(flightFrame)return;
+ v.delay=ms;v.bias=0;flown=0;
+ const start=performance.now();
+ const step=now=>{
+  flown=matchMedia('(prefers-reduced-motion: reduce)').matches?1:clamp((now-start)/(ms*24),0,1);
+  if(flown<1){
+   $('art').innerHTML=svg(flightArt());
+   flightFrame=requestAnimationFrame(step);
+  }else{flightFrame=0;render();$('art').contains(document.activeElement)&&q('[data-a=fly]').focus({preventScroll:true})}
+ };
+ flightFrame=requestAnimationFrame(step);
+ render();
+}
+const km=ms=>Math.round(ms*light*1000).toLocaleString('en-US');
+function flightArt(){
+ const sx=262-(v.distanceKm-20200)/26,sy=60+(sx-62)*.30;
+ const end=544,ey=244,px=sx+(end-sx)*flown,py=sy+(ey-sy)*flown;
+ const done=flown===1;
+ return stars+'<path d="M0 312 Q290 212 640 243V430H0Z" fill="#225983" stroke="#75dfdd" stroke-width="5"/>'+
+ '<path d="M353 242L418 237L457 255L525 252L561 240L640 245V288L535 298L480 273L379 267Z" fill="#388981"/>'+
+ path('M'+sx+' '+sy+'L544 244','#7695b0',3,'stroke-dasharray="6 9"')+
+ path('M'+sx+' '+sy+'L'+px+' '+py,mint,5)+group(sx,sy,satIcon,1.25)+
+ group(544,228,rect(-18,-30,36,60,'#ecfbff',6)+rect(-14,-25,28,44,'#0a2335',3)+dot(0,24,2,ink)+txt(0,5,done?'✓':'…',mint,22))+
+ dot(px,py,18,'#ffbd4940')+dot(px,py,8,gold,'white')+
+ txt(sx,sy-33,'↔',mint,28)+txt(544,175,done?'收到了！|Received!':'手機|Phone',done?gold:'#fff',22)+
+ rect(356,24,257,86,'#0b2034',15)+txt(484,54,'飛行時間 · 慢動作|Travel time · slow motion',mint,17)+
+ txt(484,91,(flown*v.delay).toFixed(2)+' ms','#fff',32)+
+ rect(26,310,588,95,'#0b2034',16)+txt(320,345,done?'訊號走過的距離|Signal path length':'訊號已走了多遠？|Distance traveled',mint,20)+
+ txt(320,386,km(flown*v.delay)+' km','#fff',35)+
+ (v.bias?rect(28,156,236,119,'#0b2034',12)+txt(146,187,'多算的距離 · 放大|Extra range · zoom',gold,18)+
+ path('M48 215h196','#43637d',9)+path('M48 215h'+196*v.bias/1000,gold,9)+txt(146,254,'+'+(v.bias*light).toFixed(2)+' m',gold,25):'');
+}
+function flightUI(){
+ const done=flown===1;
+ return range('distanceKm','衛星到手機|Satellite to phone',20200,25400,' km',100)+btn(flightFrame?'傳送中…|In flight…':done?'↻ 再測一次|Measure again':'▶ 發送訊號|Send signal','fly',null,'solid')+
+ (done?'<div class="experiment">'+btn(v.bias?'把手機時鐘對準|Sync the phone clock':'讓手機的鐘快 1 微秒|Run the clock 1 µs fast','offset')+
+ '<details class="fine"><summary>'+T('微調手機時鐘|Fine-tune clock')+'</summary>'+biasRange()+'</details></div>':'');
+}
+function flightRead(){
+ if(flightFrame||!flown)return note(flightFrame?'看黃點從衛星飛到手機。|Follow the yellow pulse to the phone.':'先假設兩邊的鐘都準。手機用收到的時刻減掉衛星寫在訊號裡的發送時刻，就知道訊號飛了多久。|Start with synchronized clocks. The phone subtracts the send time in the signal from its arrival time.');
+ if(v.bias)return line(term('pseudo','多算的距離|Extra range'),'<span class="value">+'+(v.bias*light).toFixed(2)+' m</span>')+note('手機沒動，訊號也沒繞路。手機把抵達時間讀晚了，所以算得太遠。|The path stayed the same. The phone read a later arrival time, so it overestimated the range.');
+ return note(T('這次飛了 |This trip took ')+v.delay.toFixed(2)+T(' 毫秒。| ms.'),T('飛行時間乘以光速，約 |Travel time × light speed ≈ ')+km(v.delay)+T(' 公里。| km.'));
+}
+// Both end stations and the phone lie along a straight, known segment.
+let simple=true;v.cutM=0;
+function roadFit(){
+ const extra=150-v.cutM;
+ return {left:400+extra,right:600+extra,gap:2*extra};
+}
+function roadArt(){
+ const {left,right,gap}=roadFit(),two=v.count===4;
+ const a=60+left*.52,b=580-right*.52;
+ const tower=(x,c)=>group(x,174,path('M-17 0L0 -57L17 0M-11 -19H11L-6 -34H6',c,4)+dot(0,-57,7,c)+path('M-12 -70q-14 13 0 26M12 -70q14 13 0 26',c,3));
+ const bar=(x,end,y,c,d)=>path('M'+x+' '+y+'H'+end,c,7)+dot(end,y,9,c,'white',2)+path('M'+end+' '+y+'V199',c,2,'stroke-dasharray="5 5"')+txt((x+end)/2,y-14,d.toFixed(0)+' m',c,22);
+ return stars+rect(25,170,590,61,'#314f65',10)+path('M60 200H580','#ccdce6',3,'stroke-dasharray="12 10"')+
+ tower(60,mint)+tower(580,two?gold:'#55748a')+txt(320,35,'兩座站台相距 1,000 m|Stations 1,000 m apart','#fff',22)+
+ bar(60,a,86,mint,left)+(two?bar(580,b,292,gold,right):txt(320,285,'另一端尚未接收|Second station off','#acc2d2',21))+
+ dot(a,200,13,blue,'white',3)+(two?dot(b,200,18,'none',gold,5):'')+
+ rect(18,326,604,90,'#081d32',13)+
+ txt(320,360,two?left.toFixed(0)+' + '+right.toFixed(0)+' = '+(left+right).toFixed(0)+' m':T('從左站量到 |From the left ')+left.toFixed(0)+' m','white',23)+
+ txt(320,395,two?(Math.abs(gap)<.01?'兩端指向同一點|Both point to the same spot':T(gap>0?'合計多了 |Total too long by ':'合計少了 |Total too short by ')+Math.abs(gap).toFixed(0)+' m'):'一條線索，還不能校時|One range cannot fix the clock',mint,20);
+}
+function roadUI(){
+ return (v.count===3?btn('＋ 接收右站訊號|＋ Receive from the right','four',null,'solid'):btn('只看左站|Left station only','four'))+
+ range('cutM','每條距離扣掉|Subtract from each',0,300,' m')+
+ (v.count===4?btn('自動校時|Sync clock','fix',null,'solid'):'');
+}
+function roadNote(){
+ const {gap}=roadFit();
+ if(v.count===3)return note('一條直路，手機在兩站之間。|The phone is between two stations.', '兩站共用標準時間，手機用自己的鐘記下抵達時間。鐘若快了，訊號看起來就飛得更久。|Both stations share a time reference. A fast phone clock reads a later arrival, making travel seem longer.');
+ if(Math.abs(gap)<.01)return note('左右距離剛好加成 1,000 公尺。|Both ranges add to 1,000 m.', '每邊多算 150 公尺，表示手機快約 0.5 微秒。直路只要解位置和鐘差。太空定位要解三個座標和鐘差，共四個未知數。|The extra 150 m per side means a clock lead of about 0.5 µs. On a line we solve for one coordinate and clock offset. In 3D we need three coordinates plus the offset.');
+ return note(gap>0?'兩站共用標準時間，手機的鐘卻快了。兩段多算的距離一樣長。|Both signals use the same fast phone clock, so both ranges are inflated equally.':'兩邊都扣太多了。|Both corrections are too large.',Math.abs(gap)+T(' 公尺 ÷ 2 ＝ | m ÷ 2 = ')+Math.abs(gap/2)+T(gap>0?' 公尺。每邊再扣這麼多。| m. Subtract this much more from each.':' 公尺。每邊加回這麼多。| m. Add this much back to each.'));
+}
+function clockArt(){
+ if(simple)return roadArt();
+ const active=v.count===4,fit=trialFit(),base=trialFit(0);
+ const shift=f=>distance(base.state.slice(0,3),f.state);
+ const full=shift(trialFit(1000)),pos=62+516*shift(fit)/full;
+ const anchor=active?62+516*shift(trialFit(clockSolution()))/full:0;
+ const guide=active?path('M'+anchor+' 146V314',gold,4,'stroke-dasharray="6 5"')+
+ dot(anchor,254,14,ink,gold,4)+txt(clamp(anchor,108,532),337,'四顆共同位置|Four-signal fix',gold,20):'';
+ return stars+rep(4,i=>group(95+150*i,54,satIcon+txt(0,51,'S'+(i+1),mint,20)).replace('<g ',i===3&&!active?'<g opacity=".22" ':'<g '))+
+ rep(3,i=>path('M'+(95+150*i)+' 113L'+pos+' 254',mint,2,'stroke-dasharray="6 7"'))+
+ (active?path('M545 113L'+anchor+' 254',gold,3,'class="path"'):'')+
+ path('M62 254H578','#347fc9',16)+rep(21,i=>path('M'+(62+i*25.8)+' 268v'+(i%5?7:16),'#83bada',2))+
+ guide+group(pos,254,dot(0,0,25,'#2e83ff60')+dot(0,0,13,blue,'white',4)+txt(0,-33,'↔','#fff',36))+
+ txt(320,active?304:321,T('每條距離扣掉 |Subtract per signal ')+(v.trial*light).toFixed(1)+' m','#fff',21)+
+ rect(23,353,594,60,'#0a1f32',12)+txt(320,391,active?
+ (fit.match?'兩點重合 · 時鐘已校正|Aligned · clock corrected':T('兩位置相距 |Gap between fixes ')+distance(fit.state.slice(0,3),trialFit(clockSolution()).state).toFixed(1)+' m'):
+ T('相對於未校時的位置，移動了 |Estimate shifted ')+shift(fit).toFixed(1)+' m',active?gold:mint,22);
+}
+function clockSolution(){return Math.round(solve(observations(v.clock))[3]/light)}
+function guideClock(){
+ if(simple)return roadNote();
+ const {state,match}=trialFit();
+ return (v.count===3?note('手機始終沒動。|The phone stayed put.','藍點是推算位置。假設手機的鐘快了 1,000 奈秒（1 微秒），每條距離就要扣掉約 300 公尺。改變校時量，三顆衛星推算出的位置也會變。|The blue dot is an estimate. A 1,000 ns (1 µs) lead adds about 300 m per range. Each correction moves the three-signal estimate.'):
+ match?note('四顆衛星一起算出位置與時間差。|Four signals give both position and clock offset.',T('手機的鐘快了 |The phone clock was fast by ')+v.trial+' ns'):
+ note('黃線是四顆衛星一起算的位置。|Gold marks the four-signal fix.','拖動藍點，觀察要扣掉多少距離，兩點才會重合。|Slide blue toward gold and watch the range correction change.'))+
+ '<details class="numbers"><summary>'+T('看推算的位置與數字|Inspect the math')+'</summary><p>'+T('地心座標（公尺） |Earth-centered XYZ (m) ')+state.slice(0,3).map(n=>n.toFixed(1)).join(', ')+'</p>'+
+ observations(v.clock).slice(0,v.count).map((a,i)=>line('S'+(i+1)+' '+T('偽距|range'),a.toFixed(2)+' m')).join('')+
+ '<small>'+T('真正的位置固定，只改變對鐘差的猜測。真實定位會一起估計位置和鐘差。|The actual receiver stays put. Different assumed clock biases change the estimated position. Real receivers jointly estimate both.')+'</small></details>';
+}
+function clockUI(){
+ if(simple)return roadUI();
+ return range('trial','校時量|Clock correction',0,1000,' ns',10)+
+ btn(v.count===3?'＋ 接收第四顆衛星|＋ Receive a fourth signal':'只用前三顆|Use three again','four',null,v.count===3?'solid':'')+
+ (v.count===4?btn('自動對準|Align automatically','fix',null,'solid'):'');
+}
+const reduced=()=>matchMedia('(prefers-reduced-motion: reduce)').matches;
+function skyPlot(){
+ const {angles,dop}=sky(),r=dop*3;
+ return stars+txt(182,46,'頭頂的天空|Overhead sky',mint,22)+
+ rep(3,j=>dot(182,219,50*(j+1),'none','#40768b'))+path('M32 219H332M182 69V369','#40768b')+
+ txt(182,86,'N')+txt(182,360,'S')+txt(346,225,'E')+txt(18,225,'W')+dot(182,219,6,gold)+
+ angles.map(([e,a],i)=>{
+  const radius=150*(1-e/(Math.PI/2)),u=182+Math.sin(a)*radius,w=219-Math.cos(a)*radius;
+  return path('M182 219L'+u+' '+w,mint,2)+group(u,w,satIcon,.48);
+ }).join('')+rect(365,24,260,380,'#091e30',18)+txt(495,65,'水平誤差尺度|Horizontal RMS',mint,21)+
+ rect(380,95,230,230,'#173a46',10)+rep(7,i=>path('M'+(405+i*30)+' 95v230M380 '+(120+i*30)+'h230','#305361',2))+
+ (Number.isFinite(r)?dot(495,210,Math.min(109,r),'#ffb34d30',gold,3):'')+
+ path('M482 210h26M495 197v26','white',3)+txt(495,352,r>109?'超出圖框|Off scale':'每格 20 m|20 m per cell',gold,17)+
+ txt(495,385,Number.isFinite(r)?(dop*2).toFixed(1)+' m':'—','white',26)+txt(181,405,'拖曳衛星試試|Drag a satellite',mint,18);
+}
+let raceFrame=0,meters=0;
+function stopRace(){
+ cancelAnimationFrame(raceFrame);raceFrame=meters=0;
+}
+function launchRace(){
+ stopRace();
+ refresh();
+ const start=performance.now(),end=sw.tower?100+excess():100;
+ const step=now=>{
+  meters=reduced()?end:clamp((now-start)/16,0,end);
+  $('art').innerHTML=svg(raceArt());
+  if(meters<end)raceFrame=requestAnimationFrame(step);
+  else{raceFrame=0;refresh()}
+ };
+ raceFrame=requestAnimationFrame(step);
+}
+// Parallel rays on a common wavefront, elevation 45 degrees, vertical facade.
+// Reflection adds twice the perpendicular wall distance times cos(elevation).
+const excess=()=>Math.SQRT2*v.height;
+function raceArt(){
+ const h=v.height*2.2,bx=300+h,by=320-h,d=100*2.2/Math.SQRT2;
+ const start=300-d,top=320-d,dist=100+excess(),finish=meters>=(sw.tower?dist:100);
+ const t=2.2*meters/Math.SQRT2,after=Math.max(0,t-d);
+ const building=(x,y,w,c)=>group(x,y,rect(0,0,w,320-y,c,3)+rect(0,0,w,7,'#8da9c4')+
+ rep(Math.floor((310-y)/25),r=>rep(Math.floor(w/26),j=>rect(7+26*j,15+25*r,13,13,(r+3*j)%5<2?'#ffc17b':'#4d7497',2))));
+ return stars+rep(14,i=>rect(i*48,215+i*17%64,44,120,'#203e54'))+building(0,196,82,'#254961')+
+ (sw.tower?building(bx,83,640-bx,'#314965')+path('M'+bx+' 83V320','#9fcbe5',5)+
+ txt((bx+640)/2,67,'大樓外牆 ↔|Facade ↔','#fff',21):'')+
+ rect(0,320,640,110,'#0a1f32')+path('M0 327H640','#6d8591',6)+path('M0 343H640','#b9bdb0',3,'stroke-dasharray="28 20"')+
+ group(50,57,satIcon,.86)+txt(100,103,'來自衛星 ↘|From orbit ↘',mint,18)+
+ path('M'+start+' '+top+'L300 320',mint,4)+
+ (sw.tower?path('M'+start+' '+top+'l'+h+' -'+h,'#b1c9dc',2,'stroke-dasharray="5 6"')+
+ path('M'+(start+h)+' '+(top-h)+'L'+bx+' '+by+'L300 320',gold,4)+dot(bx,by,7,gold):'')+
+ marker(300,320)+txt(232,308,'手機|Phone','#fff',18)+
+ (meters?dot(start+Math.min(t,d),top+Math.min(t,d),10,mint,'white',2)+
+ (sw.tower?dot(start+h+Math.min(t,d)-after,top-h+t,9,gold,'white',2):''):'')+
+ txt(151,396,T('直達 · |Direct · ')+(meters>=100?T('抵達|Arrived'):'100 m'),mint,22)+
+ (sw.tower?txt(460,396,finish?T('晚到 |Later by ')+(excess()/light).toFixed(1)+' ns':T('反射 · |Bounce · ')+(meters>=100?T('還在路上|In flight'):dist.toFixed(1)+' m'),gold,22):'');
+}
+function art(i){
+ if(!i)return world();
+ if(i===1)return signalScene();
+ if(i===2)return campus();
+ if(i===3)return flightArt();
+ if(i===4)return clockArt();
+ if(i===5)return skyPlot();
+ if(i===6)return raceArt();
+ if(i===7)return (sw.net||sw.offline?mapArt[+en]:stars+txt(320,106,'缺少地圖資料|Map unavailable'))+(sw.gps?dot(320,215,33,'#216aff40',blue)+dot(320,215,10,blue,'white',4):'')+tag(320,386,sw.gps?'座標已取得|Coordinates ready':'沒有新位置|No fresh fix',225);
+ if(i===8)return mapArt[+en]+group(119,126,rect(-18,-26,36,25,ink,3)+rect(-15,-23,30,19,mint,2)+rect(-22,-2,44,5,ink,2))+(sw.wifi?dot(151,132,43,'#216aff44',blue)+dot(151,132,10,blue,'white',3):sw.ip?dot(378,238,172,'#216aff44',blue)+dot(378,238,10,blue,'white',3):'')+tag(320,396,sw.wifi?'Wi-Fi':sw.ip?'IP':'未知|Unknown',143);
+ return flow(['裝置位置|Device fix','瀏覽器|Browser','網站|Website','朋友|Friend'],!sw.allow?1:sw.share?3:2);
+}
+function flow(names,end){
+ return stars+names.map((s,i)=>group(320,62+100*i,(i?path('M0 -71v41',i<=end?mint:'#66798b',4,i<=end?'class="path"':''):'')+rect(-154,-29,308,58,i<=end?'#24685f':'#334354',15)+txt(0,7,s,'white',21)+txt(185,8,i<=end?'✓':'×',i<=end?mint:gold,24))).join('');
+}
+const src=['無新位置|No fix','GNSS','Wi-Fi','行動網路|Cell network'];
+const topics=['01 衛星廣播|01 Broadcast','02 城市遮蔽|02 Buildings','03 網站權限|03 Permission'];
+const toggleMap=()=>choices(['自動定位|Auto','只靠衛星|Satellite only'],'mode',sw.gps&&sw.net&&sw.wifi?0:sw.gps&&!sw.net&&!sw.wifi?1:-1)+
+ '<details class="manual"><summary>'+T('自訂定位來源|Customize sources')+'</summary><div class="stack">'+toggle('gps','接收衛星訊號|Satellite reception')+toggle('net','行動網路上網|Mobile internet')+toggle('wifi','掃描附近 Wi-Fi|Scan nearby Wi-Fi')+'</div><small>'+T('掃描 Wi-Fi 只聽附近有哪些基地台，不必連線。這裡需要行動網路上網，才能查它們的位置。|Scanning finds nearby networks without joining them. This model looks up their locations over mobile data.')+'</small></details>';
+const yes=b=>T(b?'有|Yes':'無|No');
+function compass(dx,dy){
+ const theta=Math.atan2(dx,-dy)*180/Math.PI;
+ const direction=['北|N','東北|NE','東|E','東南|SE','南|S','西南|SW','西|W','西北|NW'][Math.round((theta+360)/45)%8];
+ const arrow='<g transform="rotate('+theta+' 40 40)"><path d="M40 14L49 48L40 43L31 48Z" fill="#75e6d5"/><path d="M40 64L31 48L40 43L49 48Z" fill="#6289bc"/></g>';
+ return '<div class="bearing">'+svg(dot(40,40,32,'#142b40','#607489')+rep(8,i=>path('M40 8v5','#98b4c9',2,'transform="rotate('+45*i+' 40 40)"'))+arrow,80,80)+
+ '<div><b>'+T('藍點在你的 |Blue dot · ')+T(direction)+T('方|')+'</b></div></div>';
+}
+function read(i){
+ const {z,sat,source,dx,dy}=locate(),dist=Math.hypot(dx,dy)*.5;
+ switch(i){
+ case 0:return '<div class="metric">'+line('位置來源|Source',source?term(['','gnss','wifi','cell'][source],['','衛星定位 GNSS|GNSS','Wi-Fi','行動網路|Cell network'][source]):src[0])+line('可用衛星|Usable satellites',sat)+line(term('error','藍點偏離|Position error'),'<span class="value">'+(source?dist.toFixed(1)+' m':'—')+'</span>')+'</div>'+
+ (source&&viewMode===0?compass(dx,dy):'')+note(z===3?'這段隧道假設完全斷訊。|This tunnel blocks all signals.':
+ !source?(sw.gps&&z===2?'屋頂擋住大部分衛星，只剩兩顆。這裡要靠其他線索。|The roof leaves only two usable satellites. This model needs more clues.':'目前沒有可用的線索。|No available sources.'):
+ source===1?(z===1?'大樓可能擋住或反射訊號，讓藍點偏移。|Towers may block or reflect signals and shift the dot.':!sw.net?'沒有網路也能靠衛星定位。這張地圖已預先載入。|Satellites work offline. This map is preloaded.':'天空開闊，手機優先用衛星。試著切到「只靠衛星」。|Open sky favors satellites. Try Satellite only.'):
+ source===2?'掃描附近的 Wi-Fi，再透過行動網路查位置。手機不用連上這些 Wi-Fi。|Scan nearby Wi-Fi and look it up over mobile data. No need to join those networks.':'手機用基地台資訊粗估位置。|A rough location from cell towers.');
+ case 2:{
+  const hit=guess&&Math.hypot(guess[0]-target[0],guess[1]-target[1])<16;
+  return note(hit?'✓ 找到了！你離答案不到 4 公尺。|✓ Found! Within 4 m of the answer.':guess?'試著讓小人站在圓周交會處。|Stand where the circles meet.':'點地圖猜位置，先試 A 和 B，再打開 C。|Tap to guess. Try A and B, then add C.')+
+ (guess?anchors.map(([a,b,r,n],j)=>circles[j]?line(n+' · '+T('你量到|Measured'),(Math.hypot(guess[0]-a,guess[1]-b)/4).toFixed(1)+' m · '+T(Math.abs(Math.hypot(guess[0]-a,guess[1]-b)-r)<4?'接近|Close':Math.hypot(guess[0]-a,guess[1]-b)>r?'太遠|Too far':'太近|Too near')):'').join(''):'');
+ }
+ case 3:return flightRead();
+ case 4:return guideClock();
+ case 5:return note(!Number.isFinite(sky().dop)?'無法穩定定位，試著分散衛星。|Spread the satellites for a stable fix.':'橘圈越小，估計通常越穩。這裡每條距離的誤差尺度固定為 2 公尺，乘上 HDOP 就是橘圈半徑。|Smaller is generally better. Radius = HDOP × 2 m, assuming independent 2 m range errors (standard deviation).')+line('幾何放大倍數|Geometry factor',Number.isFinite(sky().dop)?sky().dop.toFixed(2):'—');
+ case 6:{
+  const diff=excess();
+  if(sw.tower&&meters<100+diff-1e-8)return note('兩條路，速度一樣快。|Same speed, two routes.', '同一顆衛星的訊號，綠色直接到手機，橘色先碰到大樓的玻璃外牆。|Green reaches the phone directly. Orange bounces off the glass facade first.');
+  return line('直達末段|Direct segment','100 m')+line('反射末段|Reflected segment',sw.tower?(100+diff).toFixed(2)+' m':'—')+line('晚到|Extra time',sw.tower?(diff/light).toFixed(1)+' ns':'—')+note(sw.tower?T('反射訊號多走了 |The reflection travels ')+diff.toFixed(2)+T(' 公尺，所以晚到。手機若把它當成直達訊號，就會高估距離。| m farther and arrives later. Mistaking it for a direct signal would inflate the range.'):'大樓移走，反射消失。圖上只畫訊號抵達手機前的最後一段。|Without the tower the reflection is gone. Only the final segment is shown.');
+ }
+ case 7:return line(term('coord'),yes(sw.gps))+line('地圖|Map',yes(sw.net||sw.offline))+line('即時路況|Live traffic',yes(sw.net))+note(!sw.gps?'關掉衛星接收，就沒有新的座標。這個實驗假設只有衛星能提供定位。|No new fix with satellite reception off. This lab assumes no other source.':sw.net?'網路提供地圖和即時路況，衛星訊號讓手機算出位置。|The network delivers maps and traffic. Satellite signals let the phone find its position.':sw.offline?'地圖已存在手機裡，所以斷網後也能把藍點畫上去。即時路況仍然需要網路。|The saved map lets the phone draw your position offline. Live traffic still needs a connection.':'藍點還在！手機知道自己的座標，只是現在沒有街道資料可畫。|The dot remains. The phone knows its coordinates but has no street map to draw.');
+ case 8:return line('採用來源|Source',sw.wifi?term('wifi'):sw.ip?term('ip'):'無|None')+note(sw.wifi?'掃描附近的 Wi-Fi，再查位置資料庫。電腦仍用有線網路上網。|Scan nearby Wi-Fi and look up a database over Ethernet.':sw.ip?'藍點在模擬的網路出口附近。看看它離電腦多遠。|The blue dot is near a network exit. Notice the distance.':'這個模型已經沒有線索。|No clues left in this model.');
+ case 9:return line(term('coord','網站取得座標|Site gets coordinates'),yes(sw.allow))+line('朋友收到位置|Friend gets location',yes(sw.allow&&sw.share))+note(!sw.allow?'瀏覽器擋下定位請求，網站沒有座標可轉傳。它仍可能從 IP 推估區域。|The browser blocks the request. There are no coordinates to forward, though IP may suggest a region.':sw.share?'這次網站把取得的座標送給朋友了。真實網站如何處理資料，要看它的設計和隱私政策。|This service sent the coordinates to a friend. Real services handle data according to their design and policies.':'網站拿到座標，朋友還看不到。本例把網站取得座標和分享給朋友分成兩個動作。|The site has coordinates. Your friend does not. This simulation treats forwarding as a separate action.');
+ }
+}
+const biasRange=()=>range('bias','接收器時鐘快了|Clock ahead by',0,1000,' ns');
+function controls(i){
+ switch(i){
+ case 0:return '<div class="stack">'+toggleMap()+'</div>';
+ case 1:return signalControls();
+ case 2:return '<div class="stack">'+anchors.map(([a,b,r,n],j)=>btn(n+'　'+T(['圖書館|Library','體育館|Gym','教學樓|School'][j])+'　'+Number((r/4).toFixed(1))+' m','c'+j,circles[j])).join('')+'</div>'+btn('標示共同交點|Show intersections','intersections',showCrossings)+btn('換個藏身處 ↻|New hiding spot ↻','hideout');
+ case 3:return flightUI();
+ case 4:return clockUI();
+ case 5:return choices(['集中 35°|Cluster 35°','分散 90°|Spread 90°'],'g',custom?-1:v.spread===35?0:v.spread===90?1:-1)+range('spread','相鄰方位角間隔|Azimuth spacing',10,90,'°');
+ case 6:return btn('▶ 慢放衛星訊號|▶ Follow the signal','race',null,'solid')+toggle('tower','街邊有大樓|Add a tower')+(sw.tower?range('height','手機到外牆|Phone to facade',5,60,' m'):'');
+ case 7:return toggle('net','上網|Internet')+toggle('gps','衛星接收|GNSS')+toggle('offline','已有離線地圖|Map downloaded');
+ case 8:return toggle('wifi','掃描附近 Wi-Fi|Scan nearby Wi-Fi')+toggle('ip','IP 區域推估|IP lookup');
+ case 9:return toggle('allow','允許網站定位|Permit site')+(sw.allow?toggle('share','網站轉傳給朋友|Send to friend'):'');
+ }
+}
+const saved={};
+const benchKey=()=>page;
+function record(){
+ const k=benchKey(),{source,dx,dy,z}=locate();
+ const switches=(keys,names)=>keys.map((key,j)=>T(names[j])+(sw[key]?' ✓':' ×')).join(' · ');
+ let label,result,metric;
+ switch(k){
+  case 0:
+   label=T(z?places[z]:x<225&&y<205?places[0]:'街道|Street')+' · '+switches(['gps','wifi','net'],['GNSS','Wi-Fi','網路|Net']);
+   metric=source?Math.hypot(dx,dy)/2:null;
+   result=T(src[source])+(source?'　'+metric.toFixed(1)+' m':'');break;
+  case 2:
+   label=anchors.filter((a,j)=>circles[j]).map(a=>a[3]).join(' + ')||T('沒有距離線索|No clues');
+   metric=guess?Math.hypot(guess[0]-target[0],guess[1]-target[1])/4:null;
+   result=metric==null?T('點地圖找同學|Tap to search'):T('相距 |Away ')+metric.toFixed(1)+' m';break;
+  case 3:
+   label=flown!==1?T('等待發送|Ready'):v.delay.toFixed(2)+' ms · '+T('鐘差 |Bias ')+v.bias+' ns';
+   metric=flown===1?v.distanceKm*1000+v.bias*light:null;result=metric===null?T('尚未量測|Not measured'):metric.toFixed(2)+' m';break;
+  case 4:
+   if(simple){
+    label=T('每條扣掉 |Per range −')+v.cutM+' m';
+    metric=v.count===4?roadFit().gap:roadFit().left;
+    result=T(v.count===4?'合計 − 路長 |Sum − road length ':'左站距離 |Left range ')+metric+' m';break;
+   }
+   label=v.count+T(' 顆衛星 · | satellites · ')+v.trial+' ns';
+   metric=distance(trialFit().state.slice(0,3),trialFit(v.count===4?clockSolution():0).state);
+   result=T(v.count===4?'距黃線 |To gold ':'距未校時位置 |Shift from zero ')+metric.toFixed(1)+' m';break;
+  case 5:
+   label=custom?T('自由排列|Custom sky'):T('方位角間隔 |Spacing ')+v.spread+'°';
+   metric=sky().dop;if(!Number.isFinite(metric))metric=null;result=metric?'HDOP '+metric.toFixed(2):T('幾何退化|Singular geometry');break;
+  case 6:
+   label=T('離牆 |Wall distance ')+v.height+' m';
+   metric=sw.tower?excess():null;
+   result=metric==null?T('反射線隱藏中|Reflection hidden'):T('多走 |Extra ')+metric.toFixed(2)+' m';break;
+  case 7:
+   label=switches(['gps','net','offline'],['GNSS','網路|Net','離線圖|Offline map']);
+   result=T(sw.gps?'有座標|Fix':'無座標|No fix')+' · '+T(sw.net||sw.offline?'有地圖|Map':'無地圖|No map');break;
+  case 8:
+   label=switches(['wifi','ip'],['Wi-Fi','IP']);
+   result=sw.wifi?'Wi-Fi':sw.ip?'IP':T('沒有線索|No clues');break;
+  case 9:
+   label=switches(['allow','share'],['授權|Grant','轉傳|Forward']);
+   result=T(!sw.allow?'座標留在裝置|Device only':sw.share?'網站與朋友取得座標|Site and friend':'網站取得座標|Site gets fix');break;
+ }
+ return {label,result,metric};
+}
+const prompts=[
+ '在公園留一筆，走到高樓區，再比較藍點偏離多少。|Save a park reading, then compare it with the towers.',
+ '',
+ '留下一次嘗試，再打開另一條線索，看看能靠近多少。|Save an attempt, then add a clue and try to get closer.',
+ '記下這次結果，拖動衛星再量一次。|Save a reading, move the satellite and measure again.',
+ '接收第四顆後，記下位置，再拖動藍點比較和黃線的距離。|Add the fourth signal, save, then drag blue to compare the gap to gold.',
+ '先把衛星集中，再拉開。HDOP 越小，幾何條件通常越好。|Cluster the satellites, then spread them. Lower HDOP usually means better geometry.',
+ '左右移動大樓，觀察反射路徑多走了多遠。|Move the tower and compare the extra distance.',
+ '先關掉網路，再試試已下載的地圖。|Turn off the network, then try a downloaded map.',
+ '關掉 Wi-Fi 掃描，觀察網路出口和電腦相距多遠。|Disable Wi-Fi lookup to compare the network exit with the laptop.',
+ '先允許網站取得位置，再打開轉傳，觀察座標在哪一站停下來。|Grant permission, then enable forwarding and see where the coordinates stop.'
+];
+function bench(){
+ const k=benchKey();if(k===1)return '';
+ return '<details class="bench"><summary>'+T('前後比一比|Compare two readings')+'</summary><div class="flex">'+btn(saved[k]?'更新記錄|Replace':'記下現在|Save reading','keep')+
+ (saved[k]?btn('清除|Clear','erase'):'')+'</div><div class="note">'+T(k===4&&simple?'接收兩站後記下一筆，拖動藍點再比較。|Receive both stations, save a reading and move blue.':prompts[k])+'</div><div id="record"></div></details>';
+}
+function compare(){
+ const k=benchKey(),a=saved[k];if(!$('record')||!a)return;
+ const b=record(),diff=b.metric-a.metric;
+ const card=(name,o)=>'<div><b class="tag">'+T(name)+'</b><strong>'+o.result+'</strong><small>'+o.label+'</small></div>';
+ $('record').innerHTML='<div class="cards">'+card('剛才|Saved',a)+card('現在|Live',b)+'</div>'+
+ (a.metric!=null&&b.metric!=null?'<div class="note">'+T('差值（現在 − 剛才） |Change (live − saved) ')+(diff>0?'+':'')+diff.toFixed(k===0||k===2?1:2)+(k===5?'':' m')+'</div>':'');
+}
+
+function legend(){
+ if(page===8)return '<div class="dim">'+T('筆電圖示是電腦所在位置，藍點與淡藍區域表示位置估計與示意範圍。|Laptop = actual position. Blue dot and shading = estimate and illustrative uncertainty.')+'</div>';
+ return '<div class="keyline"><svg class="tinyPerson" viewBox="-20 -48 40 52">'+walker()+'</svg>'+T('你的位置|You')+'　<span><i class="dot" style="background:#216aff"></i>'+T('手機估計|Phone estimate')+'</span><b id="gap"></b></div>';
+}
+function refresh(){
+ const moving=page===0;
+ if(moving){
+  const {z,source}=locate();
+  const hint=!source?(z===3?'隧道中沒有訊號。走出隧道，看藍點何時回來。|Leave the tunnel to find a signal again.':'切回「自動定位」，看看手機能不能找到其他線索。|Try Auto to restore location sources.') :
+   batch?.length===10?'往下看十次量測。十字標出你的位置，每個點代表一次估計。|See the ten fixes below. The cross marks your position. Each dot represents one estimate.':
+   batch?.length?'看藍點落在哪裡。每次量測都從同一個位置出發。|Watch where the dot lands. Every reading is taken at the same spot.':
+   playing?'觀察走進商場和隧道時，位置來源和藍點有什麼變化。|Watch the source and dot as you enter the mall and tunnel.':
+   source===3?'現在用基地台粗估位置。切回「自動定位」比較。|Cell towers give a rough area. Compare with Auto.':
+   z===2?'切到「只靠衛星」，看看屋頂下還能不能定位。|Try Satellite only under the mall roof.':
+   z===1?'按「原地測 10 次」，看看高樓旁的藍點散得多開。|Take 10 fixes and see how far they spread near tall buildings.':
+   lessons[0][1];
+  const heading=T(z===2?'商場裡靠什麼定位？|What works inside the mall?':z===3?'進隧道後，藍點去哪了？|Where did the dot go?':z===1?'高樓旁的藍點穩定嗎？|Is the dot steady near towers?':lessons[0][0]);
+  if(q('.intro h2').textContent!==heading)q('.intro h2').textContent=heading;
+  const prompt=q('.intro div');
+  if(prompt.textContent!==T(hint))prompt.textContent=T(hint);
+ }
+ if(moving&&$('live'))$('live').outerHTML=world(true);
+ else $('art').innerHTML=svg(art(page));
+ if(page===1){
+  $('signalStatus').innerHTML=signalStatus();
+  return;
+ }
+ if(page===4&&v.count===4)q('[data-a=fix]').disabled=simple?v.cutM===150:trialFit().match;
+ if(page===4&&simple){
+  const synced=v.count===4&&v.cutM===150;
+  q('[data-a=spaceModel]').classList.toggle('solid',synced);
+  q('.intro h2').textContent=T(synced?'直路兩條線索，太空為什麼要四條？|Why two on a road but four in space?':'為什麼兩邊都量太遠？|Why do both distances read too long?');
+  q('.intro div').textContent=synced?T('兩端都指向離左站 400 公尺的同一點。試試「換到太空」。|Both ends point 400 m from the left. Try four satellites.'):v.count===4?T('拖動藍點或滑桿，讓兩段距離合計剛好 1,000 公尺。|Slide the blue dot or slider until the ranges total 1,000 m.'):T('手機在兩站之間。接收右站訊號，看兩段距離合計多少。|The phone is between stations. Add the right station and check the sum.');
+ }
+ const result=read(page);
+ const expanded=page===4&&q('.numbers')?.open;
+ if($('out').innerHTML!==result){
+  const old=$('out').querySelectorAll('[data-word]');
+  const template=document.createElement('template');template.innerHTML=result;
+  const keep=Array.from(old).find(b=>b===trigger||b===document.activeElement);
+  const same=keep&&template.content.querySelector('[data-word="'+keep.dataset.word+'"]');
+  const focused=keep===document.activeElement;
+  if(same)same.replaceWith(keep);
+  else if(keep===trigger&&trigger)closeWord();
+  $('out').replaceChildren(template.content);
+  if(same&&focused)keep.focus({preventScroll:true});
+  if(same)dockWord();
+ }
+ if(expanded)q('.numbers').open=true;
+ if(page===5&&custom)$('spread').textContent=T('自由排列|Custom');
+ if(moving){
+  batchResult();
+  const {dx,dy,source}=locate();
+  $('gap').textContent=T(!source?'暫無定位|No fix':viewMode===1?'只顯示估計|Estimate only':viewMode===2?'只顯示你|Actual only':'相距 |Gap ')+(source&&!viewMode?(Math.hypot(dx,dy)*.5).toFixed(1)+' m':'');
+  document.querySelectorAll('[data-a^="p"]').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.a.slice(1)===zone()&&(zone()!==0||x<225&&y<205)));
+  syncWalk();
+  if(ring&&source)$('gap').textContent+=' · '+T('淡藍區是估計範圍|Shading = uncertainty');
+
+ }
+ compare();
+}
+function thumbnail(j){
+ const active=sw;
+ sw=experiments[j+2]??defaults;
+ const result=svg(art(j+2));
+ sw=active;
+ return result;
+}
+const citations=[
+ 'Android LocationManager · Google Maps Geolocation · UrbanNav',
+ 'GNSS-SDR Observables & PVT · RTKLIB E.6 · W3C Geolocation',
+ 'GNSS-SDR Observables · 2D '+T('等距圓幾何示意|circle model'),
+ 'GNSS-SDR Observables · Google GPS Measurement Tools',
+ 'RTKLIB E.6 · GNSS-SDR PVT',
+ 'RTKLIB dops() · Stanford gnss_lib_py DOP',
+ 'UrbanNav · GNSS-SDR Observables',
+ 'Android GnssLocationProvider · MapLibre OfflineManager · Organic Maps',
+ 'Google Maps Geolocation · Mozilla Ichnaea · MaxMind GeoIP2',
+ 'W3C Geolocation · MDN Geolocation API'
+];
+const lessons=[
+ ['站著不動，藍點也會跑？|Can the dot move while you stand still?','按「原地測 10 次」，看看藍點會落在哪裡。|Take 10 fixes. Watch where the dot lands.',['gnss','gps','wifi','radius']],
+ [],
+ ['只知道距離，怎麼找人？|Can you find someone using distances alone?','打開 B 找出兩個白點，再開 C。點剩下的交點移動小人。|Add B for two intersections. Add C and tap the remaining one.',['tri']],
+ ['手機怎麼量出幾萬公里？|How far did the signal travel?','左右拖動衛星，再按「發送訊號」。越遠的訊號要飛多久？|Drag the satellite sideways, then send a signal. Watch the travel time.',['time','bias','pseudo']],
+ ['時鐘快一點，位置差多少？|How does clock error shift a position?','左右拖動藍點試著校時，再接收第四顆衛星。|Drag the blue dot to adjust the clock, then receive a fourth signal.',['time','bias','xyz','pseudo']],
+ ['衛星集中，定位會更準嗎？|Does the layout of satellites matter?','先按「集中」，再按「分散」。同樣四顆衛星，右邊的橘圈變多大？|Cluster, then spread the same four satellites. Watch the orange circle.',['angle','hdop']],
+ ['高樓為什麼會讓定位變難？|Why are tall buildings tricky?','先慢放一次，再移走大樓。看看哪一條訊號消失了。|Play the signal, then remove the tower. Which path disappears?',['multi','time']],
+ ['沒網路還找得到位置嗎？|Can you get a fix offline?','先關閉上網，留意地圖和藍點各自的變化。再打開「已有離線地圖」。|Disconnect the internet. Watch the map and the dot separately, then try a downloaded map.',['gps','coord']],
+ ['沒有 GPS 的筆電怎麼定位？|How does a laptop without GPS get a location?','筆電接著網路線。關掉 Wi-Fi 掃描，看藍點有沒有跟著筆電留在公園。|The laptop is on Ethernet. Turn Wi-Fi lookup off. Does the dot stay near the laptop?',['gps','wifi','ip']],
+ ['允許定位，朋友就看得到我嗎？|Can friends see me if I grant permission?','先授權，再試著轉傳。圖中只顯示這次請求，不會收回之前的分享。|Grant access, then forward. The diagram shows one request. Previous shares cannot be retracted here.',['permission','coord','ip']]
+];
+const insideLessons=[
+ ['藍點怎麼出現的？|Where does the blue dot come from?','依序接收四顆衛星的訊號，看看手機何時能算出位置。|Tap the four satellites to turn timing into a position.',['gps','gnss','orbit','time','bias','pseudo']],
+ ['為什麼一轉彎，藍點就回來了？|Why does the dot return around the corner?','保持樓高不變，從小巷換到大馬路。看橘色叉號消失了嗎？|Keep the height fixed. Switch streets and watch the orange crosses.',['block','multi']],
+ ['公車網站怎麼知道你附近的站牌？|How does a bus site find nearby stops?','按「找附近公車站」，看看網站能取得什麼。|Find nearby stops and see what the site gets.',['coord','permission','ip']]
+];
+const lesson=()=>page===1?insideLessons[zoom]:lessons[page];
+function intro(){
+ let [title,action]=lesson();
+ if(page===2){
+  const n=circles.filter(Boolean).length;
+  action=n<2?'打開任兩條線索。兩個圓在哪裡相交？|Turn on two clues. Where do the circles cross?':
+   n===2?'兩個交點都符合這兩筆距離。加上最後一個圓，看看哪個交點留下來。|Both crossings fit these ranges. Add the last circle to see which one remains.':
+   '點三個圓共同經過的位置，再換個藏身處試一次。|Tap where all three circles meet. Then try a new hiding place.';
+ }
+ if(page===4&&simple){
+  title='為什麼兩邊都量太遠？|Why do both distances read too long?';
+  action=v.count===3?'手機在兩站之間。接收右站訊號，看兩段距離合計多少。|Add the right station and look at the sum.':'拖動藍點或滑桿，讓兩段距離合計剛好 1,000 公尺。|Slide the blue dot or slider until the ranges total 1,000 m.';
+ }else if(page===4&&v.count===4)action='拖動藍點靠近黃線，或讓手機自動對準。|Slide blue toward gold, or align automatically.';
+ if(page===1&&zoom===0){
+  if(fixMode==='raw')action='線條沒有交在一起。試試把手機的鐘差也算進去。|The lines disagree. Include the phone clock offset.';
+  else if(fixMode==='fix')action='換個位置，看看四條線的交點怎麼移動。|Move the phone and follow the intersection.';
+  else if(heard.size===4)action='按「把四條距離畫出來」，看手機如何找共同位置。|Plot all four ranges to see how the phone finds its position.';
+ }
+ if(page===1&&zoom===2){
+  const {request,last,watch}=pathState;
+  title='網站會一直知道你在哪裡嗎？|Can the site keep following you?';
+  action=request==='ask'?'選擇是否提供位置。這裡不會讀取你的真實位置。|Try granting or declining. No real location access.':
+   watch?'走到另一站，再停止更新。|Walk to the next stop, then stop updates.':
+   request==='stopped'?'停止後再走一次，看哪個標記留下來。|Walk again after stopping. Which marker stays behind?':
+   request==='sent'?'換個地點，比較藍點和橘圈。|Walk and compare the dot and ring.':
+   last!==null?'試試沿路更新，觀察橘圈的變化。|Enable updates and watch the orange ring.':
+   '按「找最近的站牌」，看看網站何時拿到位置。|Find a nearby stop and see when the site gets a fix.';
+ }
+ if(page===3&&flown===1)action='拖動衛星重測，或讓手機的鐘快 1 微秒。|Move the satellite for a new reading or advance the phone clock by 1 µs.';
+ return '<div class="intro"><h2>'+T(title)+'</h2><div>'+T(action)+'</div></div>';
+}
+function terms(){
+ return '<div class="terms"><small>'+T('查名詞|Terms')+'</small>'+lesson()[2].map(k=>term(k)).join('')+'</div>';
+}
+const sequence=[7,8,9,2,3,4,5,6];
+function nextLab(){
+ const n=sequence[sequence.indexOf(page)+1];
+ return n?btn(T('下一站 · |Next · ')+T(labs[n-2][0])+' →','l'+(n-2),null,page===4?'':'solid'):btn('回到實驗室|All labs','n2');
+}
+function menu(){
+ const groupLabs=(title,ids)=>'<h2 class="groupHead">'+T(title)+'</h2><div class="labs">'+ids.map(i=>{
+  const j=i-2;
+  return btn(thumbnail(j)+'<span class="tag">LAB 0'+(sequence.indexOf(i)+1)+'</span><strong>'+T(lessons[i][0])+'</strong><small>'+T(labs[j][1])+'</small>','l'+j);
+ }).join('')+'</div>';
+ return '<div class="start row"><div><b>'+T('第一次玩？試著讓模擬手機離線。|New here? Take the simulated phone offline.')+'</b><p>'+T('用「離線旅行」分清楚兩件事：知道自己在哪裡，和看到地圖。|Try Offline trip to separate finding a position from displaying a map.')+'</p></div>'+btn('從離線旅行開始 →|Start offline trip →','l5',null,'solid')+'</div>'+
+ groupLabs('從生活找線索|Everyday questions',[7,8,9])+groupLabs('用距離和時間找位置|Distance and time',[2,3,4])+groupLabs('為什麼定位會偏？|What causes errors?',[5,6]);
+}
+let lastSet=null;
+const mean=set=>set.reduce((s,d)=>s+d.d,0)/set.length;
+function compareSpot(){
+ const here=zone();
+ if(!batch||batch.length!==10)return '';
+ const ready=locate().source===1&&(here===1||here===0&&x<225&&y<205);
+ let html='<div class="takeaway"><b>'+T('小人沒動，為什麼藍點動了？|Why did the dot move?')+'</b><p>'+T('手機每次都用新量測估計位置。訊號會受環境影響，所以同一個人站在原地也能量到不同結果。|Each fix uses fresh measurements. Signal conditions affect them, even when you stand still.')+'</p>';
+ if(ready&&lastSet&&lastSet.place!==here){
+  const values=[0,1].map(i=>i===here?mean(batch):lastSet.avg);
+  html+=values.map((n,i)=>line(T(places[i])+T('平均偏離| mean error'),n.toFixed(1)+' m')+ '<div class="meter4"><i style="width:'+n/Math.max(...values)*100+'%"></i></div>').join('')+
+  '<p>'+T('高樓會擋住或反射訊號。這裡用較大的模擬偏差呈現影響，實際結果還要看當時環境。|Buildings can block or reflect signals. This model uses larger errors near towers. Real results depend on conditions.')+'</p>';
+ }else if(ready)html+=btn(here?'到公園再測 10 次 →|Take 10 fixes in the park →':'到高樓區再測 10 次 →|Take 10 fixes at the towers →','pair');
+ return html+'</div>';
+}
+function render(){
+ closeWord();
+ document.documentElement.lang=en?'en':'zh-Hant';
+ document.title=T('手機怎麼知道你在哪裡？ · 岳讀AI｜岳朝泉 Brady|How Does Your Phone Locate You? · YUE Reads AI · Brady Yue');
+ $('lang-en').setAttribute('aria-pressed',en);$('lang-zh').setAttribute('aria-pressed',!en);
+ q('.site-btn span').textContent=T('個人網頁|Website');
+ q('.site-btn').ariaLabel=T('個人網頁|Website');q('.brand').ariaLabel=T('岳讀AI 首頁|YUE Reads AI home');$('theme-btn').ariaLabel=T('切換亮暗模式|Change theme');
+ $('title').innerHTML=T('手機怎麼知道<em>你在哪裡？</em>|How does your phone <em>locate you?</em>');
+ $('safe').textContent=T('虛擬場景 · 不讀取真實位置|Simulation · No location access');
+ $('lead').hidden=page!==0;
+ $('lead').textContent=T('小人是你，藍點是手機的估計。點 ⓘ 看名詞解釋。|The walker is you. Blue is the phone’s estimate. Tap ⓘ for definitions.');
+ q('nav').innerHTML=['探索世界|Explore','看懂定位|Inside','做實驗|Labs'].map((s,i)=>btn(s,'n'+i,Math.min(page,2)===i)).join('');
+ updateSharing();
+ q('footer').innerHTML='岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)　'+btn('使用說明|About','info');
+ if(page===10){$('body').innerHTML=menu();return}
+ const inside=page===1,move=!page;
+ const title=page===0?'我的手機|My phone':inside?topics[zoom]:labs[page-2][0];
+ const [head,first,last]=about[page];
+ const top=inside?'<div class="signalTabs">'+topics.map((s,i)=>btn(s,'z'+i,i===zoom)).join('')+'</div>':move?choices(places,'p',zone()):'<div class="row">'+btn('← 全部實驗|← Labs','n2')+'<span class="tag">LAB 0'+(sequence.indexOf(page)+1)+'</span>'+btn('重設|Reset','reset')+'</div>';
+ $('body').innerHTML='<section class="board '+(inside?'signalBoard':page===4?'clockBoard':'')+'"><div class="stage">'+top+intro()+
+ '<div id="art" class="'+(move||[2,3,4,5,6].includes(page)?'move':'')+'" '+(move||page===2?'tabindex="0" role="application" aria-label="'+T('方向鍵移動小人|Arrow keys move walker')+'"':'')+'></div>'+
+ (move||page===8?legend():'')+(move?'<div class="sampleTools">'+btn('↻ 再定位一次|↻ New fix','again')+btn('原地測 10 次|10 fixes here','batch',null,'solid')+'</div><div id="measurements"></div>'+playBar():'')+
+ (move||inside?'<div class="dim">'+T(move?'點地圖、拖曳或用方向鍵移動。顆數與偏移量為情境示例。|Tap, drag or use arrow keys. Satellite counts and offsets are illustrative.':inside?'各場景獨立模擬，未按比例繪製。|Independent simulations. Not to scale.' :labs[page-2][1])+'</div>':'')+
+ (page===8?'':move?'<div class="row">'+btn('回到起點|Reset trip','reset')+btn('看懂定位 ↗|Inside ↗','space')+'</div>':'')+
+ '</div><aside>'+(move?'<h2>'+T(title)+'</h2>':inside?'':'')+
+ (move?mapMode():'')+controls(page)+'<div id="out" class="stackOut" aria-live="polite"></div>'+
+ (page===4?btn(simple?'換到太空 · 看四顆衛星 →|Try four satellites →':'← 回到直路模型|← Back to the road','spaceModel'):'')+
+ (page===4&&!simple&&v.count===4?btn('換一組量測 ↻|New readings ↻','newClock'):'')+
+ terms()+(page>=2?nextLab():'')+
+ '</aside></section>'+bench()+'<details><summary>'+T('深入了解 · |Learn more · ')+T(head)+'</summary><p>'+T(first)+'</p><p>'+T(last)+'</p><small>'+T('延伸閱讀 · |Further reading · ')+citations[page]+'</small></details>';
+ if(flightFrame)q('[data-a=fly]').disabled=true;
+ refresh();
+}
+function moveSatellite(km){
+ cancelAnimationFrame(flightFrame);flightFrame=flown=v.bias=0;
+ v.distanceKm=km;v.delay=km/(1000*light);
+ q('[data-a=fly]').disabled=false;q('[data-a=fly]').textContent=T('▶ 發送訊號|Send signal');
+ q('.experiment')?.remove();
+ q('.intro div').textContent=T(lesson()[1]);
+}
+function reset(){
+ if(page<2){lastSet=null;showTrail=true;clearBatch();sample=2;progress=0;trail=false;viewMode=0;pace=1;ring=false;[x,y]=pins[0];Object.assign(sw,{gps:true,wifi:true,net:true})}
+ if(page===2){showCrossings=true;newRound(0)}
+ if(page===3){cancelAnimationFrame(flightFrame);flightFrame=flown=v.bias=0;v.distanceKm=21000;v.delay=v.distanceKm/(1000*light);delete saved[3]}
+ if(page===4){v.cutM=0;v.before=0;v.count=3;v.clock=500;v.trial=0;delete saved[4]}
+ if(page===5){custom=null;v.spread=90}
+ if(page===6){sw.tower=true;v.height=36}
+ if(page===7)Object.assign(sw,{gps:true,net:true,offline:false});
+ if(page===8)Object.assign(sw,{wifi:true,ip:true});
+ if(page===9)Object.assign(sw,{allow:false,share:false});
+}
+let trip=sw,experiments={};
+function go(n){
+ stopRace();
+ if(flightFrame){cancelAnimationFrame(flightFrame);flown=flightFrame=0}
+ pause();clearBatch();
+ page=n;
+ sw=n<2?trip:experiments[n]??={...defaults};
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-a]');if(!b)return;
+ const a=b.dataset.a,key=a[0],j=+a.slice(1),old=page;
+ if(a==='race'){launchRace();return}
+ if(page===6&&['reset','stower'].includes(a))stopRace();
+ if(a==='fly'){fly(v.delay);return}
+ if(a==='pair'){
+  const place=zone();
+  lastSet={place,avg:mean(batch)};[x,y]=pins[1-place];progress=stops[1-place];
+  measure(true);
+  if(innerWidth<=730)$('art').scrollIntoView({block:'center',behavior:'instant'});
+  return;
+ }
+ if(a==='trace'){showTrail=!showTrail;b.setAttribute('aria-pressed',showTrail);refresh();return}
+ if(a==='again'||a==='batch'){lastSet=null;measure(a==='batch');return}
+ if(a==='intersections'){showCrossings=!showCrossings;render();return}
+ if(a==='hideout'){newRound((round+1)%6);render();return}
+ if(a==='walk'){walk();return}
+ if(a==='rate'){pace=pace===1?2:pace===2?0.5:1;syncWalk();return}
+ if(a==='restart'){pause();seek(0);walk();return}
+ if(a==='keep'||a==='erase'){
+  if(a==='keep')saved[benchKey()]=record();else delete saved[benchKey()];
+  q('.bench').outerHTML=bench();q('.bench').open=true;compare();q('[data-a="keep"]').focus({preventScroll:true});return;
+ }
+ if(a==='info'){pause();
+  $('info').innerHTML='<h2>'+T('使用說明|About')+'</h2><p>'+T('這是岳讀 AI 的靜態互動教材，使用虛構地圖。所有操作只在目前分頁模擬，不讀取或儲存你的真實位置。網站由 GitHub Pages 託管。教材由作者與 AI 協作，僅供學習參考。請自行查證，錯誤歡迎透過 IG @yue_cyuan 回報。|This static lesson uses a fictional map. Interactions stay in this tab. No real location is requested or saved. The site is hosted on GitHub Pages. Created by the author with AI for learning. Verify information and report errors on IG @yue_cyuan.')+'</p>'+btn('關閉|Close','close');$('info').showModal();return;
+ }
+ if(a==='close'){$('info').close();return}
+ if(a==='reset'){pause();reset()}
+ else if(a==='ring'){ring=!ring;if(ring&&viewMode===2)viewMode=0}
+ else if(a.startsWith('mode')){
+  clearBatch();const auto=a==='mode0';Object.assign(sw,{gps:true,wifi:auto,net:auto});
+ }
+ else if(key==='m'){viewMode=j;if(j===2)ring=false}
+ else if(a==='space'){go(1);zoom=0}
+ else if(a==='offset')v.bias=v.bias?0:1000;
+ else if(a==='spaceModel'){simple=!simple;v.count=3;v.trial=0;v.cutM=0;delete saved[4]}
+ else if(a==='fix'){if(simple)v.cutM=150;else v.trial=clockSolution()}
+ else if(a==='four'){v.count=v.count===3?4:3;delete saved[4]}
+ else if(a==='newClock'){v.count=3;v.trial=0;v.clock=(v.clock+370)%800+100;delete saved[4]}
+ else if(a==='requestStop'||a==='requestWatch'){pathState.watchPending=a==='requestWatch';pathState.request='ask'}
+ else if(a==='stopWatch'){pathState.watch=false;pathState.request='stopped'}
+ else if(a==='plot')fixMode='raw';
+ else if(a==='calibrate')fixMode='fix';
+ else if(a==='relocate')locationIndex=(locationIndex+1)%3;
+ else if(a==='permit'){pathState.watch=pathState.watchPending;pathState.request='sent';pathState.last=pathState.place}
+ else if(a==='deny')pathState.request='denied';
+ else if(a==='restoreScene'){
+  if(!zoom){heard.clear();fixMode='listen';locationIndex=0;pathState.selected=0}
+  else if(zoom===1)Object.assign(pathState,{height:144,wide:false});
+  else Object.assign(pathState,{request:'idle',place:0,last:null,watch:false,watchPending:false});
+ }
+ else if(a==='receive'||a.startsWith('radio')){
+  if(a==='receive'&&heard.size===4){heard.clear();fixMode='listen';locationIndex=0}
+  else{
+   pathState.selected=a==='receive'?[0,1,2,3].find(i=>!heard.has(i)):+a.at(-1);
+   heard.add(pathState.selected);
+  }
+ }
+ else if(a.startsWith('road'))pathState.wide=!!+a.at(-1);
+ else if(a==='travel'){pathState.place=1-pathState.place;if(pathState.watch)pathState.last=pathState.place;else pathState.request='idle'}
+ else if(a==='znext')zoom++;
+ else if(key==='n')go(j===2?10:j);
+ else if(key==='l')go(j+2);
+ else if(key==='z'){pause();zoom=j}
+ else if(key==='p'){pause();clearBatch();trail=false;progress=stops[j];[x,y]=pins[j];refresh();return}
+ else if(key==='s'){clearBatch();sw[a.slice(1)]=!sw[a.slice(1)];if(page===9&&!sw.allow)sw.share=false}
+ else if(key==='c')circles[j]=!circles[j];
+ else if(key==='g'){custom=null;v.spread=j?90:35}
+ const opened=[...document.querySelectorAll('#body details[open]')].map(el=>el.className);
+ render();
+ if(old!==page||a==='znext')q('nav').scrollIntoView({block:'start',behavior:'instant'});
+ else{document.querySelectorAll('#body details').forEach(el=>{if(opened.includes(el.className))el.open=true});q('[data-a="'+a+'"]')?.focus({preventScroll:true})}
+});
+document.addEventListener('input',e=>{
+ if(e.target.id==='buildings'){
+  pathState.height=12*Number(e.target.value);
+  $('floors').textContent=e.target.value+T(' 層| floors');refresh();return
+ }
+ if(e.target.id==='seek'){pause();seek(+e.target.value);return}
+ const {v:k,unit}=e.target.dataset;if(!k)return;
+ if(page===6)stopRace();
+ v[k]=+e.target.value;$(k).textContent=v[k]+unit;
+
+ if(k==='distanceKm')moveSatellite(v.distanceKm);
+ if(page===5){custom=null;[35,90].forEach((n,i)=>q('[data-a="g'+i+'"]').setAttribute('aria-pressed',v.spread===n))}
+ refresh();
+});
+function movePin(a,b){
+ const u=Math.min(627,Math.max(13,a)),w=Math.min(418,Math.max(37,b));
+ if(page===2)guess=[u,w];else{clearBatch();pause();trail=false;progress=0;x=clamp(u,24,616);y=clamp(w,48,410)}
+ refresh();
+}
+let grab=[0,0];
+function pointer(e){
+ const el=$('art');
+ if(!el?.classList.contains('move')||!e.isPrimary)return;
+ if(e.type==='pointerdown'){if(!el.contains(e.target))return;el.setPointerCapture(e.pointerId);el.focus({preventScroll:true})}
+ else if(!el.hasPointerCapture(e.pointerId))return;
+ const point=new DOMPoint(e.clientX,e.clientY).matrixTransform(el.firstChild.getScreenCTM().inverse());
+ if(page===3||page===4){
+  const k=page===3?'distanceKm':simple?'cutM':'trial';
+  if(page===3)moveSatellite(clamp(20200+Math.round((262-point.x)*.26)*100,20200,25400));
+  else if(simple)v.cutM=clamp(Math.round(550-(point.x-60)/.52),0,300);
+  else v.trial=clamp(Math.round((point.x-62)/5.16)*10,0,1000);
+  const slider=q('[data-v="'+k+'"]');slider.value=v[k];$(k).textContent=v[k]+slider.dataset.unit;refresh();return
+ }
+ if(page===6){
+  if(!sw.tower)return;
+  stopRace();v.height=clamp(Math.round((point.x-300)/2.2),5,60);
+  $('height').textContent=v.height+' m';q('[data-v=height]').value=v.height;refresh();return;
+ }
+ if(page===5){
+  const angles=sky().angles;
+  if(e.type==='pointerdown'){
+   const distances=angles.map(([el,az])=>Math.hypot(point.x-182-(150*(1-el/(Math.PI/2)))*Math.sin(az),point.y-219+(150*(1-el/(Math.PI/2)))*Math.cos(az)));
+   dragSat=Math.min(...distances)<42?distances.indexOf(Math.min(...distances)):-1;
+   return;
+  }
+  if(dragSat<0)return;
+  custom=angles.map(a=>a[1]);custom[dragSat]=Math.atan2(point.x-182,219-point.y);
+  q('[data-a=g0]').setAttribute('aria-pressed',false);q('[data-a=g1]').setAttribute('aria-pressed',false);
+  refresh();return;
+ }
+ if(e.type==='pointerdown'){
+  const pos=page===2?guess:[x,y];
+  grab=pos&&Math.abs(point.x-pos[0])<19&&point.y>pos[1]-47&&point.y<=pos[1]+4?[pos[0]-point.x,pos[1]-point.y]:[0,0];
+ }
+ movePin(point.x+grab[0],point.y+grab[1]);
+}
+document.addEventListener('pointerdown',pointer);
+document.addEventListener('pointermove',pointer);
+document.addEventListener('keydown',e=>{
+ if(e.target.id!=='art'||![0,1,2].includes(page)||!e.target.classList.contains('move'))return;
+ const [a,b]=page===2?guess||[320,215]:[x,y],step=e.shiftKey?2:10;
+ const d={ArrowLeft:[-step,0],ArrowRight:[step,0],ArrowUp:[0,-step],ArrowDown:[0,step]}[e.key];
+ if(d){e.preventDefault();movePin(a+d[0],b+d[1])}
+});
+$('lang-en').onclick=()=>{en=true;render()};
+$('lang-zh').onclick=()=>{en=false;render()};
+const socialTitle=document.querySelector('meta[property="og:title"]').content;
+const shareURL='https://yuereadsai.github.io/gps/';
+let shareFile,copyTimer;
+function updateSharing(){
+ const texts={shareTitle:'如果覺得還不錯，歡迎分享給朋友|If you enjoyed it, feel free to share it with friends',shareIg:'IG 限動|IG Story',shareCopy:'複製連結|Copy link',usageTitle:'使用說明|About this site',usageLink:'使用說明|About this site',usageClose:'關閉|Close',
+ };
+ document.querySelectorAll('#share [data-i18n]').forEach(el=>el.textContent=T(texts[el.dataset.i18n]));
+ $('shareThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(socialTitle+' '+shareURL);
+ $('shareHint').textContent='';
+}
+async function copyURL(story){
+ let ok=false;
+ try{await navigator.clipboard.writeText(shareURL);ok=true}catch{
+  const tmp=document.createElement('textarea');tmp.value=shareURL;tmp.style.cssText='position:fixed;top:0;opacity:0';
+  const focus=document.activeElement;document.body.append(tmp);tmp.select();
+  try{ok=document.execCommand('copy')}catch{}finally{tmp.remove();focus?.focus({preventScroll:true})}
+ }
+ $('shareHint').textContent=ok?(story?T('已複製連結，請貼到 IG 限動的連結貼紙。|Link copied. Paste it into your IG Story link sticker.'):T('已複製|Copied')):T('請手動複製連結 |Copy this link manually ')+shareURL;
+ if(ok&&!story){
+  clearTimeout(copyTimer);$('copyLabel').textContent=T('已複製|Copied');
+  copyTimer=setTimeout(()=>$('copyLabel').textContent=T('複製連結|Copy link'),2200);
+ }
+}
+function prepareImage(){
+ if(navigator.share&&navigator.canShare&&window.File&&window.fetch){
+  shareFile??=fetch('../og-gps.png?v=8').then(async r=>{
+   if(!r.ok)return null;
+   const blob=await r.blob();
+   return blob.type==='image/png'?new File([blob],'og-gps.png',{type:blob.type}):null;
+  }).catch(()=>null);
+ }
+ return shareFile;
+}
+$('shareIg').onpointerenter=$('shareIg').onfocus=prepareImage;
+$('shareIg').onclick=async()=>{
+ $('shareHint').textContent='';
+ try{
+  const file=await prepareImage();
+  const data={files:[file],title:socialTitle,text:socialTitle,url:shareURL};
+  if(file&&navigator.canShare(data)){await navigator.share(data);return}
+ }catch(e){if(e.name==='AbortError')return}
+ await copyURL(true);
+};
+$('copyBtn').onclick=()=>copyURL(false);
+
+sync();render();
+</script></body></html>
