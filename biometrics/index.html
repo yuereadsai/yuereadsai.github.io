@@ -1,0 +1,896 @@
+<!doctype html><html lang="zh-Hant" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>手機怎麼知道是我？ · 岳讀AI｜岳朝泉 Brady</title><meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<meta name="description" content="替小岳變裝、關掉燈，從感測器的角度比較人臉和照片。透過八個互動任務，探索人臉辨識、指紋與生物資料安全。">
+<link rel="canonical" href="https://yuereadsai.github.io/biometrics/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://yuereadsai.github.io/biometrics/">
+<meta property="og:title" content="手機怎麼知道是我？ · 岳讀AI">
+<meta property="og:description" content="替小岳變裝、關掉燈，從感測器的角度比較人臉和照片。透過八個互動任務，探索人臉辨識、指紋與生物資料安全。">
+<meta property="og:image" content="https://yuereadsai.github.io/og-biometrics.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="手機怎麼知道是我？ · 岳讀AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="手機怎麼知道是我？ · 岳讀AI">
+<meta name="twitter:description" content="替小岳變裝、關掉燈，從感測器的角度比較人臉和照片。透過八個互動任務，探索人臉辨識、指紋與生物資料安全。">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-biometrics.png?v=1">
+<meta name="twitter:image:alt" content="手機怎麼知道是我？ · 岳讀AI">
+<style>:root{--paper:#f6f0e4;--paper2:#efe5d2;--card:#fffaf0;--ink:#241a12;--muted:#6f5f4e;--line:#ddcfb6;
+--red:#c8401f;--red-deep:#9c2d12;--red-soft:#f3d9c8;--gold:#b07d2b;--good:#3f6b3a;
+--xray:#221812;--xray2:#2e2016;--xink:#f6ead6;--xmuted:#c4ab8a;--xline:#4a3722;
+--shadow:0 14px 34px rgba(80,45,15,.13)}
+html[data-theme="dark"]{--paper:#17120e;--paper2:#1f1812;--card:#241b13;--ink:#f2e7d5;--muted:#b8a58c;
+--line:#43331f;--red:#e05c33;--red-deep:#f07a52;--red-soft:#4a2417;--gold:#d3a24d;--good:#8fc48a;
+--xray:#0f0b08;--xray2:#1a130d;--shadow:0 14px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+background-image:radial-gradient(rgba(160,110,60,.07) 1px,transparent 1px);background-size:22px 22px}
+button,input{font:inherit;color:inherit}button{min-height:40px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.xscan:focus-visible{outline:2.5px solid var(--red);outline-offset:2px}
+a{color:var(--red-deep)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:40px}
+.seal{width:40px;height:40px;background:#fff;color:var(--red);border:2px solid var(--red);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;border-radius:7px;flex:none}
+html[data-theme="dark"] .seal{background:var(--card)}
+.brand b{font-family:"Noto Serif TC",serif;font-size:19px;display:block;line-height:1.15}
+.brand small{color:var(--muted);letter-spacing:.14em;font-size:10.5px}
+.jtag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--red-deep);border:1px solid var(--red);border-radius:999px;padding:4px 11px}
+.hsp{flex:1}
+.hbtn{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;min-height:40px}
+.hbtn:hover{border-color:var(--red);color:var(--red-deep)}
+:root{--paper:#f2f3fc;--card:white;--ink:#221f42;--line:#d7d9ef;--muted:#555b79;--red:#7053e3;--red-deep:#6045c8;--soft:#eeeaff;--ok:#006f61;--bad:#b13c40}
+html[data-theme=dark]{--paper:#0b0d19;--card:#15182a;--ink:#f5f4ff;--line:#303550;--muted:#b0b7d4;--red:#ad9bff;--red-deep:#b6a6ff;--soft:#2d2851;--ok:#6defca;--bad:#ffa598}
+body{background:radial-gradient(ellipse at 60% -50%,#735aff29,transparent 70%),var(--paper);font-size:15px}
+.wrap{max-width:1150px}.hbar{padding:10px 20px}.seal{background:white!important;color:#d44b2c;border-color:currentColor}
+button{border-radius:10px;border:1px solid var(--line);background:var(--card);padding:7px 13px;font-weight:700;font-size:14px;transition:background .15s}
+button:hover,button:focus-visible{border-color:var(--red)}button[aria-pressed=true]{background:var(--soft);color:var(--red-deep);border-color:var(--red)}
+b,strong,h1,h2,p{margin:0}
+.top,.row,.spread{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.spread,.top{justify-content:space-between}
+.top{margin:22px 0 17px}h1{font:900 clamp(26px,3vw,38px)/1.35 Georgia,"Noto Serif TC",serif}em{color:var(--red-deep);font-style:normal}
+.top p,small,footer,.sub{color:var(--muted);font-size:13px}
+.mono,#progress,.number,.caption{font:600 12px/1.6 monospace;letter-spacing:.08em}
+#progress{text-align:right;color:var(--red-deep)}#progress span{display:inline-block;width:14px;height:5px;background:var(--line);border-radius:3px;margin-left:3px}
+nav{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;margin:12px 0}nav button{padding:8px 3px;border-radius:10px;font-size:14px}nav i{color:var(--muted);font:12px monospace;margin-right:6px}nav button[aria-pressed=true] i{color:inherit}
+article{border-radius:20px;background:var(--card);border:1px solid var(--line);overflow:hidden;box-shadow:0 12px 44px #0001}
+#lead{display:flex;align-items:center;padding:16px 22px;gap:14px}.number{font-size:18px;color:var(--red-deep);background:var(--soft);padding:8px 12px;border-radius:12px}
+#lead h2{font-size:19px}#lead p{color:var(--muted);font-size:14px}#lead button{margin-left:auto;white-space:nowrap}
+#stage{display:grid;grid-template-columns:1fr 1fr;background:#0b1121;gap:1px}
+.view{position:relative;overflow:hidden;min-width:0;background:radial-gradient(ellipse at 50% 68%,#8066e4,#403381 49%,#201c49 85%);color:white}
+.view+ .view{background:radial-gradient(ellipse at 50% 54%,#17365a,#0a152c 74%)}
+.view:before{content:"";position:absolute;inset:0;background-image:linear-gradient(#b9baff0c 1px,transparent 1px),linear-gradient(90deg,#b9baff0c 1px,transparent 1px);background-size:26px 26px;pointer-events:none}
+canvas{display:block;width:min(100%,334px);height:auto;margin:auto;position:relative;touch-action:pan-y;cursor:ew-resize}
+.caption,.hint{position:absolute;left:16px;top:12px;font-size:12px;color:#e1deff;pointer-events:none}.caption:before{content:'● ';color:#85ffdb}
+.hint{top:auto;bottom:12px;background:#080b27bb;padding:4px 10px;border-radius:20px}
+#tools,.panel{padding:16px 20px;display:flex;flex-direction:column;gap:12px;min-width:0}.panel{border-left:1px solid var(--line)}
+#deck{display:grid;grid-template-columns:1fr 1fr}
+label{display:flex;gap:10px;align-items:center;font-size:14px;font-weight:650}input[type=range]{flex:1;width:60px;accent-color:var(--red);height:26px;cursor:pointer}output{font:600 14px monospace;color:var(--red-deep)}
+.main{background:#7455e9!important;color:#fff!important;border:1px solid #9480ff;min-height:44px;padding:9px 16px}.main:hover{background:#5e3fd5!important}.row .main{flex:1}
+#explain{line-height:1.75;font-size:14px;color:var(--muted)}#explain b{font-size:16px;color:var(--ink);display:block}
+.good{color:var(--ok)}.bad{color:var(--bad)}
+#done{background:var(--soft);padding:13px 20px;color:var(--ink);display:flex;align-items:center;gap:8px;justify-content:space-between}#done:empty{display:none}#done button{white-space:nowrap}
+details{border-bottom:1px solid var(--line);padding:14px 2px}summary{cursor:pointer;font-weight:bold}details p{line-height:1.9;color:var(--muted);max-width:840px;margin:10px 0}
+footer{padding:26px 0 44px;text-align:center}dialog{max-width:min(440px,90vw);border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink)}dialog::backdrop{background:#060a23aa}
+dialog p{margin:12px 0}.sub{margin:12px 0 0}.mini{font-size:12px;min-height:32px;padding:4px 9px}
+@media(max-width:930px){nav{grid-template-columns:repeat(4,1fr)}.jtag{display:none}}
+@media(max-width:720px){
+.wrap{padding:0 10px}.hbar{padding:7px 10px;gap:5px}.hbtn{padding:5px 8px;font-size:12px;min-height:34px}.seal{width:31px;height:31px;font-size:18px}.brand{gap:5px}.brand b{font-size:15px}.brand small{font-size:8px}.hbar a.hbtn:not(:last-child){display:none}
+.top{margin:13px 0;gap:3px}.top p{font-size:12px}#progress span{width:9px}#progress{font-size:11px}
+#lead{padding:10px;gap:6px}.number{display:none}#lead p{font-size:13px}#lead h2{font-size:16px}#lead button{padding:5px;font-size:12px}
+nav{gap:4px;margin:8px 0}nav button{font-size:12px;line-height:1.2;padding:6px 2px}nav i{display:block;font-size:10px;margin:0}
+.caption{position:relative;display:block;top:0;left:0;text-align:center;padding-top:6px;font-size:10px}.hint{position:relative;bottom:auto;left:auto;text-align:center;font-size:11px;background:#0a102a;border-radius:0}
+#deck{display:flex;flex-direction:column}.panel,#tools{padding:10px 12px;gap:8px}.panel{border-left:0;border-top:1px solid var(--line)}button{font-size:13px;padding:6px 10px}.row{gap:6px}#done{flex-wrap:wrap;padding:12px;font-size:14px}#explain{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+#work{padding:16px 22px;display:grid;gap:14px;border-block:1px solid var(--line);background:linear-gradient(135deg,var(--soft),var(--paper))}
+#work:empty,article.lab #stage,article.lab #deck{display:none}
+#work>*{min-width:0}
+.duo,.kit,.choices,.tests,.slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.box,.person,.receipt,.rack{border:1px solid var(--line);border-radius:15px;background:var(--card);padding:15px}
+.person{display:flex;align-items:center;gap:16px;position:relative;overflow:hidden;background:radial-gradient(circle at 16% 90%,#645499,#25214b 55%);color:white}
+.person+ .person{background:radial-gradient(circle at 16% 90%,#346481,#112541 55%)}
+.person img{width:32%;max-width:152px;align-self:center}
+.person strong,.rack strong{display:block;font-size:19px}
+.person b{font-size:16px;display:block;margin-top:6px}
+.person small,.rack small{color:#e0dfff}
+.person .warn,.rack .warn{color:#ffc087}.person .fine,.rack .fine{color:#84ffe7}
+.person .grade{font:700 15px monospace;border-radius:10px;background:#ffffff15;display:inline-block;padding:4px 10px}
+.track{background:var(--line);border-radius:8px;height:8px;overflow:hidden;margin-block:6px}
+.track span{display:block;height:100%;background:var(--red);border-radius:inherit}
+#work label{font-size:16px}#work output{font-size:22px}
+#work button{min-height:43px}
+#work .why{font-size:15px;line-height:1.7;border-left:3px solid var(--red);padding-left:12px}
+#work .why b{display:block}
+.sample{display:grid;grid-template-columns:1fr 1fr auto;align-items:center;gap:8px;font-size:13px;margin-top:6px}
+.sample .track{position:relative}
+.sample .track:after{content:'';position:absolute;top:0;height:100%;width:3px;background:var(--ink);left:calc(var(--threshold) - 3px)}
+.sample i{font-style:normal;font-weight:700}
+.trace{background:linear-gradient(115deg,#282353,#111d39);border-radius:15px;color:#fff;padding:20px;display:grid;grid-template-columns:1fr .85fr 1fr;align-items:center;min-height:205px;text-align:center}
+.endpoint{display:grid;justify-items:center;gap:6px}
+.endpoint img{width:84px;height:84px;border:2px solid #aa99f7;background:#59459e;border-radius:20px}
+.endpoint svg{width:78px;color:#9eeaff}
+.trace small{color:#d0cff8}
+.bridge{position:relative;display:grid;gap:13px;color:#9dfce3;font-size:14px;font-weight:bold}
+.route{height:2px;background:repeating-linear-gradient(90deg,#94c4da 0 6px,transparent 6px 12px)}
+.route:after{content:'›';position:absolute;right:-3px;margin-top:-18px;font-size:25px}
+.sent .route:before{content:"";display:block;background:#72fbe0;box-shadow:0 0 16px #62f9e6;width:18px;height:12px;position:absolute;border-radius:4px;top:-5px;animation:deliver .85s both}
+@keyframes deliver{from{left:0}to{left:calc(100% - 18px)}}
+.receipt{display:flex;gap:14px;align-items:center}
+.receipt div{flex:1}
+.receipt strong{display:block}
+.rack{background:radial-gradient(ellipse at 70% 20%,#474071,#11182f);color:#fff;display:flex;gap:16px;align-items:center}
+.device{width:115px;flex:none;background:#111932;border:3px solid #98add9;border-radius:21px;padding:9px;box-shadow:0 10px 20px #0003}
+.slots{gap:4px}
+.slots span{border:1px dashed #555d81;color:#9095b0;border-radius:10px;display:grid;place-items:center;font:bold 14px monospace;height:44px}
+.slots .lit{background:#284a5d;color:#7ef4db;box-shadow:inset 0 0 10px #77f4df30;border:1px solid}
+.slots .waiting{border-color:#ffbd78;color:#ffbd78}
+.device:after{content:'';display:block;width:38px;height:4px;border-radius:5px;background:#aaaee2;margin:22px auto 3px}
+.rack>div:last-child{flex:1}
+.rack .track{background:#ffffff29}
+.rack .track span{background:#83e7d8}
+.choices button,.tests button{text-align:left;line-height:1.5}
+.choices span,.tests span{display:block;font-size:13px}
+.tests button{background:var(--card);border-color:var(--line)}
+.tests button[aria-pressed=true]{background:var(--soft);border-color:var(--red)}
+#tools .row.presets button{border:none;color:var(--red-deep);background:var(--soft);font-size:13px}
+#tools .row.presets{gap:5px}
+#tools .row.presets small{font-weight:bold}
+#reaction{position:absolute;top:14%;right:5%;color:#251b49;background:#fff6d4;padding:4px 12px;border-radius:15px 15px 15px 0;font-weight:bold;pointer-events:none}
+#reaction:empty{display:none}
+#human:focus-visible{outline:3px solid #76e8ff;outline-offset:-4px}
+@media(max-width:720px){
+ .hbar a.hbtn:not(:last-child){display:inline-flex}
+ .hbar{gap:4px}.hbtn{padding:5px 7px;min-height:38px}
+ .jtag{display:inline;font-size:10px;letter-spacing:.02em;padding:3px 5px}
+ .top{margin:10px 0;gap:6px}.top>div:first-child{width:100%}.top>.row{width:100%;justify-content:space-between}
+ #progress br{display:none}#progress{text-align:left}
+ #progress span{width:14px;vertical-align:middle}
+ .number{display:inline;padding:4px 6px;font-size:13px}
+ #lead{align-items:flex-start;padding:10px}
+ #lead button,button,.mini{min-height:42px}nav button{min-height:46px}
+ input[type=range]{height:36px}
+ #tools .row button{flex:auto}
+ #tools .row.presets small{width:100%}
+ #tabs{gap:5px}#tabs button{flex:auto;padding-inline:5px}
+ #work{padding:10px;gap:10px}
+ .duo,.kit,.choices,.tests{gap:7px}
+ .kit,.duo.stats{grid-template-columns:1fr}
+ .person{flex-direction:column;gap:2px;padding:8px;text-align:center}
+ .person img{width:min(90%,112px)}
+ .person strong,.rack strong{font-size:15px}
+ .person b,.person .grade{font-size:13px;margin-top:2px}
+ .person small{font-size:12px;display:block}
+ .box,.receipt,.rack{padding:10px}
+ .trace{padding:12px 6px;min-height:180px;gap:3px;font-size:13px}
+ .endpoint img,.endpoint svg{width:60px;height:60px}
+ .bridge{font-size:12px}
+ .receipt{gap:7px;flex-wrap:wrap;font-size:14px}.receipt div{flex-basis:100%}
+ .device{width:90px;padding:6px}.slots span{height:35px;font-size:11px}
+ .rack{gap:12px}
+ .choices button,.tests button{padding:8px}
+ #work .why{font-size:14px}
+ .caption{letter-spacing:0}
+ .hint{padding-inline:1px}
+ #reaction{font-size:11px;top:18%;padding:3px 6px}
+}
+@media(max-width:435px){.jtag{order:6}.hbar{justify-content:space-between}.hsp{flex:0}.hbar .hbtn{font-size:11px;padding-inline:5px}.jtag{font-size:9px}.brand small{letter-spacing:.03em}}
+@media(max-width:365px){.jtag{position:absolute;top:56px;right:12px;pointer-events:none}.top h1{font-size:21px}.top .row{margin-top:3px}header{position:relative}}
+@media(prefers-reduced-motion:reduce){.sent .route:before{animation:none;right:0}}
+#work button:disabled{opacity:.6;cursor:not-allowed}
+#work .bridge .route {position:relative}
+#work .route:after{top:0}
+@media(max-width:435px){
+ header{position:relative}.jtag{position:absolute;right:10px;top:59px}
+ .top h1{font-size:clamp(19px,5.6vw,24px);max-width:calc(100% - 83px)}
+ .top p{margin-top:5px}.top .row{flex-wrap:nowrap}
+ .hbar{gap:3px}.hsp{flex:1}
+ .hbar .hbtn{padding-inline:6px;min-height:40px}
+ #progress span{width:10px}
+}
+@media(min-width:436px) and (max-width:600px){
+ .jtag{order:6}
+}
+#lead{scroll-margin-top:80px}
+@media(max-width:435px){#lead{scroll-margin-top:10px}}
+#share{margin-top:28px;border:1px solid var(--line);background:var(--card);text-align:center;border-radius:16px;padding:22px 12px 10px}
+#share h2{font-size:17px;margin:0 0 12px}
+.share-btns{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+.share-btn:hover{color:var(--red);border-color:var(--red)}
+.share-btn svg{width:18px;height:18px}
+.share-hint{font-size:13px;min-height:24px;color:var(--ok);overflow-wrap:anywhere;margin-top:7px}
+@media(max-width:540px){.share-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.share-btn{padding-inline:4px}}
+</style></head><body><header><div class="wrap hbar">
+  <a class="brand" href="../"><span class="seal">岳</span>
+    <span><b data-zh="岳讀AI" data-en="YUE Reads AI">岳讀AI</b><small>YUE READS AI</small></span></a>
+  <span class="jtag">JOURNEY 08</span><span class="hsp"></span>
+  <button class="hbtn" id="langBtn" type="button">EN</button>
+  <button class="hbtn" id="themeBtn" type="button">暗色</button>
+  <a class="hbtn" href="https://chaocyuanyue.github.io/" data-zh="個人網站" data-en="Website">個人網站</a>
+  <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG</a>
+</div></header>
+
+<main class="wrap">
+<div class="top"><div><h1 id="title"></h1><p id="subtitle"></p></div><div class="row"><div id="progress"></div><button id="free" data-do="free"></button></div></div>
+<nav id="nav"></nav>
+<article>
+<div id="lead"></div>
+<div id="work"></div><div id="stage">
+<div class="view"><span class="caption" id="lc"></span><canvas id="human" tabindex="0" role="button" width="540" height="540"></canvas><span id="reaction"></span><div class="hint" id="lh"></div></div>
+<div class="view"><span class="caption" id="rc"></span><canvas id="sensor" width="540" height="540"></canvas><div class="hint" id="rh"></div></div>
+</div>
+<div id="deck">
+<div id="tools"></div>
+<div class="panel"><div id="tabs" class="row"></div><div id="explain" aria-live="polite"></div></div>
+</div>
+<div id="done" aria-live="polite"></div>
+</article>
+<p id="safety" class="sub"></p>
+<div id="learn"></div>
+  <section id="share">
+    <div class="share-box">
+      <h2 data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+      <div class="share-btns">
+        <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fbiometrics%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z" fill="currentColor"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="share-btn" id="shareThreads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fyuereadsai.github.io%2Fbiometrics%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c0 2.8 1.2 4.5 3 4.5 2.3 0 3.3-2.4 3.3-4.9C21.5 7 17.6 3.5 12 3.5 6.8 3.5 3 7.3 3 12s3.8 8.5 9 8.5c2.4 0 4.4-.8 5.9-2.2"/></svg>
+          <span>Threads</span>
+        </a>
+        <button class="share-btn" id="shareIg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="shareIg">IG 限動</span>
+        </button>
+        <button class="share-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+          <span id="copyLabel" data-i18n="shareCopy">複製連結</span>
+        </button>
+      </div>
+      <p class="share-hint" id="shareHint" aria-live="polite"></p>
+    </div>
+  </section>
+<footer>岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)　<button class="mini" id="usage" data-do="about"></button></footer>
+<dialog id="info"></dialog>
+</main>
+<script>// Orthographic renderer. Intersect a camera ray with each rotated ellipsoid;
+// the nearest surface supplies both the portrait and the depth sensor.
+function portrait(yaw,glasses,mask,twin,look=s){
+ const n=440,k=n/290,C=Math.cos(yaw),S=Math.sin(yaw),z=new Float32Array(n*n).fill(-500),im=new ImageData(n,n),rgba=im.data
+ // Rotate the head at the upper neck. The shoulder, neck base and hood
+ // share a fixed frame, including at the largest yaw and roll angles.
+ const pivot=78,tilt=look.tilt||0,ct=Math.cos(tilt),st=Math.sin(tilt)
+ function part(x,y,w,h,d,l,col,roll=0,fixed=false){
+  if(!fixed&&tilt){
+   const u=x*ct-(y-pivot)*st
+   y=pivot+x*st+(y-pivot)*ct;x=u;roll+=tilt
+  }
+  const c=fixed?1:C,s=fixed?0:S,cr=Math.cos(roll),sr=Math.sin(roll)
+  const X=c*x+s*d,Y=y-13,Z=c*d-s*x
+  const A=(cr*cr/w**2+sr*sr/h**2),B=cr*sr*(1/w**2-1/h**2),D=sr*sr/w**2+cr*cr/h**2,F=1/l**2
+  const a=c*c*A+s*s*F,b=c*B,e=s*c*(F-A),f=-s*B,g=s*s*A+c*c*F
+  const dx=Math.sqrt((c*cr*w)**2+(c*sr*h)**2+(s*l)**2),dy=Math.hypot(sr*w,cr*h)
+  const lo=x=>Math.max(0,Math.floor(n/2+x*k)),hi=x=>Math.min(n,Math.ceil(n/2+x*k))
+  const end=hi(X+dx),bottom=hi(Y+dy),rgb=parseInt(col,16),neck=fixed&&col==='e79769'
+  for(let j=lo(Y-dy);j<bottom;j++){
+   let v=(j-n/2)/k-Y
+   for(let i=lo(X-dx);i<end;i++){
+    let u=(i-n/2)/k-X,r=e*u+f*v,disc=r*r-g*(a*u*u+2*b*u*v+D*v*v-1)
+    if(disc<0)continue
+    let q=(Math.sqrt(disc)-r)/g,p=i+n*j
+    if(Z+q<=z[p])continue
+    z[p]=Z+q
+    let nx=a*u+b*v+e*q,ny=b*u+D*v+f*q,nz=r+g*q,len=Math.sqrt(nx*nx+ny*ny+nz*nz)
+    let lit=(-.47*nx-.65*ny+.59*nz)/len,rim=(1-nz/len)**3
+    // Cast a soft contact shadow under the chin and inside the collar.
+    let gain=.74+.31*lit,shine=28*Math.max(0,(-.27*nx-.36*ny+.893*nz)/len)**18
+    if(neck){
+     const shade=Math.max(0,Math.min(1,(9-v)/19))
+     gain*=1-.35*shade;shine*=.18;rim*=.28
+    }
+    rgba[4*p]=(rgb>>16)*gain+shine+rim*64
+    rgba[4*p+1]=((rgb>>8)&255)*gain+shine+rim*88
+    rgba[4*p+2]=(rgb&255)*gain+shine+rim*126+9
+    rgba[4*p+3]=255
+   }
+  }
+ }
+ const skin='ffbd91',hair=twin?'794337':'373052',ink='25192d'
+ part(0,157,113,51,-5,57,'7660e7',0,true)
+ part(0,120,82,25,-22,27,'5841b8',0,true)
+ part(0,98,30,51,0,29,'e79769',0,true)
+ part(0,132,44,21,19,27,'493787',0,true)
+ for(let m of [-1,1]){
+  part(m*40,126,54,20,35,24,'9e8aff',-.29*m,true)
+  part(m*30,139,6,5,57,4,'4e439f',0,true)
+  part(m*30,154,2.6,17,61,3,'fffaff',0,true)
+ }
+ part(0,-15,91,103,-20,79,hair)
+ for(let m of [-1,1]){
+  part(m*83,20,17,25,1,13,skin,.22*m)
+  part(m*86,20,10,15,11,5,'e7856b')
+  part(m*88,42,5,5,10,5,'ffca5c')
+ }
+ part(0,1,twin?79:84,100,0,80,skin)
+ for(let m of [-1,1]){
+  part(m*76,-23,11,37,24,13,hair,-.16*m)
+  let x=m*(twin?35:32)
+  part(x,-14,15,3.6,73,4,hair,m*.12)
+  const open=1-(look.lid??Number(!!look.blink))
+  if(open<.18){
+   part(x,10,11,2,78,4,ink,.09*m)
+  }else{
+   part(x,10,12,16*open,73,6,'fff3e3')
+   part(x,10,9,14*open,78,5,ink)
+   part(x,10+6*open,6,6*open,81,2,'99513a')
+   part(x-2,10-4*open,3,3*open,83,2,'ffffff')
+  }
+  part(m*49,32,look.makeup?15:10,look.makeup?8:5,60,4,look.makeup?'fc607e':'ff957d')
+  if(look.makeup)part(x,-5,14,3,74,4,'bf5397')
+  if(look.beard){
+   part(m*25,74,20,32,52,16,hair,.56*m)
+   part(m*12,44,17,5,74,4,hair,.22*m)
+  }
+ }
+ part(0,28,twin?12:9,9,77,twin?14:11,'ff9d75')
+ if(look.beard)part(0,88,28,22,44,19,hair)
+ for(let i=-12;i<=12;i++)part(i,54-i*i*(look.poke?.053:.032),1.85,look.makeup?3:1.8,68,2,look.makeup?'b72d62':ink)
+ part(0,-78,89,47,5,75,hair)
+ for(let [x,y,w,h,d,angle] of [[-60,-60,38,26,43,-.9],[-33,-85,46,28,46,-.52],[39,-67,52,29,52,.62],[0,-93,43,24,53,.3],[-22,-65,52,25,67,-.51],[64,-79,26,18,42,.88]])
+  part(x,y,w,h,d,25,hair,angle)
+ if(look.hat){
+  part(0,-83,101,51,8,90,'218877')
+  part(0,-59,101,19,75,51,'35b596')
+  part(0,-91,13,13,99,5,'ffdd89')
+ }
+ if(glasses){
+  for(let m of [-1,1]){
+   for(let i=0;i<96;i++){
+    const t=i*Math.PI/48,x=32+25*Math.cos(t)
+    part(m*x,11+23*Math.sin(t),2.4,2.4,89-.14*(x-7),2.4,ink)
+   }
+   // Temple curves around the outside of the lens and rests on the ear.
+   for(let i=0;i<=38;i++){
+    const t=i/38
+    part(m*(57+29*Math.sin(t*1.65)),10-6*Math.sin(t*2.4),2.3,2.2,82-80*t,2.8,ink)
+   }
+  }
+  part(0,6,10,2,89,2,ink)
+ }
+ if(mask){
+  for(let m of [-1,1])for(let i=0;i<=27;i++){
+   const t=i/27
+   part(m*(55+34*Math.sin(t*1.48)),42-23*t,3,3,70-60*t,3,'c1eeff')
+  }
+  part(0,55,62,39,69,26,'88d6ec')
+  for(let j=0;j<3;j++)for(let x=-36;x<=36;x+=2){
+   const y=46+j*10
+   part(x,y,1.6,1.2,69+26*Math.sqrt(1-(x/62)**2-((y-55)/39)**2),1,'d8f8ff')
+  }
+ }
+ return {n,z,im}
+}
+const $=id=>document.getElementById(id)
+let savedTask=0,en=false,free=false,m=0,s={},completed=new Set(),timer=null
+const T=x=>x.split('|')[+en]??x
+const tasks=[
+['初次解鎖|First unlock','讓手機認識你|Meet your phone','先掃描小岳的臉，再用同一張臉解鎖。|Scan Yue’s face, then unlock with the same face.','登錄時先取得樣本，建立供日後比對的特徵模板。之後系統會把新樣本與模板比較。|Enrollment creates a reference template. Later scans are compared against it.','特徵模板是怎麼來的？|What is a template?','臉部影像可以經由模型轉換成一串數值，保留方便比對的特徵。本例只比較模型的臉寬、雙眼間距和鼻寬三個設計值。本關直接用模型參數，三個值相同就通過。真實臉部比對容許差異，下一關可觀察分數和門檻。真實系統可能需要多個角度、品質檢查及其他防護，模板也需要保密。|A model can encode a face as a vector for comparison. This demo compares model face width, eye spacing and nose width directly, requiring equal parameters for this exercise. Real matching tolerates variation. See the next task. Real devices may require multiple views and quality checks. Templates need protection.'],
+['變裝挑戰|Dress up','戴上眼鏡還認得嗎？|Still a match?','改變一件配件，看看比對分數怎麼變。再試一次解鎖。|Change an accessory, compare scores and try unlocking.','遮住的區域會減少可用線索。角度與遮擋的影響依裝置而異。|Occlusion hides evidence. Poses and accessories affect systems differently.','分數等於「是本人」的機率嗎？|Does 90 mean 90% certain?','相似分數只是一種比較尺度。本例用正面無配件的小岳當模板，起始 96 分，眼鏡減 6、口罩減 22、帽子減 3、鬍子減 8（戴口罩時不重複扣）、彩妝減 2、每轉 2.5° 約減 1。達 80 分就接受。這些規則只用來做比較。|The toy score starts at 96. Subtract 6 for glasses, 22 for a mask, 3 for a cap, 8 for an uncovered beard, 2 for makeup and about 1 per 2.5° turn. The cutoff is 80. The score is not a probability.'],
+['關燈看看|Lights out','熄燈後，手機還看得見嗎？|Can it see in the dark?','把房間調暗，再開關紅外線照明，看右圖。|Dim the room. Toggle infrared light and watch the sensor.','主動近紅外線照明能讓對應的相機在黑暗中取得反射光。|Active near-infrared lighting lets a compatible camera see reflected light in darkness.','紅外線看見的是體溫嗎？|Does infrared show temperature?','這裡的近紅外線相機接收反射光。熱像儀則利用物體發出的熱輻射。灰階圖由虛擬人物亮度換算，未模擬材料真實的紅外線反射率。|This camera sees reflected near-infrared light. Thermal cameras detect emitted radiation. The grayscale view approximates brightness, not material reflectance.'],
+['照片實驗|Flat photo','照片也有鼻子，差在哪？|What makes a photo different?','切換「照片」再拖動角度，與「立體人臉」比較。|Switch to a photo, turn it and compare with the 3D face.','照片上的鼻子有明暗，表面卻沒有鼻子的起伏。|A photographed nose has shading but no protruding surface.','一張深度圖能證明是真人嗎？|Is depth proof of life?','深度是辨別平面與立體的一項線索。立體物件也有深度，實際呈現攻擊偵測還可能結合材質、動態及其他感測資訊。|Depth can help distinguish a flat print. Other objects also have depth. Presentation attack detection may combine material, motion and other signals.'],
+['相似的臉|Lookalikes','門檻調高就更好嗎？|Is stricter always better?','先試 70，再試 95。看誰被擋在門外。|Try 70, then 95. Watch who gets turned away.','門檻越高，這批樣本的誤接受會減少，但也可能把本人擋在外面。|A higher threshold can reject more impostors and also more genuine attempts.','為什麼要分開看兩種錯誤？|Why count errors separately?','被接受的他人樣本與被拒絕的本人樣本有不同的分母。這裡各用三筆手設分數，不能推論真實人口、雙胞胎表現或裝置安全率。|False matches and false non-matches use separate populations. Three invented scores per group cannot establish real error rates or twin performance.'],
+['指紋迷宮|Fingertip','指紋只按到一半呢？|What if you miss the center?','左右移動指腹，讓三個標記都進入取樣框。|Slide the finger to bring all three marks into the sensor.','感測器只取得覆蓋範圍內的紋路。局部重疊越少，能比較的線索通常越少。|A sensor samples part of the pattern. Less overlap usually leaves fewer clues.','怎麼讀取指紋？|How do readers sense ridges?','光學式看光線形成的紋路，電容式感測局部電容差異，超音波式利用回波。圖中標出兩個紋線端點與一個分岔。真實比對還看方向與相對位置，沒有三點就能解鎖的通則。|Optical sensors use light, capacitive sensors measure capacitance differences, and ultrasonic sensors use echoes. The diagram marks two endings and a fork. Actual matching considers orientation and relative positions too.'],
+['資料去哪|Privacy','銀行 App 收到我的臉嗎？|Does the bank app get my face?','按下登入，再用已登錄的虛擬人物驗證。|Request a login, then authenticate with the enrolled avatar.','這個 App 使用系統驗證介面，收到驗證結果，不會透過這個介面拿到臉部模板。|With this system prompt, the app gets a result without receiving a face template.','和開戶自拍有什麼不同？|What about identity checks?','系統驗證可以授權密鑰操作。開戶時另外拍照上傳核身是另一條資料路徑，要檢查服務商的揭露與同意流程。|System authentication may authorize a cryptographic operation. Uploading a selfie for identity checks is a separate data flow with its own privacy terms.'],
+['設計手機|Build','用 900 點設計解鎖方式|Build with 900 credits','讓「暗處」和「戴手套」兩項測試都通過。|Pass both the dark and glove tests.','選擇感測器要兼顧使用情境和成本。能取得樣本，還需要比對與安全檢查。|Sensor choices balance conditions and cost. Acquiring a sample still needs matching and safety checks.','怎麼算成本和結果？|How are results calculated?','假設手機已有安全處理和密碼備援。彩色相機需要亮處，紅外線相機在暗處需要配套照明，指紋讀取器需要裸指。結果只描述這套模型能否取得樣本，不保證解鎖。|Assume protected processing and a PIN fallback. RGB needs light, the IR camera uses a paired lamp and the fingerprint reader needs a bare finger. The test only checks sample availability.']
+]
+const modes=['原色|RGB','近紅外|IR','深度|Depth','光點|Dots','點雲|Cloud']
+const parts=['彩色相機|RGB','紅外線相機|IR camera','紅外線燈|IR lamp','指紋|Fingerprint'],cost=[200,400,150,350]
+const B=(id,label,on=null,cls='')=>'<button data-do="'+id+'" class="'+cls+'" '+(on===null?'':'aria-pressed="'+on+'"')+'>'+T(label)+'</button>'
+const slider=(key,name,l,h,suffix='')=>'<label>'+T(name)+'<input type="range" data-k="'+key+'" min="'+l+'" max="'+h+'" value="'+s[key]+'"><output id="v'+key+'">'+s[key]+suffix+'</output></label>'
+function init(i){
+ clearTimeout(timer);stopMotion();m=i
+ s={scene:1,route:0,login:false,upload:false,hat:false,beard:false,makeup:false,blink:false,poke:false,tilt:0,other:false,template:null,match:null,yaw:0,mode:[2,0,1,2,0,0,2,0][m],mask:false,glasses:false,photo:false,lamp:true,light:100,cut:80,shift:-89,step:0,seen:0,scan:false,parts:[true,false,false,false],tested:false,preset:false}
+ render()
+}
+const outfits={glasses:'眼鏡|Glasses',mask:'口罩|Mask',hat:'球帽|Cap',beard:'鬍子|Beard',makeup:'彩妝|Makeup'}
+const score=()=>Math.max(0,96-(s.mask?22:0)-(s.hat?3:0)-(!s.mask&&s.beard?8:0)-(s.makeup?2:0)-(s.glasses?6:0)-Math.round(Math.abs(s.yaw)*.4))
+const ridge=(x,i)=>i*13+0.00265*x*x+3*Math.sin(x/30)
+const markers=[[-60,ridge(-60,-4)],[46,ridge(46,0)],[15,ridge(15,5)]]
+const count=()=>markers.filter(([x])=>Math.abs(x+s.shift)<=88).length
+const sum=()=>cost.reduce((t,c,i)=>t+(s.parts[i]?c:0),0)
+function nav(){
+ $('nav').innerHTML=tasks.map((t,i)=>B('m'+i,'<i>'+(completed.has(i)?'✓':'0'+(i+1))+'</i>'+T(t[0]),i===m)).join('')
+ $('progress').innerHTML=completed.size+' / 8<br>'+tasks.map((_,i)=>'<span '+(i<completed.size?'style="background:var(--red)"':'')+'></span>').join('')
+ $('free').textContent=T(free?'回任務|Missions':'自由探索|Explore')
+ $('free').setAttribute('aria-pressed',free)
+}
+function render(){
+ updateSharing()
+ document.documentElement.lang=en?'en':'zh-Hant'
+ $('langBtn').textContent=en?'中':'EN'
+ $('themeBtn').textContent=T(document.documentElement.dataset.theme==='dark'?'亮色|Light':'暗色|Dark')
+ document.querySelectorAll('header [data-zh]').forEach(el=>el.textContent=en?el.dataset.en:el.dataset.zh)
+ $('title').innerHTML=T('手機怎麼知道<em>是我？</em>|How does my phone know <em>it’s me?</em>')
+ $('subtitle').textContent=T('轉動小岳的臉，看看手機眼中的你。全程使用虛擬樣本。|Turn Yue’s face and look through a phone sensor. Synthetic samples only.')
+ $('usage').textContent=T('使用說明|About')
+ $('safety').textContent=T('教學模擬 · 不啟用相機、不讀取指紋。分數與成本為自訂範例。|Simulation · No camera or fingerprint access. Scores and costs are illustrative.')
+ const t=tasks[m]
+ $('lead').innerHTML='<span class="number">'+(free?'∞':'0'+(m+1))+'</span><div><h2>'+T(free?'自由探索感測器|Explore the sensors':t[1])+'</h2><p id="guide">'+T(free?'試著把人臉換成照片，調暗光線，再比較不同感測器。|Change the pose, lighting or subject and switch sensors.':t[2])+'</p></div>'+B('reset','↻ 重設|↻ Reset')
+ $('learn').innerHTML=[...(free?[]:[[t[4],t[5]]]),['深度、光點與點雲怎麼看？|How do I read the sensor views?','深度圖用顏色標示距離，青色近、紫色遠。點雲是從表面抽出的空間座標。結構光系統會投射已知圖案，觀察圖案在物體上的偏移來推估深度。本頁直接從幾何模型算深度，光點只示意投影。|Depth uses mint for near and violet for far. Point clouds sample surface positions. Structured light infers depth from shifts in a known pattern. Here depth comes directly from geometry. Dots illustrate projection.'],['帶走這一句|Takeaway','手機把這次量到的特徵和登錄資料比對，再依門檻做決定。這個決定有可能出錯。|Your phone compares a new sample to a reference. A threshold turns similarity into a decision that can be wrong.']].map(([q,a])=>'<details><summary>'+T(q)+'</summary><p>'+T(a)+'</p></details>').join('')
+ let tools='',tabs=''
+ const lab=[4,6,7].includes(m)
+ document.querySelector('article').classList.toggle('lab',lab)
+ $('work').replaceChildren()
+ $('tools').replaceChildren();$('tabs').replaceChildren();$('explain').replaceChildren()
+ if(lab)return challenge()
+ $('human').tabIndex=m<4&&!s.photo?0:-1
+ $('human').setAttribute('aria-label',T(m===5?'指紋取樣圖|Fingerprint sample':s.photo?'照片|Photo':'輕點人物打招呼，左右拖曳轉頭|Tap to greet, drag to turn'))
+ $('human').setAttribute('role',m<4&&!s.photo?'button':'img')
+
+ const row=x=>'<div class="row">'+x+'</div>'
+ if(m<4){
+  tools=slider('yaw','轉頭|Turn',-65,65,'°')
+  if(m===0&&!free&&s.step)tools+=row(B('owner','小岳|Yue',!s.other)+B('other','小晴|Qing',s.other))
+  if(m===1||free){
+   tools+='<div class="row presets"><small>'+T('一鍵換裝|Looks')+'</small>'+B('look1','球場|Ball game')+B('look2','舞台|Stage')+B('look3','大鬍子|Bearded')+B('look0','卸下全部|Clear')+'</div>'
+   tools+=row(Object.entries(outfits).map(([k,t])=>B(k,t,s[k])).join(''))
+  }
+  if(m===2||free)tools+=slider('light','環境光|Room light',0,100,'%')+row(B('dark',s.light?'關燈|Lights off':'開燈|Lights on')+B('lamp','紅外線燈|IR lamp',s.lamp))
+  if(m===3||free)tools+=row(B('face','立體人臉|3D face',!s.photo)+B('photo','照片|Photo',s.photo))
+  if(!free&&m<2)tools+=B('scan',s.scan?'掃描中…|Scanning…':!m&&!s.step?'◎ 掃描並登錄|◎ Scan to enroll':s.step===2?'↻ 再試解鎖|↻ Try again':'◎ 嘗試解鎖|◎ Try unlock',null,'main')
+  tabs=modes.map((v,i)=>B('v'+i,v,s.mode===i)).join('')
+ }else if(m===5){
+  tools=slider('shift','移動指腹|Slide',-135,135)+B('center','對準中心|Center')
+  tabs=T('○ 紋線端點　◇ 分岔點|○ Ending　◇ Bifurcation')
+ }
+ $('tools').innerHTML=tools;$('tabs').innerHTML=tabs
+ update()
+}
+function update(){
+ if([4,6,7].includes(m))return challenge()
+ let t=tasks[m],head='',note=T(t[3]),ok=false
+ const status=(pass,yes,no)=>'<span class="'+(pass?'good':'bad')+'">'+T(pass?yes:no)+'</span>'
+ if(m===0&&!free){
+  head=T(['尚未登錄|No reference yet','已登錄 · 現在手機鎖定了|Enrolled · Phone locked','解鎖成功|Unlocked'][s.step])
+  if(!s.step)note=T('掃描會建立比對基準。右邊試試「深度」，看看鼻尖與耳朵的顏色。|Scan to create a reference. Compare the nose and ears in Depth.')
+  if(s.step===1){
+   $('guide').textContent=T('已登錄小岳。選一個人來嘗試解鎖。|Yue enrolled. Pick someone to try unlocking.')
+   head=T('已鎖定 · 登錄者是小岳|Locked · Yue enrolled')
+  }
+  if(s.template){
+   note=T('臉寬、眼距、鼻寬（模型單位）|Face width, eye spacing, nose width (model units)')+'<br>'+T('已登錄 |Reference ')+s.template.join(' · ')+'　'+T('本次 |Attempt ')+(s.attempt?s.attempt.join(' · '):'—')
+   if(s.match===false){
+    head='<span class="bad">'+T('資料不吻合 · 保持鎖定|Different features · Locked')+'</span>'
+    $('guide').textContent=T('小晴的特徵和小岳不同。換回小岳，再解鎖一次。|Qing has different features. Switch back to Yue and try again.')
+   }
+  }
+  if(s.step===2)$('guide').textContent=T('兩次樣本吻合。換個角度再試，或挑戰變裝。|Matched. Change your angle or try accessories.')
+  if(s.retry){head=T('角度太斜，請轉回正面|Turn back toward the sensor');note=T('這個模型只接受正面左右 35° 以內的掃描。|This demo needs a view within 35° of center.')}
+  ok=s.step===2&&!s.retry
+ }else if(m===0){head=''}else if(m===1){
+  head=T('相似分數 |Score ')+score()+T(' 分 · 門檻 80| · Cutoff 80')
+  if(s.step)head+=' · '+status(score()>=80,'解鎖成功|Unlocked','未通過|Rejected')
+  const dressed=Object.keys(outfits).some(k=>s[k])
+  ok=s.step===2&&dressed
+  note=T('示意扣分 · |Example deductions · ')+[s.glasses?'−6 '+T(outfits.glasses):'',s.hat?'−3 '+T(outfits.hat):'',s.makeup?'−2 '+T(outfits.makeup):'',s.mask?'−22 '+T(outfits.mask):s.beard?'−8 '+T(outfits.beard):'',s.yaw?'−'+Math.round(Math.abs(s.yaw)*.4)+T(' 轉頭| turn'):''].filter(Boolean).join(' · ')
+  if(!dressed&&!s.yaw)note=T('先選一套造型，再試著只改變一個配件。|Choose a look, then try changing just one accessory.')
+  if(s.mask&&s.beard)note+=T('。口罩遮住部分鬍子，這裡不再重複扣分。|. The mask hides the beard, so we skip the beard penalty.')
+  note+='<br>'+T('起始 96 分。這是自訂規則，實際影響依裝置而異。|Start at 96. Actual effects vary across devices.')
+  if(!dressed&&s.step)$('guide').textContent=T('已量到原本的分數。穿戴一件配件再試。|Try again with an accessory.')
+ }else if(m===2){
+  head=T(s.light>12?'還有環境光|Room is lit':s.lamp?'只剩近紅外線照明|IR only':'兩種光源都很弱或關閉|Little or no light')
+  ok=s.seen===3
+ }else if(m===3){
+  head=T(s.photo?'平面 · 整張紙一起傾斜|Print · The whole sheet tilts':'立體 · 鼻尖比耳朵近|3D · The nose is closer')
+  ok=s.seen===3
+ }else if(m===5){
+  head=T('取樣框內的特徵 |Features in frame ')+count()+' / 3';ok=count()===3
+ }
+ if(m<4){
+  if(free){head=T(modes[s.mode]);ok=false}
+  if(free||m===0&&s.step===0&&s.mode!==2)note=T(['彩色相機依賴可見光。試著轉動人物。|RGB depends on visible light. Turn the face.','主動近紅外線模式使用另外的光源。|Active IR uses its own light.','青色近、紫色遠。幾何預覽不受室內光源影響。|Mint is near. Geometry ignores lighting.','光點落在不同深度的表面，圖案會偏移。|Projected dots shift with surface depth.','從深度圖抽取表面點，轉動時觀察輪廓。|Sampled surface points reveal the outline.'][s.mode])
+  if(m===2&&s.mode===1&&s.light<=12&&s.lamp&&s.seen!==3)note=T('房間暗了，近紅外線燈還在照亮小岳。關掉它，看看右圖剩下什麼。|The IR lamp still lights Yue in darkness. Turn it off and watch the right side.')
+  if(m===2&&s.mode===3&&!s.lamp)note=T('光點投影也使用紅外線，這個範例用同一個開關控制。|The projector shares the IR switch in this model.')
+  if(m===2&&(s.mode===2||s.mode===4))note=T('這是模型幾何預覽，即使關燈也能檢視。切回近紅外做實驗。|This geometry preview ignores lighting. Switch to IR for the experiment.')
+  if(s.scan){document.querySelector('[data-k=yaw]').disabled=true;head=T('掃描中…|Scanning…');ok=false}
+ }
+ $('explain').innerHTML='<b>'+head+'</b>'+note
+ if(!free){
+  if(m===2&&s.seen===3)$('guide').textContent=T('試著來回開關紅外線燈，觀察左右的差異。|Toggle the IR lamp again to compare both sides.')
+  if(m===2&&s.seen!==3)$('guide').textContent=T(s.light>12?'先關掉房間的燈，再切換紅外線燈。|Turn off room light, then toggle the IR lamp.':s.mode!==1?'切到近紅外，看看感測器接收到什麼。|Switch to IR to see reflected light.':s.lamp?'保持房間暗著，關掉紅外線燈。|Keep the room dark. Turn off the IR lamp.':'打開紅外線燈，觀察右圖。|Turn the IR lamp on and watch the right side.')
+  if(m===3)$('guide').textContent=T(s.seen===3?'觀察鼻尖的顏色，兩種表面差在哪？|Compare the color of the nose.':Math.abs(s.yaw)<15?'左右轉動至少 15°，再切換照片和立體人臉。|Turn at least 15°, then switch between face and photo.':s.photo?'保持角度，切回立體人臉，比較鼻尖的起伏。|Keep the angle. Switch to the 3D face and compare the nose.':'保持角度，換成照片，觀察顏色怎麼變。|Keep the angle and switch to the photo.')
+ }
+ if(ok&&!free)completed.add(m)
+ nav()
+ $('done').innerHTML=ok&&!free?'<b class="good">✓ '+T(['登錄提供基準，解鎖才進行比對。|Enroll first, then compare.','配件變了，分數也跟著變。|Accessories change the score.','關掉房間的燈，還有另一種光。|A dark room can still have IR.','傾斜的紙有遠近，卻沒有鼻尖的凸起。|A tilted print has depth variation but no nose relief.','門檻影響兩種錯誤。|The cutoff affects both errors.','移動手指改變了取樣範圍。|Movement changes the sample.','驗證成功，臉部模板留在系統內。|Verified. The template stayed on device.','設計完成！換一組零件比較。|Built! Try another setup.'][m])+'</b>'+B('next',m===7?'自由探索 →|Explore →':'下一個任務 →|Next →'):''
+ paint()
+}
+const samples=[98,89,74,84,67,58]
+let key='',source,frame=document.createElement('canvas')
+frame.width=frame.height=440
+function drawFace(ctx,mode,photo){
+ let angle=s.yaw*Math.PI/180,cache=[photo?0:s.yaw,s.glasses,s.mask,s.other,s.hat,s.makeup,s.beard,s.blink,s.lid,s.tilt,s.poke].join(',')
+ if(cache!==key){key=cache;source=portrait(photo?0:angle,s.glasses,s.mask,s.other)}
+ const {z,im,n}=source
+ const pic=new ImageData(new Uint8ClampedArray(im.data),n,n),data=pic.data
+ let ir=s.lamp?1:mode===3?0:s.light/300
+ if(photo)ctx.scale(Math.cos(angle),1)
+ if(mode===0){
+  frame.getContext('2d').putImageData(im,0,0)
+  ctx.filter='brightness('+s.light+'%)'
+  if(photo){ctx.fillStyle='#eeeaff';ctx.fillRect(-203,-228,406,456);ctx.fillStyle='#8170cc';ctx.fillRect(-193,-218,386,436);ctx.beginPath();ctx.rect(-193,-218,386,436);ctx.clip()}
+  ctx.drawImage(frame,-220,-220)
+ }else{
+  for(let y=0;y<n;y++)for(let x=0;x<n;x++){
+   let j=y*n+x,i=j*4,d=z[j]
+   if(photo){
+    if(x<29||x>411||y<5||y>435){data[i+3]=0;continue}
+    if(d===-500){data[i]=122;data[i+1]=111;data[i+2]=193;data[i+3]=255}
+    d=-(x-220)*Math.sin(angle)/1.52
+   }else if(d===-500)continue
+   const v=Math.min(1,Math.max(0,(d+56)/155)),l=(data[i]+data[i+1]*2+data[i+2])*.25
+   if(mode===1){
+    data[i]=l*ir;data[i+1]=l*ir;data[i+2]=(l+14)*ir
+   }else if(mode===3){
+    const dot=Math.hypot((x+300+d*.29)%14-7,(y+7)%14-7)<2
+    data[i]=(dot?140:l*.25)*ir;data[i+1]=(dot?255:l*.26)*ir;data[i+2]=(dot?255:l*.6)*ir
+   }else{
+    const b=mode===4?1.32:1
+    data[i]=(143-70*v)*b;data[i+1]=(61+190*v*v)*b;data[i+2]=(238-30*v)*b
+    if(mode===4&&(x%7>2||y%7>2))data[i+3]=0
+    if(mode===2&&Math.floor(d+200)%12===0){data[i]+=26;data[i+1]+=18}
+   }
+  }
+  frame.getContext('2d').putImageData(pic,0,0)
+  ctx.drawImage(frame,-220,-220)
+ }
+}
+function paint(){
+ let left=$('human').getContext('2d'),right=$('sensor').getContext('2d')
+ const txt=(c,x,y,t,sz=21,color='#fff',align='center')=>{c.fillStyle=color;c.textAlign=align;c.font='bold '+sz+'px system-ui';c.fillText(T(t),x,y,445)}
+ const box=(c,x,y,w,h,col,stroke=false,r=14)=>{c.beginPath();c.roundRect(x,y,w,h,r);if(stroke){c.strokeStyle=col;c.lineWidth=3;c.stroke()}else{c.fillStyle=col;c.fill()}}
+ const mint='#74f6d1'
+ for(let c of [left,right]){c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,540,540)}
+ let labels=[s.other?'小晴 · 虛擬人物|QING · AVATAR':'小岳 · 虛擬人物|YUE · AVATAR',modes[s.mode],T(s.photo?'↔ 旋轉 |↔ Drag ':'輕戳 · 旋轉 |Tap · Turn ')+s.yaw+'°',['彩色相機|Color','反射光示意|IR simulation','青色近 · 紫色遠|Mint near · Violet far','結構光示意|Projected dots','表面座標|Surface points'][s.mode]]
+ $('human').style.cursor=m<4||m===5?'ew-resize':'default'
+ $('sensor').style.cursor='default'
+ if(m<4){
+  for(let c of [left,right]){
+   c.save();c.translate(270,264);c.scale(1.12,1.12)
+   drawFace(c,c===left?0:s.mode,s.photo);c.restore()
+   c.save();c.translate(270,270)
+   for(let k=0;k<4;k++){c.rotate(Math.PI/2);c.beginPath();c.moveTo(128,-177);c.lineTo(177,-177);c.lineTo(177,-128);c.lineWidth=4;c.strokeStyle=c===left?'#ffffffa1':mint;c.stroke()}
+   c.restore()
+  }
+  if(m===2||free)$('human').parentElement.style.backgroundColor='#050816'
+  $('human').parentElement.style.backgroundImage=(m===2||free)?'linear-gradient(rgba(4,7,20,'+((100-s.light)*.009)+'),rgba(4,7,20,'+((100-s.light)*.009)+')),radial-gradient(ellipse at 50% 68%,#8066e4,#403381 49%,#201c49 85%)':''
+  if(s.mode===2||s.mode===4){
+   const grad=right.createLinearGradient(0,114,0,425);grad.addColorStop(0,'#49fbd0');grad.addColorStop(1,'#8f3dee');right.fillStyle=grad;right.fillRect(491,114,8,311)
+  }
+  if(!m&&!free&&s.template){
+   const unlocked=s.step===2&&!s.retry
+   box(left,425,40,77,77,unlocked?'#154439':'#161931')
+   left.strokeStyle=unlocked?mint:'#fcce74';left.lineWidth=5
+   left.beginPath();left.arc(unlocked?477:463,75,12,Math.PI,Math.PI*2);left.stroke()
+   box(left,445,75,36,25,unlocked?mint:'#fcce74',false,6)
+  }
+  if(s.scan)for(let c of [left,right]){
+   c.save();c.shadowBlur=16;c.shadowColor=mint;c.fillStyle=mint;c.fillRect(63,90+s.phase*355,414,5);c.restore()
+  }
+ }else if(m===5){
+  labels=['虛擬指腹|FINGER','感測器取樣|SAMPLE','↔ 拖曳指腹|↔ Drag finger',count()+' / 3']
+  for(let c of [left,right]){
+   c.save();c.translate(270,270)
+   if(c===right){c.scale(1.85,1.85);c.beginPath();c.rect(-88,-108,176,216);c.clip()}
+   c.translate(s.shift,0)
+   box(c,-149,-189,298,475,c===left?'#ffbd99':'#142644',false,147)
+   c.lineWidth=4;c.strokeStyle=c===left?'#9d524e':'#80ddec'
+   c.lineCap='round'
+   for(let i=-12;i<=12;i++){
+    c.beginPath()
+    const end=i===-4?-60:i===5?15:120
+    for(let x=-120;x<=end;x++){
+     let y=ridge(x,i)
+     if(i===-1&&x>46)y=ridge(x,0)-13*(1-Math.exp(-(x-46)/19))
+     if(i===-1&&x<46)continue
+     if(i===-1&&x===46)y=ridge(x,0)
+     if(i===-2&&x>46)y+=5*(1-Math.exp(-(x-46)/19))
+     c.lineTo(x,y)
+    }
+    c.stroke()
+   }
+   // A branch splits a neighboring pair of ridges at the central landmark.
+   c.strokeStyle=c===left?'#7e2994':'#ffbe56'
+   markers.forEach(([x,y],i)=>{
+    c.beginPath()
+    if(i===1){c.moveTo(x-13,y);c.lineTo(x,y-13);c.lineTo(x+13,y);c.lineTo(x,y+13);c.closePath()}
+    else c.arc(x,y,11,0,7)
+    c.stroke()
+   })
+   c.restore()
+  }
+  box(left,182,162,176,216,'white',true)
+ }
+ ;['lc','rc','lh','rh'].forEach((k,i)=>$(k).textContent=T(labels[i]))
+}
+function changed(){
+ if(m===1)s.step=0
+ if(m===2&&s.light<=12&&s.mode===1)s.seen|=s.lamp?1:2
+ if(m===3&&Math.abs(s.yaw)>=15&&s.mode===2)s.seen|=s.photo?1:2
+ if(m===4)s.seen|=s.cut<=74?1:s.cut>84?2:0
+ s.retry=false
+}
+function slide(k,value){
+ s[k]=value;changed()
+ if(m<2&&!free)$('tools').querySelector('[data-do=scan]').textContent=T(m||s.template?'◎ 嘗試解鎖|◎ Try unlock':'◎ 掃描並登錄|◎ Scan to enroll')
+ if(!free&&m===0&&s.template){s.step=1;s.attempt=null;s.match=null;$('guide').textContent=T('選擇人物，再次解鎖。|Choose an avatar and try again.')}
+ $('v'+k).textContent=value+({yaw:'°',light:'%'}[k]||'')
+ if(k==='light')document.querySelector('[data-do=dark]').textContent=T(s.light?'關燈|Lights off':'開燈|Lights on')
+ update()
+}
+document.addEventListener('input',e=>{
+ let k=e.target.dataset.k
+ if(k)slide(k,+e.target.value)
+})
+let drag
+$('human').onpointerdown=e=>{
+ if(s.scan||m>3&&m!==5)return
+ const k=m===5?'shift':'yaw'
+ drag={x:e.clientX,y:e.clientY,v:s[k],k};$('human').setPointerCapture(e.pointerId)
+}
+$('human').onlostpointercapture=()=>drag=null
+$('human').onpointermove=e=>{
+ if(!drag||!e.buttons)return
+ if(Math.abs(e.clientX-drag.x)<4&&!drag.moved)return
+ drag.moved=true
+ let {k,x,v}=drag,el=document.querySelector('[data-k='+k+']')
+ if(!el)return
+ el.value=Math.round(v+(e.clientX-x)*(m===5?540:150)/$('human').clientWidth)
+ slide(k,+el.value)
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return
+ const a=b.dataset.do
+ if(b.id==='langBtn'){en=!en;render();return}
+ if(b.id==='themeBtn'){let r=document.documentElement;r.dataset.theme=r.dataset.theme==='dark'?'light':'dark';render();return}
+ if(!a)return
+ if(a==='about'){
+  $('info').innerHTML='<h2>'+T('使用說明|About')+'</h2><p>'+T('這是岳讀AI 的靜態互動教材。所有操作都在分頁內，不存取相機或生物資料。重新整理會清空進度。網站由 GitHub Pages 託管。內容由作者與 AI 協作，僅供學習參考。歡迎透過 IG @yue_cyuan 回報錯誤。|This interactive lesson runs in the tab. No camera or biometric data is accessed. Reloading clears progress. The site uses GitHub Pages. Created with AI for learning. Check claims and report errors via IG @yue_cyuan.')+'</p>'+B('close','關閉|Close')
+  $('info').showModal();return
+ }
+ if(a==='close')return $('info').close()
+ if(/^m\d/.test(a)){free=false;return init(+a[1])}
+ if(a==='reset')return init(m)
+ if(a==='free'){if(!free)savedTask=m;free=!free;return init(free?0:savedTask)}
+ if(a==='next'){
+  if(m===7)savedTask=7
+  free=m===7
+  init((m+1)%8)
+  $('lead').tabIndex=-1
+  $('lead').focus({preventScroll:true})
+  if($('lead').getBoundingClientRect().top<80)$('lead').scrollIntoView({behavior:'instant',block:'start'})
+  return
+ }
+ if(s.scan)return
+ if(a==='scan'){
+  stopMotion()
+  s.phase=0;s.scan=true;render()
+  const start=performance.now()
+  timer=setInterval(()=>{
+   s.phase=Math.min(1,(performance.now()-start)/720)
+   if(s.phase<1&&!matchMedia('(prefers-reduced-motion: reduce)').matches){paint();return}
+   clearInterval(timer);s.scan=false;s.retry=!m&&Math.abs(s.yaw)>35
+   if(!s.retry){
+    if(m===0){
+     const vector=s.other?[158,70,24]:[168,64,18]
+     if(!s.template){s.template=vector;s.step=1}
+     else{
+      s.attempt=vector
+      s.match=s.template.every((n,i)=>n===vector[i])
+      s.step=s.match?2:1
+     }
+    }else s.step=2
+   }else if(m===0){s.match=null;s.attempt=null;s.step=s.template?1:0}
+   render()
+  },32);return
+ }
+ if(a==='owner'||a==='other'){stopMotion();s.other=a==='other';s.attempt=null;s.match=null;s.step=1}
+ if(/^look[0-3]$/.test(a)){
+  const set=[[],['hat','glasses'],['makeup','glasses'],['beard','hat']][+a[4]]
+  for(let k in outfits)s[k]=set.includes(k)
+ }
+ if(Object.hasOwn(outfits,a)||a==='lamp'){s[a]=!s[a];if(a==='lamp'&&!free)s.mode=1}
+ if(a==='dark')s.light=s.light?0:100
+ if(a==='face'||a==='photo'){stopMotion();s.photo=a==='photo';if(!free&&m===3)s.mode=2}
+ if(/^v\d/.test(a))s.mode=+a[1]
+ if(/^c\d/.test(a))s.cut=+a.slice(1)
+ if(a==='center')s.shift=0
+ if(['bank','signup','again'].includes(a)){
+  if(a!=='again')s.route=+(a==='signup')
+  s.step=0;s.other=false
+ }
+ if(a==='guest'||a==='member'){s.other=a==='guest';s.step=1}
+ if(a==='auth'){
+  s.step=s.step===1?2:1
+  if(s.step===2&&!s.route&&s.other){s.step=4;s.denied=true}
+  if(s.step===2)s[s.route?'upload':'login']=true
+ }
+ if(/^scene/.test(a))s.scene=+a.slice(-1)
+ if(a==='cancel')s.step=3
+ if(/^p\d/.test(a)){s.parts[a[1]]=!s.parts[a[1]];s.tested=false}
+ if(a==='test'){
+  s.tested=sum()<=900&&sum()>0
+  if(s.tested)s.previous={parts:s.parts.slice(),total:sum(),passed:Array.from(document.querySelectorAll('.tests span'),el=>el.classList.contains('good'))}
+ }
+ changed();render()
+ if(e.detail===0)document.querySelector('[data-do="'+a+'"]')?.focus({preventScroll:true})
+})
+const iconCache={}
+function portraitIcon(other){
+ if(!iconCache[+other]){
+  const f=portrait(other?-.08:.49,false,false,other,{}),c=document.createElement('canvas')
+  c.width=c.height=f.n
+  c.getContext('2d').putImageData(f.im,0,0)
+  iconCache[+other]=c.toDataURL('image/webp',.9)
+ }
+ return '<img src="'+iconCache[+other]+'" alt="">'
+}
+const why=(title,note)=>'<div class="why"><b>'+T(title)+'</b>'+T(note)+'</div>'
+function challenge(){
+ const work=$('work'),guide=$('guide')
+ let ok=false,summary=''
+ if(m===4){
+  if(!work.firstChild){
+   work.innerHTML='<div id="pair" class="duo"></div><div class="box">'+slider('cut','放行門檻|Cutoff',55,100)+'<div class="spread"><small>'+T('← 較寬鬆|← Easier')+'</small><div class="row">'+[70,80,95].map(x=>B('c'+x,String(x))).join('')+'</div><small>'+T('較嚴格 →|Stricter →')+'</small></div></div><div id="pairWhy"></div><div id="stats" class="duo stats"></div><small>'+T('同一批模擬分數，達到門檻即放行。長條上的直線代表門檻。|Fixed examples. A score at or above the vertical line passes.')+'</small>'
+  }
+  const pass=i=>samples[i]>=s.cut
+  $('pair').innerHTML=[2,3].map((i,j)=>{
+   const good=pass(i)!==Boolean(j)
+   return '<div class="person">'+portraitIcon(!!j)+'<div><strong>'+T(j?'小晴 · 其他人|Qing · visitor':'小岳 · 本人|Yue · owner')+'</strong><small>'+T(j?'長得像小岳|Similar features':'這次轉了頭|Head turned')+'</small><br><span class="grade">'+samples[i]+(pass(i)?' ≥ ':' < ')+s.cut+'</span><b class="'+(good?'fine':'warn')+'">'+T(pass(i)?(j?'誤接受 · 讓他人進入|Wrongly let in':'本人進來了|Owner admitted'):(j?'擋下其他人|Visitor blocked':'誤拒絕 · 本人進不去|Owner locked out'))+'</b></div></div>'
+  }).join('')
+  const names=['小岳正面|Front view','小岳戴眼鏡|Glasses','小岳轉頭|Turned','小晴|Qing','同學|Classmate','路人|Stranger']
+  $('stats').innerHTML=[0,3].map(start=>{
+   let n=0,rows=''
+   for(let i=start;i<start+3;i++){
+    const wrong=pass(i)===(i>=3)
+    n+=Number(wrong)
+    rows+='<div class="sample"><span>'+T(names[i])+'</span><div class="track" style="--threshold:'+s.cut+'%"><span style="width:'+samples[i]+'%"></span></div><i class="'+(wrong?'bad':'good')+'">'+samples[i]+' · '+T(pass(i)?'放行|In':'擋下|Out')+'</i></div>'
+   }
+   return '<div class="box"><b>'+T(start?'他人被放行 |Visitors admitted ':'本人被拒絕 |Owner rejected ')+n+' / 3</b>'+rows+'</div>'
+  }).join('')
+  $('pairWhy').innerHTML=pass(2)?why('小岳能進來，小晴也能。|They both get in.','小晴的分數比這次的小岳更高。把門檻拉到 85 分，注意誰也被擋住了。|Qing scored higher. Move above 84 and watch who else gets locked out.'):pass(3)?why('這次剛好認反了。|Both decisions are wrong.','小岳的 74 分不夠，小晴的 84 分卻通過了。試著往左拉，讓小岳進來。|74 falls short but 84 passes. Slide left to let Yue in.'):why('小晴被擋下，小岳也進不去。|Both are locked out.','調高門檻會讓所有人更難通過。小岳可以轉回正面重試，看看下方正面樣本的分數。|A higher cutoff makes access harder for everyone. Compare Yue’s front view below.')
+  ok=s.seen===3
+  guide.textContent=T(ok?'再看看全部六次嘗試，觀察兩種錯誤怎麼變。|Compare both errors across all six attempts.':s.seen===1?'現在往右拉，擋下小晴。|Now slide right to block Qing.':s.seen===2?'現在往左拉，讓小岳進來。|Now slide left to let Yue in.':'往左拉門檻讓小岳進來，再往右拉擋下小晴。|Slide left to admit Yue, then right to block Qing.')
+  summary='這兩筆分數交錯，單靠門檻無法同時判對。|No single cutoff can classify both attempts correctly.'
+ }else if(m===6){
+  const photo=s.route===1,step=s.step,end=step===2,fail=step===3,reject=step===4
+  let bank='<svg viewBox="0 0 80 80" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"><path d="M8 29L40 9 72 29ZM10 62H70M5 70H75M18 35V57M33 35V57M47 35V57M62 35V57"/><circle cx="40" cy="22" r="3"/></svg>'
+  let packet=photo?'自拍影像|Selfie image':'驗證成功|Verified'
+  work.innerHTML='<div class="choices">'+B('bank','① 老客戶登入|① Sign in',!photo)+B('signup','② 新客戶開戶|② Open account',photo)+'</div>'+
+   '<div class="trace '+(end?'sent':'')+'"><div class="endpoint">'+portraitIcon(s.other)+'<b>'+T(photo?'手機相簿|Local image':'手機系統|Phone system')+'</b><small>'+T(photo?(step?'虛擬自拍|Mock selfie':'等待拍照|Ready'):s.other?'小晴 · 未登錄|Qing · visitor':'小岳 · 已登錄|Yue · enrolled')+'</small></div><div class="bridge"><div class="route"></div>'+T(reject?'未通過|No match':end?packet:fail?'已取消|Canceled':step?(photo?'等待同意|Await consent':'等待比對|Checking ID'):'尚未送出|Not sent')+'</div><div class="endpoint">'+(end&&photo?portraitIcon(false):bank)+'<b>YUE BANK</b><small>'+T(end?(photo?'收到自拍|Selfie received':'收到成功通知|Success received'):reject?'未授權登入|Login blocked':fail?'本次已取消|Canceled':'等待本次操作|Awaiting action')+'</small></div></div>'+
+   (!photo&&step===1?'<div class="choices">'+B('member','用小岳的臉|Use Yue',!s.other)+B('guest','換小晴試試|Try Qing',s.other)+'</div>':'')+
+   '<div class="receipt"><div><strong>'+T(reject?'小晴與模板不符，無法查看餘額。|Qing did not match. Balance locked.':fail?'你取消了本次操作。|You canceled.':end?(photo?'銀行收到了影像副本。|The bank got a copy.':'銀行 App 收到驗證成功。|The app got a success result.'):step?(photo?'同意把這張虛擬自拍交給銀行嗎？|Send this simulated selfie?':'同意由手機比對臉部嗎？|Let the phone compare your face?'):(photo?'新帳戶需要另外核對身分。|A new account needs an identity check.':'已登錄的小岳要查看餘額。|Yue wants to check the balance.'))+'</strong><small>'+T(photo?'模擬開戶，不會開啟相機或上傳資料。|Simulated only. No camera or upload.':'臉部模板留在手機裡。|The face template stays on the phone.')+'</small></div>'+
+   (reject?B('member','換小岳再試|Retry as Yue',null,'main'):end?B(photo?'bank':'signup',photo?'改試登入 →|Try sign-in →':'改試開戶 →|Try sign-up →',null,'main')+B('again','再試|Replay'):B('auth',step?(photo?'同意模擬傳送|Send mock photo':'允許系統驗證|Verify locally'):(photo?'模擬自拍|Take mock selfie':'查看餘額|Check balance'),null,'main')+(step?B('cancel','取消|Cancel'):''))+'</div>'+
+   '<div class="duo">'+['登入 · 成功通知|Login · result','開戶 · 自拍副本|Sign-up · photo'].map((t,i)=>'<div class="box"><small>'+T(t)+'</small><br><b>'+T((i?s.upload:s.login)?'已收到|Received':'尚未收到|Not received')+'</b></div>').join('')+'</div>'+
+   why('銀行端收件紀錄|Bank inbox',reject?'這次沒有成功通知。App 可得知驗證失敗，仍然拿不到模板。|The app can learn about failure without getting the template.':fail?'取消會中止這一次。已收到的舊資料不會因此消失。|Cancel stops this request. Previous receipts remain.':'登入用系統介面，開戶另外請你交出照片。真實銀行的核身流程各有不同。|This sign-in uses a system prompt. The separate sign-up asks for a photo. Banks vary.')
+  ok=s.login&&s.upload
+  guide.textContent=T(reject?'試著換成已登錄的小岳，再比較結果。|Try the enrolled face.':ok?'再試一次並取消，觀察收件紀錄。|Cancel another request and inspect the inbox.':step===1?'看清楚手機準備交出什麼，再決定是否同意。|Check what will leave the phone before deciding.':photo?'試試開戶，看看銀行端會不會出現照片。|Open an account and watch for the photo.':end?'接著試試開戶。這一次銀行會收到什麼？|Now try sign-up. What will the bank get?':'先查看餘額，再試開戶。比較銀行收到什麼。|Check the balance, then try opening an account. Compare receipts.')
+  summary='同樣用臉，兩條路徑交出去的資料不同。|Same face, different data flows.'
+ }else{
+  const [rgb,ir,lamp,fp]=s.parts,infra=ir&&lamp
+  const titles=['白天 · 裸手|Day · bare','黑夜 · 裸手|Night · bare','白天 · 手套|Day · gloves','黑夜 · 手套|Night · gloves']
+  const ways=titles.map((_,i)=>[rgb&&i%2===0?'RGB':'',infra?'IR':'',fp&&i<2?T('指紋|Print'):''].filter(Boolean).join(' + '))
+  const selected=s.scene,dark=selected%2===1,gloves=selected>=2,valid=sum()<=900&&sum()>0
+  const partIDs=['RGB','IR','IR ☼','FP']
+  const prev=s.previous
+  const delta=prev?ways.map((w,i)=>Boolean(w)===prev.passed[i]?'':(w?'＋ ':'− ')+T(titles[i])).filter(Boolean).join(' · '):''
+  const message=!sum()?'先裝一種感測器。|Add a sensor.':!valid?'超過預算，先拆下一個零件。|Over budget. Remove a part.':ways[selected]?T('能取樣的方式 · |Available · ')+ways[selected]:'沒有可用方式|No sample available'
+  const cause=ir!==lamp?'紅外線相機和燈要成對安裝，單裝一個沒有紅外線影像。|Pair the IR camera and illuminator. Either one alone cannot provide the IR view.':dark?(gloves?'沒有可見光，手套又隔開指紋。試試完整的紅外線組合。|No visible light, and gloves cover prints. Try a paired IR setup.':'沒有可見光。裸指可以按指紋，也可以搭配紅外線相機和燈。|No visible light. Try a bare finger or a paired IR setup.'):(gloves?'手套隔開指紋，日光下可以拍臉。|Gloves cover prints. A face camera can use daylight.':'白天有光，手指也能直接接觸感測器。|Daylight and bare fingers are both available.')
+  work.innerHTML='<div class="kit"><div class="rack"><div class="device"><div class="slots">'+partIDs.map((v,i)=>'<span class="'+(s.parts[i]?((i===1||i===2)&&!infra?'waiting':'lit'):'')+'">'+v+'</span>').join('')+'</div></div><div><small>YUE PHONE 08</small><strong class="'+(valid?'fine':'warn')+'">'+sum()+' / 900</strong><div class="track"><span style="width:'+Math.min(100,sum()/9)+'%"></span></div>'+T(sum()>900?'超支 |Over by ':'剩餘 |Left ')+Math.abs(900-sum())+'<br><small>'+T(ir!==lamp?'橘色 · 缺少配對零件|Amber · missing partner':'綠色 · 已可用|Mint · ready')+'</small></div></div>'+
+   '<div class="choices">'+parts.map((v,i)=>B('p'+i,(s.parts[i]?'− ':'＋ ')+T(v)+'<span>'+cost[i]+' · '+T(['亮處拍臉|Daylight','需要紅外線燈|Needs lamp','配紅外線相機|Needs IR camera','需要裸指|Bare finger'][i])+'</span>',s.parts[i])).join('')+'</div></div>'+
+   '<div class="spread"><b>'+T('環境測試 · 點選情境看原因|Choose a test to inspect')+'</b>'+B('test','記下這台手機|Save this build')+'</div><div class="tests">'+titles.map((t,i)=>B('scene'+i,T(t)+'<span class="'+(ways[i]?'good':'bad')+'">'+(ways[i]?'✓ '+ways[i]:'× '+T('無法取樣|Unavailable'))+'</span>',i===selected)).join('')+'</div>'+
+   why(T(titles[selected])+' · '+T(message),cause)+
+   (s.previous?'<div class="box">'+T('上次配置 · |Saved · ')+partIDs.filter((_,i)=>prev.parts[i]).join(' + ')+' · '+prev.total+T(' 點 · | credits · ')+prev.passed.filter(Boolean).length+'/4<br>'+T('目前可取樣 |Now ')+ways.filter(Boolean).length+'/4 · '+sum()+T(' 點| credits')+'<br><small>'+(delta||T('取樣範圍相同。換個零件再比比看。|Same coverage. Swap a part to compare.'))+'</small>'+'</div>':'')
+  ok=valid&&ways[1]&&ways[2]&&s.tested
+  guide.textContent=T(!valid?message:!ways[1]?'先解決黑夜裸手。裝指紋，或配一組紅外線相機和燈。|Solve night use with a fingerprint reader or an IR pair.':!ways[2]?'現在戴上手套。白天還能用什麼方式？|Now add gloves. What works in daylight?':!s.tested?'兩項達標！記下配置，再試著讓黑夜戴手套也能用。|Save your build. Can you cover night with gloves too?':'試著用更少點數，讓更多情境能取樣。|Try to cover more cases for less.')
+  work.querySelector('[data-do=test]').disabled=!valid
+  summary='能取得樣本只是第一步，還要通過比對。|A sample still needs to match.'
+ }
+ if(ok)completed.add(m)
+ nav()
+ $('done').innerHTML=ok?'<b class="good">✓ '+T(summary)+'</b>'+B('next',m===7?'自由探索 →|Explore →':'下一個任務 →|Next →'):''
+}
+// Small expressive changes are excluded from the sample score.
+let motionId=0
+const reduce=matchMedia('(prefers-reduced-motion: reduce)')
+function stopMotion(){
+ cancelAnimationFrame(motionId)
+ $('reaction').textContent=''
+ s.blink=s.poke=false;s.tilt=s.lid=0
+}
+function react(side=1,idle=false){
+ if(m>=4||s.photo||s.scan||document.hidden||!$('human').getClientRects().length)return
+ const startTilt=s.tilt
+ stopMotion()
+ if(!idle)$('reaction').textContent=T(s.mask?'嗨！|Hi!':s.other?'我是小晴！|Hi, Qing here!':'嘿嘿！|Hi there!')
+ const start=performance.now(),ease=x=>x*x*(3-2*x)
+ function animate(){
+  const now=performance.now()-start
+  if(now>=(idle?235:940)||s.scan){stopMotion();paint();return}
+  const closed=idle?120:185
+  const lid=reduce.matches?0:now<65?ease(now/65):now<closed?1:1-ease(Math.min(1,(now-closed)/110))
+  // Ease into the tilt, pause briefly, then settle back onto the shoulders.
+  const reach=now<285?ease(now/285):1
+  const release=ease(Math.min(1,Math.max(0,(now-355)/400)))
+  const tilt=idle||reduce.matches?0:(startTilt*(1-reach)+side*.108*reach)*(1-release)
+  if(s.lid!==lid||s.tilt!==tilt||s.poke!==!idle){
+   s.lid=lid;s.blink=lid>.82;s.poke=!idle;s.tilt=tilt;paint()
+  }
+  motionId=requestAnimationFrame(animate)
+ }
+ animate()
+}
+setInterval(()=>{
+ if(!reduce.matches&&!s.poke&&!drag&&$('human').getBoundingClientRect().top<innerHeight&&$('human').getBoundingClientRect().bottom>0)react(1,true)
+},3900)
+$('human').onpointerup=e=>{
+ if(drag&&!drag.moved&&Math.hypot(e.clientX-drag.x,e.clientY-drag.y)<8)
+  react(e.clientX<$('human').getBoundingClientRect().left+$('human').clientWidth/2?-1:1)
+ drag=null
+}
+$('human').onkeydown=e=>{
+ if(e.key==='Enter'||e.key===' '){e.preventDefault();react()}
+}
+
+const socialTitle=document.querySelector('meta[property="og:title"]').content;
+const shareURL='https://yuereadsai.github.io/biometrics/';
+let shareFile,copyTimer;
+function updateSharing(){
+ const texts={shareTitle:'如果覺得還不錯，歡迎分享給朋友|If you enjoyed it, feel free to share it with friends',shareIg:'IG 限動|IG Story',shareCopy:'複製連結|Copy link',usageTitle:'使用說明|About this site',usageLink:'使用說明|About this site',usageClose:'關閉|Close',
+ };
+ document.querySelectorAll('#share [data-i18n]').forEach(el=>el.textContent=T(texts[el.dataset.i18n]));
+ $('shareThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(socialTitle+' '+shareURL);
+ $('shareHint').textContent='';
+}
+async function copyURL(story){
+ let ok=false;
+ try{await navigator.clipboard.writeText(shareURL);ok=true}catch{
+  const tmp=document.createElement('textarea');tmp.value=shareURL;tmp.style.cssText='position:fixed;top:0;opacity:0';
+  const focus=document.activeElement;document.body.append(tmp);tmp.select();
+  try{ok=document.execCommand('copy')}catch{}finally{tmp.remove();focus?.focus({preventScroll:true})}
+ }
+ $('shareHint').textContent=ok?(story?T('已複製連結，請貼到 IG 限動的連結貼紙。|Link copied. Paste it into your IG Story link sticker.'):T('已複製|Copied')):T('請手動複製連結 |Copy this link manually ')+shareURL;
+ if(ok&&!story){
+  clearTimeout(copyTimer);$('copyLabel').textContent=T('已複製|Copied');
+  copyTimer=setTimeout(()=>$('copyLabel').textContent=T('複製連結|Copy link'),2200);
+ }
+}
+function prepareImage(){
+ if(navigator.share&&navigator.canShare&&window.File&&window.fetch){
+  shareFile??=fetch('../og-biometrics.png?v=1').then(async r=>{
+   if(!r.ok)return null;
+   const blob=await r.blob();
+   return blob.type==='image/png'?new File([blob],'og-biometrics.png',{type:blob.type}):null;
+  }).catch(()=>null);
+ }
+ return shareFile;
+}
+$('shareIg').onpointerenter=$('shareIg').onfocus=prepareImage;
+$('shareIg').onclick=async()=>{
+ $('shareHint').textContent='';
+ try{
+  const file=await prepareImage();
+  const data={files:[file],title:socialTitle,text:socialTitle,url:shareURL};
+  if(file&&navigator.canShare(data)){await navigator.share(data);return}
+ }catch(e){if(e.name==='AbortError')return}
+ await copyURL(true);
+};
+$('copyBtn').onclick=()=>copyURL(false);
+
+init(0)
+</script></body></html>
