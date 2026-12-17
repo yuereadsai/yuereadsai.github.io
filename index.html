@@ -8,7 +8,7 @@
     <title>岳讀AI / YUE Reads AI｜岳朝泉 Brady 的 AI 互動小網站</title>
     <meta
       name="description"
-      content="岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。"
+      content="岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我、Wi-Fi 為什麼有時候這麼慢，走完日常背後看不見的那段路。"
     />
     <meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)" />
     <link rel="canonical" href="https://yuereadsai.github.io/" />
@@ -17,7 +17,7 @@
     <meta property="og:title" content="岳讀AI / YUE Reads AI" />
     <meta
       property="og:description"
-      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。"
+      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我、Wi-Fi 為什麼有時候這麼慢，走完日常背後看不見的那段路。"
     />
     <meta property="og:url" content="https://yuereadsai.github.io/" />
     <meta property="og:image" content="https://yuereadsai.github.io/og-image.png?v=2" />
@@ -30,7 +30,7 @@
     <meta name="twitter:title" content="岳讀AI / YUE Reads AI" />
     <meta
       name="twitter:description"
-      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。"
+      content="岳讀AI（YUE Reads AI）是用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我、Wi-Fi 為什麼有時候這麼慢，走完日常背後看不見的那段路。"
     />
     <script type="application/ld+json">
       {
@@ -40,7 +40,7 @@
         "alternateName": "YUE Reads AI",
         "url": "https://yuereadsai.github.io/",
         "inLanguage": ["zh-Hant", "en"],
-        "description": "岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我，走完日常背後看不見的那段路。",
+        "description": "岳讀AI（YUE Reads AI）是岳朝泉 Brady（Chao-Cyuan Yue）用 AI Vibe Code 慢慢做的小網站收藏，跟著一句訊息的旅程、一首歌的旅程、一張照片的旅程、一台電腦的日常、手機怎麼知道我在哪裡、AI 怎麼回答我、Wi-Fi 為什麼有時候這麼慢，走完日常背後看不見的那段路。",
         "author": {
           "@type": "Person",
           "name": "岳朝泉",
@@ -389,6 +389,16 @@
       .visual-photo { background-color: var(--amber-soft); }
       .visual-computer { background-color: var(--teal-soft); }
       .visual-gps { background: radial-gradient(120% 160% at 50% 0%, #16324f 0%, #0a1a2e 70%); }
+
+      #card-wifi .card-visual { height: 212px; }
+      #card-wifi h3 { font-size: 1.32rem; }
+      .visual-wifi { background: radial-gradient(120% 160% at 50% 0%, #3a2115 0%, #21130c 72%); place-items: stretch; }
+      .wifi-stage { position: relative; width: min(520px,100%); margin: 0 auto; height: 100%; min-height: 178px; }
+      .wifi-room { position:absolute; border:2.5px solid rgba(245,234,217,.85); border-radius:4px; color:#f5ead9; font-size:.72rem; padding:.3rem .45rem; }
+      .wifi-heat { position:absolute; width:190px; height:190px; border-radius:50%; transform:translate(-50%,-50%); background:radial-gradient(circle, rgba(224,90,55,.75), rgba(232,138,90,.35) 55%, rgba(232,138,90,0) 72%); transition:left .7s ease, top .7s ease; pointer-events:none; }
+      .wifi-router { position:absolute; transform:translate(-50%,-50%); font-size:1.7rem; transition:left .7s ease, top .7s ease; filter:drop-shadow(0 4px 10px rgba(0,0,0,.45)); }
+      .wifi-phone { position:absolute; right:9%; top:16%; font-size:1.35rem; }
+      .wifi-badge { position:absolute; right:5%; top:44%; background:#fdf6e9; color:#c23a26; font-weight:700; font-size:.72rem; border-radius:999px; padding:.18rem .6rem; }
       .visual-ai { background: linear-gradient(180deg, #f7f2e7, #efe6d4); place-items: stretch; }
       [data-theme="dark"] .visual-ai { background: linear-gradient(180deg, #241f18, #1a1611); }
       .card-body { padding: 1.35rem 1.4rem 1.45rem; display: flex; flex-direction: column; gap: 0.6rem; flex: 1; }
@@ -1176,7 +1186,7 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">6 段旅程</span>
+        <span class="count" data-i18n="worksCount">7 段旅程</span>
       </div>
 
       <section class="cards">
@@ -1426,6 +1436,38 @@
             </div>
           </div>
         </article>
+
+        <!-- Wi-Fi journey -->
+        <article class="card" id="card-wifi">
+          <div class="card-visual visual-wifi">
+            <div class="wifi-stage" aria-hidden="true">
+              <div class="wifi-heat" id="wifi-heat" style="left:16%;top:80%"></div>
+              <div class="wifi-room" style="left:2%;top:3%;width:31%;height:42%"><span data-i18n="wifiRoom1">臥室</span></div>
+              <div class="wifi-room" style="left:35%;top:3%;width:29%;height:42%"><span data-i18n="wifiRoom2">書房</span></div>
+              <div class="wifi-room" style="left:66%;top:3%;width:32%;height:42%"><span data-i18n="wifiRoom3">浴室</span> 🚿</div>
+              <div class="wifi-room" style="left:2%;top:47%;width:62%;height:50%"><span data-i18n="wifiRoom4">客廳</span></div>
+              <div class="wifi-room" style="left:66%;top:47%;width:32%;height:50%"><span data-i18n="wifiRoom5">廚房</span></div>
+              <div class="wifi-router" id="wifi-router" style="left:16%;top:80%">🛜</div>
+              <div class="wifi-phone">📱</div>
+              <div class="wifi-badge" id="wifi-badge">-71 dBm</div>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 07</span>
+            <h3><a class="card-title-link" href="./wifi/"><span data-i18n="wifiTitle">Wi-Fi 為什麼有時候這麼慢？</span></a><span class="en-sub">WHY IS MY WI-FI SO SLOW?</span></h3>
+            <p class="desc" data-i18n="wifiDesc">走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——在一間可以自由布置的虛擬住宅裡，親手拖路由器、穿牆、搶頻寬，把答案玩出來。</p>
+            <div class="tags">
+              <span class="tag" data-i18n="wifiTag1">訊號與牆壁</span>
+              <span class="tag" data-i18n="wifiTag2">頻段與頻道</span>
+              <span class="tag" data-i18n="wifiTag3">頻寬分配</span>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-wifi" id="wifi-btn" data-i18n="wifiBtn">把路由器搬到家中央</button>
+              <a class="enter-link" href="./wifi/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
+              <span class="status" id="wifi-status" role="status"></span>
+            </div>
+          </div>
+        </article>
       </section>
       </div><!-- /view-home -->
 
@@ -1623,7 +1665,7 @@
 
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
-        <span data-i18n="footLine">六段旅程，繼續往前走。</span>
+        <span data-i18n="footLine">七段旅程，繼續往前走。</span>
         <span class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</span>
         <button type="button" class="foot-guide" id="guide-open" data-i18n="guideLink">使用說明</button>
         <span class="spacer"></span>
@@ -1708,7 +1750,7 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著一樣日常的東西——一句話、一首歌、一張照片、一台電腦——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "6 段旅程",
+          worksCount: "7 段旅程",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -1756,6 +1798,14 @@
           aiBtnAgain: "再猜一次",
           aiPicked: "AI 擲骰子選了「{w}」",
           aiDone: "一句話就這樣一字一字猜出來了——進入旅程，透視它的腦袋。",
+          wifiTitle: "Wi-Fi 為什麼有時候這麼慢？",
+          wifiDesc: "走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——在一間可以自由布置的虛擬住宅裡，親手拖路由器、穿牆、搶頻寬，把答案玩出來。",
+          wifiTag1: "訊號與牆壁", wifiTag2: "頻段與頻道", wifiTag3: "頻寬分配",
+          wifiRoom1: "臥室", wifiRoom2: "書房", wifiRoom3: "浴室", wifiRoom4: "客廳", wifiRoom5: "廚房",
+          wifiBtn: "把路由器搬到家中央", wifiBtn2: "再靠近浴室一點", wifiBtn3: "搬回角落，再玩一次",
+          wifiStat1: "浴室 -71 dBm，影片轉圈圈…搬近一點試試。",
+          wifiStat2: "家中央 -64 dBm，順多了！",
+          wifiStat3: "浴室門口 -55 dBm，4K 順暢——進入旅程自己布置。",
           backHome: "← 回到小作品",
           pjDocTitle: "一張照片的旅程 · 岳讀AI",
           pjTitle: "一張照片的旅程",
@@ -1789,7 +1839,7 @@
           recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
           recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "六段旅程，繼續往前走。",
+          footLine: "七段旅程，繼續往前走。",
           shareTitle: '如果覺得還不錯，<span class="hl">歡迎分享給朋友</span>',
           shareFb: "分享到 Facebook",
           shareThreads: "分享到 Threads",
@@ -1823,7 +1873,7 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "6 journeys",
+          worksCount: "7 journeys",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -1871,6 +1921,14 @@
           aiBtnAgain: "Guess again",
           aiPicked: "The AI rolled the dice and picked “{w}”",
           aiDone: "A sentence, guessed one token at a time — enter the journey to see inside its head.",
+          wifiTitle: "Why Is My Wi-Fi So Slow?",
+          wifiDesc: "No signal in the bathroom, full bars but pages won't load, lag when family downloads — drag the router, cross walls and share bandwidth in a virtual home to find out why.",
+          wifiTag1: "Signal & walls", wifiTag2: "Bands & channels", wifiTag3: "Bandwidth sharing",
+          wifiRoom1: "Bedroom", wifiRoom2: "Study", wifiRoom3: "Bathroom", wifiRoom4: "Living room", wifiRoom5: "Kitchen",
+          wifiBtn: "Move the router to the centre", wifiBtn2: "A little closer to the bathroom", wifiBtn3: "Back to the corner — play again",
+          wifiStat1: "Bathroom -71 dBm, video buffering… move it closer.",
+          wifiStat2: "Centre of home -64 dBm, much smoother!",
+          wifiStat3: "Bathroom door -55 dBm, 4K smooth — enter and arrange it yourself.",
           backHome: "← Back to works",
           pjDocTitle: "The Journey of a Photo · YUE Reads AI",
           pjTitle: "The Journey of a Photo",
@@ -1904,7 +1962,7 @@
           recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
           recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "Six journeys and counting.",
+          footLine: "Seven journeys and counting.",
           shareTitle: 'Enjoyed it? <span class="hl">Share it with a friend</span>',
           shareFb: "Share on Facebook",
           shareThreads: "Share on Threads",
@@ -1957,6 +2015,7 @@
           state.gps === "searching" ? t("gpsSearching") :
           state.gps === "found" ? t("gpsFound") : "";
         if (window.__aiRefresh) window.__aiRefresh();
+        if (window.__wifiRefresh) window.__wifiRefresh();
         if (window.__pjRefresh) window.__pjRefresh();
         if (window.__shareRefresh) window.__shareRefresh();
       }
@@ -2705,6 +2764,32 @@
       }
       window.addEventListener("hashchange", route);
 
+      /* ---- Wi-Fi card: three router moves ---- */
+      (function () {
+        var stages = [
+          { x: "16%", y: "80%", dbm: "-71 dBm", btn: "wifiBtn", stat: "wifiStat1" },
+          { x: "50%", y: "55%", dbm: "-64 dBm", btn: "wifiBtn2", stat: "wifiStat2" },
+          { x: "70%", y: "48%", dbm: "-55 dBm", btn: "wifiBtn3", stat: "wifiStat3" }
+        ];
+        var i = 0;
+        var btn = document.getElementById("wifi-btn");
+        var router = document.getElementById("wifi-router");
+        var heat = document.getElementById("wifi-heat");
+        var badge = document.getElementById("wifi-badge");
+        var status = document.getElementById("wifi-status");
+        if (!btn) return;
+        function render() {
+          var st = stages[i];
+          router.style.left = st.x; router.style.top = st.y;
+          heat.style.left = st.x; heat.style.top = st.y;
+          badge.textContent = st.dbm;
+          btn.textContent = t(st.btn);
+          status.textContent = t(st.stat);
+        }
+        window.__wifiRefresh = render;
+        btn.addEventListener("click", function () { i = (i + 1) % stages.length; render(); });
+        render();
+      })();
       /* ---- share row + guide dialog ----
          Sharing always points at the public home page, wherever the
          reader is. The IG button prefers the system share sheet with

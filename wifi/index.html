@@ -1,0 +1,1859 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="description" content="走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag。岳讀AI 第七單元互動教學：在虛擬住宅裡拖路由器、穿牆、換頻段、搶頻寬，親手找出 Wi-Fi 變慢的原因。作者：岳朝泉 Brady (Chao-Cyuan Yue)。">
+<meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<link rel="canonical" href="https://yuereadsai.github.io/wifi/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI / YUE Reads AI">
+<meta property="og:title" content="Wi-Fi 為什麼有時候這麼慢？ · 岳讀AI">
+<meta property="og:description" content="走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag。在虛擬住宅裡拖路由器、穿牆、換頻段、搶頻寬，親手找出 Wi-Fi 變慢的原因。岳讀AI 互動教學。">
+<meta property="og:url" content="https://yuereadsai.github.io/wifi/">
+<meta property="og:image" content="https://yuereadsai.github.io/og-wifi.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-wifi.png">
+<meta name="twitter:title" content="Wi-Fi 為什麼有時候這麼慢？ · 岳讀AI">
+<meta name="twitter:description" content="走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag。在虛擬住宅裡拖路由器、穿牆、換頻段、搶頻寬，親手找出 Wi-Fi 變慢的原因。岳讀AI 互動教學。">
+<title>Wi-Fi 為什麼有時候這麼慢？ · 岳讀AI｜岳朝泉 Brady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700;900&family=IBM+Plex+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f6efe3; --paper2:#efe4d0; --card:#fffaf0; --ink:#2b1d16; --ink2:#6d574a;
+  --verm:#c23a26; --verm-d:#9c2a18; --verm-soft:#f3d9c8; --line:#ddc9ae;
+  --panel:#2e1c14; --panel-ink:#f6e8d8; --panel-line:#54382a; --gold:#e8a33d;
+  --good:#b4531f; --shadow:0 10px 30px rgba(80,40,20,.16);
+}
+html[data-theme="dark"]{
+  --paper:#171009; --paper2:#20150c; --card:#241710; --ink:#f3e6d4; --ink2:#c4a98d;
+  --verm:#e8603f; --verm-d:#ff7a55; --verm-soft:#3d2115; --line:#4a3120;
+  --panel:#120b06; --panel-ink:#f6e8d8; --panel-line:#4a3120; --gold:#f0b45a;
+  --shadow:0 10px 30px rgba(0,0,0,.5);
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",sans-serif;
+  background-image:radial-gradient(rgba(160,90,50,.07) 1px,transparent 1.4px);background-size:22px 22px;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button{font-family:inherit;cursor:pointer;min-height:36px}
+a{color:var(--verm-d)}
+/* header */
+header{display:flex;align-items:center;gap:12px;padding:10px 18px;border-bottom:1px solid var(--line);
+  background:color-mix(in srgb,var(--paper) 88%,transparent);position:sticky;top:0;z-index:50;backdrop-filter:blur(8px)}
+.seal{width:38px;height:38px;border-radius:8px;background:var(--verm);color:#fff7ea;display:grid;place-items:center;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:21px;box-shadow:inset 0 0 0 2px rgba(255,247,234,.55)}
+.brand{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;line-height:1.1}
+.brand small{display:block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.18em;color:var(--ink2);font-weight:500}
+.spacer{flex:1}
+.hbtn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none;display:inline-grid;place-items:center;min-height:36px}
+.hbtn:hover{border-color:var(--verm);color:var(--verm-d)}
+main{max-width:1460px;margin:0 auto;padding:14px 18px 30px}
+/* title row */
+.titlerow{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap;margin:4px 0 10px}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);margin:0;line-height:1.15}
+h1 .no{color:var(--verm);font-family:"IBM Plex Mono",monospace;font-size:.62em;vertical-align:.35em;margin-right:8px}
+.subtitle{color:var(--ink2);font-size:15px;margin:2px 0 0}
+.progress{margin-left:auto;text-align:right;font-family:"IBM Plex Mono",monospace;font-size:13px;color:var(--ink2)}
+.progress b{color:var(--verm-d);font-size:20px}
+/* task tabs */
+.tabs{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-bottom:12px}
+.tab{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:8px 10px;text-align:left;position:relative}
+.tab .tn{font-family:"IBM Plex Mono",monospace;font-size:11px;color:var(--verm);font-weight:700;letter-spacing:.08em}
+.tab .tt{display:block;font-weight:900;font-size:14.5px;line-height:1.3;margin-top:1px}
+.tab.active{border-color:var(--verm);background:var(--verm-soft);box-shadow:var(--shadow)}
+.tab.done .tn::after{content:" ✓";color:var(--verm-d)}
+/* stage */
+.stage{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(320px,1fr);gap:14px;align-items:start}
+.house-card{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow)}
+.house-tools{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.house-tools .hint{color:var(--ink2);font-size:13.5px;margin-right:auto}
+.chip{border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 13px;font-weight:700;font-size:13.5px}
+.chip.on{background:var(--verm);border-color:var(--verm);color:#fff7ea}
+.house-wrap{position:relative;width:100%;aspect-ratio:100/70;border-radius:12px;overflow:hidden;background:var(--paper2);border:1px solid var(--line);transition:transform .6s ease}
+.house-wrap.shrunk{transform:scale(.8)}
+#heat{position:absolute;inset:0;width:100%;height:100%}
+.room{position:absolute;border:1px dashed color-mix(in srgb,var(--ink2) 45%,transparent);border-radius:6px;pointer-events:none}
+.room .rname{position:absolute;top:6px;left:9px;font-family:"Noto Serif TC",serif;font-weight:800;font-size:clamp(12px,1.5vw,17px);color:var(--ink)}
+.room .furn{position:absolute;bottom:5px;left:9px;font-size:clamp(14px,2vw,22px);opacity:.85;letter-spacing:4px}
+.room .rstat{position:absolute;top:6px;right:8px;font-family:"IBM Plex Mono",monospace;font-size:11.5px;font-weight:700;color:var(--verm-d);background:color-mix(in srgb,var(--card) 82%,transparent);padding:1px 6px;border-radius:6px;display:none}
+.room.showstat .rstat{display:block}
+#walls{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#linkline{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.token{position:absolute;transform:translate(-50%,-50%);z-index:6;text-align:center;touch-action:none;user-select:none;-webkit-user-select:none}
+.token .disc{width:52px;height:52px;border-radius:50%;display:grid;place-items:center;margin:0 auto;
+  background:var(--card);border:2.5px solid var(--verm);box-shadow:0 4px 14px rgba(90,40,15,.35);font-size:24px}
+.token.phone .disc{border-color:var(--ink);border-radius:14px;width:44px;height:52px}
+.token.mesh .disc{border-color:var(--gold);width:46px;height:46px;font-size:20px}
+.token .tlabel{font-size:11.5px;font-weight:900;background:var(--ink);color:var(--paper);border-radius:6px;padding:1px 7px;display:inline-block;margin-top:3px;white-space:nowrap}
+.token.draggable{cursor:grab}
+.token.draggable:active{cursor:grabbing}
+.token .disc{position:relative}
+.ring{position:absolute;inset:-9px;border:2px solid var(--verm);border-radius:50%;opacity:0;animation:ring 2.2s ease-out infinite;pointer-events:none}
+@keyframes ring{0%{transform:scale(.55);opacity:.75}100%{transform:scale(1.5);opacity:0}}
+.dev{position:absolute;transform:translate(-50%,-50%);z-index:4;text-align:center;opacity:.32;filter:grayscale(1);transition:.3s;pointer-events:none}
+.dev.on{opacity:1;filter:none}
+.dev .di{font-size:clamp(20px,2.6vw,30px)}
+.dev .dl{font-size:11px;font-weight:700;background:color-mix(in srgb,var(--card) 85%,transparent);border-radius:5px;padding:0 5px}
+.neighbor{position:absolute;z-index:7;background:var(--card);border:1.5px solid var(--line);border-radius:12px;padding:7px 11px;font-size:12.5px;font-weight:700;box-shadow:var(--shadow);display:none}
+.neighbor b{color:var(--verm-d);font-family:"IBM Plex Mono",monospace}
+.apt .neighbor{display:block}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:9px;font-size:12.5px;color:var(--ink2);align-items:center}
+.legend .sw{display:inline-block;width:26px;height:10px;border-radius:3px;vertical-align:-1px;margin-right:5px}
+/* panel */
+.panel{background:var(--panel);color:var(--panel-ink);border-radius:18px;padding:16px;box-shadow:var(--shadow);border:1px solid var(--panel-line)}
+.panel h2{margin:0 0 10px;font-family:"Noto Serif TC",serif;font-size:19px;display:flex;align-items:center;gap:8px}
+.guide{background:rgba(232,163,61,.13);border:1.5px solid rgba(232,163,61,.55);border-radius:12px;padding:10px 13px;margin-bottom:13px}
+.guide .glabel{font-size:11.5px;font-weight:900;letter-spacing:.14em;color:var(--gold)}
+.guide p{margin:3px 0 0;font-size:15px;line-height:1.55;font-weight:500}
+.bandrow{display:flex;gap:7px;margin-bottom:12px}
+.bandrow button{flex:1;border:1.5px solid var(--panel-line);background:transparent;color:var(--panel-ink);border-radius:10px;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:14px;padding:7px 0}
+.bandrow button.on{background:var(--verm);border-color:var(--verm);color:#fff7ea}
+.bandrow button:disabled{opacity:.38;cursor:not-allowed}
+.metrics{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:12px}
+.metric{background:rgba(255,240,220,.06);border:1px solid var(--panel-line);border-radius:12px;padding:9px 11px}
+.metric .ml{font-size:11.5px;color:#cbb091;font-weight:700}
+.metric .mv{font-family:"IBM Plex Mono",monospace;font-size:clamp(17px,1.8vw,23px);font-weight:700;line-height:1.25}
+.metric .mu{font-size:11px;color:#cbb091;font-family:"IBM Plex Mono",monospace}
+.bars{display:inline-flex;gap:2.5px;align-items:flex-end;vertical-align:middle;margin-left:7px}
+.bars i{width:5px;background:#5a4030;border-radius:2px;display:block}
+.bars i.lit{background:var(--gold)}
+.what{border-top:1px dashed var(--panel-line);padding-top:11px;margin-top:2px}
+.what h3{margin:0 0 5px;font-size:14px;color:var(--gold)}
+.what p{margin:0;font-size:14.5px;line-height:1.65;color:#efdfc9}
+.extra{margin-top:13px;border-top:1px dashed var(--panel-line);padding-top:13px}
+.extra h3{margin:0 0 9px;font-size:14px;color:var(--gold)}
+.btnrow{display:flex;gap:7px;flex-wrap:wrap}
+.pbtn{border:1.5px solid var(--panel-line);background:rgba(255,240,220,.05);color:var(--panel-ink);border-radius:10px;padding:7px 13px;font-weight:700;font-size:14px}
+.pbtn.on{background:var(--verm);border-color:var(--verm);color:#fff7ea}
+.pbtn:disabled{opacity:.4;cursor:not-allowed}
+.pbtn.big{background:var(--verm);border-color:var(--verm);color:#fff7ea;font-size:15px;padding:9px 18px}
+.bar-row{display:grid;grid-template-columns:86px 1fr 74px;gap:9px;align-items:center;margin:7px 0;font-size:13.5px}
+.bar-track{height:13px;background:rgba(255,240,220,.1);border-radius:7px;overflow:hidden}
+.bar-fill{height:100%;background:linear-gradient(90deg,var(--gold),var(--verm));border-radius:7px;transition:width .45s ease}
+.bar-val{font-family:"IBM Plex Mono",monospace;font-size:12.5px;text-align:right}
+.devrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-bottom:1px solid rgba(255,240,220,.08);font-size:14.5px}
+.devrow .grow{flex:1}
+.devrow small{display:block;color:#cbb091;font-size:12px}
+.switch{width:52px;height:30px;border-radius:999px;border:1.5px solid var(--panel-line);background:rgba(255,240,220,.08);position:relative;flex:none;min-height:30px}
+.switch::after{content:"";position:absolute;top:3px;left:4px;width:21px;height:21px;border-radius:50%;background:#cbb091;transition:.25s}
+.switch.on{background:var(--verm);border-color:var(--verm)}
+.switch.on::after{left:24px;background:#fff7ea}
+input[type=range]{width:100%;accent-color:var(--verm);height:36px}
+.done-banner{display:none;margin-top:14px;background:linear-gradient(120deg,var(--verm),var(--verm-d));border-radius:13px;padding:13px 15px;color:#fff7ea}
+.done-banner.show{display:block}
+.done-banner b{font-family:"Noto Serif TC",serif;font-size:17px}
+.done-banner p{margin:4px 0 10px;font-size:14px;line-height:1.55}
+.done-banner button{background:#fff7ea;color:var(--verm-d);border:none;border-radius:10px;font-weight:900;padding:9px 18px;font-size:15px}
+.note{font-size:12.5px;color:#cbb091;line-height:1.6;margin-top:11px}
+.chain{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:14px;font-weight:700;margin:8px 0}
+.chain .node{background:rgba(255,240,220,.08);border:1px solid var(--panel-line);border-radius:10px;padding:7px 10px}
+.chain .wire{font-family:"IBM Plex Mono",monospace;color:var(--gold)}
+.chain .wire.cut{color:#ff8a70}
+.log{font-family:"IBM Plex Mono",monospace;font-size:13px;line-height:1.9;background:rgba(0,0,0,.3);border-radius:10px;padding:9px 13px;margin-top:10px;min-height:44px}
+.spec{display:flex;gap:3px;align-items:flex-end;height:74px;margin:8px 0 2px}
+.spec .col{flex:1;display:flex;flex-direction:column;align-items:center;gap:3px;height:100%;justify-content:flex-end}
+.spec .colbar{width:100%;background:linear-gradient(180deg,var(--gold),var(--verm));border-radius:4px 4px 0 0;min-height:3px;transition:height .4s}
+.spec .col span{font-family:"IBM Plex Mono",monospace;font-size:10.5px;color:#cbb091}
+.spec .col.mine .colbar{outline:2px solid #fff7ea}
+/* below fold */
+.section{max-width:1460px;margin:34px auto 0;padding:0 18px}
+.section h2{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(21px,2.6vw,29px);margin:0 0 6px}
+.section .sub{color:var(--ink2);margin:0 0 16px;font-size:15px;line-height:1.6}
+.takeaway{background:var(--verm-soft);border:1.5px solid var(--verm);border-radius:16px;padding:18px 20px;font-size:16.5px;line-height:1.75}
+.takeaway b{color:var(--verm-d)}
+/* preview card draft */
+.carddraft{display:grid;grid-template-columns:minmax(0,560px) 1fr;gap:22px;align-items:start}
+.pcard{background:var(--card);border:1.5px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:var(--shadow);position:relative}
+.pcard .scene{height:210px;background:linear-gradient(160deg,#3a1e12,#5c2413 60%,#7c2d16);position:relative;overflow:hidden}
+.pcard .minihouse{position:absolute;left:50%;top:56%;transform:translate(-50%,-50%);width:270px;height:150px;border:2.5px solid #f3d9c8;border-radius:10px}
+.pcard .minihouse::before{content:"";position:absolute;left:50%;top:0;bottom:0;border-left:2px dashed rgba(243,217,200,.6)}
+.pcard .minihouse::after{content:"";position:absolute;top:48%;left:0;right:0;border-top:2px dashed rgba(243,217,200,.6)}
+.pcard .minirouter{position:absolute;font-size:30px;transition:left .7s ease,top .7s ease;transform:translate(-50%,-50%);z-index:3}
+.pcard .arc{position:absolute;border:3px solid rgba(240,180,90,.9);border-color:rgba(240,180,90,.9) transparent transparent transparent;border-radius:50%;transform:translate(-50%,-50%) rotate(0deg);transition:left .7s ease,top .7s ease;pointer-events:none}
+.pcard .miniphone{position:absolute;right:16%;top:20%;font-size:26px;z-index:3}
+.pcard .soon{position:absolute;top:14px;right:14px;background:var(--gold);color:#3a1e12;font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:11px;letter-spacing:.14em;padding:4px 10px;border-radius:999px;z-index:4}
+.pcard .pbody{padding:18px 20px 20px}
+.pcard .pno{font-family:"IBM Plex Mono",monospace;color:var(--verm);font-weight:700;font-size:12.5px;letter-spacing:.12em}
+.pcard h3{font-family:"Noto Serif TC",serif;font-size:23px;margin:4px 0 6px;font-weight:900}
+.pcard p{color:var(--ink2);margin:0 0 14px;line-height:1.65;font-size:15px}
+.pcard .prow{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.trybtn{background:var(--verm);color:#fff7ea;border:none;border-radius:11px;font-weight:900;padding:10px 18px;font-size:15px}
+.pcard .pstat{font-family:"IBM Plex Mono",monospace;font-size:13.5px;color:var(--verm-d);font-weight:700}
+.draftnotes{font-size:15px;line-height:1.8;color:var(--ink)}
+.draftnotes li{margin-bottom:7px}
+/* footer knowledge */
+details{border:1.5px solid var(--line);background:var(--card);border-radius:14px;margin-bottom:10px;overflow:hidden}
+summary{padding:15px 18px;font-weight:900;font-family:"Noto Serif TC",serif;font-size:16.5px;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"＋";float:right;color:var(--verm)}
+details[open] summary::after{content:"－"}
+details .dbody{padding:0 18px 16px;line-height:1.8;font-size:15px;color:var(--ink)}
+details .dbody p{margin:0 0 9px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:22px 18px 34px;text-align:center;color:var(--ink2);font-size:14px;line-height:1.9}
+footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+footer button,footer a.hbtn{min-height:36px}
+.modal{position:fixed;inset:0;background:rgba(30,15,5,.55);display:none;place-items:center;z-index:100;padding:18px}
+.modal.show{display:grid}
+.modal .mbox{background:var(--card);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow);line-height:1.75;font-size:15px}
+.modal h3{font-family:"Noto Serif TC",serif;margin:0 0 10px;font-size:20px}
+
+/* ===== visual enrichment ===== */
+:root{--f-wood:#c8a06b;--f-wood-d:#8a6238;--f-fabric:#d98a63;--f-fabric2:#b65a3a;--f-cream:#fff6e6;
+ --f-ceramic:#eef2f0;--f-metal:#b9beb9;--f-plant:#7d8b4f;--f-screen:#33424e;--f-rug:#e5c39a;--f-rug2:#c96f4a;
+ --floor-wood:#ecd9b8;--floor-tile:#dfe4dd;--floor-kit:#f0dfc4;--grout:rgba(120,90,60,.35)}
+html[data-theme="dark"]{--f-wood:#7d5a33;--f-wood-d:#5d4023;--f-fabric:#9c5638;--f-fabric2:#7e3f26;--f-cream:#e8d9c0;
+ --f-ceramic:#c9d2cc;--f-metal:#7e857e;--f-plant:#5d6b3a;--f-screen:#1d2a33;--f-rug:#8a6238;--f-rug2:#8a4a2e;
+ --floor-wood:#3a2a18;--floor-tile:#2c332c;--floor-kit:#3d2c1a;--grout:rgba(220,190,150,.22)}
+body{background-image:radial-gradient(rgba(160,90,50,.08) 1px,transparent 1.4px),
+ radial-gradient(1100px 520px at 85% -120px,rgba(232,163,61,.16),transparent 60%),
+ radial-gradient(900px 480px at -10% 30%,rgba(194,58,38,.08),transparent 60%)}
+.house-card{background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 82%,var(--paper2)));
+ box-shadow:0 18px 42px rgba(80,40,20,.18),inset 0 1px 0 rgba(255,255,255,.35)}
+.panel{background:linear-gradient(165deg,color-mix(in srgb,var(--panel) 88%,#6b3a22),var(--panel) 55%);
+ box-shadow:0 18px 42px rgba(40,18,8,.35),inset 0 1px 0 rgba(255,240,220,.12)}
+.tab{transition:transform .18s ease,border-color .18s,background .18s}
+.tab:hover{transform:translateY(-2px);border-color:var(--verm)}
+.tab .ticon{font-size:15px;margin-right:5px}
+.house-wrap{box-shadow:inset 0 0 0 1px var(--line),inset 0 14px 30px rgba(90,50,20,.12)}
+#furn{position:absolute;inset:0;width:100%;height:100%}
+#heat{filter:saturate(1.05)}
+.room{border-color:transparent}
+.room .rname{text-shadow:0 1px 0 color-mix(in srgb,var(--card) 75%,transparent);letter-spacing:.04em}
+.room .rsub{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.22em;
+ color:var(--ink2);font-weight:700;margin-top:1px;text-transform:uppercase}
+.room .furn{display:none}
+/* furniture palette */
+.fl-wood{fill:var(--floor-wood)} .fl-tile{fill:var(--floor-tile)} .fl-kit{fill:var(--floor-kit)}
+.plank{stroke:var(--grout);stroke-width:1.4} .grout{stroke:var(--grout);stroke-width:1.6}
+.wood{fill:var(--f-wood)} .wood-d{fill:var(--f-wood-d)} .fabric{fill:var(--f-fabric)}
+.fabric2{fill:var(--f-fabric2)} .cream{fill:var(--f-cream)} .ceramic{fill:var(--f-ceramic)}
+.metal-f{fill:var(--f-metal)} .plant{fill:var(--f-plant)} .screen-f{fill:var(--f-screen)}
+.rug{fill:var(--f-rug)} .rug2{fill:var(--f-rug2)} .gold-f{fill:var(--gold)}
+.fline{stroke:rgba(70,40,20,.4);stroke-width:1.6;fill:none}
+.glass-f{fill:rgba(165,195,210,.4);stroke:rgba(110,150,170,.75);stroke-width:2}
+.door{stroke:var(--ink2);stroke-width:2.4;fill:none;stroke-linecap:round}
+.door-arc{stroke:var(--ink2);stroke-width:1.4;stroke-dasharray:4 4;fill:none;opacity:.65}
+.window-f{fill:rgba(170,205,225,.75)}
+/* tokens */
+.token .disc{background:radial-gradient(circle at 35% 28%,#fffdf6,var(--card) 70%);
+ box-shadow:0 7px 18px rgba(90,40,15,.38),inset 0 -3px 7px rgba(150,90,40,.22)}
+.token.router .disc{width:60px;height:60px}
+.token.mesh .disc{width:50px;height:50px}
+.router-svg{width:44px;height:44px;overflow:visible}
+.mesh-svg{width:36px;height:36px;overflow:visible}
+.led{animation:ledblink 1.5s ease-in-out infinite}
+.led2{animation-delay:.5s}.led3{animation-delay:1s}
+@keyframes ledblink{0%,100%{opacity:1}50%{opacity:.25}}
+.ring.r2{animation-delay:.73s}.ring.r3{animation-delay:1.46s}
+.token.phone .disc{width:46px;height:60px;border-radius:13px;padding:4px}
+.pscreen{width:100%;height:100%;border-radius:9px;background:linear-gradient(170deg,#3d2a1e,#241610);
+ display:flex;flex-direction:column;align-items:center;padding:4px 3px;gap:2px;overflow:hidden}
+.pbars{display:flex;gap:1.6px;align-items:flex-end;height:9px}
+.pbars i{width:3.4px;background:#5a4636;border-radius:1px;display:block}
+.pbars i.lit{background:var(--gold)}
+.pstate{flex:1;display:grid;place-items:center;color:#f6e8d8;font-size:15px;line-height:1}
+.pstate .spin{width:17px;height:17px;border:2.6px solid rgba(246,232,216,.3);border-top-color:var(--gold);
+ border-radius:50%;animation:spin 0.9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pstate .play{width:0;height:0;border-left:11px solid #f6e8d8;border-top:7px solid transparent;border-bottom:7px solid transparent;margin-left:3px}
+.pstate .off{color:#ff8a70;font-weight:900;font-size:16px}
+.pprog{width:88%;height:3.4px;background:rgba(246,232,216,.22);border-radius:2px;overflow:hidden}
+.pprog i{display:block;height:100%;background:var(--gold);border-radius:2px;transition:width .4s ease}
+.token .tlabel{box-shadow:0 3px 9px rgba(60,30,10,.35)}
+.dev .di{width:42px;height:42px;margin:0 auto;display:grid;place-items:center;font-size:22px;
+ background:radial-gradient(circle at 35% 28%,#fffdf6,var(--card) 72%);border:2px solid var(--line);
+ border-radius:50%;box-shadow:0 4px 12px rgba(90,40,15,.28)}
+.dev.on .di{border-color:var(--verm)}
+/* gauge */
+.gauge{margin:-2px 0 13px;background:rgba(255,240,220,.05);border:1px solid var(--panel-line);
+ border-radius:12px;padding:9px 12px 6px}
+.gauge-track{position:relative;height:13px;border-radius:7px;
+ background:linear-gradient(90deg,#5d7086 0%,#a98a5e 34%,#e8a33d 58%,#d95f33 80%,#c23a26 100%);
+ box-shadow:inset 0 1px 4px rgba(0,0,0,.4)}
+.gauge-marker{position:absolute;top:-4px;width:4px;height:21px;border-radius:2px;background:#fff7ea;
+ box-shadow:0 0 0 1.6px rgba(60,25,10,.65),0 2px 6px rgba(0,0,0,.5);transform:translateX(-50%);
+ transition:left .3s ease}
+.gauge-marker::after{content:"";position:absolute;left:50%;top:-6px;transform:translateX(-50%);
+ border:4.5px solid transparent;border-top-color:#fff7ea}
+.gauge-ticks{display:flex;justify-content:space-between;font-family:"IBM Plex Mono",monospace;
+ font-size:10.5px;color:#cbb091;margin-top:5px}
+.gauge-ticks b{color:#efdfc9;font-weight:700}
+.metric .mv{font-variant-numeric:tabular-nums}
+.bar-track{box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.bar-fill{background:repeating-linear-gradient(115deg,rgba(255,255,255,.16) 0 7px,transparent 7px 14px),
+ linear-gradient(90deg,var(--gold),var(--verm));animation:barflow 1.1s linear infinite}
+@keyframes barflow{to{background-position:20px 0,0 0}}
+.spec .colbar{background:repeating-linear-gradient(0deg,rgba(255,255,255,.14) 0 5px,transparent 5px 10px),
+ linear-gradient(180deg,var(--gold),var(--verm))}
+.done-banner.show{animation:bannerpop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes bannerpop{0%{transform:scale(.94);opacity:0}100%{transform:scale(1);opacity:1}}
+.confetti{position:absolute;top:-8px;width:8px;height:12px;border-radius:2px;z-index:20;pointer-events:none;
+ animation:confall 1.5s ease-in forwards}
+@keyframes confall{0%{transform:translateY(0) rotate(0);opacity:1}
+ 100%{transform:translateY(340px) rotate(560deg);opacity:0}}
+details{transition:border-color .18s}details:hover{border-color:var(--verm)}
+.takeaway{background-image:radial-gradient(rgba(194,58,38,.12) 1px,transparent 1.5px);background-size:16px 16px}
+.pcard .scene{background:linear-gradient(160deg,#3a1e12,#5c2413 60%,#7c2d16),
+ repeating-linear-gradient(90deg,transparent 0 34px,rgba(243,217,200,.07) 34px 35px)}
+.pcard .mfurn{position:absolute;font-size:19px;opacity:.92;filter:drop-shadow(0 2px 3px rgba(0,0,0,.4))}
+@media (max-width:640px){
+ .token.router .disc{width:50px;height:50px}.router-svg{width:37px;height:37px}
+ .token.phone .disc{width:40px;height:53px}
+ .room .rsub{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ .led,.pstate .spin,.bar-fill,.confetti,.done-banner.show{animation:none!important}
+ .confetti{display:none}
+}
+
+@media (max-width:980px){
+  .stage{grid-template-columns:1fr}
+  .tabs{grid-template-columns:repeat(3,1fr)}
+  .carddraft{grid-template-columns:1fr}
+  .token .disc{width:46px;height:46px;font-size:21px}
+  main{padding:12px 12px 24px}
+  .section{padding:0 12px}
+}
+@media (max-width:640px){
+  header{gap:7px;padding:9px 10px;flex-wrap:nowrap}
+  .brand{font-size:16px;white-space:nowrap}
+  .brand small{display:none}
+  .seal{width:32px;height:32px;font-size:18px;flex:none}
+  .hbtn{padding:6px 8px;font-size:13px;white-space:nowrap}
+  header a[data-t="site"]{display:none}
+}
+@media (prefers-reduced-motion:reduce){.ring{animation:none;opacity:.4}*{transition:none!important}}
+
+/* ===== layout layering: stage + core numbers in one view ===== */
+main{padding-top:10px}
+.titlerow{margin:2px 0 8px;gap:12px}
+h1{font-size:clamp(24px,2.6vw,32px)}
+.subtitle{font-size:14px}
+.tabs{margin-bottom:10px}
+.tab{padding:7px 10px}
+.tab .tt{font-size:14px}
+.stage{grid-template-columns:minmax(0,min(980px,calc((100dvh - 332px)*1.4286 + 24px))) minmax(340px,400px);
+  align-items:stretch;justify-content:center}
+.house-wrap{width:min(100%,calc((100dvh - 332px)*1.4286));margin-inline:auto}
+.house-tools{margin-bottom:8px}
+.legend{margin-top:7px;font-size:12px}
+/* live strip attached to the stage: core numbers always in view */
+.live-strip{display:flex;align-items:center;gap:12px;background:linear-gradient(120deg,color-mix(in srgb,var(--panel) 88%,#6b3a22),var(--panel));
+  color:var(--panel-ink);border:1px solid var(--panel-line);border-radius:12px;padding:7px 13px;margin-bottom:9px;
+  box-shadow:0 8px 20px rgba(40,18,8,.28)}
+.live-icon{font-size:20px;line-height:1}
+.live-main{display:flex;align-items:baseline;gap:9px;min-width:0}
+.live-main b{font-family:"IBM Plex Mono",monospace;font-size:21px;color:var(--gold);font-variant-numeric:tabular-nums;white-space:nowrap}
+.live-main span{font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.live-nums{margin-left:auto;display:flex;gap:13px;font-family:"IBM Plex Mono",monospace;font-size:14px;font-weight:700;white-space:nowrap}
+.live-nums span{font-variant-numeric:tabular-nums}
+.live-bar{flex:0 1 150px;height:9px;border-radius:5px;background:rgba(255,240,220,.14);overflow:hidden;box-shadow:inset 0 1px 3px rgba(0,0,0,.45)}
+.live-bar i{display:block;height:100%;border-radius:5px;background:var(--gold);transition:width .3s ease,background .3s}
+.live-strip.good{border-color:rgba(232,163,61,.75)}
+.live-strip.bad{border-color:rgba(255,122,85,.8)}
+.live-strip.bad .live-main b{color:#ff9a7a}
+/* right panel: core fixed, task controls scroll inside the panel */
+.panel{display:flex;flex-direction:column;padding:14px;min-height:0}
+.panel h2{font-size:17px;margin-bottom:8px}
+.guide{padding:9px 11px;margin-bottom:10px}
+.guide p{font-size:14px;line-height:1.52}
+.bandrow{margin-bottom:10px}
+.bandrow button{padding:6px 0}
+.metrics{margin-bottom:9px}
+.metric{padding:7px 10px}
+.metric .mv{font-size:21px}
+.gauge{margin-bottom:10px;padding:8px 11px 5px}
+.what{padding-top:9px}
+.what p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14px;line-height:1.58}
+.what.expanded p{-webkit-line-clamp:unset;overflow:visible}
+.what-toggle{background:none;border:none;color:var(--gold);font-weight:900;font-size:13px;padding:4px 0 0;min-height:30px}
+.extra{flex:1 1 auto;min-height:110px;overflow-y:auto;margin-top:10px;padding:11px 2px 4px 0;
+  scrollbar-width:thin;scrollbar-color:var(--panel-line) transparent}
+.extra::-webkit-scrollbar{width:6px}
+.extra::-webkit-scrollbar-thumb{background:var(--panel-line);border-radius:3px}
+.extra::after{content:"";position:sticky;bottom:-4px;display:block;height:24px;pointer-events:none;
+  background:linear-gradient(transparent,var(--panel))}
+.sim-note{color:var(--ink2);font-size:12.5px;line-height:1.65;margin:10px 2px 0}
+/* done banner overlays the stage bottom, where the user is looking */
+.house-wrap .done-banner{position:absolute;left:12px;right:12px;bottom:12px;z-index:30;margin:0;
+  box-shadow:0 14px 34px rgba(60,20,8,.45)}
+.house-wrap .done-banner.show{display:flex;align-items:center;gap:13px}
+.done-copy{flex:1;min-width:0}
+.done-copy p{margin:3px 0 0}
+#doneClose{background:rgba(255,247,234,.18);color:#fff7ea;border:none;border-radius:9px;
+  width:34px;height:34px;min-height:34px;font-weight:900;flex:none;padding:0}
+#nextBtn{flex:none}
+/* bigger drag hit areas */
+.token::after{content:"";position:absolute;inset:-13px;border-radius:50%}
+.token .tlabel{position:relative;z-index:1}
+
+/* ===== preview card: mini interactive home ===== */
+.pcard .scene{height:252px}
+.pcard .minihouse{position:absolute;left:14px;right:14px;top:15px;bottom:24px;width:auto;height:auto;transform:none;border:2.5px solid #f3d9c8;
+  border-radius:12px;overflow:hidden;background:rgba(46,24,14,.55);
+  background-image:repeating-linear-gradient(90deg,transparent 0 30px,rgba(243,217,200,.06) 30px 31px),
+   repeating-linear-gradient(0deg,transparent 0 30px,rgba(243,217,200,.06) 30px 31px)}
+.mroom{position:absolute;border:1.5px dashed rgba(243,217,200,.55);border-radius:5px}
+.mroom.bath{background:rgba(120,160,180,.16)}
+.mroom-name{position:absolute;top:4px;left:7px;font-family:"Noto Serif TC",serif;font-weight:800;
+  font-size:12.5px;color:#f6e8d8;text-shadow:0 1px 3px rgba(0,0,0,.6)}
+.mroom-furn{position:absolute;bottom:3px;left:7px;font-size:16px;opacity:.9}
+.mini-heat{position:absolute;width:360px;height:360px;transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle,rgba(240,180,90,.62) 0%,rgba(217,95,51,.42) 34%,rgba(194,58,38,.18) 55%,transparent 70%);
+  transition:left .75s cubic-bezier(.3,1.2,.4,1),top .75s cubic-bezier(.3,1.2,.4,1);pointer-events:none}
+.mini-link{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mini-router{position:absolute;width:52px;height:52px;transform:translate(-50%,-50%);z-index:5;cursor:grab;
+  touch-action:none;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle at 35% 28%,#fffdf6,#fffaf0 72%);border:2.5px solid var(--verm);
+  box-shadow:0 7px 18px rgba(0,0,0,.45);transition:left .75s cubic-bezier(.3,1.2,.4,1),top .75s cubic-bezier(.3,1.2,.4,1)}
+.mini-router:active{cursor:grabbing}
+.mini-router .router-svg{width:40px;height:40px}
+.mini-router .ring{border-color:var(--gold)}
+.mini-phone{position:absolute;left:84%;top:20%;width:37px;height:51px;transform:translate(-50%,-50%);z-index:5;
+  border-radius:10px;border:2px solid #f3d9c8;background:#241610;padding:3px;box-shadow:0 6px 16px rgba(0,0,0,.5)}
+.mini-badge{position:absolute;right:10px;bottom:10px;z-index:6;background:rgba(30,16,9,.88);color:#f6e8d8;
+  font-family:"IBM Plex Mono",monospace;font-weight:700;font-size:13.5px;padding:4px 11px;border-radius:999px;
+  border:1px solid rgba(240,180,90,.55);font-variant-numeric:tabular-nums}
+.mini-hint{position:absolute;right:16px;bottom:4px;color:rgba(246,232,216,.85);font-size:11.5px;font-weight:700}
+.scene.dragging .mini-router,.scene.dragging .mini-heat{transition:none}
+.pcard .pstat{font-family:inherit;font-size:14.5px}
+@keyframes heatpulse{0%{scale:.72;opacity:.4}100%{scale:1;opacity:1}}
+.mini-heat.pulse{animation:heatpulse .75s ease-out}
+
+/* ===== small screens: guide first, stage, then layered panel cards ===== */
+@media (max-width:980px){
+  .stage{display:flex;flex-direction:column;gap:11px}
+  .house-card{order:2}
+  .house-wrap{width:100%}
+  .panel{display:contents}
+  .panel h2{display:none}
+  .panel .guide{order:1;margin:0;color:var(--panel-ink);
+    background:linear-gradient(140deg,color-mix(in srgb,var(--panel) 88%,#6b3a22),var(--panel))}
+  .panel .bandrow{order:3}
+  .panel .metrics{order:4}
+  .panel .gauge{order:5}
+  .panel .what{order:6}
+  .panel .extra{order:7;flex:none;overflow:visible;min-height:0}
+  .panel .extra::after{display:none}
+  .panel .bandrow,.panel .metrics,.panel .gauge,.panel .what,.panel .extra{
+    background:linear-gradient(160deg,color-mix(in srgb,var(--panel) 90%,#6b3a22),var(--panel));
+    color:var(--panel-ink);border:1px solid var(--panel-line);border-radius:14px;padding:12px;margin:0;
+    box-shadow:0 10px 24px rgba(40,18,8,.3)}
+  .panel .metrics{padding:10px}
+  .panel .what{border-top:1px solid var(--panel-line)}
+  .panel .extra{border-top:1px solid var(--panel-line)}
+  /* live strip becomes a fixed bottom bar: numbers follow your thumb */
+  .live-strip{position:fixed;left:10px;right:10px;z-index:60;margin:0;
+    bottom:calc(max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)) + 10px);
+    box-shadow:0 14px 34px rgba(30,14,5,.5);transition:transform .35s ease,opacity .35s ease}
+  .live-strip.away{transform:translateY(160%);opacity:0;pointer-events:none}
+  body{padding-bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .chip,.pbtn,.bandrow button{min-height:44px}
+  .switch{width:58px;height:34px}
+  .switch::after{width:25px;height:25px}
+  .switch.on::after{left:28px}
+  summary{padding:16px 18px}
+}
+@media (max-width:640px){
+  .titlerow{flex-wrap:nowrap;align-items:flex-start}
+  .titlerow>div:first-child{flex:1;min-width:0}
+  .subtitle{font-size:13px;line-height:1.5}
+  .progress{flex:none;padding-top:4px}
+  .progress b{font-size:16px}
+  .tabs{gap:6px}
+  .tab{padding:6px 7px;min-height:54px}
+  .tab .tn{font-size:10px}
+  .tab .tt{font-size:12.5px}
+  .house-wrap{aspect-ratio:100/80}
+  .token.router .disc{width:56px;height:56px}
+  .token.phone .disc{width:45px;height:59px}
+  .token.mesh .disc{width:52px;height:52px}
+  .live-main b{font-size:19px}
+  .live-main span{font-size:12.5px}
+  .live-nums{gap:9px;font-size:13px}
+  .live-bar{display:none}
+  .house-wrap .done-banner{flex-wrap:wrap;left:8px;right:8px;bottom:8px;padding:11px 13px}
+  .done-copy{flex:1 1 100%}
+  .done-copy p{font-size:13.5px}
+  .bar-row{grid-template-columns:78px 1fr 68px;font-size:12.5px}
+  .pcard .scene{height:238px}
+  .mroom-name{font-size:11.5px}
+  .mini-heat{width:300px;height:300px}
+}
+@media (prefers-reduced-motion:reduce){.mini-heat.pulse{animation:none}}
+
+/* ===== readable walls + task-4 channel feedback ===== */
+#furn{z-index:0}#heat{z-index:1}
+#rooms{position:absolute;inset:0;z-index:2;pointer-events:none}
+#walls{z-index:3}#linkline{z-index:4}
+.room .rname{background:color-mix(in srgb,var(--card) 62%,transparent);padding:2px 7px 3px;border-radius:7px}
+.legend .wall-sw{height:7px;border-radius:2px;box-shadow:0 0 0 1.5px rgba(43,26,16,.75);vertical-align:0}
+.mroom{border:2px solid rgba(243,217,200,.85)}
+.neighbor{max-width:48%;transition:background .25s,border-color .25s}
+.neighbor.clash{border-color:var(--verm);background:#fbe3d3;color:#7c2413;box-shadow:0 6px 18px rgba(194,58,38,.35)}
+html[data-theme="dark"] .neighbor.clash{background:#4a2113;color:#ffd9c4}
+.neighbor .nstat{font-weight:900}
+.neighbor.clash .nstat{color:var(--verm-d)}
+.ch-status{border-radius:11px;padding:9px 12px;font-size:14.5px;font-weight:700;line-height:1.55;
+  margin-bottom:10px;border:1.5px solid var(--panel-line);background:rgba(255,240,220,.06)}
+.ch-status.bad{border-color:rgba(255,122,85,.85);background:rgba(194,58,38,.22)}
+.ch-status.ok{border-color:rgba(232,163,61,.9);background:rgba(232,163,61,.18)}
+.ch-status .ch-index{font-family:"IBM Plex Mono",monospace;color:var(--gold);white-space:nowrap}
+.spec{height:92px}
+.spec .col .nmark{font-size:10.5px;font-weight:900;color:#ff9a7a;height:14px;line-height:14px}
+.spec .col.hot .colbar{background:linear-gradient(180deg,#ff9a6a,#c23a26)}
+.spec .col.occupied .colbar{background:repeating-linear-gradient(0deg,rgba(255,255,255,.18) 0 5px,transparent 5px 10px),
+  linear-gradient(180deg,#ff8a5c,#9c2a18)}
+.spec .col.mine span{color:#fff7ea;font-weight:900}
+.spec .col.mine .colbar{outline:2.5px solid #fff7ea;filter:brightness(1.18)}
+.confetti{width:7px;height:10px}
+
+/* ===== v5: 3D walls, progress, first-run hint, live direction ===== */
+.room .rname{background:color-mix(in srgb,var(--card) 88%,transparent);
+  box-shadow:0 1px 5px rgba(50,25,10,.28);border:1px solid color-mix(in srgb,var(--ink2) 35%,transparent)}
+.progress .progbar{width:150px;height:9px;border-radius:5px;margin:5px 0 0 auto;
+  background:color-mix(in srgb,var(--ink2) 25%,transparent);overflow:hidden;
+  box-shadow:inset 0 1px 3px rgba(60,30,10,.35)}
+.progress .progbar i{display:block;height:100%;width:0;border-radius:5px;
+  background:linear-gradient(90deg,var(--gold),var(--verm));transition:width .55s cubic-bezier(.3,1.2,.4,1)}
+.tab.done{border-color:color-mix(in srgb,var(--verm) 55%,var(--line))}
+.tab.done::after{content:"✓";position:absolute;top:-9px;right:-7px;width:23px;height:23px;
+  border-radius:50%;background:var(--verm);color:#fff7ea;font-weight:900;font-size:14px;
+  display:grid;place-items:center;box-shadow:0 3px 9px rgba(120,40,15,.45);
+  border:2px solid var(--card);z-index:2}
+.tab.done .tn::after{content:""}
+#dragHint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%) translateY(8px);
+  z-index:25;background:rgba(43,26,16,.93);color:#fff3df;font-weight:900;font-size:15px;
+  padding:10px 18px;border-radius:999px;border:1.5px solid rgba(240,180,90,.8);
+  box-shadow:0 12px 28px rgba(40,18,8,.5);opacity:0;pointer-events:none;white-space:nowrap;
+  transition:opacity .6s ease,transform .6s ease}
+#dragHint.show{opacity:1;transform:translateX(-50%) translateY(0);
+  animation:hintbob 1.6s ease-in-out 1.2s infinite}
+@keyframes hintbob{0%,100%{margin-bottom:0}50%{margin-bottom:6px}}
+.live-arrow{font-family:"IBM Plex Mono",monospace;font-weight:900;font-size:16px;
+  min-width:14px;text-align:center;color:var(--gold)}
+.live-arrow.down{color:#ff9a7a}
+@keyframes liveflash{0%{box-shadow:0 0 0 3px rgba(240,180,90,.85),0 8px 20px rgba(40,18,8,.28)}
+  100%{box-shadow:0 0 0 0 rgba(240,180,90,0),0 8px 20px rgba(40,18,8,.28)}}
+.live-strip.flash{animation:liveflash .55s ease-out}
+.legend{gap:16px}
+@media (max-width:640px){
+  .progress .progbar{width:92px}
+  #dragHint{font-size:13.5px;padding:9px 14px;bottom:10px;max-width:94%}
+}
+@media (prefers-reduced-motion:reduce){
+  #dragHint.show{animation:none}.live-strip.flash{animation:none}
+}
+
+/* ===== v6: static walls paint everywhere + text breathing room ===== */
+.wall-core{fill:var(--wall-core,#cf9250)}
+.wall-tex{stroke:var(--wall-tex,rgba(90,50,20,.55));stroke-dasharray:var(--wall-dash,3.2 2.1);
+  stroke-width:.45;stroke-linecap:round;fill:none}
+#walls text,#linkline text{font-family:"Noto Sans TC",sans-serif}
+#heat{opacity:.96;filter:saturate(1.18) contrast(1.05)}
+.house-wrap{box-shadow:inset 0 0 0 2px rgba(43,26,16,.5),inset 0 14px 30px rgba(90,50,20,.12)}
+.guide p{line-height:1.62}
+.what p{line-height:1.68}
+.extra .pbtn{font-size:13.5px;padding:6px 11px}
+.legend{gap:12px}
+details .dbody{line-height:1.85;max-width:72ch}
+.draftnotes{line-height:1.75;max-width:68ch}
+.mroom{border:2.5px solid rgba(243,217,200,.92)}
+@media (max-width:980px){
+  .room .rsub{display:none}
+  .guide p{font-size:14.5px;line-height:1.66}
+  .what p{font-size:14.5px}
+}
+@media (max-width:640px){
+  .legend{gap:9px;font-size:11.5px}
+  .live-nums{gap:8px}
+  .tab .tt{line-height:1.35}
+}
+</style>
+</head>
+<body>
+<header>
+  <a href="../" style="display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit"><div class="seal">岳</div>
+  <div class="brand"><span data-t="brand">岳讀AI</span><small>YUE READS AI</small></div></a>
+  <div class="spacer"></div>
+  <button class="hbtn" id="langBtn" aria-label="Language">EN</button>
+  <button class="hbtn" id="themeBtn" aria-label="Theme">☾</button>
+  <a class="hbtn" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" data-t="site">個人網頁</a>
+  <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG @yue_cyuan</a>
+</header>
+
+<main>
+  <div class="titlerow">
+    <div>
+      <h1><span class="no">07</span><span data-t="title">Wi-Fi 為什麼有時候這麼慢？</span></h1>
+      <p class="subtitle" data-t="subtitle">一間可以自由布置的虛擬住宅，就是你的無線網路實驗室。拖一拖、拔一拔，看訊號到底卡在哪裡。</p>
+    </div>
+    <div class="progress"><b id="doneCount">0</b> / 6 <span data-t="tasksDone">個任務完成</span><div class="progbar" role="progressbar" aria-label="Task progress" aria-valuemin="0" aria-valuemax="6" aria-valuenow="0" id="progBar"><i id="progFill"></i></div></div>
+  </div>
+
+  <nav class="tabs" id="tabs" aria-label="Tasks"></nav>
+
+  <div class="stage">
+    <section class="house-card">
+      <div class="house-tools">
+        <span class="hint" id="houseHint"></span>
+        <button class="chip on" id="heatBtn" data-t="heat">訊號熱區圖</button>
+        <button class="chip" id="resetBtn" data-t="reset">重設這個任務</button>
+      </div>
+      <div class="live-strip" id="liveStrip">
+        <span class="live-icon" id="liveIcon">📱</span>
+        <span class="live-main"><b id="liveRssi">– dBm</b><span class="live-arrow" id="liveArrow"></span><span id="liveStatus"></span></span>
+        <span class="live-nums"><span id="liveLat">– ms</span><span id="liveDown">– Mbps</span></span>
+        <span class="live-bar"><i id="liveBarFill"></i></span>
+      </div>
+      <div class="house-wrap" id="house">
+        <svg id="furn" viewBox="0 0 1000 700" preserveAspectRatio="none" aria-hidden="true">
+<defs>
+<pattern id="woodp" width="52" height="15" patternUnits="userSpaceOnUse">
+<rect class="fl-wood" width="52" height="15"/><path class="plank" d="M0 14.3H52M26 0v14"/></pattern>
+<pattern id="tilep" width="30" height="30" patternUnits="userSpaceOnUse">
+<rect class="fl-tile" width="30" height="30"/><path class="grout" d="M0 .8H30M.8 0V30"/></pattern>
+<pattern id="kitp" width="34" height="34" patternUnits="userSpaceOnUse">
+<rect class="fl-kit" width="34" height="34"/><rect class="rug" x="17" width="17" height="17" opacity=".55"/>
+<rect class="rug" y="17" width="17" height="17" opacity=".55"/><path class="grout" d="M0 .8H34M.8 0V34"/></pattern>
+</defs>
+<rect x="15" y="14" width="310" height="238" fill="url(#woodp)"/>
+<rect x="340" y="14" width="290" height="238" fill="url(#woodp)"/>
+<rect x="645" y="14" width="340" height="238" fill="url(#tilep)"/>
+<rect x="15" y="266" width="615" height="420" fill="url(#woodp)"/>
+<rect x="645" y="266" width="340" height="420" fill="url(#kitp)"/>
+<!-- bedroom -->
+<ellipse class="rug2" cx="128" cy="232" rx="104" ry="24" opacity=".5"/>
+<rect class="wood-d" x="32" y="34" width="158" height="26" rx="8"/>
+<rect class="cream" x="38" y="56" width="146" height="196" rx="12"/>
+<rect class="fabric2" x="38" y="118" width="146" height="134" rx="12"/>
+<path class="fline" d="M38 152h146M38 196h146"/>
+<rect class="cream" x="50" y="64" width="54" height="38" rx="10"/><rect class="cream" x="116" y="64" width="54" height="38" rx="10"/>
+<rect class="wood" x="198" y="42" width="44" height="44" rx="5"/><circle class="gold-f" cx="220" cy="64" r="11"/>
+<rect class="wood" x="252" y="30" width="62" height="178" rx="5"/>
+<path class="fline" d="M283 30v178M252 92h62M252 150h62"/>
+<circle class="plant" cx="292" cy="228" r="17"/><circle class="plant" cx="278" cy="218" r="11" opacity=".75"/>
+<!-- study -->
+<ellipse class="rug" cx="472" cy="208" rx="112" ry="27" opacity=".65"/>
+<rect class="wood" x="362" y="34" width="214" height="60" rx="7"/>
+<rect class="screen-f" x="428" y="42" width="80" height="44" rx="4"/>
+<rect class="metal-f" x="458" y="86" width="20" height="8"/><rect class="metal-f" x="424" y="96" width="88" height="9" rx="3"/>
+<rect class="fabric2" x="376" y="46" width="34" height="40" rx="3"/>
+<circle class="fabric" cx="468" cy="140" r="27"/><rect class="fabric2" x="441" y="158" width="54" height="13" rx="6"/>
+<rect class="wood-d" x="578" y="30" width="46" height="196" rx="4"/>
+<g><rect class="fabric2" x="584" y="40" width="9" height="34"/><rect class="gold-f" x="595" y="40" width="8" height="34"/>
+<rect class="fabric" x="605" y="40" width="9" height="34"/><rect class="plant" x="584" y="92" width="9" height="34"/>
+<rect class="fabric2" x="595" y="92" width="8" height="34"/><rect class="gold-f" x="605" y="92" width="9" height="34"/>
+<rect class="fabric" x="584" y="144" width="9" height="34"/><rect class="plant" x="595" y="144" width="8" height="34"/>
+<rect class="fabric2" x="605" y="144" width="9" height="34"/></g>
+<circle class="plant" cx="366" cy="222" r="16"/><circle class="gold-f" cx="606" cy="238" r="9"/>
+<!-- bathroom -->
+<rect class="glass-f" x="658" y="28" width="108" height="108" rx="6"/>
+<circle class="metal-f" cx="688" cy="56" r="13"/><path class="fline" d="M688 56l22 22M712 34v102"/>
+<rect class="ceramic" x="798" y="32" width="172" height="86" rx="40"/>
+<ellipse class="glass-f" cx="884" cy="75" rx="72" ry="30"/>
+<rect class="ceramic" x="660" y="158" width="52" height="24" rx="5"/>
+<ellipse class="ceramic" cx="686" cy="206" rx="25" ry="31"/><ellipse class="glass-f" cx="686" cy="206" rx="14" ry="19"/>
+<rect class="wood" x="786" y="152" width="186" height="54" rx="7"/>
+<ellipse class="ceramic" cx="834" cy="179" rx="30" ry="17"/><ellipse class="ceramic" cx="926" cy="179" rx="30" ry="17"/>
+<rect class="glass-f" x="792" y="140" width="174" height="9" rx="4"/>
+<rect class="rug2" x="822" y="218" width="110" height="24" rx="9" opacity=".55"/>
+<!-- living room -->
+<rect class="rug" x="296" y="398" width="336" height="196" rx="20" opacity=".8"/>
+<rect x="314" y="414" width="300" height="164" rx="15" fill="none" stroke="var(--f-rug2)" stroke-width="3" opacity=".65"/>
+<rect class="wood-d" x="322" y="280" width="284" height="36" rx="6"/>
+<rect class="screen-f" x="382" y="284" width="164" height="24" rx="4"/>
+<path class="fline" d="M340 280v36M588 280v36"/>
+<rect class="wood" x="24" y="352" width="36" height="168" rx="4"/>
+<g><rect class="fabric2" x="31" y="364" width="9" height="36"/><rect class="gold-f" x="43" y="364" width="9" height="36"/>
+<rect class="plant" x="31" y="416" width="9" height="36"/><rect class="fabric" x="43" y="416" width="9" height="36"/>
+<rect class="gold-f" x="31" y="468" width="9" height="36"/><rect class="fabric2" x="43" y="468" width="9" height="36"/></g>
+<circle class="plant" cx="48" cy="304" r="20"/><circle class="plant" cx="66" cy="322" r="13" opacity=".75"/>
+<ellipse class="wood" cx="464" cy="492" rx="72" ry="34"/><ellipse class="cream" cx="464" cy="492" rx="46" ry="20" opacity=".55"/>
+<rect class="fabric" x="330" y="540" width="268" height="82" rx="18"/>
+<rect class="fabric2" x="318" y="532" width="34" height="96" rx="14"/><rect class="fabric2" x="576" y="532" width="34" height="96" rx="14"/>
+<path class="fline" d="M419 546v70M509 546v70M336 574h256"/>
+<rect class="fabric" x="544" y="404" width="76" height="72" rx="15"/><path class="fline" d="M544 430h76"/>
+<circle class="gold-f" cx="292" cy="566" r="13"/><circle class="wood" cx="268" cy="492" r="21"/>
+<circle class="plant" cx="596" cy="660" r="18"/><circle class="plant" cx="44" cy="656" r="17"/>
+<!-- kitchen -->
+<rect class="wood-d" x="658" y="280" width="326" height="54" rx="6"/>
+<rect class="cream" x="664" y="286" width="314" height="42" rx="4" opacity=".85"/>
+<g fill="var(--f-screen)"><circle cx="706" cy="300" r="12"/><circle cx="742" cy="300" r="9"/>
+<circle cx="706" cy="322" r="8"/><circle cx="742" cy="322" r="11"/></g>
+<rect class="metal-f" x="812" y="292" width="86" height="32" rx="6"/><rect class="glass-f" x="820" y="297" width="70" height="22" rx="4"/>
+<rect class="wood-d" x="930" y="334" width="54" height="196" rx="6"/>
+<rect class="cream" x="936" y="340" width="42" height="184" rx="4" opacity=".85"/>
+<rect class="metal-f" x="658" y="352" width="66" height="92" rx="7"/>
+<path class="fline" d="M658 384h66M714 360v16M714 392v26"/>
+<ellipse class="rug" cx="802" cy="548" rx="118" ry="86" opacity=".55"/>
+<circle class="wood" cx="802" cy="548" r="60"/><circle class="cream" cx="802" cy="548" r="38" opacity=".5"/>
+<g class="fabric"><circle cx="802" cy="462" r="19"/><circle cx="802" cy="634" r="19"/>
+<circle cx="716" cy="548" r="19"/><circle cx="888" cy="548" r="19"/></g>
+<circle class="plant" cx="952" cy="656" r="17"/>
+<!-- doors + windows -->
+<path class="door" d="M280 259v-54"/><path class="door-arc" d="M280 205a54 54 0 0 1 54 54"/>
+<path class="door" d="M760 259v-54"/><path class="door-arc" d="M760 205a54 54 0 0 0-54 54"/>
+<path class="door" d="M640 434h54"/><path class="door-arc" d="M694 434a56 56 0 0 1-54 56"/>
+<g class="window-f"><rect x="90" y="4" width="130" height="9" rx="3"/><rect x="420" y="4" width="130" height="9" rx="3"/>
+<rect x="4" y="420" width="9" height="130" rx="3"/><rect x="180" y="687" width="150" height="9" rx="3"/>
+<rect x="987" y="430" width="9" height="120" rx="3"/></g>
+<rect x="7" y="7" width="986" height="686" rx="14" fill="none" stroke="var(--ink2)" stroke-width="3" opacity=".45"/>
+</svg>
+<canvas id="heat" width="400" height="280"></canvas>
+        <div id="rooms"></div>
+        <svg id="walls" viewBox="0 0 100 70" preserveAspectRatio="none" aria-label="Walls">
+<g fill="rgba(38,20,9,.42)"><rect x="32.23" y="1.35" width="2.65" height="25.20" rx="0.85"/><rect x="63.22" y="1.35" width="2.65" height="25.20" rx="0.85"/><rect x="1.55" y="25.22" width="27.00" height="2.65" rx="0.85"/><rect x="34.55" y="25.22" width="36.00" height="2.65" rx="0.85"/><rect x="76.55" y="25.22" width="23.00" height="2.65" rx="0.85"/><rect x="63.22" y="26.55" width="2.65" height="17.50" rx="0.85"/><rect x="63.22" y="49.65" width="2.65" height="20.30" rx="0.85"/><rect x="0.7" y="0.7" width="98.6" height="68.6" rx="1.8" fill="none" stroke="rgba(38,20,9,.45)" stroke-width="3.55"/></g>
+<g fill="rgba(255,248,232,.97)"><rect x="31.45" y="0.70" width="3.10" height="25.20" rx="0.99"/><rect x="62.45" y="0.70" width="3.10" height="25.20" rx="0.99"/><rect x="1.00" y="24.35" width="27.00" height="3.10" rx="0.99"/><rect x="34.00" y="24.35" width="36.00" height="3.10" rx="0.99"/><rect x="76.00" y="24.35" width="23.00" height="3.10" rx="0.99"/><rect x="62.45" y="25.90" width="3.10" height="17.50" rx="0.99"/><rect x="62.45" y="49.00" width="3.10" height="20.30" rx="0.99"/><rect x="0.7" y="0.7" width="98.6" height="68.6" rx="1.8" fill="none" stroke="rgba(255,248,232,.97)" stroke-width="3.75"/></g>
+<g fill="#241207"><rect x="31.82" y="0.70" width="2.35" height="25.20" rx="0.75"/><rect x="62.83" y="0.70" width="2.35" height="25.20" rx="0.75"/><rect x="1.00" y="24.72" width="27.00" height="2.35" rx="0.75"/><rect x="34.00" y="24.72" width="36.00" height="2.35" rx="0.75"/><rect x="76.00" y="24.72" width="23.00" height="2.35" rx="0.75"/><rect x="62.83" y="25.90" width="2.35" height="17.50" rx="0.75"/><rect x="62.83" y="49.00" width="2.35" height="20.30" rx="0.75"/><rect x="0.7" y="0.7" width="98.6" height="68.6" rx="1.6" fill="none" stroke="#241207" stroke-width="3.15"/></g>
+<g><rect class="wall-core" x="32.46" y="0.70" width="1.08" height="25.20" rx="0.35"/><rect class="wall-core" x="63.46" y="0.70" width="1.08" height="25.20" rx="0.35"/><rect class="wall-core" x="1.00" y="25.36" width="27.00" height="1.08" rx="0.35"/><rect class="wall-core" x="34.00" y="25.36" width="36.00" height="1.08" rx="0.35"/><rect class="wall-core" x="76.00" y="25.36" width="23.00" height="1.08" rx="0.35"/><rect class="wall-core" x="63.46" y="25.90" width="1.08" height="17.50" rx="0.35"/><rect class="wall-core" x="63.46" y="49.00" width="1.08" height="20.30" rx="0.35"/></g>
+<line class="wall-tex" x1="33" y1="0.7" x2="33" y2="25.9"/><line class="wall-tex" x1="64" y1="0.7" x2="64" y2="25.9"/><line class="wall-tex" x1="1" y1="25.9" x2="28" y2="25.9"/><line class="wall-tex" x1="34" y1="25.9" x2="70" y2="25.9"/><line class="wall-tex" x1="76" y1="25.9" x2="99" y2="25.9"/><line class="wall-tex" x1="64" y1="25.9" x2="64" y2="43.4"/><line class="wall-tex" x1="64" y1="49.0" x2="64" y2="69.3"/>
+<g stroke="rgba(255,240,210,.95)" stroke-width="0.32" stroke-linecap="round"><line x1="32.06" y1="1.10" x2="32.06" y2="25.50"/><line x1="63.06" y1="1.10" x2="63.06" y2="25.50"/><line x1="1.40" y1="24.96" x2="27.60" y2="24.96"/><line x1="34.40" y1="24.96" x2="69.60" y2="24.96"/><line x1="76.40" y1="24.96" x2="98.60" y2="24.96"/><line x1="63.06" y1="26.30" x2="63.06" y2="43.00"/><line x1="63.06" y1="49.40" x2="63.06" y2="68.90"/></g>
+<rect x="9" y="0.25" width="13" height="0.95" rx="0.35" fill="rgba(175,210,228,.97)" stroke="#241207" stroke-width="0.3"/>
+<rect x="42" y="0.25" width="13" height="0.95" rx="0.35" fill="rgba(175,210,228,.97)" stroke="#241207" stroke-width="0.3"/>
+<rect x="0.25" y="42" width="0.95" height="13" rx="0.35" fill="rgba(175,210,228,.97)" stroke="#241207" stroke-width="0.3"/>
+<rect x="18" y="68.8" width="15" height="0.95" rx="0.35" fill="rgba(175,210,228,.97)" stroke="#241207" stroke-width="0.3"/>
+<rect x="98.8" y="43" width="0.95" height="12" rx="0.35" fill="rgba(175,210,228,.97)" stroke="#241207" stroke-width="0.3"/>
+<rect x="28" y="24.72" width="6" height="2.35" fill="rgba(255,240,210,.6)"/><line x1="28" y1="25.9" x2="34" y2="25.9" stroke="rgba(36,18,7,.8)" stroke-width="0.32" stroke-dasharray="0.9 0.6"/>
+<rect x="70" y="24.72" width="6" height="2.35" fill="rgba(255,240,210,.6)"/><line x1="70" y1="25.9" x2="76" y2="25.9" stroke="rgba(36,18,7,.8)" stroke-width="0.32" stroke-dasharray="0.9 0.6"/>
+<rect x="62.83" y="43.4" width="2.35" height="5.6" fill="rgba(255,240,210,.6)"/><line x1="64" y1="43.4" x2="64" y2="49.0" stroke="rgba(36,18,7,.8)" stroke-width="0.32" stroke-dasharray="0.9 0.6"/>
+<circle cx="28" cy="25.9" r="1.36" fill="#241207" stroke="rgba(255,248,232,.97)" stroke-width="0.28"/>
+<circle cx="34" cy="25.9" r="1.36" fill="#241207" stroke="rgba(255,248,232,.97)" stroke-width="0.28"/>
+<circle cx="70" cy="25.9" r="1.36" fill="#241207" stroke="rgba(255,248,232,.97)" stroke-width="0.28"/>
+<circle cx="76" cy="25.9" r="1.36" fill="#241207" stroke="rgba(255,248,232,.97)" stroke-width="0.28"/>
+<circle cx="64" cy="43.4" r="1.36" fill="#241207" stroke="rgba(255,248,232,.97)" stroke-width="0.28"/>
+<circle cx="64" cy="49.0" r="1.36" fill="#241207" stroke="rgba(255,248,232,.97)" stroke-width="0.28"/>
+<path d="M28 25.9V19.9M76 25.9V19.9M64 43.4H70" stroke="#241207" stroke-width="0.6" stroke-linecap="round" fill="none"/><path d="M28 19.9A6 6 0 0 1 34 25.9M76 19.9A6 6 0 0 0 70 25.9M70 43.4A5.6 5.6 0 0 1 64 49" stroke="rgba(36,18,7,.85)" stroke-width="0.36" stroke-dasharray="0.8 0.6" fill="none"/>
+<g transform="translate(29.2 13.3) rotate(-90)"><rect x="-5.5" y="-1.8" width="11" height="3.6" rx="1.8" fill="rgba(36,18,7,.94)" stroke="rgba(255,240,210,.92)" stroke-width="0.24"/><text class="wall-db" x="0" y="0.82" text-anchor="middle" font-size="2.05" font-weight="900" fill="#fff3df">−3.5 dB</text></g>
+<g transform="translate(47 21.2) rotate(0)"><rect x="-9.0" y="-1.8" width="18" height="3.6" rx="1.8" fill="rgba(36,18,7,.94)" stroke="rgba(255,240,210,.92)" stroke-width="0.24"/><text class="wall-mat" x="0" y="0.82" text-anchor="middle" font-size="2.05" font-weight="900" fill="#fff3df">輕隔間 −3.5 dB</text></g>
+<g transform="translate(67.9 56) rotate(-90)"><rect x="-5.5" y="-1.8" width="11" height="3.6" rx="1.8" fill="rgba(36,18,7,.94)" stroke="rgba(255,240,210,.92)" stroke-width="0.24"/><text class="wall-db" x="0" y="0.82" text-anchor="middle" font-size="2.05" font-weight="900" fill="#fff3df">−3.5 dB</text></g>
+</svg>
+        <svg id="linkline" viewBox="0 0 100 70" preserveAspectRatio="none" aria-hidden="true">
+<line id="linkSeg" x1="12" y1="57.4" x2="82" y2="12.6" stroke="#e8a33d" stroke-width=".5" stroke-dasharray="1.6 1.1" opacity=".95"/>
+<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="0s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
+<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="0.57s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
+<circle class="packet" r=".9" fill="#fff3df" stroke="#c23a26" stroke-width=".3"><animateMotion dur="1.7s" begin="1.14s" repeatCount="indefinite" path="M12 57.4 L82 12.6"/></circle>
+</svg>
+        <div id="devices"></div>
+        <div id="neighbors"></div>
+        <div id="tokens"></div>
+        <div id="dragHint" aria-hidden="true"></div>
+        <div class="done-banner" id="doneBanner">
+          <div class="done-copy"><b id="doneTitle"></b><p id="doneText"></p></div>
+          <button id="nextBtn"></button>
+          <button id="doneClose" aria-label="Close">✕</button>
+        </div>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:rgba(194,58,38,.75)"></i><span data-t="legStrong">訊號強</span></span>
+        <span><i class="sw" style="background:rgba(90,110,140,.35)"></i><span data-t="legWeak">微弱</span></span>
+        <span id="wallLegend"></span>
+      </div>
+    </section>
+
+    <aside class="panel">
+      <h2>📡 <span data-t="xray">無線訊號透視</span></h2>
+      <div class="guide">
+        <div class="glabel" data-t="nowStep">現在這一步</div>
+        <p id="guideText"></p>
+      </div>
+      <div class="bandrow" id="bandRow" role="group" aria-label="Band">
+        <button data-band="2.4">2.4 GHz</button>
+        <button data-band="5">5 GHz</button>
+        <button data-band="6">6 GHz</button>
+      </div>
+      <div class="metrics">
+        <div class="metric"><div class="ml"><span data-t="mSignal">訊號</span><span class="bars" id="sigBars"><i style="height:5px"></i><i style="height:8px"></i><i style="height:11px"></i><i style="height:14px"></i></span></div>
+          <div class="mv" id="mRssi">–</div><div class="mu">dBm</div></div>
+        <div class="metric"><div class="ml" data-t="mLatency">延遲</div>
+          <div class="mv" id="mLatency">–</div><div class="mu">ms</div></div>
+        <div class="metric"><div class="ml" data-t="mDown">下載</div>
+          <div class="mv" id="mDown">–</div><div class="mu">Mbps</div></div>
+      </div>
+      <div class="gauge" aria-hidden="true">
+        <div class="gauge-track"><div class="gauge-marker" id="gaugeMarker"></div></div>
+        <div class="gauge-ticks"><span>−90 <b id="gzWeak"></b></span><span>−60</span><span><b id="gzGood"></b> −30 dBm</span></div>
+      </div>
+      <div class="what">
+        <h3 data-t="whatTitle">正在發生什麼？</h3>
+        <p id="whatText"></p>
+        <button class="what-toggle" id="whatToggle"></button>
+      </div>
+      <div class="extra" id="extra"></div>
+    </aside>
+  </div>
+  <p class="note sim-note" data-t="simNote">數字是教學模擬：用「距離衰減＋穿牆衰減」即時算出。真實環境還有反射、干擾、設備能力與通訊協定的差異，所以你家測到的數字不會一模一樣——但道理相同。</p>
+</main>
+
+<section class="section">
+  <div class="takeaway" id="takeaway"></div>
+</section>
+
+
+<section class="section">
+  <h2 data-t="faqTitle">玩完之後，你可能還想問</h2>
+  <p class="sub" data-t="faqSub">長知識收在這裡，想看再點開。</p>
+  <div id="faq"></div>
+</section>
+
+<footer>
+  <div data-t="shareLine">如果覺得還不錯，歡迎分享給朋友</div>
+  <div class="flinks">
+    <a class="hbtn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fwifi%2F" target="_blank" rel="noopener">Facebook</a>
+    <a class="hbtn" href="https://www.threads.net/intent/post?text=Wi-Fi%20%E7%82%BA%E4%BB%80%E9%BA%BC%E6%9C%89%E6%99%82%E5%80%99%E9%80%99%E9%BA%BC%E6%85%A2%EF%BC%9F%20%C2%B7%20%E5%B2%B3%E8%AE%80AI%0Ahttps%3A%2F%2Fyuereadsai.github.io%2Fwifi%2F" target="_blank" rel="noopener">Threads</a>
+    <button class="hbtn" id="igShare">IG 限動</button>
+    <button class="hbtn" id="copyLink">複製連結</button>
+    <span id="shareStatus"></span>
+    <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG @yue_cyuan</a>
+    <a class="hbtn" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" data-t="site">個人網頁</a>
+    <button class="hbtn" id="usageBtn" data-t="usage">使用說明</button>
+  </div>
+  <div>岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</div>
+</footer>
+
+<div class="modal" id="usageModal" role="dialog" aria-modal="true">
+  <div class="mbox">
+    <h3 data-t="usageTitle">歡迎來到岳讀AI</h3>
+    <div id="usageBody"></div>
+    <p style="text-align:right;margin:14px 0 0"><button class="trybtn" id="usageClose" data-t="close">知道了</button></p>
+  </div>
+</div>
+<script>
+"use strict";
+/* ============ i18n ============ */
+var T={
+ brand:{zh:"岳讀AI",en:"YUE Reads AI"},
+ site:{zh:"個人網頁",en:"Personal site"},
+ title:{zh:"Wi-Fi 為什麼有時候這麼慢？",en:"Why Is My Wi-Fi So Slow?"},
+ subtitle:{zh:"一間可以自由布置的虛擬住宅，就是你的無線網路實驗室。拖一拖、拔一拔，看訊號到底卡在哪裡。",
+   en:"A virtual home you can rearrange is your wireless lab. Drag things, unplug things, and see where the signal gets stuck."},
+ tasksDone:{zh:"個任務完成",en:"tasks done"},
+ heat:{zh:"訊號熱區圖",en:"Signal heatmap"},
+ reset:{zh:"重設這個任務",en:"Reset task"},
+ legStrong:{zh:"訊號強",en:"Strong"}, legMid:{zh:"普通",en:"Fair"}, legWeak:{zh:"微弱",en:"Weak"},
+ legDoor:{zh:"牆的缺口＝門口",en:"Gap in wall = doorway"},
+ neighborHint:{zh:"先看四周鄰居佔了哪些頻道",en:"First, see which channels the neighbours hold"},
+ xray:{zh:"無線訊號透視",en:"Wireless X-Ray"},
+ nowStep:{zh:"現在這一步",en:"YOUR NEXT STEP"},
+ mSignal:{zh:"訊號",en:"Signal"}, mLatency:{zh:"延遲",en:"Latency"}, mDown:{zh:"下載",en:"Download"},
+ whatTitle:{zh:"正在發生什麼？",en:"What's happening?"},
+ simNote:{zh:"數字是教學模擬：用「距離衰減＋穿牆衰減」即時算出。真實環境還有反射、干擾、設備能力與通訊協定的差異，所以你家測到的數字不會一模一樣——但道理相同。",
+   en:"Teaching simulation: numbers are computed live from distance loss + wall loss. Real homes add reflections, interference, device limits and protocol details, so your numbers will differ — but the physics is the same."},
+ cardSentence:{zh:"走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——把路由器拖來拖去，親手找出答案。",
+   en:"No signal in the bathroom, full bars but pages won't load, game lags when family downloads — drag the router around and find out why."},
+ faqTitle:{zh:"玩完之後，你可能還想問",en:"Questions you might still have"},
+ faqSub:{zh:"長知識收在這裡，想看再點開。",en:"The longer answers live here. Open what you like."},
+ shareLine:{zh:"如果覺得還不錯，歡迎分享給朋友",en:"If you enjoyed it, feel free to share it with a friend"},
+ usage:{zh:"使用說明",en:"About this site"},
+ usageTitle:{zh:"歡迎來到岳讀AI",en:"Welcome to YUE Reads AI"},
+ close:{zh:"知道了",en:"Got it"},
+ router:{zh:"路由器",en:"Router"}, phone:{zh:"我的手機",en:"My phone"}, mesh:{zh:"Mesh 節點",en:"Mesh node"},
+ nextTask:{zh:"下一個任務 →",en:"Next task →"}, replay:{zh:"再玩一次",en:"Play again"},
+ taskDone:{zh:"任務完成！",en:"Task complete!"},
+ dragRouter:{zh:"路由器可以拖曳",en:"The router is draggable"},
+ dragPhone:{zh:"拿著手機走走看",en:"Drag the phone around"},
+ dragBoth:{zh:"路由器和節點都可以拖曳",en:"Drag the router and nodes"},
+ watchHouse:{zh:"開關裝置，看即時條的變化",en:"Toggle devices and watch the live strip"},
+};
+function t(k){return (T[k]&&T[k][S.lang])||k;}
+
+/* ============ world model ============ */
+var ROOMS=[
+ {id:"bed", zh:"臥室", en:"Bedroom", x:1.5,y:2,w:31,h:34, furn:"🛏️"},
+ {id:"study",zh:"書房", en:"Study",   x:34, y:2,w:29,h:34, furn:"🖥️ 🎮"},
+ {id:"bath", zh:"浴室", en:"Bathroom",x:64.5,y:2,w:34,h:34, furn:"🚿 🛁"},
+ {id:"living",zh:"客廳",en:"Living room",x:1.5,y:38,w:61.5,h:60,furn:"🛋️ 📺"},
+ {id:"kitchen",zh:"廚房",en:"Kitchen",x:64.5,y:38,w:34,h:60,furn:"🍳 🧊"},
+];
+/* wall segments in house % coords (x:0-100, y:0-100) */
+var WALLS=[
+ {x1:33,y1:2,x2:33,y2:36},{x1:64,y1:2,x2:64,y2:36},
+ {x1:1.5,y1:37,x2:28,y2:37},{x1:34,y1:37,x2:70,y2:37},{x1:76,y1:37,x2:98.5,y2:37},
+ {x1:64,y1:38,x2:64,y2:62},{x1:64,y1:70,x2:64,y2:98}
+];
+/* attenuation dB per wall, by material & band (teaching values from published ranges) */
+var MAT={
+ glass:   {zh:"玻璃",en:"Glass",loss:{"2.4":2,"5":3,"6":3.5},color:"#527f92",w:2.2},
+ light:   {zh:"木板／輕隔間",en:"Wood / drywall",loss:{"2.4":3,"5":3.5,"6":4},color:"#7c4a21",w:3},
+ brick:   {zh:"磚牆",en:"Brick",loss:{"2.4":6,"5":10,"6":12},color:"#93351f",w:4.4},
+ concrete:{zh:"鋼筋混凝土",en:"Reinforced concrete",loss:{"2.4":15,"5":26,"6":30},color:"#4c443d",w:5.6},
+ metal:   {zh:"金屬隔板",en:"Metal panel",loss:{"2.4":30,"5":35,"6":40},color:"#23211f",w:6.4}
+};
+var BAND={
+ "2.4":{base:-38, maxRate:150},
+ "5":  {base:-44.5,maxRate:600},
+ "6":  {base:-46.2,maxRate:900}
+};
+function distM(a,b){var dx=(a.x-b.x)*0.16, dy=(a.y-b.y)*0.112; return Math.sqrt(dx*dx+dy*dy);}
+function segCross(p1,p2,p3,p4){
+  function cr(o,a,b){return (a.x-o.x)*(b.y-o.y)-(a.y-o.y)*(b.x-o.x);}
+  var d1=cr(p3,p4,p1),d2=cr(p3,p4,p2),d3=cr(p1,p2,p3),d4=cr(p1,p2,p4);
+  return ((d1>0)!==(d2>0))&&((d3>0)!==(d4>0));
+}
+function segIntersect(p1,p2,p3,p4){
+  var d=(p2.x-p1.x)*(p4.y-p3.y)-(p2.y-p1.y)*(p4.x-p3.x);
+  if(Math.abs(d)<1e-9)return null;
+  var t=((p3.x-p1.x)*(p4.y-p3.y)-(p3.y-p1.y)*(p4.x-p3.x))/d;
+  var u=((p3.x-p1.x)*(p2.y-p1.y)-(p3.y-p1.y)*(p2.x-p1.x))/d;
+  if(t<=0.02||t>=0.98||u<0||u>1)return null;
+  return {x:p1.x+t*(p2.x-p1.x),y:p1.y+t*(p2.y-p1.y)};
+}
+function wallsCrossed(a,b){
+  var n=0;
+  for(var i=0;i<WALLS.length;i++){var w=WALLS[i];
+    if(segCross(a,b,{x:w.x1,y:w.y1},{x:w.x2,y:w.y2}))n++;}
+  return n;
+}
+/* RSSI at point p from one AP. extra = bonus dB (upgraded router / mesh penalty) */
+function rssiFrom(ap,p,band,extra){
+  var d=Math.max(distM(ap,p),0.4);
+  var loss=20*Math.log10(d)+wallsCrossed(ap,p)*MAT[S.material].loss[band];
+  return BAND[band].base-loss+(extra||0);
+}
+function rateFrom(rssi,band){
+  var pts=[[-40,1],[-50,.8],[-56,.55],[-61,.34],[-65,.16],[-68,.09],[-72,.04],[-76,.018],[-82,.008],[-88,.003],[-95,.001]];
+  var f=pts[pts.length-1][1];
+  if(rssi>=pts[0][0])f=1;
+  else for(var i=0;i<pts.length-1;i++){
+    if(rssi<=pts[i][0]&&rssi>=pts[i+1][0]){
+      var k=(rssi-pts[i][0])/(pts[i+1][0]-pts[i][0]);
+      f=pts[i][1]+k*(pts[i+1][1]-pts[i][1]);break;}
+  }
+  return BAND[band].maxRate*f;
+}
+function latencyFrom(rssi,extraMs){
+  return Math.round(8+Math.max(0,-58-rssi)*2.0+(extraMs||0));
+}
+function barsFrom(rssi){return rssi>=-55?4:rssi>=-65?3:rssi>=-75?2:rssi>=-85?1:0;}
+
+/* ============ state ============ */
+var S={
+ lang:"zh", theme:"light", task:1, band:"5", material:"light", heat:true,
+ router:{x:12,y:82}, phone:{x:82,y:18},
+ mesh:[], meshWired:false, routerBoost:0, planBoost:false, spent:0,
+ devices:{tv:true,mom:false,brother:false,game:true,cam:false}, qos:false, planMbps:1000,
+ channel:4, wan:true, log:[], flags:{}, done:{}, dragMoved:false
+};
+var TASK_META=[
+ {n:1,icon:"🛁",zh:"救救廁所的 Wi-Fi",en:"Save the bathroom Wi-Fi"},
+ {n:2,icon:"📶",zh:"5 GHz 一定比較快嗎？",en:"Is 5 GHz always faster?"},
+ {n:3,icon:"👨‍👩‍👧",zh:"全家人都在搶網路",en:"Everyone's hogging it"},
+ {n:4,icon:"🏢",zh:"隔壁鄰居的 Wi-Fi",en:"The neighbours' Wi-Fi"},
+ {n:5,icon:"🔌",zh:"滿格，卻不能上網？",en:"Full bars, no internet?"},
+ {n:6,icon:"🛠️",zh:"你是網路工程師",en:"You're the network engineer"}
+];
+function preset(n){
+  S.flags={};S.dragMoved=false;S.log=[];S.qos=false;S.wan=true;S.channel=4;
+  S.mesh=[];S.meshWired=false;S.routerBoost=0;S.planBoost=false;S.spent=0;
+  S.devices={tv:true,mom:false,brother:false,game:true,cam:false};
+  if(n===1){S.band="5";S.material="light";S.router={x:12,y:82};S.phone={x:82,y:18};}
+  if(n===2){S.band="5";S.material="brick";S.router={x:30,y:62};S.phone={x:37,y:57};}
+  if(n===3){S.band="5";S.material="light";S.router={x:48,y:55};S.phone={x:48,y:19};S.planMbps=1000;}
+  if(n===4){S.band="2.4";S.material="light";S.router={x:45,y:55};S.phone={x:25,y:68};}
+  if(n===5){S.band="5";S.material="light";S.router={x:42,y:58};S.phone={x:30,y:66};}
+  if(n===6){S.band="2.4";S.material="concrete";S.router={x:12,y:86};S.phone={x:81,y:19};}
+}
+function aps(){
+  var list=[{pos:S.router,extra:S.routerBoost,kind:"router"}];
+  S.mesh.forEach(function(m){list.push({pos:m,extra:S.meshWired?0:-6,kind:"mesh"});});
+  return list;
+}
+function bestRssi(p,band){
+  var best=-999,from=null;
+  aps().forEach(function(ap){var r=rssiFrom(ap.pos,p,band,ap.extra);
+    if(r>best){best=r;from=ap;}});
+  return {rssi:best,from:from};
+}
+function phoneStats(){
+  var b=bestRssi(S.phone,S.band);
+  var extraMs=0,down=rateFrom(b.rssi,S.band);
+  if(S.task===3){var c=contention();extraMs=c.gameLatency-12;down=c.gameRate;}
+  if(S.task===4&&S.band==="2.4"){var inf=interference(S.channel);extraMs=inf*46;down=down*(1-Math.min(.72,inf*.5));}
+  if(S.task===5&&!S.wan){down=0;}
+  return {rssi:b.rssi,from:b.from,down:Math.max(0,Math.round(down)),
+          latency:S.task===5&&!S.wan?null:latencyFrom(b.rssi,extraMs)};
+}
+
+/* task 3 contention model */
+var DEVICES=[
+ {id:"tv",icon:"📺",zh:"爸爸的電視",en:"Dad's TV",actZh:"播放 4K 影片",actEn:"Streaming 4K",need:25,x:20,y:52},
+ {id:"mom",icon:"📱",zh:"媽媽的手機",en:"Mum's phone",actZh:"視訊通話",actEn:"Video call",need:8,x:17,y:19},
+ {id:"brother",icon:"💻",zh:"哥哥的電腦",en:"Brother's PC",actZh:"下載大型遊戲（能吃多少吃多少）",actEn:"Downloading a huge game (takes all it can)",need:999,x:81,y:68},
+ {id:"game",icon:"🎮",zh:"我的電腦",en:"My PC",actZh:"線上遊戲（用量小、怕延遲）",actEn:"Online game (tiny data, hates delay)",need:3,x:48,y:19},
+ {id:"cam",icon:"📷",zh:"監視器",en:"Security camera",actZh:"上傳影像",actEn:"Uploading video",need:6,x:93,y:8}
+];
+var AIRTIME=350; /* shared Wi-Fi throughput, teaching value */
+function contention(){
+  var fixed=0,alloc={};
+  DEVICES.forEach(function(d){
+    if(!S.devices[d.id]){alloc[d.id]=0;return;}
+    if(d.id==="brother")return;
+    alloc[d.id]=d.need;fixed+=d.need;
+  });
+  var brotherOn=S.devices.brother;
+  var brotherAlloc=0,queueMs=0;
+  if(brotherOn){
+    if(S.qos){brotherAlloc=Math.min(150,AIRTIME-fixed);queueMs=4;}
+    else{brotherAlloc=Math.max(0,AIRTIME-fixed);queueMs=118;}
+  }
+  alloc.brother=brotherAlloc;
+  var gameLatency=S.devices.game?Math.round(12+queueMs+(S.devices.tv?3:0)):null;
+  return {alloc:alloc,fixed:fixed,brotherAlloc:brotherAlloc,
+          used:fixed+brotherAlloc,gameLatency:gameLatency,
+          gameRate:S.devices.game?alloc.game:0,queueMs:queueMs};
+}
+/* task 4 neighbours */
+var NEIGHBORS=[
+ {zh:"左鄰居",en:"Left neighbour",ch:1,strength:1.0,pos:"left:1%;top:42%"},
+ {zh:"上鄰居",en:"Upstairs",ch:6,strength:.7,pos:"left:40%;top:1%"},
+ {zh:"右鄰居",en:"Right neighbour",ch:11,strength:.35,pos:"right:1%;top:42%"},
+ {zh:"下鄰居",en:"Downstairs",ch:9,strength:.3,pos:"left:40%;bottom:1%"}
+];
+function interference(ch){
+  var s=0;
+  NEIGHBORS.forEach(function(nb){
+    var overlap=Math.max(0,1-Math.abs(ch-nb.ch)/5);
+    s+=nb.strength*overlap;
+  });
+  return s;
+}
+function strengthWord(v){
+  return S.lang==="zh"?(v>=.9?"強":v>=.5?"中":"弱"):(v>=.9?"strong":v>=.5?"medium":"weak");
+}
+/* plain-language verdict for the channel the user is currently on */
+function channelStatus(ch){
+  var zh=S.lang==="zh",inf=interference(ch),exact=null;
+  NEIGHBORS.forEach(function(nb){if(nb.ch===ch)exact=nb;});
+  var idx=' <span class="ch-index">'+(zh?"干擾指數 ":"Interference ")+inf.toFixed(2)+
+    " / "+(zh?"目標 < 0.60":"target < 0.60")+"</span>";
+  if(inf<0.6)return {cls:"ok",html:(zh?
+    "✓ 頻道 "+ch+" 干擾夠低了！"+(exact?"（"+exact.zh+"也在這裡，但訊號弱，撞不太到你）":""):
+    "✓ Channel "+ch+" is quiet enough!"+(exact?" ("+exact.en+" is here too, but weak)":""))+idx};
+  if(exact)return {cls:"bad",html:(zh?
+    "⚠ 頻道 "+ch+" 有人在用："+exact.zh+"（訊號"+strengthWord(exact.strength)+"），你們會被迫輪流講話。":
+    "⚠ Channel "+ch+" is taken ("+exact.en+", "+strengthWord(exact.strength)+") — you will have to take turns.")+idx};
+  if(inf>=0.75)return {cls:"bad",html:(zh?
+    "⚠ 頻道 "+ch+" 同時和兩邊鄰居重疊，是最擠的位置。試試 1、6、11。":
+    "⚠ Channel "+ch+" overlaps neighbours on both sides — the most crowded spot. Try 1, 6 or 11.")+idx};
+  return {cls:"",html:(zh?
+    "頻道 "+ch+" 還是有點擠，再往鄰居訊號弱的那邊找找。":
+    "Channel "+ch+" is still a bit crowded — look toward the weaker neighbour.")+idx};
+}
+</script>
+<script>
+/* ============ rendering ============ */
+var $=function(id){return document.getElementById(id);};
+function esc(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;");}
+
+function renderTabs(){
+  $("tabs").innerHTML=TASK_META.map(function(m){
+    return '<button class="tab'+(S.task===m.n?" active":"")+(S.done[m.n]?" done":"")+'" data-task="'+m.n+'">'+
+      '<span class="tn">TASK 0'+m.n+'</span><span class="tt"><span class="ticon">'+m.icon+'</span>'+esc(S.lang==="zh"?m.zh:m.en)+'</span></button>';
+  }).join("");
+  var dn=Object.keys(S.done).length;
+  $("doneCount").textContent=dn;
+  $("progFill").style.width=(dn/6*100)+"%";
+  $("progBar").setAttribute("aria-valuenow",dn);
+}
+function renderRooms(){
+  $("rooms").innerHTML=ROOMS.map(function(r){
+    var stat="";
+    if(S.task===6){
+      var c={x:r.x+r.w/2,y:r.y+r.h/2};
+      var v=Math.round(bestRssi(c,S.band).rssi);
+      stat='<span class="rstat">'+v+' dBm</span>';
+    }
+    return '<div class="room'+(S.task===6?" showstat":"")+'" style="left:'+r.x+'%;top:'+r.y+'%;width:'+r.w+'%;height:'+r.h+'%">'+
+      '<span class="rname">'+esc(S.lang==="zh"?r.zh:r.en)+
+      '<span class="rsub">'+esc(S.lang==="zh"?r.en:r.zh)+'</span></span>'+stat+
+      '<span class="furn">'+r.furn+'</span></div>';
+  }).join("");
+}
+function renderWalls(){
+  /* Walls are baked into the HTML as static SVG (same as the furniture),
+     so they paint in every browser; JS only recolours the material core
+     and updates the label text. Injecting SVG via innerHTML did not
+     paint on Brady's browser, leaving a wall-less house. */
+  var zh=S.lang==="zh";
+  var core={glass:"#8fc3d9",light:"#cf9250",brick:"#c2502f",concrete:"#958a7c",metal:"#d3dade"}[S.material];
+  var tex={glass:"rgba(255,255,255,.95)",light:"rgba(90,50,20,.55)",brick:"rgba(255,232,205,.9)",
+           concrete:"rgba(60,52,44,.65)",metal:"rgba(90,100,108,.8)"}[S.material];
+  var dash={glass:"2.4 1.7",light:"3.2 2.1",brick:"1.6 1.6",concrete:".7 1.4",metal:"4.2 1.5"}[S.material];
+  var short={glass:["玻璃","Glass"],light:["輕隔間","Drywall"],brick:["磚牆","Brick"],
+             concrete:["混凝土","Concrete"],metal:["金屬","Metal"]}[S.material][zh?0:1];
+  var house=$("house");
+  house.style.setProperty("--wall-core",core);
+  house.style.setProperty("--wall-tex",tex);
+  house.style.setProperty("--wall-dash",dash);
+  var loss=MAT[S.material].loss[S.band];
+  Array.prototype.forEach.call(document.querySelectorAll(".wall-db"),function(el){
+    el.textContent="−"+loss+" dB";});
+  Array.prototype.forEach.call(document.querySelectorAll(".wall-mat"),function(el){
+    el.textContent=short+" −"+loss+" dB";});
+  $("wallLegend").innerHTML='<i class="sw wall-sw" style="background:'+core+'"></i>'+
+    esc((zh?"牆：":"Walls: ")+(zh?MAT[S.material].zh:MAT[S.material].en)+
+    " −"+loss+" dB／"+(zh?"面":"wall"));
+}
+function routerSVG(cls,antennas,body){
+  var ants="";
+  antennas.forEach(function(a){
+    ants+='<line x1="'+a[0]+'" y1="30" x2="'+a[1]+'" y2="'+a[2]+'" stroke="#4a2c1c" stroke-width="3.4" stroke-linecap="round"/>'+
+      '<circle cx="'+a[1]+'" cy="'+a[2]+'" r="3" fill="#4a2c1c"/>';
+  });
+  return '<svg class="'+cls+'" viewBox="0 0 48 48" aria-hidden="true">'+ants+
+    '<rect x="7" y="29" width="34" height="12" rx="5" fill="'+body+'"/>'+
+    '<rect x="7" y="29" width="34" height="5" rx="2.5" fill="rgba(255,255,255,.28)"/>'+
+    '<circle class="led" cx="15" cy="35.5" r="2.1" fill="#ffd98a"/>'+
+    '<circle class="led led2" cx="22" cy="35.5" r="2.1" fill="#ffb35c"/>'+
+    '<circle class="led led3" cx="29" cy="35.5" r="2.1" fill="#ff8a5c"/>'+
+    '<path d="M33 38.5a6.5 6.5 0 0 1 6-4.4" stroke="#fff3df" stroke-width="1.9" fill="none" stroke-linecap="round"/></svg>';
+}
+function phoneHTML(st){
+  var bars=barsFrom(st.rssi),bh=[4,6,8,10],barHtml="";
+  for(var i=0;i<4;i++)barHtml+='<i class="'+(i<bars?"lit":"")+'" style="height:'+bh[i]+'px"></i>';
+  var offline=(S.task===5&&!S.wan);
+  var buffering=!offline&&st.rssi<-70;
+  var state=offline?'<span class="off">✕</span>':buffering?'<span class="spin"></span>':'<span class="play"></span>';
+  var prog=offline?4:buffering?26:82;
+  return '<div class="pscreen"><div class="pbars">'+barHtml+'</div>'+
+    '<div class="pstate">'+state+'</div>'+
+    '<div class="pprog"><i style="width:'+prog+'%"></i></div></div>';
+}
+function tokenHTML(kind,pos,label,draggable,icon){
+  return '<div class="token '+kind+(draggable?" draggable":"")+'" data-token="'+kind+'" '+
+    'style="left:'+pos.x+'%;top:'+pos.y+'%">'+
+    '<div class="disc">'+(kind==="router"?'<span class="ring"></span><span class="ring r2"></span><span class="ring r3"></span>':'')+icon+'</div>'+
+    '<span class="tlabel">'+esc(label)+'</span></div>';
+}
+function renderTokens(){
+  var dragRouter=[1,6].indexOf(S.task)>=0;
+  var dragPhone=[2].indexOf(S.task)>=0;
+  var html=tokenHTML("router",S.router,t("router"),dragRouter,routerSVG("router-svg",[[13,7,8],[24,24,4],[35,41,8]],"#c23a26"));
+  S.mesh.forEach(function(m,i){
+    html+='<div class="token mesh draggable" data-token="mesh'+i+'" style="left:'+m.x+'%;top:'+m.y+'%">'+
+      '<div class="disc"><span class="ring"></span>'+routerSVG("mesh-svg",[[15,10,10],[33,38,10]],"#e8a33d")+'</div><span class="tlabel">'+esc(t("mesh"))+(S.mesh.length>1?" "+(i+1):"")+'</span></div>';
+  });
+  html+=tokenHTML("phone",S.phone,t("phone"),dragPhone,phoneHTML(phoneStats()));
+  $("tokens").innerHTML=html;
+  /* link line phone -> serving AP, with packets + wall-loss labels.
+     Static SVG nodes updated by attribute (no SVG innerHTML). */
+  var st=phoneStats();
+  var ap=st.from?st.from.pos:S.router;
+  var cut=(S.task===5&&!S.wan);
+  var x1=ap.x,y1=ap.y*0.7,x2=S.phone.x,y2=S.phone.y*0.7;
+  var seg=$("linkSeg");
+  seg.setAttribute("x1",x1);seg.setAttribute("y1",y1);
+  seg.setAttribute("x2",x2);seg.setAttribute("y2",y2);
+  seg.setAttribute("stroke",cut?"#c23a26":"#e8a33d");
+  var reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  Array.prototype.forEach.call(document.querySelectorAll("#linkline .packet"),function(c){
+    c.style.display=(reduced||cut)?"none":"";
+    var am=c.querySelector("animateMotion");
+    if(am)am.setAttribute("path","M"+x1+" "+y1+" L"+x2+" "+y2);
+  });
+  /* per-wall loss is labelled on the walls themselves; no duplicate
+     tags on the link line (they overlapped room names) */
+}
+function renderDevices(){
+  if(S.task!==3){$("devices").innerHTML="";return;}
+  $("devices").innerHTML=DEVICES.map(function(d){
+    return '<div class="dev'+(S.devices[d.id]?" on":"")+'" style="left:'+d.x+'%;top:'+d.y+'%">'+
+      '<div class="di">'+d.icon+'</div><span class="dl">'+esc(S.lang==="zh"?d.zh:d.en)+'</span></div>';
+  }).join("");
+}
+function renderNeighbors(){
+  var house=$("house");
+  if(S.task!==4){house.classList.remove("apt");house.classList.remove("shrunk");$("neighbors").innerHTML="";return;}
+  house.classList.add("apt");house.classList.add("shrunk");
+  $("neighbors").innerHTML=NEIGHBORS.map(function(nb){
+    var overlap=S.band==="2.4"?Math.max(0,1-Math.abs(S.channel-nb.ch)/5):0;
+    var clash=overlap>=0.4;
+    var stat=S.band!=="2.4"?"":clash?(S.lang==="zh"?"⚠ 和你重疊":"⚠ overlaps you")
+      :overlap>0?(S.lang==="zh"?"有點重疊":"slight overlap")
+      :(S.lang==="zh"?"✓ 沒撞到":"✓ clear");
+    return '<div class="neighbor'+(clash?" clash":"")+'" style="'+nb.pos+'">'+
+      esc(S.lang==="zh"?nb.zh:nb.en)+' · <b>CH '+nb.ch+'</b>（'+strengthWord(nb.strength)+'）'+
+      (stat?' <span class="nstat">'+stat+'</span>':"")+'</div>';
+  }).join("");
+}
+var heatStops=[[-35,194,58,38,.74],[-48,205,76,40,.64],[-58,222,112,45,.55],
+ [-66,232,150,58,.46],[-74,214,168,96,.37],[-82,140,150,165,.34],[-92,96,116,146,.24]];
+function heatColor(r){
+  var a=heatStops[0],b=heatStops[heatStops.length-1];
+  if(r>=a[0])return a; if(r<=b[0])return b;
+  for(var i=0;i<heatStops.length-1;i++){
+    if(r<=heatStops[i][0]&&r>=heatStops[i+1][0]){
+      var k=(heatStops[i][0]-r)/(heatStops[i][0]-heatStops[i+1][0]),o=[r];
+      for(var j=1;j<5;j++)o.push(heatStops[i][j]+k*(heatStops[i+1][j]-heatStops[i][j]));
+      return o;
+    }
+  }
+  return b;
+}
+var heatSmall=document.createElement("canvas");
+function drawHeat(){
+  var cv=$("heat"),ctx=cv.getContext("2d");
+  ctx.clearRect(0,0,cv.width,cv.height);
+  if(!S.heat)return;
+  var W=140,H=98;
+  heatSmall.width=W;heatSmall.height=H;
+  var sctx=heatSmall.getContext("2d");
+  var img=sctx.createImageData(W,H),data=img.data;
+  for(var gy=0;gy<H;gy++){
+    for(var gx=0;gx<W;gx++){
+      var p={x:(gx+.5)/W*100,y:(gy+.5)/H*100};
+      var br=bestRssi(p,S.band),r=br.rssi,c=heatColor(r);
+      /* shadow zone: each wall between AP and here visibly darkens the heat,
+         so the drop at a wall reads at a glance */
+      var wn=br.from?wallsCrossed(br.from.pos,p):0;
+      var shade=1-Math.min(.44,wn*.19);
+      var idx=(gy*W+gx)*4,alpha=Math.min(.92,c[4]*1.04+wn*.06);
+      /* weak zone: diagonal hatch + fog */
+      if(r<-80&&((gx+gy)%7<1.4)){alpha=Math.min(.55,alpha+.22);}
+      data[idx]=c[1]*shade;data[idx+1]=c[2]*shade;data[idx+2]=c[3]*shade;data[idx+3]=alpha*255;
+    }
+  }
+  sctx.putImageData(img,0,0);
+  ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality="high";
+  ctx.drawImage(heatSmall,0,0,cv.width,cv.height);
+}
+function fmt(n){return Math.round(n).toLocaleString("en-US");}
+
+var dispNum={rssi:null,lat:null,down:null},targetNum={},numRaf=null;
+function animateNums(){
+  numRaf=null;var moving=false;
+  [["rssi","mRssi",function(v){return Math.round(v);}],
+   ["lat","mLatency",function(v){return Math.round(v);}],
+   ["down","mDown",function(v){return fmt(v);}]].forEach(function(cfg){
+    var key=cfg[0],target=targetNum[key];
+    if(target===null||target===undefined){dispNum[key]=null;$(cfg[1]).textContent="—";return;}
+    if(dispNum[key]===null)dispNum[key]=target;
+    var diff=target-dispNum[key];
+    if(Math.abs(diff)>0.6){dispNum[key]+=diff*0.38;moving=true;}
+    else dispNum[key]=target;
+    $(cfg[1]).textContent=cfg[2](dispNum[key]);
+  });
+  if(moving)numRaf=requestAnimationFrame(animateNums);
+}
+var whatExpanded=false;
+var livePrevRssi=null,liveFlashAt=0;
+function renderLiveStrip(st){
+  var zh=S.lang==="zh",strip=$("liveStrip"),icon="📱",status="",cls="";
+  if(S.task===5&&!S.wan){icon="✕";cls=" bad";
+    status=zh?"滿格沒網路":"No internet";}
+  else if(st.latency!==null&&st.latency>80){icon="🐌";cls=" bad";
+    status=zh?"Lag 中":"Lagging";}
+  else if(st.rssi>=-67){cls=" good";status=zh?"良好":"Strong";}
+  else if(st.rssi>=-75){status=zh?"普通":"Fair";}
+  else{cls=" bad";status=zh?"微弱":"Weak";}
+  strip.className="live-strip"+cls;
+  var arrow=$("liveArrow");
+  if(livePrevRssi!==null&&Math.abs(st.rssi-livePrevRssi)>=2){
+    var up=st.rssi>livePrevRssi;
+    arrow.textContent=up?"↑":"↓";
+    arrow.className="live-arrow"+(up?"":" down");
+    var nowMs=Date.now();
+    if(nowMs-liveFlashAt>650){liveFlashAt=nowMs;
+      strip.classList.remove("flash");void strip.offsetWidth;strip.classList.add("flash");}
+    livePrevRssi=st.rssi;
+  }else if(livePrevRssi===null){livePrevRssi=st.rssi;arrow.textContent="";}
+  $("liveIcon").textContent=icon;
+  $("liveRssi").textContent=Math.round(st.rssi)+" dBm";
+  $("liveStatus").textContent=status;
+  $("liveLat").textContent=(st.latency===null?"—":st.latency)+" ms";
+  $("liveDown").textContent=fmt(st.down)+" Mbps";
+  var pct=Math.max(0,Math.min(100,(st.rssi+90)/60*100));
+  var fill=$("liveBarFill");
+  fill.style.width=pct+"%";
+  fill.style.background=pct>62?"#d95f33":pct>38?"#e8a33d":"#7d93ad";
+}
+function renderPanel(){
+  var st=phoneStats();
+  targetNum={rssi:st.rssi,lat:st.latency,down:st.down};
+  if(!numRaf)numRaf=requestAnimationFrame(animateNums);
+  var pct=Math.max(0,Math.min(100,(st.rssi+90)/60*100));
+  $("gaugeMarker").style.left=pct+"%";
+  $("gzWeak").textContent=S.lang==="zh"?"弱":"weak";
+  $("gzGood").textContent=S.lang==="zh"?"強":"strong";
+  var bars=barsFrom(st.rssi);
+  Array.prototype.forEach.call($("sigBars").children,function(el,i){
+    el.className=i<bars?"lit":"";
+  });
+  /* band buttons */
+  var lockBand=(S.task===1||S.task===5);
+  Array.prototype.forEach.call($("bandRow").children,function(btn){
+    btn.className=btn.getAttribute("data-band")===S.band?"on":"";
+    btn.disabled=lockBand;
+    btn.title=lockBand?(S.lang==="zh"?"這個任務固定用 5 GHz":"Locked to 5 GHz in this task"):"";
+  });
+  $("houseHint").textContent=
+    S.task===1?t("dragRouter"):S.task===2?t("dragPhone"):
+    S.task===6?t("dragBoth"):S.task===3?t("watchHouse"):S.task===4?t("neighborHint"):"";
+  $("heatBtn").className="chip"+(S.heat?" on":"");
+  $("guideText").textContent=guideText(st);
+  $("dragHint").textContent=S.lang==="zh"?"👆 拖拖看路由器，盯著上面的 dBm":"👆 Drag the router — watch the dBm above";
+  $("whatText").textContent=whatText(st);
+  document.querySelector(".what").className="what"+(whatExpanded?" expanded":"");
+  $("whatToggle").textContent=S.lang==="zh"
+    ?(whatExpanded?"收起說明 ↑":"看完整說明 ↓")
+    :(whatExpanded?"Show less ↑":"Read the full explanation ↓");
+  renderLiveStrip(st);
+  renderExtra(st);
+  checkDone(st);
+}
+function renderAll(){
+  renderTabs();renderRooms();renderWalls();renderNeighbors();
+  renderDevices();renderTokens();drawHeat();renderPanel();
+}
+
+/* ============ guide / explanation text ============ */
+function guideText(st){
+  var zh=S.lang==="zh";
+  switch(S.task){
+   case 1:
+    if(st.rssi>=-67)return zh?"浴室訊號夠強了，影片不再轉圈圈！還可以換換牆壁材質，看看磚牆、混凝土、金屬各吃掉多少訊號。"
+      :"The bathroom signal is strong now — no more buffering! Try changing the wall material to see how brick, concrete and metal eat the signal.";
+    return zh?"你在浴室看 4K 影片，畫面一直轉圈圈。把「路由器」拖向家中央、靠近浴室，盯著即時條的 dBm：越接近 0 越強，目標 −67 dBm 以上。（4K 約需穩定 25 Mbps）"
+      :"You're watching 4K in the bathroom and it keeps buffering. Drag the router toward the centre, closer to the bathroom, and watch the dBm: closer to 0 is stronger. Aim for −67 dBm or better. (4K needs ~25 Mbps.)";
+   case 2:
+    if(!S.flags.far)return zh?"你站在路由器旁邊，5／6 GHz 快得飛起。現在拖著「我的手機」走到最遠的浴室角落，比較三個頻段誰還站得住。"
+      :"Next to the router, 5/6 GHz fly. Now drag your phone to the far bathroom corner and compare which band is still standing.";
+    return zh?"發現了嗎？遠處穿牆之後，2.4 GHz 反而比 5 GHz 穩。把手機拖回路由器旁邊，再看一次近距離的排名。"
+      :"See it? Far away, through walls, 2.4 GHz holds up better than 5 GHz. Drag the phone back next to the router and check the ranking up close.";
+   case 3:
+    if(!S.flags.lag)return zh?"先確認「我的電腦」遊戲開著，再把「哥哥的電腦」下載打開——盯著延遲數字，看會發生什麼事。"
+      :"Make sure your game is on, then switch on your brother's big download — and watch the latency number.";
+    if(!S.flags.fixed)return zh?"遊戲延遲爆了！試著打開「QoS 優先權」，或先暫停哥哥的下載，讓延遲降回 40 ms 以下。"
+      :"Your game latency exploded! Turn on QoS, or pause the download, and get latency back under 40 ms.";
+    return zh?"延遲降回來了。QoS 不是變出更多頻寬，而是讓怕延遲的封包先走。也可以拉拉看方案速度，算算 1 Gbps 到底等於多少 MB/s。"
+      :"Latency is back. QoS doesn't create bandwidth — it lets delay-sensitive packets go first. Try the plan-speed slider: how many MB/s is 1 Gbps, really?";
+   case 4:
+    if(S.band!=="2.4")return zh?"任務完成！切到 5 GHz 之後頻道多得多，鄰居干擾幾乎消失——這也是為什麼新路由器都推 5／6 GHz。想再練習選頻道，切回 2.4 GHz 玩一次。"
+      :"Task complete! On 5 GHz there are far more channels, so neighbour interference mostly vanishes — that's why new routers push 5/6 GHz. Switch back to 2.4 GHz to practise picking a channel again.";
+    var inf4=interference(S.channel);
+    return zh?("① 先看住宅四周的鄰居標籤：左鄰居佔頻道 1（訊號最強）、上鄰居 6、右鄰居 11、下鄰居 9。"+
+      "② 拖下面的頻道滑桿，試試 1、6、11 這三個互不重疊的頻道——其他頻道會同時撞到兩邊鄰居。"+
+      "③ 看滑桿上方的干擾指數：你現在在頻道 "+S.channel+"，指數 "+inf4.toFixed(2)+
+      "；降到 0.60 以下，延遲也會跟著降下來，就算完成。")
+      :("① Look at the neighbour labels around the home: left holds channel 1 (strongest), upstairs 6, right 11, downstairs 9. "+
+      "② Drag the channel slider below and try 1, 6 and 11 — the three channels that don't overlap each other; every other channel hits neighbours on both sides. "+
+      "③ Watch the interference index above the slider: you're on channel "+S.channel+" at "+inf4.toFixed(2)+
+      "; get it below 0.60 and latency drops with it. That's the goal.");
+   case 5:
+    if(!S.flags.unplugged)return zh?"手機顯示 Wi-Fi 滿格。現在按「拔掉對外網路線」，再試著打開一個外部網站看看。"
+      :"Your phone shows full Wi-Fi bars. Now press “Unplug the internet cable”, then try opening an outside website.";
+    if(!S.flags.triedWeb)return zh?"線拔掉了，但手機還是滿格！按「打開外部網站」試試看。"
+      :"Cable unplugged — yet the phone still shows full bars! Try “Open an outside website”.";
+    if(!S.flags.triedLocal)return zh?"外部網站打不開。再試試「列印文件」或「開 NAS 相簿」——它們就在你家裡面。"
+      :"Outside sites fail. Now try printing, or opening the NAS photo album — those live inside your home.";
+    return zh?"這就是答案：滿格只代表「手機到路由器」這一段很好；路由器到網際網路斷了，照樣上不了網。把線插回去就恢復了。"
+      :"That's the answer: full bars only mean phone-to-router is fine. If router-to-internet is cut, you're still offline. Plug it back in to recover.";
+   case 6:
+    return zh?"這棟房子是鋼筋混凝土，訊號很難穿牆。預算 100 點：買 Mesh 節點、升級路由器、拉有線回程……把設備拖到好位置，讓五個房間都達到 −70 dBm 以上（房間右上角有即時數字）。"
+      :"Reinforced-concrete walls block signals hard. Budget: 100 points. Buy mesh nodes, upgrade the router, wire the backhaul… drag gear into good spots so all five rooms reach −70 dBm or better (live numbers in each room).";
+  }
+  return "";
+}
+function whatText(st){
+  var zh=S.lang==="zh";
+  var ap=st.from?st.from.pos:S.router;
+  var d=distM(ap,S.phone),walls=wallsCrossed(ap,S.phone);
+  var matName=zh?MAT[S.material].zh:MAT[S.material].en;
+  if(S.task===3){
+    var c=contention();
+    if(S.devices.brother&&!S.qos)return zh?
+      "哥哥的下載把共享的無線傳輸時間塞滿了。你的遊戲封包用量很小，卻要在後面排隊——所以不是「頻寬不夠」，是「等待太久」，延遲衝到 "+c.gameLatency+" ms。"
+      :"Your brother's download fills the shared airtime. Your game packets are tiny but queue behind them — it's not lack of bandwidth, it's waiting. Latency is up to "+c.gameLatency+" ms.";
+    if(S.devices.brother&&S.qos)return zh?
+      "QoS 讓遊戲、視訊這類怕延遲的封包優先通過，下載被限速但照樣在跑。總量沒變，順序變了，體感就完全不同。"
+      :"QoS lets delay-sensitive packets (game, calls) go first; the download is capped but still running. Same total, different order, totally different feel.";
+    return zh?"Wi-Fi 是大家輪流講話的共享媒介：同一時間，附近裝置要排隊使用無線傳輸時間。現在還沒塞車，延遲很低。"
+      :"Wi-Fi is a shared medium — nearby devices take turns using airtime. Right now there's no queue, so latency stays low.";
+  }
+  if(S.task===4){
+    if(S.band!=="2.4")return zh?"5／6 GHz 頻道多、穿牆弱（鄰居訊號傳不過來），所以干擾少很多；代價是自己家裡的覆蓋範圍也比較小。"
+      :"5/6 GHz have many more channels and weaker wall penetration (neighbours leak in less), so interference drops — at the cost of smaller coverage at home.";
+    var inf=interference(S.channel);
+    return zh?("你選了頻道 "+S.channel+"，和鄰居的重疊干擾指數是 "+inf.toFixed(2)+"（目標 0.60 以下）。頻道相差不到 5 就會互相重疊、被迫輪流講話，速度和延遲一起變差。")
+      :("You're on channel "+S.channel+"; overlap interference index "+inf.toFixed(2)+" (target: below 0.60). Channels closer than 5 overlap and force devices to take turns, hurting speed and latency.");
+  }
+  if(S.task===5){
+    if(!S.wan)return zh?"手機到路由器的 Wi-Fi 訊號依然滿格（"+Math.round(st.rssi)+" dBm），斷的是路由器通往網際網路的那條線。家裡的印表機、NAS 不需要經過網際網路，所以還能用。"
+      :"Phone-to-router Wi-Fi is still full strength ("+Math.round(st.rssi)+" dBm); what's cut is the router's line to the internet. The printer and NAS don't need the internet, so they still work.";
+    return zh?"兩段路都通：手機 → 路由器（Wi-Fi 訊號 "+Math.round(st.rssi)+" dBm），路由器 → 網際網路。任何一段斷掉，你都會覺得「網路壞了」，但原因完全不同。"
+      :"Both hops work: phone → router (Wi-Fi "+Math.round(st.rssi)+" dBm) and router → internet. If either breaks it feels like “the internet is down”, for totally different reasons.";
+  }
+  var base=zh?
+    ("訊號從路由器出發，走了 "+d.toFixed(1)+" 公尺、穿過 "+walls+" 面"+matName+
+     "（每面 −"+MAT[S.material].loss[S.band]+" dB），到手機只剩 "+Math.round(st.rssi)+" dBm。距離每加倍，訊號大約再掉 6 dB。")
+    :("The signal travelled "+d.toFixed(1)+" m and crossed "+walls+" × "+matName+
+     " (−"+MAT[S.material].loss[S.band]+" dB each), arriving at "+Math.round(st.rssi)+" dBm. Every doubling of distance costs about 6 dB more.");
+  if(S.task===2){
+    var r24=bestRssi(S.phone,"2.4").rssi,r5=bestRssi(S.phone,"5").rssi,r6=bestRssi(S.phone,"6").rssi;
+    base+=zh?(" 同一個位置：2.4 GHz "+Math.round(r24)+" dBm、5 GHz "+Math.round(r5)+" dBm、6 GHz "+Math.round(r6)+
+      " dBm。頻率越高，空氣和牆壁吃掉的越多；但近距離時它能跑的上限也越高。")
+      :(" Same spot: 2.4 GHz "+Math.round(r24)+" dBm, 5 GHz "+Math.round(r5)+", 6 GHz "+Math.round(r6)+
+      ". Higher frequencies lose more to air and walls, but their top speed nearby is higher.");
+  }
+  if(S.task===6&&S.mesh.length&&!S.meshWired){
+    base+=zh?" Mesh 節點用無線回程時，要分一半傳輸時間把資料送回主路由器，所以有效訊號打了折扣；拉一條有線回程就能解除。"
+      :" A mesh node on wireless backhaul spends airtime relaying to the main router, so its effective signal is discounted; a wired backhaul removes that.";
+  }
+  return base;
+}
+</script>
+<script>
+/* ============ per-task extra panel ============ */
+function barRow(label,val,max,unit){
+  var pct=Math.max(0,Math.min(100,val/max*100));
+  return '<div class="bar-row"><span>'+esc(label)+'</span><div class="bar-track">'+
+    '<div class="bar-fill" style="width:'+pct+'%"></div></div>'+
+    '<span class="bar-val">'+fmt(val)+' '+unit+'</span></div>';
+}
+function extraKey(){
+  return [S.task,S.lang,S.material,S.band,
+    S.devices.tv,S.devices.mom,S.devices.brother,S.devices.game,S.devices.cam,S.qos,
+    S.wan,S.log.length,S.spent,S.mesh.length,S.meshWired,S.routerBoost,S.planBoost].join("|");
+}
+function updateExtraInPlace(){
+  var zh=S.lang==="zh";
+  if(S.task===2){
+    var rows=$("extra").querySelectorAll(".bar-row");
+    ["2.4","5","6"].forEach(function(b,i){
+      if(!rows[i])return;
+      var r=bestRssi(S.phone,b).rssi,rate=rateFrom(r,b);
+      rows[i].children[0].textContent=b+" GHz · "+Math.round(r)+" dBm";
+      rows[i].querySelector(".bar-fill").style.width=Math.min(100,rate/900*100)+"%";
+      rows[i].querySelector(".bar-val").textContent=fmt(rate)+" Mbps";
+    });
+  }
+  if(S.task===3){
+    var note=$("planNote");
+    if(note)note.innerHTML=zh?
+      ("申辦 <b>"+fmt(S.planMbps)+" Mbps</b>，下載軟體顯示的上限約 <b>"+fmt(S.planMbps/8)+" MB/s</b>。因為 1 byte = 8 bits——1 Gbps 跑滿就是 125 MB/s，不是 1 GB/s，你沒有被電信公司騙。"):
+      ("A <b>"+fmt(S.planMbps)+" Mbps</b> plan tops out around <b>"+fmt(S.planMbps/8)+" MB/s</b> in download apps, because 1 byte = 8 bits. A saturated 1 Gbps line shows 125 MB/s, not 1 GB/s — your ISP isn't cheating you.");
+  }
+  if(S.task===4&&S.band==="2.4"){
+    var lbl=$("chLabel");if(lbl)lbl.textContent=S.channel;
+    var cs=channelStatus(S.channel),csEl=$("chStatus");
+    if(csEl){csEl.className="ch-status "+cs.cls;csEl.innerHTML=cs.html;}
+    var cols=$("extra").querySelectorAll(".spec .col");
+    for(var ch=1;ch<=11;ch++){
+      if(!cols[ch-1])break;
+      var v=interference(ch),nbHere=null;
+      NEIGHBORS.forEach(function(nb){if(nb.ch===ch)nbHere=nb;});
+      cols[ch-1].className="col"+(ch===S.channel?" mine":"")+(nbHere?" occupied":"")+(v>=0.75?" hot":"");
+      cols[ch-1].querySelector(".colbar").style.height=Math.max(4,v/1.9*100)+"%";
+    }
+  }
+  if(S.task===6){
+    var h=$("extra").querySelector("h3");
+    if(h){
+      var good=0;
+      ROOMS.forEach(function(r){var c={x:r.x+r.w/2,y:r.y+r.h/2};
+        if(bestRssi(c,S.band).rssi>=-70)good++;});
+      h.innerHTML=(zh?"虛擬預算":"Budget")+'：<span style="font-family:IBM Plex Mono">'+(100-S.spent)+' / 100</span> '+
+        (zh?"點":"pts")+' · '+(zh?"達標房間":"Rooms OK")+' '+good+' / 5';
+    }
+  }
+}
+function renderExtra(st){
+  var zh=S.lang==="zh",el=$("extra"),html="";
+  var key=extraKey();
+  if(el.getAttribute("data-key")===key){updateExtraInPlace();return;}
+  el.setAttribute("data-key",key);
+  if(S.task===1){
+    html='<h3>'+(zh?"換換看牆壁材質（整間房子）":"Try different wall materials (whole home)")+'</h3><div class="btnrow">';
+    Object.keys(MAT).forEach(function(k){
+      html+='<button class="pbtn'+(S.material===k?" on":"")+'" data-mat="'+k+'">'+
+        esc(zh?MAT[k].zh:MAT[k].en)+' −'+MAT[k].loss[S.band]+' dB</button>';
+    });
+    html+='</div><p class="note">'+(zh?
+      "金屬幾乎不讓訊號通過——這就是為什麼路由器塞在金屬電視櫃、弱電箱裡，訊號會特別慘。":
+      "Metal barely lets signal through — that's why a router stuffed in a metal cabinet or utility box performs so badly.")+'</p>';
+  }
+  else if(S.task===2){
+    html='<h3>'+(zh?"同一個位置，三個頻段比一比":"Same spot, three bands compared")+'</h3>';
+    ["2.4","5","6"].forEach(function(b){
+      var r=bestRssi(S.phone,b).rssi;
+      html+=barRow(b+" GHz · "+Math.round(r)+" dBm",rateFrom(r,b),900,"Mbps");
+    });
+    html+='<p class="note">'+(zh?
+      "近距離：6 GHz 上限最高。穿牆走遠：2.4 GHz 掉得最慢。沒有「一定比較快」，只有「適不適合這個距離」。":
+      "Up close, 6 GHz has the highest ceiling. Far away through walls, 2.4 GHz fades slowest. No band is “always faster” — only better suited to the distance.")+'</p>';
+  }
+  else if(S.task===3){
+    var c=contention();
+    html='<h3>'+(zh?"全家人的裝置（點開關）":"Family devices (flip the switches)")+'</h3>';
+    DEVICES.forEach(function(d){
+      html+='<div class="devrow"><span>'+d.icon+'</span><span class="grow">'+esc(zh?d.zh:d.en)+
+        '<small>'+esc(zh?d.actZh:d.actEn)+'</small></span>'+
+        '<button class="switch'+(S.devices[d.id]?" on":"")+'" data-dev="'+d.id+'" aria-label="'+esc(zh?d.zh:d.en)+'"></button></div>';
+    });
+    html+='<h3 style="margin-top:14px">'+(zh?"無線傳輸時間分配（共享上限約 ":"Airtime allocation (shared cap ≈ ")+AIRTIME+' Mbps)</h3>';
+    DEVICES.forEach(function(d){
+      if(S.devices[d.id])html+=barRow(zh?d.zh:d.en,c.alloc[d.id],AIRTIME,"Mbps");
+    });
+    html+='<div class="devrow"><span>🚦</span><span class="grow">QoS '+(zh?"優先權":"priority")+
+      '<small>'+(zh?"讓遊戲、視訊的封包先走，下載限速":"Game/call packets first; download capped")+'</small></span>'+
+      '<button class="switch'+(S.qos?" on":"")+'" data-qos="1" aria-label="QoS"></button></div>';
+    html+='<h3 style="margin-top:14px">'+(zh?"順手算一算：方案速度換算":"Quick maths: plan speed conversion")+'</h3>'+
+      '<input type="range" id="planRange" min="100" max="2000" step="100" value="'+S.planMbps+'" aria-label="Plan Mbps">'+
+      '<p class="note" id="planNote" style="margin-top:2px">'+(zh?
+        ("申辦 <b>"+fmt(S.planMbps)+" Mbps</b>，下載軟體顯示的上限約 <b>"+fmt(S.planMbps/8)+" MB/s</b>。因為 1 byte = 8 bits——1 Gbps 跑滿就是 125 MB/s，不是 1 GB/s，你沒有被電信公司騙。"):
+        ("A <b>"+fmt(S.planMbps)+" Mbps</b> plan tops out around <b>"+fmt(S.planMbps/8)+" MB/s</b> in download apps, because 1 byte = 8 bits. A saturated 1 Gbps line shows 125 MB/s, not 1 GB/s — your ISP isn't cheating you."))+'</p>';
+  }
+  else if(S.task===4){
+    html='<h3>'+(S.band==="2.4"
+      ?(zh?"你家的 2.4 GHz 頻道：":"Your 2.4 GHz channel: ")+'<span id="chLabel">'+S.channel+'</span>'
+      :(zh?"你現在用的是 "+S.band+" GHz":"You're now on "+S.band+" GHz"))+'</h3>';
+    if(S.band==="2.4"){
+      var cs=channelStatus(S.channel);
+      html+='<div class="ch-status '+cs.cls+'" id="chStatus">'+cs.html+'</div>';
+      html+='<input type="range" id="chRange" min="1" max="11" step="1" value="'+S.channel+'" aria-label="Channel">';
+      html+='<div class="spec">';
+      for(var ch=1;ch<=11;ch++){
+        var v=interference(ch),nbHere=null;
+        NEIGHBORS.forEach(function(nb){if(nb.ch===ch)nbHere=nb;});
+        html+='<div class="col'+(ch===S.channel?" mine":"")+(nbHere?" occupied":"")+(v>=0.75?" hot":"")+
+          '"><div class="colbar" style="height:'+Math.max(4,v/1.9*100)+'%"></div><span>'+ch+
+          '</span><span class="nmark">'+(nbHere?(zh?nbHere.zh.charAt(0):nbHere.en.charAt(0)):"")+'</span></div>';
+      }
+      html+='</div><p class="note">'+(zh?
+        "柱子越高＝那個頻道和鄰居重疊越嚴重；柱子下方的字是佔住該頻道的鄰居（左／上／右／下），白框是你現在的頻道。1、6、11 互不重疊，但都有鄰居——比比看哪個鄰居最弱。干擾指數降到 0.60 以下就完成。":
+        "Taller bar = more overlap on that channel; the letter under a bar is the neighbour holding it, and the white outline is your channel. Channels 1, 6, 11 don't overlap each other, but all have neighbours — compare which neighbour is weakest. Get interference below 0.60 to finish.")+'</p>';
+    }else{
+      html+='<p class="note">'+(zh?
+        "你已經切到 "+S.band+" GHz：頻道多、鄰居訊號又穿不過牆，干擾幾乎消失。切回 2.4 GHz 可以再玩一次選頻道。":
+        "You're on "+S.band+" GHz: many channels, and neighbours' signals barely cross walls, so interference nearly vanishes. Switch back to 2.4 GHz to replay channel picking.")+'</p>';
+    }
+  }
+  else if(S.task===5){
+    html='<h3>'+(zh?"這條路的兩段":"The two hops of your connection")+'</h3>'+
+      '<div class="chain"><span class="node">📱 '+(zh?"手機":"Phone")+'</span>'+
+      '<span class="wire">— Wi-Fi '+barsFrom(st.rssi)+'/4 —</span>'+
+      '<span class="node">🛜 '+(zh?"路由器":"Router")+'</span>'+
+      '<span class="wire'+(S.wan?"":" cut")+'">'+(S.wan?"———":"— ✕ —")+'</span>'+
+      '<span class="node">🌐 '+(zh?"網際網路":"Internet")+'</span></div>'+
+      '<div class="btnrow">'+
+      '<button class="pbtn big" data-wan="toggle">'+(S.wan?(zh?"🔌 拔掉對外網路線":"🔌 Unplug internet cable"):(zh?"🔌 把線插回去":"🔌 Plug it back in"))+'</button>'+
+      '<button class="pbtn" data-try="web">'+(zh?"打開外部網站":"Open an outside website")+'</button>'+
+      '<button class="pbtn" data-try="print">'+(zh?"列印文件（印表機）":"Print a document")+'</button>'+
+      '<button class="pbtn" data-try="nas">'+(zh?"開 NAS 相簿":"Open NAS photos")+'</button>'+
+      '</div><div class="log" id="wanLog">'+
+      (S.log.length?S.log.map(esc).join("<br>"):(zh?"（還沒試任何東西）":"(nothing tried yet)"))+'</div>';
+  }
+  else if(S.task===6){
+    var budget=100,left=budget-S.spent;
+    var roomsGood=0;
+    ROOMS.forEach(function(r){
+      var c={x:r.x+r.w/2,y:r.y+r.h/2};
+      if(bestRssi(c,S.band).rssi>=-70)roomsGood++;
+    });
+    html='<h3>'+(zh?"虛擬預算":"Budget")+'：<span style="font-family:IBM Plex Mono">'+left+' / '+budget+'</span> '+
+      (zh?"點":"pts")+' · '+(zh?"達標房間":"Rooms OK")+' '+roomsGood+' / 5</h3><div class="btnrow">'+
+      '<button class="pbtn" data-buy="mesh" '+(S.mesh.length>=2||left<35?"disabled":"")+'>'+
+        (zh?"＋ Mesh 節點（35 點）":"＋ Mesh node (35)")+'</button>'+
+      '<button class="pbtn'+(S.meshWired?" on":"")+'" data-buy="wired" '+(!S.mesh.length||S.meshWired||left<15?"disabled":"")+'>'+
+        (zh?"有線回程（15 點）":"Wired backhaul (15)")+'</button>'+
+      '<button class="pbtn'+(S.routerBoost?" on":"")+'" data-buy="router" '+(S.routerBoost||left<25?"disabled":"")+'>'+
+        (zh?"升級路由器（25 點）":"Upgrade router (25)")+'</button>'+
+      '<button class="pbtn'+(S.planBoost?" on":"")+'" data-buy="plan" '+(S.planBoost||left<20?"disabled":"")+'>'+
+        (zh?"升級網路方案（20 點）":"Faster internet plan (20)")+'</button>'+
+      '</div><p class="note">'+(zh?
+        "小提示：方案升級只會讓「路由器到網際網路」更快，救不了穿不過混凝土牆的訊號。節點放在門口、走廊這類不用穿牆的位置，效果常常最好。":
+        "Hint: a faster plan only speeds up router-to-internet; it can't push signal through concrete. Nodes near doorways and hallways — where signal avoids walls — often work best.")+'</p>';
+    if(S.planBoost)html+='<p class="note">💡 '+(zh?
+      "你升級了方案：對外速度變快了，但房間的 dBm 一點都沒變。死角問題要用擺放和節點解決，不是花錢買速度。":
+      "You upgraded the plan: outside speed rose, but room dBm didn't budge. Dead zones are fixed by placement and nodes, not by buying speed.")+'</p>';
+  }
+  var keepScroll=el.scrollTop;
+  el.innerHTML=html;
+  el.scrollTop=keepScroll;
+  var pr=$("planRange");
+  if(pr)pr.addEventListener("input",function(){S.planMbps=+pr.value;renderPanel();});
+  var cr=$("chRange");
+  if(cr)cr.addEventListener("input",function(){S.channel=+cr.value;S.flags.channelTouched=true;renderAll();});
+}
+
+/* ============ completion ============ */
+var DONE_TEXT={
+ 1:{zh:"距離和牆壁就是訊號的兩大殺手。路由器放在家中央、高一點、不要塞櫃子裡，浴室的影片就順了。",
+    en:"Distance and walls are the two big signal killers. Centre of the home, up high, out of cabinets — and bathroom video flows."},
+ 2:{zh:"5／6 GHz 近距離上限高，2.4 GHz 穿牆走遠比較穩。雙頻路由器就是讓裝置自己挑適合的。",
+    en:"5/6 GHz win up close; 2.4 GHz survives distance and walls. Dual-band routers let devices pick what fits."},
+ 3:{zh:"家人下載讓遊戲 Lag，多半不是頻寬被吃光，而是封包在排隊。QoS 讓怕延遲的先走；1 Gbps = 125 MB/s，記得除以 8。",
+    en:"Downloads make games lag mostly by queueing, not by eating all bandwidth. QoS lets the impatient packets first — and 1 Gbps = 125 MB/s. Divide by 8."},
+ 4:{zh:"2.4 GHz 只有 1、6、11 不重疊。住公寓訊號互相干擾時，選對頻道或改用 5／6 GHz，差別立刻有感。",
+    en:"Only channels 1, 6, 11 don't overlap on 2.4 GHz. In an apartment, the right channel — or 5/6 GHz — makes an instant difference."},
+ 5:{zh:"滿格只保證手機到路由器這一段。下次滿格卻上不了網，先看路由器對外的那條線和燈號，別急著重開手機。",
+    en:"Full bars only cover phone-to-router. Next time you're stuck at full bars, check the router's internet line and lights before rebooting your phone."},
+ 6:{zh:"你用預算換到了全屋覆蓋：好位置比貴設備重要，有線回程比無線回程穩，方案升級救不了死角。",
+    en:"You bought whole-home coverage: placement beats pricey gear, wired backhaul beats wireless, and a faster plan can't fix dead zones."}
+};
+function checkDone(st){
+  var zh=S.lang==="zh",complete=false;
+  if(S.task===1)complete=st.rssi>=-67&&S.dragMoved;
+  if(S.task===2){
+    var d=distM(S.router,S.phone);
+    if(d>8.5&&rateFrom(bestRssi(S.phone,"2.4").rssi,"2.4")>rateFrom(bestRssi(S.phone,"5").rssi,"5")){
+      S.flags.far=true;
+    }
+    complete=!!S.flags.far;
+  }
+  if(S.task===3){
+    var c=contention();
+    if(S.devices.game&&S.devices.brother&&!S.qos&&c.gameLatency>80)S.flags.lag=true;
+    if(S.flags.lag&&S.devices.game&&c.gameLatency!==null&&c.gameLatency<40)S.flags.fixed=true;
+    complete=!!S.flags.fixed;
+  }
+  if(S.task===4){
+    complete=(S.band!=="2.4")||(interference(S.channel)<0.6&&S.flags.channelTouched);
+  }
+  if(S.task===5){
+    complete=!!(S.flags.unplugged&&S.flags.triedWeb&&S.flags.triedLocal);
+  }
+  if(S.task===6){
+    var good=0;
+    ROOMS.forEach(function(r){
+      var c2={x:r.x+r.w/2,y:r.y+r.h/2};
+      if(bestRssi(c2,S.band).rssi>=-70)good++;
+    });
+    complete=good===5&&S.spent>0;
+  }
+  var banner=$("doneBanner");
+  if(complete){
+    /* celebrate on every completion (replays included), but never spam:
+       rising edge only, plus a cooldown if the user crosses back and forth */
+    if(!S.flags.wasComplete){
+      var now=Date.now();
+      if(now-(S.lastCelebrate||0)>4000){S.lastCelebrate=now;celebrate();}
+    }
+    S.flags.wasComplete=true;
+    if(!S.done[S.task]){S.done[S.task]=true;renderTabs();}
+    if(!S.flags.doneHidden){
+      banner.className="done-banner show";
+      $("doneTitle").textContent="🎉 "+t("taskDone");
+      $("doneText").textContent=zh?DONE_TEXT[S.task].zh:DONE_TEXT[S.task].en;
+      $("nextBtn").textContent=S.task<6?t("nextTask"):(zh?"回到任務一再玩一次":"Back to task 1");
+    }else{
+      banner.className="done-banner";
+    }
+  }else{
+    S.flags.wasComplete=false;
+    S.flags.doneHidden=false;
+    banner.className="done-banner";
+  }
+  /* flags may have just flipped; keep guidance in sync */
+  $("guideText").textContent=guideText(st);
+}
+</script>
+<script>
+function celebrate(){
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var house=$("house"),colors=["#c23a26","#e8a33d","#d95f33","#f3d9c8","#b65a3a"];
+  for(var i=0;i<22;i++){
+    var c=document.createElement("span");c.className="confetti";
+    c.style.left=(4+Math.random()*92)+"%";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDelay=(Math.random()*0.35)+"s";
+    if(i%3===0)c.style.borderRadius="50%";
+    house.appendChild(c);
+    (function(el){setTimeout(function(){el.remove();},2100);})(c);
+  }
+}
+/* ============ interactions ============ */
+function setTask(n){S.task=n;preset(n);whatExpanded=false;hideDragHint();renderAll();
+  document.querySelector(".stage").scrollIntoView({block:"nearest"});}
+$("tabs").addEventListener("click",function(e){
+  var b=e.target.closest("[data-task]");if(!b)return;setTask(+b.getAttribute("data-task"));
+});
+$("nextBtn").addEventListener("click",function(){setTask(S.task<6?S.task+1:1);});
+$("doneClose").addEventListener("click",function(){
+  S.flags.doneHidden=true;$("doneBanner").className="done-banner";
+});
+$("whatToggle").addEventListener("click",function(){
+  whatExpanded=!whatExpanded;renderPanel();
+});
+$("resetBtn").addEventListener("click",function(){preset(S.task);renderAll();});
+$("heatBtn").addEventListener("click",function(){S.heat=!S.heat;renderAll();});
+$("bandRow").addEventListener("click",function(e){
+  var b=e.target.closest("[data-band]");if(!b||b.disabled)return;
+  S.band=b.getAttribute("data-band");renderAll();
+});
+$("extra").addEventListener("click",function(e){
+  var zh=S.lang==="zh";
+  var mat=e.target.closest("[data-mat]");
+  if(mat){S.material=mat.getAttribute("data-mat");renderAll();return;}
+  var dev=e.target.closest("[data-dev]");
+  if(dev){var id=dev.getAttribute("data-dev");S.devices[id]=!S.devices[id];renderAll();return;}
+  if(e.target.closest("[data-qos]")){S.qos=!S.qos;renderAll();return;}
+  if(e.target.closest("[data-wan]")){
+    S.wan=!S.wan;
+    if(!S.wan)S.flags.unplugged=true;
+    S.log.push(S.wan?(zh?"🔌 線插回去了，網際網路恢復。":"🔌 Cable back in — internet restored.")
+                     :(zh?"🔌 對外網路線已拔掉。手機訊號格：還是滿格。":"🔌 Internet cable unplugged. Phone bars: still full."));
+    renderAll();return;
+  }
+  var tr=e.target.closest("[data-try]");
+  if(tr){
+    var kind=tr.getAttribute("data-try");
+    if(kind==="web"){
+      if(!S.wan)S.flags.triedWeb=true;
+      S.log.push(S.wan?(zh?"🌐 外部網站打開了，一切正常。":"🌐 Outside website loaded fine.")
+                       :(zh?"🌐 外部網站：轉圈圈……打不開。可是 Wi-Fi 明明滿格！":"🌐 Outside website: spinning… won't load. But Wi-Fi shows full bars!"));
+    }else if(kind==="print"){
+      if(!S.wan)S.flags.triedLocal=true;
+      S.log.push(zh?"🖨️ 印表機：列印成功！它在家裡的區域網路上，不需要網際網路。"
+                   :"🖨️ Printer: printed! It lives on your home LAN and needs no internet.");
+    }else{
+      if(!S.wan)S.flags.triedLocal=true;
+      S.log.push(zh?"🗄️ NAS 相簿：打開了！照片就在家裡那台小盒子裡。"
+                   :"🗄️ NAS photos: opened! They live in that little box at home.");
+    }
+    if(S.log.length>5)S.log=S.log.slice(-5);
+    renderAll();return;
+  }
+  var buy=e.target.closest("[data-buy]");
+  if(buy&&!buy.disabled){
+    var what=buy.getAttribute("data-buy");
+    if(what==="mesh"&&S.spent+35<=100){
+      S.spent+=35;
+      S.mesh.push(S.mesh.length===0?{x:48,y:20}:{x:80,y:55});
+    }else if(what==="wired"&&S.spent+15<=100){S.spent+=15;S.meshWired=true;}
+    else if(what==="router"&&S.spent+25<=100){S.spent+=25;S.routerBoost=6;}
+    else if(what==="plan"&&S.spent+20<=100){S.spent+=20;S.planBoost=true;}
+    renderAll();return;
+  }
+});
+$("extra").addEventListener("input",function(e){
+  if(e.target.id==="chRange")S.flags.channelTouched=true;
+});
+/* dragging */
+var dragTarget=null;
+function hideDragHint(){$("dragHint").classList.remove("show");}
+$("house").addEventListener("pointerdown",function(e){
+  var tok=e.target.closest(".token.draggable");if(!tok)return;
+  hideDragHint();
+  dragTarget=tok.getAttribute("data-token");
+  e.preventDefault();
+});
+window.addEventListener("pointermove",function(e){
+  if(!dragTarget)return;
+  var rect=$("house").getBoundingClientRect();
+  var x=(e.clientX-rect.left)/rect.width*100;
+  var y=(e.clientY-rect.top)/rect.height*100;
+  x=Math.max(3,Math.min(97,x));y=Math.max(4,Math.min(96,y));
+  if(dragTarget==="router")S.router={x:x,y:y};
+  else if(dragTarget==="phone")S.phone={x:x,y:y};
+  else if(dragTarget.indexOf("mesh")===0)S.mesh[+dragTarget.slice(4)]={x:x,y:y};
+  S.dragMoved=true;
+  renderRooms();renderTokens();drawHeat();renderPanel();
+});
+window.addEventListener("pointerup",function(){dragTarget=null;});
+
+/* ============ below-fold content ============ */
+var FAQ=[
+ {qZh:"為什麼 Wi-Fi 滿格，網路還是很慢？",qEn:"Why is it slow even with full Wi-Fi bars?",
+  aZh:"<p>滿格只代表「手機到路由器」這一段訊號強。慢可能卡在別的地方：路由器到網際網路的線路或方案速度、家人正在大量下載造成排隊、鄰居頻道干擾，或是網站本身塞車。任務三、四、五各拆解了一種。</p>",
+  aEn:"<p>Full bars only mean the phone-to-router hop is strong. Slowness can live elsewhere: the router-to-internet line or plan speed, family downloads causing queues, neighbour channel interference, or the website itself. Tasks 3, 4 and 5 each take one apart.</p>"},
+ {qZh:"2.4、5、6 GHz 到底差在哪？要選哪個？",qEn:"2.4 vs 5 vs 6 GHz — which should I use?",
+  aZh:"<p>頻率越高，近距離能跑的速度上限越高、頻道越多，但空氣和牆壁吃掉的訊號也越多，覆蓋範圍越小。5 GHz 在空氣中就比 2.4 GHz 多約 6.5 dB 損耗，穿磚牆、混凝土的差距更大。</p><p>實用原則：同一個房間、要快，用 5／6 GHz；隔了幾面牆、只要穩，用 2.4 GHz。雙頻／三頻路由器會讓裝置自己挑，不用手動切。</p>",
+  aEn:"<p>Higher frequency means a higher speed ceiling nearby and more channels, but air and walls eat more of it, so coverage shrinks. 5 GHz loses about 6.5 dB more than 2.4 GHz in air alone, and more through brick and concrete.</p><p>Rule of thumb: same room and want speed → 5/6 GHz; several walls away and want stability → 2.4 GHz. Dual/tri-band routers let devices choose automatically.</p>"},
+ {qZh:"牆壁真的差這麼多嗎？",qEn:"Do walls really matter that much?",
+  aZh:"<p>真的。公開量測的大致範圍：玻璃約 2–3 dB、木板／輕隔間約 3–4 dB、磚牆約 6 dB（2.4 GHz）到 10 dB（5 GHz）、鋼筋混凝土約 15 dB（2.4 GHz）到 26 dB（5 GHz）、金屬幾乎不透。</p><p>記住換算感：每 −6 dB 大約等於距離加倍的效果。一面混凝土牆對 5 GHz 的傷害，約等於把距離拉遠到 20 倍。</p>",
+  aEn:"<p>Yes. Published measurement ranges: glass ~2–3 dB, wood/drywall ~3–4 dB, brick ~6 dB (2.4 GHz) to 10 dB (5 GHz), reinforced concrete ~15 dB (2.4 GHz) to 26 dB (5 GHz), metal nearly opaque.</p><p>Feel for scale: −6 dB ≈ doubling the distance. One concrete wall at 5 GHz hurts about as much as moving 20× farther away.</p>"},
+ {qZh:"申辦 1 Gbps，為什麼下載沒有每秒 1 GB？",qEn:"I pay for 1 Gbps — why isn't my download 1 GB per second?",
+  aZh:"<p>因為單位不同：網路速度用 bits（位元），檔案大小用 bytes（位元組），1 byte = 8 bits。所以 1 Gbps 跑滿，下載軟體顯示約 125 MB/s，這是正確的滿速，不是被限速。</p><p>另外 Wi-Fi 本身、裝置能力、網站伺服器速度都可能低於方案上限；想測方案有沒有跑滿，用有線連接測最準。</p>",
+  aEn:"<p>Different units: network speed is in bits, file size in bytes, and 1 byte = 8 bits. A saturated 1 Gbps line shows about 125 MB/s in download apps — that is full speed, not throttling.</p><p>Wi-Fi itself, your device, and the server can all sit below the plan cap; test with a wired connection to check the plan itself.</p>"},
+ {qZh:"Mesh Wi-Fi 是什麼？和多買一台路由器差在哪？",qEn:"What is mesh Wi-Fi, and how is it different from a second router?",
+  aZh:"<p>Mesh 是多個節點組成同一個網路，裝置在節點之間自動切換，不用手動換 Wi-Fi 名稱。節點之間靠無線或有線「回程」把資料送回主路由器。</p><p>無線回程會占用傳輸時間（任務六裡的折扣），拉有線回程最穩。節點擺放原則和路由器相同：放在訊號還不錯、又能照顧到死角的位置，不要直接塞進死角裡——它收不到訊號，也就幫不了你。</p>",
+  aEn:"<p>Mesh nodes form one network; devices roam between them automatically without switching Wi-Fi names. Nodes relay data back to the main router over wireless or wired “backhaul”.</p><p>Wireless backhaul consumes airtime (the discount in task 6); wired backhaul is steadiest. Place nodes where signal is still decent but they can cover the dead zone — not inside the dead zone itself, where they receive nothing to relay.</p>"},
+ {qZh:"路由器到底放哪裡最好？",qEn:"Where should the router actually go?",
+  aZh:"<p>家中央、高一點（約腰部到頭部高度）、四周空曠、不要塞電視櫃後面或弱電箱裡。天線如果可以調，一支直立、一支橫放，能照顧不同方向的裝置。</p><p>如果家裡是長條形或多樓層，單台再強也穿不過好幾面混凝土牆，這時 Mesh 或有線接入點（AP）才是解法。</p>",
+  aEn:"<p>Centre of the home, up high (waist-to-head height), in the open — not behind the TV cabinet or inside a utility box. If antennas adjust, one vertical and one horizontal covers more device orientations.</p><p>For long or multi-floor homes, no single router punches through several concrete walls; mesh or wired access points are the answer.</p>"}
+];
+function renderBelow(){
+  var zh=S.lang==="zh";
+  $("takeaway").innerHTML=zh?
+    "<b>回家先做這一件事：</b>把路由器從電視櫃後面、弱電箱裡拿出來，放在家中央、高一點、四周空曠的地方。免費、不花錢，通常立刻有感——這是整頁最值得帶走的一句話。"
+    :"<b>One thing to do at home:</b> take the router out from behind the TV cabinet or utility box, and put it in the centre of your home, up high, in the open. Free, instant, usually noticeable — the one sentence worth taking away.";
+  $("faq").innerHTML=FAQ.map(function(f){
+    return "<details><summary>"+esc(zh?f.qZh:f.qEn)+'</summary><div class="dbody">'+(zh?f.aZh:f.aEn)+"</div></details>";
+  }).join("");
+  $("usageBody").innerHTML=zh?
+    "<p><b>不儲存你的資料</b>：這一頁不會記錄你拖了什麼、按了什麼。</p>"+
+    "<p><b>輸入只留在你的瀏覽器</b>：所有模擬都在你的裝置上即時計算，不連真實網路、不要求定位或任何權限。</p>"+
+    "<p><b>純靜態網站</b>：沒有帳號、沒有廣告。</p>"+
+    "<p><b>與 AI 協作完成</b>：內容供學習參考，重要決定請自行查證；發現錯誤歡迎到 IG @yue_cyuan 回報。</p>"+
+    "<p><b>歡迎分享</b>，老師也可以拿來當教材。</p>"
+    :"<p><b>Stores none of your data</b>: this page records nothing you drag or tap.</p>"+
+    "<p><b>Input stays in your browser</b>: every simulation runs on your device; no real network connection, no location or other permissions.</p>"+
+    "<p><b>Purely static site</b>: no accounts, no ads.</p>"+
+    "<p><b>Made with AI</b>: for learning reference — verify before important decisions; report errors via IG @yue_cyuan.</p>"+
+    "<p><b>Sharing welcome</b>; teachers may use it as class material.</p>";
+}
+/* ============ language / theme / modal ============ */
+function applyLang(){
+  document.documentElement.lang=S.lang==="zh"?"zh-Hant":"en";
+  Array.prototype.forEach.call(document.querySelectorAll("[data-t]"),function(el){
+    el.textContent=t(el.getAttribute("data-t"));
+  });
+  $("langBtn").textContent=S.lang==="zh"?"EN":"中文";
+  renderAll();renderBelow();
+}
+$("langBtn").addEventListener("click",function(){
+  S.lang=S.lang==="zh"?"en":"zh";applyLang();
+});
+$("themeBtn").addEventListener("click",function(){
+  S.theme=S.theme==="light"?"dark":"light";
+  document.documentElement.setAttribute("data-theme",S.theme);
+  $("themeBtn").textContent=S.theme==="light"?"☾":"☀";
+});
+$("usageBtn").addEventListener("click",function(){$("usageModal").classList.add("show");});
+$("usageClose").addEventListener("click",function(){$("usageModal").classList.remove("show");});
+$("usageModal").addEventListener("click",function(e){
+  if(e.target===this)this.classList.remove("show");
+});
+
+/* mobile live strip only while the stage is on screen */
+if("IntersectionObserver" in window){
+  new IntersectionObserver(function(entries){
+    $("liveStrip").classList.toggle("away",!entries[0].isIntersecting);
+  },{rootMargin:"-70px 0px -40px 0px"}).observe(document.querySelector(".stage"));
+}
+/* init */
+preset(1);
+applyLang();
+/* one-line first-run hint: fades in, leaves on first drag or after 8s */
+setTimeout(function(){if(!S.dragMoved)$("dragHint").classList.add("show");},900);
+setTimeout(hideDragHint,9000);
+</script>
+
+<script>
+(function(){
+var URL_W="https://yuereadsai.github.io/wifi/";
+function status(t){var e=document.getElementById("shareStatus");if(e)e.textContent=t;}
+function copy(msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_W).then(function(){status(msg)}).catch(function(){status(URL_W)})}else status(URL_W)}
+document.getElementById("copyLink").onclick=function(){copy("連結已複製，貼給朋友吧。")};
+var igPromise=null;
+function loadIg(){if(!igPromise){igPromise=fetch("https://yuereadsai.github.io/og-wifi.png").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new File([b],"og-wifi.png",{type:b.type||"image/png"})}).catch(function(){igPromise=null;return null})}return igPromise}
+function fallback(){copy("連結已複製——打開 IG 限動，貼上連結貼紙就可以了。")}
+["pointerdown","mouseenter","focus"].forEach(function(ev){document.getElementById("igShare").addEventListener(ev,function(){if(navigator.share&&navigator.canShare)loadIg()})});
+document.getElementById("igShare").onclick=function(){
+ if(!(navigator.share&&navigator.canShare)){fallback();return}
+ loadIg().then(function(f){
+  if(f&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"Wi-Fi 為什麼有時候這麼慢？ · 岳讀AI",text:"Wi-Fi 為什麼有時候這麼慢？ · 岳讀AI\n"+URL_W,url:URL_W});
+  fallback();
+ }).catch(function(e){if(e&&e.name==="AbortError")return;fallback()});
+};
+})();
+</script>
+</body>
+</html>
