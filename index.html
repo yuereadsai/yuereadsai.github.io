@@ -1121,6 +1121,84 @@
         .card.booted .screen-boot { display: none; }
         .card.booted .screen-desktop { animation: none; opacity: 1; }
       }
+
+      /* ===== homepage draft: categories / search / pagination (layout only) ===== */
+      .works-tools { margin: -0.35rem 0 1.25rem; display: flex; flex-direction: column; gap: 0.7rem; }
+      .cat-row, .hot-row { display: flex; flex-wrap: wrap; gap: 0.45rem; align-items: center; }
+      .cat-btn, .hot-chip {
+        font: inherit; font-size: 0.85rem; font-weight: 600; cursor: pointer;
+        padding: 0.38rem 0.85rem; border-radius: 999px;
+        border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink-soft);
+        transition: border-color .18s, color .18s, background .18s;
+      }
+      .cat-btn:hover, .hot-chip:hover { color: var(--ink); border-color: var(--accent); }
+      .cat-btn[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .cat-btn .cat-count { font-family: "JetBrains Mono", monospace; font-size: 0.72rem; opacity: .75; margin-left: .3rem; }
+      .search-row { display: flex; gap: 0.6rem; align-items: center; flex-wrap: wrap; }
+      .search-box { position: relative; flex: 1 1 260px; max-width: 460px; }
+      .search-box input {
+        width: 100%; font: inherit; font-size: 0.95rem; color: var(--ink);
+        padding: 0.62rem 2.4rem 0.62rem 2.3rem; border-radius: 999px;
+        border: 1px solid var(--line-strong); background: var(--panel); outline: none;
+      }
+      .search-box input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+      .search-box .search-icon { position: absolute; left: 0.85rem; top: 50%; transform: translateY(-50%); color: var(--ink-soft); pointer-events: none; }
+      .search-clear {
+        position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+        border: 0; background: transparent; color: var(--ink-soft); cursor: pointer;
+        width: 1.9rem; height: 1.9rem; border-radius: 50%; font-size: 1rem; line-height: 1;
+      }
+      .search-clear:hover { color: var(--ink); background: var(--accent-soft); }
+      .hot-label { font-size: 0.82rem; color: var(--ink-soft); font-weight: 600; }
+      .hot-chip { font-size: 0.8rem; padding: 0.28rem 0.75rem; font-weight: 500; }
+      .result-info { font-family: "JetBrains Mono", monospace; font-size: 0.75rem; color: var(--ink-soft); margin-left: auto; white-space: nowrap; }
+      .kw-tag { font: inherit; cursor: pointer; transition: border-color .18s, color .18s; }
+      .kw-tag:hover { border-color: var(--card-accent, var(--accent)); color: var(--ink); }
+      .cards-empty {
+        border: 1px dashed var(--line-strong); border-radius: var(--radius);
+        padding: 2.6rem 1.5rem; text-align: center; color: var(--ink-soft);
+      }
+      .cards-empty .empty-title { font-family: "Noto Serif TC", serif; font-size: 1.15rem; font-weight: 700; color: var(--ink); margin-bottom: .45rem; }
+      .cards-empty button {
+        margin-top: 1rem; font: inherit; font-weight: 700; cursor: pointer;
+        padding: .5rem 1.1rem; border-radius: 4px; border: 1px solid var(--line-strong);
+        background: var(--panel); color: var(--ink);
+      }
+      .pager { display: flex; justify-content: center; align-items: center; gap: .45rem; margin-top: 1.4rem; flex-wrap: wrap; }
+      .pager button {
+        font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer;
+        min-width: 2.4rem; height: 2.4rem; padding: 0 .8rem; border-radius: 999px;
+        border: 1px solid var(--line-strong); background: var(--panel); color: var(--ink-soft);
+      }
+      .pager button:hover:not(:disabled) { color: var(--ink); border-color: var(--accent); }
+      .pager button[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: #fff; }
+      .pager button:disabled { opacity: .4; cursor: default; }
+
+      /* 09-11 coming-soon preview cards (new cards only) */
+      .soon-badge { position:absolute; top:1.3rem; right:1.4rem; font-size: .72rem; font-weight: 700; letter-spacing: .08em; padding: .18rem .55rem; border-radius: 999px; border: 1px dashed var(--accent); color: var(--accent); }
+      .visual-pendulum, .visual-acid, .visual-lever { padding:0; overflow:hidden; place-items:stretch; }
+      .visual-pendulum { background: linear-gradient(180deg,#20304d,#16233a); }
+      .visual-acid { background: linear-gradient(180deg,#f6ecd9,#efe0c4); }
+      .visual-lever { background: linear-gradient(180deg,#3a2a1c,#2a1e13); }
+      .preview-stage { width:100%; height:212px; display:flex; align-items:center; justify-content:center; }
+      .preview-stage svg { width:100%; height:100%; }
+      #card-pendulum .card-body, #card-acid .card-body, #card-lever .card-body { position:relative; }
+      .btn-pendulum { background:#2e5f8a; color:#fff; }
+      .btn-acid { background:#7a4a9e; color:#fff; }
+      .btn-lever { background:#b06a28; color:#fff; }
+      .soon-note { font-size:.85rem; color:var(--ink-soft); }
+      @keyframes pendSwing { from { transform: rotate(24deg);} to { transform: rotate(-24deg);} }
+      #pend-arm { transform-origin: 220px 28px; animation: pendSwing 1.6s ease-in-out infinite alternate; }
+      @media (prefers-reduced-motion: reduce) { #pend-arm { animation: none; } }
+      /* uniform cards: same visual height + title size, buttons anchored */
+      .cards .card-visual { height: 212px; }
+      .cards .card h3 { font-size: 1.32rem; }
+      .cards .card p.desc { min-height: calc(3 * 1.75em); }
+      @media (max-width: 720px) {
+        .cards .card-visual { height: 190px; }
+        .preview-stage { height: 190px; }
+        .result-info { margin-left: 0; }
+      }
     </style>
   </head>
   <body>
@@ -1204,12 +1282,46 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">8 段旅程</span>
+        <span class="count" data-i18n="worksCount">8 段已上線 · 09–11 準備中</span>
       </div>
 
+
+      <div class="works-tools" id="works-tools">
+        <div class="cat-row" role="group" aria-label="分類">
+          <button type="button" class="cat-btn" data-cat="all" aria-pressed="true"><span data-zh="全部" data-en="All">全部</span><span class="cat-count"></span></button>
+          <button type="button" class="cat-btn" data-cat="tech" aria-pressed="false"><span data-zh="科技" data-en="Technology">科技</span><span class="cat-count"></span></button>
+          <button type="button" class="cat-btn" data-cat="computer" aria-pressed="false"><span data-zh="電腦" data-en="Computers">電腦</span><span class="cat-count"></span></button>
+          <button type="button" class="cat-btn" data-cat="comm" aria-pressed="false"><span data-zh="通訊" data-en="Communication">通訊</span><span class="cat-count"></span></button>
+          <button type="button" class="cat-btn" data-cat="physics" aria-pressed="false"><span data-zh="物理" data-en="Physics">物理</span><span class="cat-count"></span></button>
+          <button type="button" class="cat-btn" data-cat="chemistry" aria-pressed="false"><span data-zh="化學" data-en="Chemistry">化學</span><span class="cat-count"></span></button>
+          <button type="button" class="cat-btn" data-cat="life" aria-pressed="false"><span data-zh="生活" data-en="Daily life">生活</span><span class="cat-count"></span></button>
+        </div>
+        <div class="search-row">
+          <div class="search-box">
+            <span class="search-icon" aria-hidden="true">⌕</span>
+            <input type="search" id="works-search" autocomplete="off"
+              placeholder="搜尋單元、關鍵字…例如：定位、Wi-Fi、AI"
+              data-ph-zh="搜尋單元、關鍵字…例如：定位、Wi-Fi、AI"
+              data-ph-en="Search journeys or keywords… e.g. positioning, Wi-Fi, AI"
+              aria-label="搜尋單元">
+            <button type="button" class="search-clear" id="works-clear" hidden aria-label="清除搜尋">×</button>
+          </div>
+          <span class="result-info" id="works-result-info" role="status"></span>
+        </div>
+        <div class="hot-row">
+          <span class="hot-label" data-zh="熱門：" data-en="Popular:">熱門：</span>
+          <button type="button" class="hot-chip" data-q-zh="科技" data-q-en="technology">科技</button>
+          <button type="button" class="hot-chip" data-q-zh="電腦" data-q-en="computer">電腦</button>
+          <button type="button" class="hot-chip" data-q-zh="物理" data-q-en="physics">物理</button>
+          <button type="button" class="hot-chip" data-q-zh="化學" data-q-en="chemistry">化學</button>
+          <button type="button" class="hot-chip" data-q-zh="通訊" data-q-en="communication">通訊</button>
+          <button type="button" class="hot-chip" data-q-zh="定位" data-q-en="positioning">定位</button>
+          <button type="button" class="hot-chip" data-q-zh="AI" data-q-en="AI">AI</button>
+        </div>
+      </div>
       <section class="cards">
         <!-- Message -->
-        <article class="card" id="card-message">
+        <article class="card" id="card-message" data-cats="tech comm life" data-search="一句訊息的旅程 message 通訊 加密 網路 communication encryption network 科技 technology 生活 life 封包 packets">
           <div class="card-visual visual-message">
             <div class="msg-stage" aria-hidden="true">
               <svg viewBox="0 0 360 150">
@@ -1236,9 +1348,9 @@
             <h3><a class="card-title-link" href="./message/"><span data-i18n="msgTitle">一句訊息的旅程</span></a><span class="en-sub">THE JOURNEY OF A MESSAGE</span></h3>
             <p class="desc" data-i18n="msgDesc">按下送出之後，一句話如何被拆成小包、穿過網路，再在朋友的手機上拼回來？</p>
             <div class="tags">
-              <span class="tag" data-i18n="msgTag1">網路</span>
-              <span class="tag" data-i18n="msgTag2">封包</span>
-              <span class="tag" data-i18n="msgTag3">互動解說</span>
+              <button type="button" class="tag kw-tag" data-i18n="msgTag1">通訊</button>
+              <button type="button" class="tag kw-tag" data-i18n="msgTag2">加密</button>
+              <button type="button" class="tag kw-tag" data-i18n="msgTag3">網路</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-blue" id="msg-btn" data-i18n="msgBtn">讓訊息出發</button>
@@ -1249,7 +1361,7 @@
         </article>
 
         <!-- Song -->
-        <article class="card" id="card-song">
+        <article class="card" id="card-song" data-cats="tech life" data-search="一首歌的旅程 song 音訊 串流 壓縮 audio streaming compression 科技 technology 生活 life 緩衝 buffer">
           <div class="card-visual visual-song">
             <div class="song-stage" aria-hidden="true">
               <div class="disc"></div>
@@ -1267,9 +1379,9 @@
             <h3><a class="card-title-link" href="./song/"><span data-i18n="songTitle">一首歌的旅程</span></a><span class="en-sub">THE JOURNEY OF A SONG</span></h3>
             <p class="desc" data-i18n="songDesc">按下播放之後，一首歌如何一塊一塊下載、緩衝，再流進耳機？</p>
             <div class="tags">
-              <span class="tag" data-i18n="songTag1">串流</span>
-              <span class="tag" data-i18n="songTag2">緩衝與音質</span>
-              <span class="tag" data-i18n="songTag3">可以玩的播放器</span>
+              <button type="button" class="tag kw-tag" data-i18n="songTag1">音訊</button>
+              <button type="button" class="tag kw-tag" data-i18n="songTag2">串流</button>
+              <button type="button" class="tag kw-tag" data-i18n="songTag3">壓縮</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-violet" id="song-btn" aria-pressed="false" data-i18n="songBtn">播放一小段</button>
@@ -1280,7 +1392,7 @@
         </article>
 
         <!-- Photo -->
-        <article class="card" id="card-photo">
+        <article class="card" id="card-photo" data-cats="tech life" data-search="一張照片的旅程 photo 光學 感光元件 影像 optics image sensor imaging 科技 technology 生活 life 壓縮 compression">
           <div class="card-visual visual-photo">
             <div class="photo-frame" aria-hidden="true">
               <svg viewBox="0 0 340 174" preserveAspectRatio="xMidYMid slice">
@@ -1302,9 +1414,9 @@
             <h3><a class="card-title-link" href="./photo/"><span data-i18n="photoTitle">一張照片的旅程</span></a><span class="en-sub">THE JOURNEY OF A PHOTO</span></h3>
             <p class="desc" data-i18n="photoDesc">按下快門之後，一張照片如何被感光、修圖、壓縮、上傳，再在朋友的螢幕上先糊後清地出現？</p>
             <div class="tags">
-              <span class="tag" data-i18n="photoTag1">影像</span>
-              <span class="tag" data-i18n="photoTag2">壓縮</span>
-              <span class="tag" data-i18n="photoTag3">照片裡的祕密</span>
+              <button type="button" class="tag kw-tag" data-i18n="photoTag1">光學</button>
+              <button type="button" class="tag kw-tag" data-i18n="photoTag2">感光元件</button>
+              <button type="button" class="tag kw-tag" data-i18n="photoTag3">影像</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-amber" id="photo-btn" aria-pressed="false" data-i18n="photoBtn">先顯影看看</button>
@@ -1315,7 +1427,7 @@
         </article>
 
         <!-- Computer -->
-        <article class="card" id="card-computer">
+        <article class="card" id="card-computer" data-cats="tech computer life" data-search="一台電腦的日常 computer CPU 記憶體 作業系統 memory operating system 科技 technology 電腦 生活 life 硬體 hardware">
           <div class="card-visual visual-computer">
             <div class="computer-stage" aria-hidden="true">
               <div class="laptop">
@@ -1352,9 +1464,9 @@
             <h3><a class="card-title-link" href="./computer/"><span data-i18n="computerTitle">一台電腦的日常</span></a><span class="en-sub">A DAY INSIDE A COMPUTER</span></h3>
             <p class="desc" data-i18n="computerDesc">開一台虛擬電腦，追蹤按鍵如何變成文字，再試著換零件，找出遊戲卡頓的原因。</p>
             <div class="tags">
-              <span class="tag" data-i18n="computerTag1">電腦</span>
-              <span class="tag" data-i18n="computerTag2">硬體</span>
-              <span class="tag" data-i18n="computerTag3">快取</span>
+              <button type="button" class="tag kw-tag" data-i18n="computerTag1">CPU</button>
+              <button type="button" class="tag kw-tag" data-i18n="computerTag2">記憶體</button>
+              <button type="button" class="tag kw-tag" data-i18n="computerTag3">作業系統</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-teal" id="computer-btn" aria-pressed="false" data-i18n="computerBtn">試試開機</button>
@@ -1365,7 +1477,7 @@
         </article>
 
         <!-- GPS journey -->
-        <article class="card" id="card-gps">
+        <article class="card" id="card-gps" data-cats="tech comm life" data-search="手機怎麼知道我在哪裡 gps 通訊 定位 衛星 communication positioning satellites 科技 technology 生活 life">
           <div class="card-visual visual-gps">
             <div class="gps-stage" aria-hidden="true">
               <svg viewBox="0 0 360 150" role="img">
@@ -1418,9 +1530,9 @@
             <h3><a class="card-title-link" href="./gps/"><span data-i18n="gpsTitle">手機怎麼知道我在哪裡？</span></a><span class="en-sub">HOW DOES MY PHONE KNOW WHERE I AM?</span></h3>
             <p class="desc" data-i18n="gpsDesc">接收衛星訊號，看看手機怎麼算出地圖上的藍點。走進高樓區，再試試哪些網站能跟著你移動。</p>
             <div class="tags">
-              <span class="tag" data-i18n="gpsTag1">衛星定位</span>
-              <span class="tag" data-i18n="gpsTag2">光速與時間</span>
-              <span class="tag" data-i18n="gpsTag3">位置隱私</span>
+              <button type="button" class="tag kw-tag" data-i18n="gpsTag1">通訊</button>
+              <button type="button" class="tag kw-tag" data-i18n="gpsTag2">定位</button>
+              <button type="button" class="tag kw-tag" data-i18n="gpsTag3">衛星</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-gps" id="gps-btn" aria-pressed="false" data-i18n="gpsBtn">試試定位</button>
@@ -1431,7 +1543,7 @@
         </article>
 
         <!-- AI journey -->
-        <article class="card" id="card-ai">
+        <article class="card" id="card-ai" data-cats="tech computer" data-search="AI 怎麼回答我 artificial intelligence 人工智慧 語言模型 幻覺 language models hallucination 科技 technology 電腦 computer">
           <div class="card-visual visual-ai">
             <div class="ai-stage" aria-hidden="true">
               <div class="ai-sentence"><span id="ai-sent">今天天氣很好，我想去</span><span class="ai-cursor"></span></div>
@@ -1443,9 +1555,9 @@
             <h3><a class="card-title-link" href="./ai/"><span data-i18n="aiTitle">AI 怎麼回答我？</span></a><span class="en-sub">HOW DOES AI ANSWER ME?</span></h3>
             <p class="desc" data-i18n="aiDesc">你問它一個問題，它幾秒內寫出一整段話。它不是先想好再打出來，而是每一步都在猜「下一個字最可能是什麼」——所以它很會說話，也因此會說錯話。</p>
             <div class="tags">
-              <span class="tag" data-i18n="aiTag1">下一個字預測</span>
-              <span class="tag" data-i18n="aiTag2">幻覺</span>
-              <span class="tag" data-i18n="aiTag3">AI 資安</span>
+              <button type="button" class="tag kw-tag" data-i18n="aiTag1">人工智慧</button>
+              <button type="button" class="tag kw-tag" data-i18n="aiTag2">語言模型</button>
+              <button type="button" class="tag kw-tag" data-i18n="aiTag3">幻覺</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-ai" id="ai-btn" aria-pressed="false" data-i18n="aiBtn">猜下一個字</button>
@@ -1456,7 +1568,7 @@
         </article>
 
         <!-- Wi-Fi journey -->
-        <article class="card" id="card-wifi">
+        <article class="card" id="card-wifi" data-cats="tech comm life" data-search="Wi-Fi 為什麼有時候這麼慢 wifi 通訊 連線 communication connectivity 科技 technology 生活 life 路由器 router">
           <div class="card-visual visual-wifi">
             <div class="wifi-stage" id="wifi-stage">
               <svg class="wifi-plan" viewBox="0 0 440 212" preserveAspectRatio="none" aria-hidden="true">
@@ -1502,9 +1614,9 @@
             <h3><a class="card-title-link" href="./wifi/"><span data-i18n="wifiTitle">Wi-Fi 為什麼有時候這麼慢？</span></a><span class="en-sub">WHY IS MY WI-FI SO SLOW?</span></h3>
             <p class="desc" data-i18n="wifiDesc">走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——把路由器拖來拖去，親手找出答案。</p>
             <div class="tags">
-              <span class="tag" data-i18n="wifiTag1">訊號與牆壁</span>
-              <span class="tag" data-i18n="wifiTag2">頻段與頻道</span>
-              <span class="tag" data-i18n="wifiTag3">頻寬分配</span>
+              <button type="button" class="tag kw-tag" data-i18n="wifiTag1">通訊</button>
+              <button type="button" class="tag kw-tag" data-i18n="wifiTag2">連線</button>
+              <button type="button" class="tag kw-tag" data-i18n="wifiTag3">Wi-Fi</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-wifi" id="wifi-btn" data-i18n="wifiBtn">把路由器搬到家中央</button>
@@ -1514,7 +1626,7 @@
           </div>
         </article>
         <!-- JOURNEY 08 -->
-        <article class="card" id="card-bio">
+        <article class="card" id="card-bio" data-cats="tech computer life" data-search="手機怎麼知道是我 biometrics 感測 安全 影像 sensing security imaging 科技 technology 電腦 computer 生活 life 指紋 fingerprint 人臉 face">
           <div class="card-visual visual-bio">
             <div class="bio-reader" aria-hidden="true"><img alt="" src="data:image/webp;base64,UklGRmw6AABXRUJQVlA4WAoAAAAwAAAAZwEAZwEASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBICAoAAAHwQP3/+rT9/z1IiAeCp28klIYV65ZOWf2tc6/NV3ebJhvvSd1lLrw7YO4KpzbPu52w05y+KU5t6LAgJQm8Qh5vo+Sc5fl4vOYRMQHwu/9/C7vaEEyVjBSbO3QxBvP53KGNMk72zv/9wDu0PyiSd+hXd/5vopwSYbVa1zmdTudR/CEedjqdzput1pFqmUMzderUzfX19afxh91eX1+5dOrUv6rlCZPJsjJvI4bUlvV5C0wmo6ygiDOnulzl/Rh6PS7XW6PM0XKB8eJpTRjaj0yYoOJfTn7+Ox4pEOICkvRS/pZ4voUlWe91lqEwfaWfXGKNZln83EP13SjUwPf1z081cCvy6o0vopC7nlqdYeSTxmr9pBmF7a96K8cSzqMxd6HwW25PZ1DKo5WS+ALSt48zR5NdUOVHGvpdq0aF82WCo9mHdOwuWzGWKaM3VyA1v9loYojB+rmE9Bx4/SwNM1STNiFV7z2HFwvdSNfj1zBiyhetSNnGPalMSF1aMYi09X+5PJYBYWkfIoUfH0G+6IkfI4l9z+ZoaRexHcncvZB2u710wtMPEc74pA8pfXqhlmqRO/uQ1t2rtDSLexzJ3blcR7HoLV56YeddWnpFPY4k71mqINdTXppht4NYhqc9SPWeOWpSXdyHdO9NI1TYqJJBwuGTiXSKKEHS+1aTKWzCKdrhx6OpNOUkUv9LC43UK5D8bZfSKK2GfoP/pIY+M7hP99EP3fbMoOrFlVkU1Lc6kYPfvVIUzExilCMLB/eT45LM4RfyQJqbOexLRJcJw76whwcBTxoMN5McuV4eIFqpE3adjwsXhxFH1xTgwr4I4hiQjS7TL9Non+RD93zaGEr5gBtpo17Bh+araQMGPrhMv1Cj+djPhaf0xIFcLxes8FOB7OM8CJQlkgd28UC6HOiTdoQF70cRCJwsyAcCaQ9xoPEyCt3TywBpD1BoJzKwOYNCaYc58ISJQGEzfAx4NRoIpG8P0K9zLlAoEenftURLId0bDFisBnpYHA7LcAylDLgSgmxxOCziCua0DgZ8bg4SNfOQg39SymUHYwhk+5IFlakEmoos9D0sl+HekXIZ3kEe1VIu3KemTspRLtSlUyf1BBe+z5XLpGK5DF0/ORvYJpdhvmxWOYY2Iz7hg3QpbWAqI66SywIVSTIZopU2GfvlMshjxFN62tzSxQeXiTaGg3KZ4kK5zPAFH/yriVPKB9z485qJpxhxIIs0ecjJO37NIWM/K56PJsxUZGW99bfrhS/mRfNEuiQf4YW/mC6pJ3iBzl8/i9jBi84FdIGpvKi3/vamhBJeeB6nijbrnQFeoOepHCVFVJsb+5Gb3ralGnpEbRxAjnbcrqGG8QEP8rR1lpoWxjXI1o7ZtEg9wRd00mK3nzH9qykx6V/I2U8T6aDaiaz1Xh1GhjH1vBn8TkeGh7y8QZwRToVe5G6pgQZhZ/Wx5+hIGmj2B9gj3UOEL5G/eT+uXXCCQcXpJFiJHJ76m/Dm+BjUeRkJ4g4zaKueBJovGZQHP6qp8/3s6Z1DA1D3sudbExGAP6UGKhRL3NmmocL5vdwxABXPaeFNoF1PBljLG28u0PG8UtbsiScEvMmanUDJ+3oZ03ITKVLK+TK4D0ipuqmVLUcn0gJgJVumAjXPrmPKa8nkUNj6WFJlBXqq3xzgyBYdQSD+nX529G3WAUlHONnxph5oOtbFjo/iiLIT2SlNoEn2SX4EamJIcn4vPxDNJInfxw//dh1J4J7uIfxVLlcvNrpcrooBQvlcLperFTtdrvqhvh8LRN0zhNsG8PCr1wBARjOhagEAZr26HGDpUPlA1ata/t+LkTCkYSOduu74n/+beuD/HT2bLOEWR1lZ2f6LYuAMr2knU3n6GUD8X8vKysrmJwJhdbGxsVEKOFNNPpnuVZ4JKGNjY2M1QOuNA0TyzAbqZ1QT6Z0o8hl30Mi9BOhvpVGlmQGKW0g0WcEAyCgnUMkIYOET/eTx3gg8NJeT5/NoJsBOL3G6Viq4kNNGnFpgo3JOK2lqLuIDqJ8lzUMKRsCkU4T5ZDRwMvIlupy+H3iZWEKWJ03MgJlkmQDcVD7mJUnPDAU7QFtHkoNaYOjMk/QYrLgIOKrKo0f3JcDTiYcHiSHtS2QKnFdJi8GSRGDrRbSoSwO+xr1KitVGxkBK8QAZfFuigLUJJ8hwOA6Yu76bBoGuBUru6NZ5SNA6HRi8xkuA9gXAYdMa8XXcrmQRRDzgEVzrLA0w2bjZK7SO2zTA5zVucQXa56mA0dqtXmG13aAAXm/2CKpzOXDb+ICY2m5RsAsiHvEIqHWBBhgeuXpAOG23aYDnm7vFEuiZpwKm69afGBCIp3y6AvieUCwO71PA+8RCYayLZB4kF58YFEHNIybgfljM+YdD32CJ1QBy4MS8U6HN71r8B5AJVXe0h7Ty8SAjXvdm6Op8azLIisqZJaHJv+ESFciNiW+dCj0D1Y8ZgYUWh8MSQsA06dnWEHNkY4YRQqfF4bCIK7OoKDOUAKhnbmrsDxme5r9PgpCaWVSUyQcAXcarp0KDVPlkhgrkDACYXB4SPk2GkMsQ2BgSlsJPgzSz7Ha7/dOQ8J7dbrf/VX6INptTCgoKCl7uwNBaUVBQULB+pNkcKQcYbTab7dXKyioM2d7qysonbTZbtppvSqX59rk7UJgdjrlzNUolx7L37DkooWD37ylMYEqKLajZ0TbbDbXN7Shkf2vz8VxbVrwtuFFEG2O32z9zB/XUS253TwDFHXC7T77tDm6h3b48jlYRSeP/UeBEknvfLSg4O0lPJO0Fm2rrA0j4k7X2sRQKG+/oQPqfmj2SPjknkYWBiiTipH7eHuABYuuuaMpk75WQj97dMXRRzkFWNl1Il6RSXkhv0WV2By/w2F/Isge5mf+rDfd0M6NhJllSTzDDCWQZ8RkvfIV0gZm8qM8kxSWZZz7lXT8j+p85L/OMLxHdsN/oZETVy0XDJsWLX0kBLvR+XEQIfWYQs2a5eRDouDYrc/h6cQV5ZTcLmnKBvuFL3AxouERBH82ol30M6F1nDSeO8s93HfchB0/XL8yhTNgF25qQj4fuTyaL8ZwvkZX9bySoaGJ8BdkpLVYRRJP3jo8fAemlK6gRPmpFD/L05M0WWlxX0Y1c7fzyQkIor6pEzh7KIkPSJSeQtYPVOVE0SK9A/hYmUGB0aYBB/rfjxDfmC2Rx/8sJohv7scQj9L0aK7asL5DN/S/EiyzxGz+f0P++WVzplcjrwhGiGv01cvuNODGFz0B2N+SK6bpj/PI7c0X01wrkuDNFPNrtyPK+meKxuXmGveJ5bYBp0laVWJS7+5Hr3lmC2YN8XymWKQ2M+zpdJNpHkPM3qQRiQ9bXJv34FP8l76Td4jBX8g7fFMfoWuYVRwpjaz/zelcJowC5v/YXT373/2/sB1ZQOCBuLgAAkOIAnQEqaAFoAT4hEIZCIaEKPU5+DAECWVu/CX5EEATwgy9UZVYfp+xO9r5f8svzA+ZW2v5D8Ifl/92X8v/SeA3Z/mk8tf6T/AfvR/e/lt/xv+B7P/1t/vPcE/Tb/Lf4v95/7Z3j/3Y/2PsR/o/9d/5H9y/fD5kf7//wf8B7wv7v/ov+f/mf8r8gf9I/vX/Z9cr2Fv3F9gL+Vf5D/r+ub/5/9h8IX9W/3v7Z/9r5Gv55/bP+9+f/yAf+/1AP+/6gHWtfjH+hfy9+Kfbf8n/2f9o/xr26/aP92utM9l+UvzH5rflr0d/Mr/W9RT8h/nX+R/tX7Z7FR6kHuF9c/2v5sf5j1DP9D7APjfxAf51/X/9N+cHxz/1PEX9X9gP+S/4P/o+zV/l/+r/Zfkp7lf0f/X/+j/VfAN/LP67/vv7/+Unzt+xH0RP2M/+BhTkNiGvkjoqd2krEt78hsKr+vpvs0tn6smqkclUit9RllocDpMNdE/2uk5dPOy60mtwu6d9c+W12ycMkdFTuta2l/1Ldcj3Ce/6e4HxjinV4uTdE+MjDDCjbDoEooLHwmMQDjkKrzrWoISsQ16ot13IPc2gaVnHkDnn9By4dZPfhpKxLa/MRXBoNEMfuaNX81EW7UrFNOd44mcYY+3kQZK75rXEO7MBSkyckIsgPVoQcEGYSfZOgaxFxTGAgnVw2RMr0/25vxRXaGMfyTlneK3t8NJWHBy5TdnAvWnQQnmOltRkWB1UvTDOrpnJvSbe471gFty3mK34Wfgd5lFtwHpEPEMqKdlFv0a+8Hxua3651Y6sW2vwmpRhVgF2cuoXOv8Xpakw1Jd2kjtHuCUfT/vT2WbFsybqxanOrqtRuWoMjOhWNkQe5six3zS9eJOkB+7VcoMzm+dByIf954cRogXGnrcsRuYIvZs5oXbJ2pUiSZoaR3aSQD9vyUqx7oRPWRng5zcPpeeSE7Mh41RVe6lz92bqP7pbAdCduPkuZymdDG55nHAbojjL9d1Od0nObHw6mWJb35CRg68YVEJQUDr8BTr3CzWt6Z7qyPY6SjxbqYn5UaS1N6fQJhMXqolpevd5jvEGyQjAPzkwEnLQrZMSradj9uiH3llCx4w18kbZMzgC1qvO3MFOfrvJwqpACicq3anyZrwZU0CjSe0McCzgVteWNRuvjiIiQWgwYhZCFUnu/uXXRMFeCWWkZvRU7tB1QbHVlkW/Yi/t7tDLCv5velVHVmrZl/wxjxxyp66BQZvcL0Am1CkT9Y2z5w7/R/+5D0TU8M0DpcZc7IfFWDMl0RYw6o7PtJWJM279601S5WnVhU2ByRoJ+3PEipVzKGXa+pZBacjhgGz/T8yN2SwTDtEkuIeRA9gXV+Yx5J6eP3vbkAYpvgymL8tuG9WznZ2X+9Fe14HsDjAbC7tI+GExiItCWOQj02IrVa0VR1AesI5FhG+aRKeSew9Sg4/FIBn0Dz3rdE6dN+K/wFlnU3doohIkTLHN2dIvdO9HcIRBb6MkKk6ffShzQnDJGxF6u0kPO7nhm8sTcugG8f5H1pR+kT1cOM1aywbmxBWUv7de1tw+beXcpoF868DGB3VSo3irCzGCoI7ZD3Dc/DgKKNutduGKN/0a9LevABlSvfkNhXub+K/cO71ejVw7s8LT94DFZ/X8TmlBRnQuDlBJnrYzKX0/y+zsQNKOz+Pfc3I1+YJca3AtbguK4XXP/l/qaNJWJb34ru6wXYYuDqj3t2Tr2G0lL5BTIcPHv7NIN7E3Qie/ldg4HYhc0YbYiYmzxjeUxI34H5DYhr5ILinW6ONij7DKPcUdKLvaYz+RP77uSriM6w6jB3HcHCeDS8e0bXlp5HRU7rWt9JBqI5hrVp9V4+Bnz8dAV8KbF7R+qycHg9JYJ3P9PZBU/f9nv+Caxk94bKcMkI+gIzok0gDsfenVC7jb6KRPvlCjIO9mHOLbt//pIu8CgqhhYGDYdLHoSfQDzN+kL2J/6CjR8sf53J91fBNmC++xunQbtqLS0hw2NFTtFBtRNaGdJfrRid3ow1xV9X59iXzZnhxX+CWldptkMuv1Xn50HbbRdWAk4JP+ts2TCz+5n2bfv2kVK/5AX4Ls4BtB2LABB6hEwuyHCJ79AnWMNfGZGscwXqz9DN+7dvL9I5RKdA3tNrzmQQhOn4yYgamK6IWkJH5qidvStfVgJnILoX3r6du6AoT8+6Fv+2iezn2ZuGt7l07XqHOsuj7u5PhQLCAp3aBBnHs71fdAhSGagNRlvNeMwHDnb705Dq9CYp6xpyiTIabLrrEI/hRnFQfI1p2RB0Hla67SGEn3NGoZnXG4phXalsKV0PG9LIXKe7XWJbLwR7zPqjYrlT3QI4Bu3dJSq+5yPZye8EbSc9v4QV7zdSDNVrI2iD3CbwDA7DXyR0VO7SViW9+Q2IaYAAP7/4CeAAABZ/kGj8Ndv2u8DAjqbUoFZM+ASlaHJ/mz1k1O8qoFBZXI92lvJ+WEQzH2kL6zNMw9p2wynPykV0ZUOHVp9yojPXt5eRkF1oDRJhPouLgolsLSfSJG5Su3lbChvTbrn1FdGkqcLJc2VhdCwlNxboAZaiWtboSaw+Cm67rEaDhz1WEXPpZILgxOxGvtMRmpQuXx0bBtx2aj5pH6UU0ENn8DjkUDmHyFuGea1/XyTKrtiWrKwN/y1RvjJrQhPp00rYH6zttHpE2h/s03rPMo/q1nEpRWueTUbHJKQNX2lJ375PjXuax7QtEHBLnLT0WJew6Y7Cq0hlYi7qZJ/pArEcZMPVlBxNB2V9Bb7LDeVWXSXldAoa96t1r2sIB5YtoWy2AX4GZOifRUpYtunKXPkhm1OJi9FdW0phBCjwmGBAZU4kWPS3UMAgtILXzlakxWQvArfQ9B3trfRQF19Ks4BsOVLR8KQMi4NMd66ANB3toilRW9Lp2gPsL2xfQRE3wRvXVkPSaDQNkd6aiOwwKDs4eVGJ9lV6EcGDeyT6+UE3IoRwB4AM38tM03hIc+DqbSrlH+DQ6Raotd4aTaNLjI0HUz/yDSAShkRCJuABCBAWIgFFvvjaNdv1jRD17sKj8DtVAgZfqmQSafGl6FK+KeGdk6ImJjwniO5TbT6jO54InsnJVJtPzN4v6hgNf1CprA9Ro8iIJvd2C/wCAzlrVtImKZneBfX1+96fhTbFGQZXj50EqmCPlAU9kO9BOEEqwhOEVWUHDhMX9gvSVOdo0YaNR4DqHHktx8nSSNpR8aP/OAMd9CrwreMWYQxTsOKXol4I/dXzeNs1h7q0q66DhGqTqjHOyUlw4s5jxCBOcriXZ3M77KFvI6yD2Clijoj8oUDKPstw9iLLv7RWswtxQ9MPw1usBFWYp4kghqnmGP/40zXmuC0XFZ7llBFR5rzkwHNOWl19qXPttrUSA6hJlo/RIpl5jFYeoCxJJUmGUjA71O/GpGnn/9kI+nCx9Y0zXDIvAXi10jYe1phHqFYzKIUoNwV7l8wjXyBnA25X6k4yDUzlNxJiJ9pt7aEDHvfdHs/feRzwQJn/m4Cb/gpyr2ULEZj7yN4usPfKNLnsEI/2H6SNgrhYKwjhpJyoyI5h16F75VL18occdoEp4BspHlaI54ZvFvWIRPafg/fwgDBZdrzlHEitmOmA/myiCRCYXS7LWDGKuxT3VRAGBxuZZln++FBs04yY9K0f2VRz51aHyjwBOLTqcVau3iUjOekxbE/+y77n5FtPJ6jCAeeCEOMx2hdAU3pJ19gZ77NY1blvR0VBwCv1Bz2cOjnRQHnP6e1HbVi5GTJCqvBOxXfLYN7DJZIyniIE7iECX7YhIK5MPCe8srVbehb9VuGizUg5VEAJnbJY2FN8BFyZtQAo1VbLA+uUl+kUAdKcmDnlTwDPdvlqY42RpV5tL8J3mbnFMk2038CuJbmaDf6QQbWK069cvjtJEqD+k3iITV/P+ErVhhre6CjPV5Fihfc+389vr6OmWSmfvW+W4cfWm8prlK/vOgeY7rEeAgdqyl0znHRyPaTZo/oVl3SxyMeSBEDv6zENhUJftu7QGP7pS5GGiAym2g6w1d3cZYdzJCPbqFbaBrtAh2pUdk6iuVBqE+CX/4e2tSLLD8M4LilHkTq7qPJzrjInDuUgygbPxIrrp9qQeMcGqzJ26JUoEXHIgurxrMnNAqcuNELfVpiHB0/KmC8qL//NiQQxSxVKQ25BG3gvcY6EIAgrCw/U+GQZ6HN6jKrF93NDZ4Xbta4hu8TZOIF3qyuc8mcxLDIThFF54wQRhiO04UgLbKg4EZVgpRVfX8goTeu09MTFKWFLOlk4LgVjruS/mJT2wq5pHncqhXLWzatztRSCjnw6SvfsHID8i+44sUdpplvy00tU4COnqWmhwh8ZjCdZlDDzOtSShR39UaxAnEvAhTDh++7x4jrfZFNzPVJbznMVvJkQdXvZX92IiIuFJc+/lZfVh+SdoB4NEc5i720Czxzid7jGPW6RUhrPpzmCFh39zd53rIJwf0ramvSCj+B+wEaRB76pivYrikJFTeWUosyeDBLxlmEc40wmBk5iryFBl8i9Yj7PBsG9LPUXGIRIJj1B1J1+Of+tf///7ELAAH7Bg2eDc2gfYs3UPVBw9zToy9jT6Yk90hGyMNiSTYZU5KSewExLVYTPKRFqkPmSSW2/nGCbppj+xtCLOafWGQUJgOYznUe42lL8pcU2ZfK0G2NR823iaO8VYXZ+MOyC6AZRudMSMrHgVu1TkJipfHw7NSCPv6OyCYH5Xt+xjxijwSvbDhoFpHYTmUTyDW1FXBBLMIOUsswTn4aPJNL0gNuHesdYsNTsljohB9Eu32paictixUtD/eFxPqHFx3C+2ngNmnSwxpQVW9AyDRAPMONYi8wJ6/ADq4iBGlXWItnZtj+u8K55mK5ylhTD2+ouPD6Mw5TEv2svg8MLsAsGVHBqOCb+Lg6kpXXQWoaTMFv9dWobqT5yiPQRakP8J1MStsBDq5tBe047tWbpDFAAs11uiBE/S/sAf5Tmn06OwPqu4lUmltnM7kA7mGEoTNKbvugVAUMvjvodBCUsUT8COfP4wsXKFxvBuNJt7dGAdk7d7p6gW5JeXaQ+yZTIUePRrvJr6pAO/+sA2WKH/oZsPN5GQQ5g+HrmqL+5FzLLrYvXP302psCo5MkCG+BhDcrwxsPUfV6f1oY2eOu0I06rrDA9Ak0OeN4s2kWaVIerCGbH8I0y0xkfPZZ3/gvA9P8N2AaMHy52tsTJEp3J8+i3Ct9MmLZX8epdAZbliplUpp1DRqgfearz4fzHcwrDXUnGV+5fOOdYjgCDXwgr79URrtUM9tPMWgQlIfvgdLZml3RFT5MfCHAkcfc6bnG7EbFT4Tiy58I0Kf9KViw0PTe57vx5NbDycmiiJ+8FEk472OakcJ7q/Dv568NbOozvTnYNBA9O/GK5TutbJPVhn73UqVvJhGiWkESPwg/L9KynkD61vuxEkYn1zvwva1mSDQj0zCYLLP8Dg4M17cfbySy1WGzjHYIASAkf324VK7m4bPJ2i7dC4iek5DW1oZ6SGeqQysOpQROY5JbPnGysj/4CPqiB2MjR/d5cT0RzZi7WyCkpqwLSaOHeezT0R5GStPqmMfhLwLBjAORF3YR4clch6i5cyVb4npbfCfUDjBtbT++xvBgTBTBn56DfeCFJdJeh7JlFBls+9P/O+Pq79Me7xeDqrX49vV8fwNZROpwOya4ZasIrK9A4n4TUS2dK/WZfzwbMQecKDbi3CpOoCLna39XRTRvZDxnOzWTt6XqlI97akYW+RboBZhrMJP1fMAzUwXq7b0SefUT29F/JSepBMAO5h2/oq6g+PYV/ArlvaLqcnfCR0+QAYaHX5kYC5b+eNPt5Ph/XEx/sM/us6TJwPPflZtaw1Qjl/tOMYxvcRI97x8d9h/QFeNbEx1n2s9v2o8LB+RKdG2ivc4ULZzdqyHHs55G2EbxtFIVGvvV85XFnyTl6ykVOShhCLWCM+fGnUlVsX0WnVCQY6bsZPW48dFmz6HFnz3mpLuPJFV2M3QxRGYSuBnPzoc9b49P2tVMLyS2LcYWvvl3Gj74HhSKDd/logA6NY639cWU+CYBTloKABzwHGTcLDSGiuUSGUXsnhot8yJ32HqCzwwGtsmBkB7UmVgWQPeMIFNMVjObS6J/ORghasAuCM+XyK1pYGOKeyVDSdpa+Cs3xOPeMDzkoVl5U0vu4xht6etgiXUAJCINVXUfr7+vPkeGyyUu4UaJCt5tgZdjThNZSpqyzQScPjgEPQzavaQ1/TzsKfiDM4aHcpmQuo+C3OZnsTJOAUCcbsqRqQHzvWurDsUtyn46PboLmUAp0BMCl4ZmCO7IcCR9sDhZaORZ2MGHck3b7YofFDdRhxjBS03LjMHIjZ3ljTjlpRi2ehOSswImIMI24hsPFsjpVd/tjqFQuTFt5QnJHJY/pyAvrXGDBBMiqWUIF853m4wTTf+6qNSE1Z+6l6Yy2C5vlTSbxVxVnBxcwyHjNmpvDNR/Bj2oAKS0Wf1VkPoV5PMNbWsbB5gGVOnpFsSAneenF1VHANEnF7Q7fyElqVFttkvSCMpsz+bxGf8wZKAPXPV9P1lK6PJTl2ck52BuEBj0y6rVlWSBlqiWLj7ZN5NaP1kZ/VugPOOTNAuHtRBVCoEigNOJsywSFD8P2yzlgqtdioxOJmQENGOfdddyApVTx9K5sCOW/mX15UV1/HkFL72tBYfKgPYKCpgS58d7d6Pue9kw0t3AFY7PfpX0kaffsrFZIjEOr6f36zKXckhgf/kCnI0Acbyo3tdYxnDXjENqkpnJ+m+qSgQTkh5CWrBAxZuxawacZ9T8Ay1y7VR60VrqCa966U+N9J5oP8KnhnALAm1cBmZ69/EEoRbRgQaAA6u1ZXY2bFUvzyGDrGUDw8d/n00F4u9QS7tsgHqSrlTshJSwV/Cn6EEDJ3XTpvY3HOuLny2gBNL8h/cKNEoiqL/yu+N2j2Pp/RSZXE3E+td05ELT9StVr+b7zvyZNgC8Y89VHipsEu29WScdbYxhcsbnyrtK3b+vPVqP4EjnVEJbajFuhp9GluyAa9IFq9dIBy2UC5b0PYqskt+Eyv/DqiVfAZC4wqqog5V+NwuCu5JZJXD9L+7DB1LPv+LppDvdKAacUvFSrDTeCqgnXo/ZnfYnuaqUaIazVfmQ+qi0hvbnm/h3fXnNDMTpXsoKU5kB+jSDwC43n/xT5paGRaxeE0ybG//uFZcZnd9gqcpuQKaGuW6phQ4ZJWRRC25wFTZ3xYCPUlVEhmMElkUWHKCIv6f4xCDiKpUFRwba6wacBQuLEmKbxKXMGSdzT+xX0FbaF9mFuCdgcf2FeeV66KaWOrVQoWUdBsyMQPY//7YalrTK/UGh0owFJrcA8WB8VNSYRz/7vV3IuREGnvKRd6PR0+H6O5r201B+FMms8UYeGgBTJRtWpv+HWGx1KPyqqvg6whuyCdwp30gcH7wIfZroPF/Z/9QTe+2H0KWU8VO/sYA4z4sy4Cj4sXeMhMzwPkT8PdRbB+010KacrK6p/Y5gP5APYmjItDv7tqnvksHbZgEza/FkWrlGI8OqEmce6rS58bjlAwrW4ivTMzMlbgbcjofdPd1gM5b4ifGvxqriI0U5yVuZbq01lJA/4AX2F1tlsJzrBo6OspRv1aCFbRgJlakZQWAK/VAgLdt7cyUB5LJHOugJ2sBUsD2J7hTZnX2qTo/82AlgdCgK4gCTtGUtnULoo0HFHSL6tacbsgK0VvvFR9SYyeKfVJIPcy+3Umr1eMjaEmoD07J8H4Gew6mvu7XzTq3Ti1m6XldgjgPx4lN9BBWzAxj/aejTnw0F1KJFbiXSlFdVPnGonrKa6trLEv0HixY+5sb0weFJAWeMzP4RwpS7Vxe+8BqR3dMNLHcZdRwYCHw9W3WsXQgWomYLEvQ8ZtpHG/udrwOdKuvoxD0A+jPynWMAKB4QFyFjPt68FbLAKNpF0eKuYPqP+e6+MAZ+hyYB+npS3qBhRbznGUBkuvq9eELaQs1tvMD4yWK1rZMzt7VN2jzmk9MrP0f1jTM5O0id+sAfkOPh/PhnUlQm3xtsWkpyiKcKBdLkPq6sj1lYpuQ2gxAvNmRUYakyYis4PCqgFB/Ze++6HVlGoAEiyiBFUcjy14B0k2SjCJmgJSsKYuU5VFYqKLMx1uwO+8tQtk2xxtkrsW5IaTQbtqdC8tsIHK9ENeVfz8ny87QkjjS3hnJ3aizeKuaQcVmIKG1U0lpB3WTuikwd2PTJCpNb4x8dfO6u/ufhPxY+XAQSeL6+16Nzpy0RHCBiEPz3uoNGe1SLg4m0atemZaNssCa4jnf0FHeSn/7i+ZhLNHD1Ajh26qP2/PQ3N2BbwacWLpFQ5fDBpPumPuB/r1l8scfWzKL/2VdRhOFUuJLKHEPPGeYEuiCq+SPTZZv7IkqtLB00Y+ahGX8rldPjzRPJkfcQWYP3l3mlmGJOhmpYfxXd2z1s4ZAt6dR0Symxaf81U7Pi9c23X7NRRfoymusSnZgIpce84MgI6IPUOoW7iFvxg5dss+s6cLNYuQaPezN5Wzx+evnM27DlXCnRANQzimG89+kBNmfB48yihWP/zmzVfmzStErprW8uPFHCFPs7txrSUaNUnpk/U8v3whrE89zUoQ5kzF+06UxoPBS+avdbRuF3ZX7gRwSg8eDyvRJAvK0NQm0Ut71IM/eH7aV99wAxauqIOEu5qa6a1pArFzG+XW5CqzMCl/qDZjt4M+5yqrBMW5Vjg7rHOyDUaok2rjUxoiRL+9Boj2UjF7see4w7ecwWc3b8ocSkiCdyIdbfcV40MDHYkCFBBVMdtPVO8YcmQVzKb2I+SaQldH/N3/GeSSlUuRjGlQegrRz9LtAzrB7nBs2MPlEE3LXkXqrWW5c+ivdDKZD5LxTfDpgQRGM6VsprDlUk7qvF3MgU5kqc36jtnJhvmskkZaqRezVB3cPc2IoOjWtNPyh6DtO2PpRP6cxg7zwJnxPX7iettlJZ1DDNLuTn/Zq9vqCrVO5Fj4SJkGiCz73BedgvTD6c3mZXU34QRx+UzD84o3/NpVTm9UdlHjL8ZIZ5UvSPHl+F3uCUXF62pJxyQbfcxKZjIFvyhDtC0fZ70TLvhETzkg3/xiT7HMSL+jQId1Fcxk997Rwyg6Rbix6zUuiepYQE/X+qPsRadKv1MV0j1W3hyheyx+Gmr8qmF6HikEApJnfmCdyog3maY16zBBSkVX2uoz8jIwd7fYhRi6tafzzF6zQty/95EpBdRMdOzZkZXonIiBip/f+7VJAVfMrOFD9Bu0AHkqeTB3w5+JyECps0rdjaVHpVEu9ZrJ703dd2cTR1fYvZmm7sUeI4FpDuSpI/8G+4Ql9nkIseLj26cLPDSfFUTwp83xO2EsYU6QGv/pxzBSfWqTRdTO9QTOq78o/A4tzf4iTQh9Lbg53R/zc9BSUWnGTD7MYiZ0Qj7HbfqpZcFjxSb15Gp32oqyr2R30wJWzMP74A9tcO+DA567pHSF0pQu8NWkxlLDcQukj/2SIFpJD17HTJJGcZsAO78fSW4ga0Ka8rHaFGAUcGw70JGr1nQ7aCl1EIiILd0pFZMLdqIsIk2NvUiGCn6MdadPf00UNOzl3W8Sy+C4mfMnb2HODtNe90JIPGActMUBTNfL49/Dpw9A68u0oVXD0/tfynQCkSQXpId6SK3h3PzjTCDWZnh/sFTxbRmcjLjTFouii+YBkpHP2f+MNjF/yH3crpq+kTCODArdFJKcPCBlZGClRbkstT59uYmSJVM/Sh1WL+ROSawnO/4vy0jy363QfW3nyDLRpdTGf6wY3NCZLBUXgcY7TtL3O5Lakn09+rvLrypEbS8/o2Nl0HSdRFqzaD4np0ot1KzRohNwqmI18theStLZANobtgmfPL2ApUzYUT+JxgrXfGMFEYqmTcs9nQM3zPRWHZ3MPLTVm93Fe2dYAKKtpNNV75p9qdd/Pxk19HyYPyDhb2YF3yKfCjoN2sZR8HFvg9GjoybqYA7WXuryygFfbNgguSd0KNd1PryQXPFPFiHFH7Ks8to2HzyVzRyEydUX/f+5bWiuR//LHvreJJF/BQ4CXQNNQH7ZFJo8vt8MArO4hidPSMwyq1/lOhw6yz/JdrEiUjDg+5BMrjH8EPT9MKF0+cy/+HHJyT9zFc2pUEi/z1LXx6CVsoEg0Fy8ldOe6PFTf3VX1vjzRCC4ZR7XpHNvUI2Do/AtAxDTeHzVHLOfqmq0v9u6SIc9L4wcrO815lauVJEYjS4f2esXoaQJAjjOe+oCVah34WvjuCdwMLP2lhMnSNZsBqq77VJt34rJ80S/4q7ijwHBpUmj1PQ2+LN2kxdncJu6K9lVTunEr3cXSNanfYM2FA4PSWjXYr5BhMrraGDB7WF+98pFERN/bf9fgxfr3ioQFdTkr+VArFAc+zI1krO6oV3WVFBtYen+nJ37Rt164bDrhtzoofdaY73Q9sNbsUHyXV3uhiFg11z++rMSrKmMrFjUrx1i3NCx1g7GloGsL0IcKIttVne8sJfQKILdzxyJSV1xpyUakOVAhsxMWbDvK2kj+ZFkoZeh7Rynnpg3HW5quYVGprXt16oZxftcMjHuYtCOBv9SYhoy3DY4lp0SDKBE8Nkm1i3YZhDcE7O6GFKlSEW8ydeL2UjIsHbozY2qRC0dVnG3MnVw4UNDI209dSJqJqdc3OvkELZcyp2bEUomhocJWWl/3UuyyfY7j2p2sSbetWR+VrNoaBKOZY1UrLHWkThibzCNpxZQqQpP6u4U9lVXGvQYZWAhE5KGefGlzAjaUKhMOdOe3MEdtDyRiCv+eCc+M+oBUwMMMfD1XO570ElvTWweh1agydbeKORs0/8Oy2hi1y6vijhO6anr+B5+aKqXMxIYH+Z4M5NPFalIepchaTXEF8rnuE8CVJO78ItnewX4+Qa0PcLtwE1+trcYsbmm2xziiG3fQLnXSUs3LGKcce7at+S/CkaQBuuNP0wuXpit7erRJECqEu/RG5OABMkel3rSX6R0kU0uGlQOYrIsMJ/ZttVwOK7xF/MnEljVOdi2gtYmFhTwcblMx7oUACvi9NZ5DzN8RqHjC3xR3Ao9DtqrnReBnThbMSXMYOaXwDjAXad5eCF4CNJtdsZMlmNqN0oWkivZHaLIUtNZdEZXooV54LL1j93qb5d5xmZS+fP1EY2qyUbBj0HNfKJ/CdDX2GnPgfWhoKs1UFpdKNMGC3iPSgCztqWQId2kHgb8IYuwkzCibbnCG4Q/JFWZ8086I6UPeJRLKk5Jx8a7RxdVbTKp7sXH2MGHR8Nt4f/BjRU8nUQh3wxoCBnRP3FsiDjdJtsYmDGxLFnvbS7d20yDUpoqmOtADb/vvpE6eq2Z7UPWcWLZ9qhSWYd91Dn26PJ6bksi3joCiA4t6Q4xwU5MyEluWX+wQ5bv86uDNXQyirjeYhq+sMxnw6f46nCAXfarDfm+2n4hOoWxDpb4fDCuUrkDGHNbiZgqQPiGg3/X9O0aaf06uB5Fqsz1lyzz+CLVKW4I2YFvVhO6ET8ot+gPvK7u3pNjhrPHrJyQ7pLEvcZDpl97XC3zjQp29D2Fqkro/Z3/uheiAUS8d7kkyvt5mToR8qPZsgRjv2jubFPm8kbp9FYfr+FzUi/Mp0Bl+7LqteSZYkW8o6XMMb8CauBh2lB4tPZts/A5/8327ozGqaI7yALXIEUJiEt/yGqLsomEJ5jRaHvoCLkKq0D/YT3c0mcCaFLa4JuFcrz4tZNSBOwGaoLfgz4EznR4LGnhBMSbJTuUOxpFCndUkYD/m6xCbPBRxjMhU0pCePWEc74UtAI/JkBn7ORq6t4dvYrNugleNGLINVTfs8f0sL2YvxKD0oORovrdSrbYbQehWhKXdCvLQeKALJVBa0Aw+7kWrLl+42+x0eYkjM6yj8azXRfPFqckFworLVNk6Vqxok+DABonlkmWzOzmaPNqoHE6Aq24Vs7zEWDFTz/ufDJ4v1K5JQj9CgMRRkwKwyJWw+g5kvxuQWP3rAQAAN23dxBYHBasXwuKkGl3S6NKuNOAwzOpv5UfLUoIVdcUxYrt77JU6UHyW+yAeR4EJcNhQYQ11+KzkTesed6av8XuIl7AWPeX0qYCFmCgI5nG7gfyiTwAjjbRVmZuCAvzGRHJ9BaOvX9ZRe8YikBVi5ojHIICK+BEVCnonG12EJxcinkANcaOUZZNJY9PBO5PiT54Xvf5ZgxWDgB87GcppmoI8bCFYs+nSCTj8J+38kW6aW0vX52MANnpyC//zcAPFNv0IDz6ptJTYq/7QpJEvnYaD+3n8te20fGOlucQCTSdM7dlNypBvkPqR7npeq51/NZkrLvSTlQnySS02ITzi2TRV1m0PzsSbBmgY9nlv+fEqFjNzL+rrgYRINNFrsYQZ50n1RG7svg0on9HsQ/EtLXGNAQILg67hsEWcDZSUGVIKPUjDT4ehM1Sh+b+fjkyE5SJ2a+ksAHHd+2eSYT+b4eI4ZaTk6gRiNyTuWJeJRyeZ7FHzvVIDXWASlGKCRVmQSuBTzi/KKm/ctiMB+FUUaqMKOyCjdirpnxI9cB6BpPTT7T50bNcxLtu0Nyf14tGhk1mAm/+8qQBQTk/zcAEeQv/51Gvute4qhI5uHRzGlxLX+O2TbxMttmLVq6Nf5ggAxukL5Sdp84gE1u8M3PJMBbEdl/zJHfbAh86N5l4lC5/3dtDzGMQ1HTBik+FX/RyTlnJSE+SLr7Uol2PGAIF4WWuXhBwqHpfObHmw8PPe4gk4cebRw4YBfaP1fKsH4VjUIlTI2OiGtIR1aexAwHMHLTpeI0s2fGvUz0UR6MyXuOXK44LYQhjVE53tgJoMW8+HKU429PIwFHm1DeaF2SeAY18ETGZO3Y9GHF+uE6zHl9GJoLl4knYYHJeN2mcRhvLjr+ZcnuGC70EkmN7f3YICXQQ8QLqteluONp04fbL6Fi+gwBImuSfETejfJs4vwUGZr9RWUOOUCi5LYAYwSmN858IBsq4pF+2gYWtv6EpoRzLyKkKaM6CYNPuGyDcHo4la71GAx9mTaH4O2xvk3KCMVSUVviFmog4FsR8rdPYAEblMMYZJRWuLau8+P/rLOVcilOE91Cj14Ebr1PCL9+CNqqNyl0M2aCLKYrbSBLgqf+XlThz4foRJ5NW2cFaLcg9m6F4EjWv/9/MNwm9wEcNZ1hyEHIcBryUYqJCJm7g2ahd0llWSUuT360RppdkElHmrcPI35/t/a9uLFkOlZ6M8DlLOcRXnE60XX7ynGCpYfMU/XftWoAXmc/92AFx2VYdr1AbfJ6oWkebBbAvamwj4EyRmYJ5ZilrEQogygdTiX+ULyuBWgKh3cEvL45V9RhaPhlacbwWnZQypvsAE6k5w/eCSCezHM7TWmxsbamVnOXHZKw+KntBWQJH3sSfA5oUFXku+aFzBSMYw118x6l07dUZzdB8DDMVMn61rDb7ce84MUxmIuyRaN0z8U1Jj0f6BP1IuTFu/CVlWDIvFest316ELMQOKTiqjRmqV+BuJuQjXW/alB7FGdISQO7O00KVaCxYXdbc1SByiGNvy1LzWYObWW0ZIgajGfADgwjF8Re7StvGfc5jH4h6sCl9MINjZhiDZL1jNqZqfR1qn4Q2UXlJPSGPAEtqfY3aNyFO3kkFRxK+f1/+sguza55cwyp9U6qnOK9OVqPrxdcpZXSzAaNp6tEW/82dqsXlUJuA9FB6kYCsZKXPXkt4MOq5qwypF9OxSO0LyGISjODGXiPm+Z6isOUim55FKJgio4S8gEHBfCfazdJbacx+ULmyrYtMEEd2Mbokr/qaz0jM0SwfaZBLbf0Vcd3c+S9QosXjrIHT2dJPSo2aqV6oQFa36nBCbmIVRXzK7O2hgfnMIxqAD90ZyGbDuwDDTcWzgCNJOOzmwtzLUvb/A1fa4aqMWJAyXgah12qs9MqAf96JagYkMar0wb8+X62str63Xwx6jf8oMCUg5IdpoPwM0bv+K78clyRN9cqBVUobRcc9+oxnZ0XLXHDfpoiM+uFAy+XRdvElM3OWkHvjWsXrlWCFsQ7v5UZIspXwqeArBvV1N+XEBckAzHxl2CHTwsWGHgzal4+QTaeh86TTTbLnpxWvjL8KtncdKEX+pQAoLnU8f3Vm7bdcaRWKKEY5D/HbDPttS9Y87KKNZVIPKIgpcB5bzkdMc+Nn+ME69DQi1GgSjM8Q+PSGvdK48jKXER2/6WKsRPjJTA+WsDIUlaNXgzxr7I/GAwYDy4WfRqDxsDXFmqQ80/FGqNaaZSvBSg5oO2TdNY7GAjU1V8FsmNrV81uRmulsoDqiTL9AAMUGxhJxCmdQB88LuFFgcflSel14FKsmsleMB/ESH50Py5if8/jFP+c6jDckbD1Y8tywt6h9nZ2+ZUiwk6vK+8sWn7u9W3+ZpeTnd7DJACfqbL9sZeGdiDATvWVcZKQr2jjvVcFS/eycBCJQh4DOI0/KMhkOnifm18Ju5j8/DqKnqraXx/JI1MEBIN+GwNeArCig6Q93tdCgjG/jJ8M9DtDRqv+ERT+73DJDuYKLdc6kHx71gRpPggtKp+zWmDv+IaGGOX+e9CSz/KrCCvyJjtgtVj3pEoccSADB4KGU/gFN0bSp+iweJJYkFugkBX7j75pBG8IILp0YJwa/hCFR1CQfplXsQcrU08/XGffu1PvZiCJuY5/QrjxuU4LMqUT0eaPI3GF3Sqc6iAHwueEbo1kzIvgCMNjfHZ3r+4R823bh8wIZHtWpXvexhhy+J8rRk5GnFvGASIyi4Ly+QKHk7KGSfAXaIrZfLH/nv4doILJMAFuUabYmuB1g4xpG4kGlUj9gMQCVqIQyvX0G1fTQSnkrKjhtWbALkPhdeJeDJQcHdkkp86B2u5ZwsXgWl/CqwAIsGTm12BmIKzkSU6kGMr2AIXvEZKj/O/xfjWH4kabsuFs8T22J9M/IGLeLQVZi//ze5tPD/1Oce7AInQk89iTFJ44LDMtOrf7yARfRl0R9DkZ7uqJCFqcm5AUY6DwMLG0bH6Q4BjgGNtfUXgGrgASfynt6UamIx279kp4VxlptLmjJZuVmlMgLT9xbxZMAd4ETVdqN+OoyzY0pndIUbeGY4KU6EGG7Dy3CjFRhWjT1I3hg3okoUrwwQls+xTjMnkM5h2C/2TO7vFhViqCjhZknG1vhLBjrcH4fdOEQADsY7KCH7tNYDRkA9xaxp+5xfW+J+MhI9p3i9W4Ree74mY+qZsyHDdUkcbqlZGbXnavKbGl0R/z7VoBTIBWncuVSlnvJ15DP6vt6hyUStw20BSSNj05y9CNVvv/EE2y3Spd1vHqULnhpvj4GBQWosTgq0yg6jUBxaxMIVzfKS58vzS15TwI5hBKPyhJ0J+fBr2FmfotiMpxBlSPIwbMNSw/MB4o2rV7jPTzRZV/ZWXgL3yR4514C+pY7VXYlY5Pqw0JTJ33ko5Q5eoaorymg0WJZIfsLGQasyJN91T/9CRTKJlExZMiJqT2TjGKsHf2W7G8mTQ/rDuX/9h5k2IeQyvjccitGJPxFgHGY5x/VI6GqAE8rb6knxdLyrAov1URbfN73jiQxkdMTPVMXEHq/DJJ6J+8tGK5mBJoDCxBA54/H/wtkpF9xmJS/FLMZkHR8EgTeVfyBxZ7i0MbwE8OAKsQXy6pVhMA5LRf3VghlslUn8SihsfKR74wW4+bR3BIiO2stEwekTtKbaOB7O7Yn6LyPU0mStQCxWyYW+m6F+/CYXu8CyHk13/iHdzvhd9hyZAAANGKSAGGoAA"><img alt="" src="data:image/webp;base64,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"></div>
           </div>
@@ -1523,9 +1635,9 @@
             <h3><a class="card-title-link" href="./biometrics/"><span data-i18n="bioTitle">手機怎麼知道是我？</span></a><span class="en-sub">HOW DOES MY PHONE KNOW IT’S ME?</span></h3>
             <p class="desc" data-i18n="bioDesc">戴上眼鏡、關掉燈，手機還認得你嗎？替小岳換個造型，從感測器的角度看看一張臉和一張照片有什麼不同。</p>
             <div class="tags">
-              <span class="tag" data-i18n="bioFace">人臉辨識</span>
-              <span class="tag" data-i18n="bioDepth">深度感測</span>
-              <span class="tag" data-i18n="bioPrint">指紋辨識</span>
+              <button type="button" class="tag kw-tag" data-i18n="bioFace">感測</button>
+              <button type="button" class="tag kw-tag" data-i18n="bioDepth">安全</button>
+              <button type="button" class="tag kw-tag" data-i18n="bioPrint">影像</button>
             </div>
             <div class="card-foot">
               <button type="button" class="play-btn btn-violet" id="bio-btn" aria-pressed="false" data-i18n="bioScan">掃描小岳</button>
@@ -1534,7 +1646,119 @@
             </div>
           </div>
         </article>
+        <!-- JOURNEY 09 (coming soon) -->
+        <article class="card" id="card-pendulum" data-cats="physics" data-search="單擺的週期 pendulum 物理 週期 繩長 重力 physics period string length gravity 實驗 experiment">
+          <div class="card-visual visual-pendulum">
+            <div class="preview-stage">
+              <svg viewBox="0 0 440 212" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <line x1="120" y1="28" x2="320" y2="28" stroke="#c9d6ea" stroke-width="5" stroke-linecap="round"/>
+                <g id="pend-arm">
+                  <line id="pend-string" x1="220" y1="28" x2="220" y2="150" stroke="#e8eef8" stroke-width="2.5"/>
+                  <circle id="pend-bob" cx="220" cy="162" r="17" fill="#e05a37" stroke="#fdf6e9" stroke-width="3"/>
+                </g>
+                <circle cx="220" cy="28" r="6" fill="#fdf6e9"/>
+                <path d="M150 178 A 95 95 0 0 0 290 178" fill="none" stroke="rgba(201,214,234,.45)" stroke-width="2" stroke-dasharray="5 6"/>
+                <text id="pend-label" x="220" y="200" text-anchor="middle" fill="#c9d6ea" font-size="15">L = 1.0 m · T ≈ 2.0 s</text>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 09 · PHYSICS</span><span class="soon-badge" data-i18n="comingSoon">即將登場</span>
+            <h3><span data-i18n="pendTitle">單擺為什麼這樣擺？</span><span class="en-sub">WHY DOES A PENDULUM SWING?</span></h3>
+            <p class="desc" data-i18n="pendDesc">繩子拉長、擺錘變重，擺動會變快還是變慢？親手調一調，找出週期到底跟什麼有關。</p>
+            <div class="tags">
+              <button type="button" class="tag kw-tag" data-i18n="pendTag1">物理</button>
+              <button type="button" class="tag kw-tag" data-i18n="pendTag2">週期</button>
+              <button type="button" class="tag kw-tag" data-i18n="pendTag3">重力</button>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-pendulum" id="pend-btn" data-i18n="pendBtn">把繩子拉長</button>
+              <span class="soon-note" data-i18n="soonNote">準備中</span>
+              <span class="status" id="pend-status" role="status"></span>
+            </div>
+          </div>
+        </article>
+        <!-- JOURNEY 10 (coming soon) -->
+        <article class="card" id="card-acid" data-cats="chemistry" data-search="酸鹼指示劑 acid base indicator 化學 酸鹼 pH 指示劑 chemistry experiment 實驗">
+          <div class="card-visual visual-acid">
+            <div class="preview-stage">
+              <svg viewBox="0 0 440 212" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g>
+                  <rect x="205" y="34" width="30" height="42" fill="none" stroke="#8a6d4a" stroke-width="3"/>
+                  <path d="M205 76 L150 178 Q148 190 162 190 L278 190 Q292 190 290 178 L235 76" fill="rgba(255,255,255,.35)" stroke="#8a6d4a" stroke-width="3"/>
+                  <path id="acid-liquid" d="M172 138 L268 138 L290 178 Q292 190 278 190 L162 190 Q148 190 150 178 Z" fill="#58b368"/>
+                  <circle cx="205" cy="165" r="6" fill="rgba(255,255,255,.55)"/>
+                  <circle cx="238" cy="155" r="4" fill="rgba(255,255,255,.55)"/>
+                </g>
+                <g transform="rotate(28 300 40)">
+                  <rect x="292" y="18" width="16" height="34" rx="8" fill="#7a4a9e"/>
+                  <path d="M296 52 L304 52 L301 84 Z" fill="#cbb8dd" stroke="#8a6d4a" stroke-width="2"/>
+                </g>
+                <circle id="acid-drop" cx="272" cy="86" r="5" fill="#7a4a9e" opacity="0"/>
+                <text id="acid-label" x="220" y="206" text-anchor="middle" fill="#6b5232" font-size="15">pH 7 · 中性</text>
+                <g font-size="12" fill="#6b5232"><text x="52" y="120">pH 1</text><text x="52" y="150">pH 7</text><text x="46" y="180">pH 14</text></g>
+                <rect x="86" y="104" width="14" height="82" rx="7" fill="url(#acid-scale)"/>
+                <defs><linearGradient id="acid-scale" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d93b2b"/><stop offset=".5" stop-color="#58b368"/><stop offset="1" stop-color="#6a3fa0"/></linearGradient></defs>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 10 · CHEMISTRY</span><span class="soon-badge" data-i18n="comingSoon">即將登場</span>
+            <h3><span data-i18n="acidTitle">酸鹼指示劑在變什麼色？</span><span class="en-sub">WHY DOES THE INDICATOR CHANGE COLOUR?</span></h3>
+            <p class="desc" data-i18n="acidDesc">滴一滴酸、加一點鹼，溶液就換了顏色。指示劑到底「看見」了什麼，才會這樣變臉？</p>
+            <div class="tags">
+              <button type="button" class="tag kw-tag" data-i18n="acidTag1">化學</button>
+              <button type="button" class="tag kw-tag" data-i18n="acidTag2">酸鹼</button>
+              <button type="button" class="tag kw-tag" data-i18n="acidTag3">pH 值</button>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-acid" id="acid-btn" data-i18n="acidBtn">滴一滴鹼</button>
+              <span class="soon-note" data-i18n="soonNote">準備中</span>
+              <span class="status" id="acid-status" role="status"></span>
+            </div>
+          </div>
+        </article>
+        <!-- JOURNEY 11 (coming soon) -->
+        <article class="card" id="card-lever" data-cats="physics" data-search="槓桿 lever 物理 力矩 支點 平衡 physics torque fulcrum balance 實驗 experiment">
+          <div class="card-visual visual-lever">
+            <div class="preview-stage">
+              <svg viewBox="0 0 440 212" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+                <g id="lever-beam" style="transform-origin:220px 132px; transition:transform .6s ease;">
+                  <rect x="60" y="124" width="320" height="13" rx="6" fill="#c98d4e"/>
+                  <g><rect x="76" y="84" width="52" height="40" rx="6" fill="#e05a37"/><text x="102" y="110" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">10 kg</text></g>
+                  <g><rect x="322" y="96" width="40" height="28" rx="6" fill="#4a90b8"/><text x="342" y="115" text-anchor="middle" fill="#fff" font-size="13" font-weight="700">2 kg</text></g>
+                </g>
+                <g id="lever-fulcrum" style="transition:transform .6s ease;">
+                  <path d="M220 137 L192 188 L248 188 Z" fill="#e8dcc4"/>
+                </g>
+                <line x1="40" y1="190" x2="400" y2="190" stroke="rgba(232,220,196,.5)" stroke-width="3" stroke-linecap="round"/>
+                <text id="lever-label" x="220" y="206" text-anchor="middle" fill="#e8dcc4" font-size="15">支點在中間：左邊比較重</text>
+              </svg>
+            </div>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 11 · PHYSICS</span><span class="soon-badge" data-i18n="comingSoon">即將登場</span>
+            <h3><span data-i18n="leverTitle">槓桿為什麼能撬起重物？</span><span class="en-sub">HOW DOES A LEVER LIFT SO MUCH?</span></h3>
+            <p class="desc" data-i18n="leverDesc">10 公斤對 2 公斤，移動支點就能平衡？阿基米德說給他一個支點，他能撬起地球。</p>
+            <div class="tags">
+              <button type="button" class="tag kw-tag" data-i18n="leverTag1">物理</button>
+              <button type="button" class="tag kw-tag" data-i18n="leverTag2">力矩</button>
+              <button type="button" class="tag kw-tag" data-i18n="leverTag3">支點</button>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-lever" id="lever-btn" data-i18n="leverBtn">把支點往左移</button>
+              <span class="soon-note" data-i18n="soonNote">準備中</span>
+              <span class="status" id="lever-status" role="status"></span>
+            </div>
+          </div>
+        </article>
       </section>
+      <div class="cards-empty" id="works-empty" hidden>
+        <div class="empty-title" id="works-empty-title"></div>
+        <div id="works-empty-text"></div>
+        <button type="button" id="works-empty-clear"></button>
+      </div>
+      <nav class="pager" id="works-pager" aria-label="分頁"></nav>
       </div><!-- /view-home -->
 
       <!-- Shared built-in scene: a drawn landscape, never a private photo -->
@@ -1731,7 +1955,7 @@
 
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
-        <span data-i18n="footLine">八段旅程，繼續往前走。</span>
+        <span data-i18n="footLine">八段已上線，09–11 準備中，繼續往前走。</span>
         <span class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</span>
         <button type="button" class="foot-guide" id="guide-open" data-i18n="guideLink">使用說明</button>
         <span class="spacer"></span>
@@ -1816,19 +2040,19 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著日常裡的東西——一句話、一首歌、一張照片、一台電腦、手機裡的定位與 Wi-Fi——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "8 段旅程",
+          worksCount: "8 段已上線 · 09–11 準備中",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
           msgDesc: "按下送出之後，一句話如何被拆成小包、穿過網路，再在朋友的手機上拼回來？",
-          msgTag1: "網路", msgTag2: "封包", msgTag3: "互動解說",
+          msgTag1: "通訊", msgTag2: "加密", msgTag3: "網路",
           msgBtn: "讓訊息出發",
           msgSending: "封包出發，穿過網路中…",
           msgDone: "抵達！一句話，走了好遠的路。",
           bufferLabel: "緩衝 BUFFER",
           songTitle: "一首歌的旅程",
           songDesc: "按下播放之後，一首歌如何一塊一塊下載、緩衝，再流進耳機？",
-          songTag1: "串流", songTag2: "緩衝與音質", songTag3: "可以玩的播放器",
+          songTag1: "音訊", songTag2: "串流", songTag3: "壓縮",
           songBtn: "播放一小段",
           songBtnStop: "先停一下",
           songBuffering: "緩衝中，先存一點再播…",
@@ -1836,14 +2060,14 @@
           songStopped: "停下來了，緩衝還留著一點。",
           photoTitle: "一張照片的旅程",
           photoDesc: "按下快門之後，一張照片如何被感光、修圖、壓縮、上傳，再在朋友的螢幕上先糊後清地出現？",
-          photoTag1: "影像", photoTag2: "壓縮", photoTag3: "照片裡的祕密",
+          photoTag1: "光學", photoTag2: "感光元件", photoTag3: "影像",
           photoBtn: "先顯影看看",
           photoBtnHide: "收起顯影",
           photoShown: "顯影完成——點「進入這段旅程」，走完整段路。",
           photoHidden: "",
           computerTitle: "一台電腦的日常",
           computerDesc: "開一台虛擬電腦，追蹤按鍵如何變成文字，再試著換零件，找出遊戲卡頓的原因。",
-          computerTag1: "電腦", computerTag2: "硬體", computerTag3: "快取",
+          computerTag1: "CPU", computerTag2: "記憶體", computerTag3: "作業系統",
           computerBtn: "試試開機",
           computerBtnOff: "先關機休息",
           computerBooting: "嗶！螢幕掀開，系統醒來中…",
@@ -1851,7 +2075,7 @@
           computerOff: "",
           gpsTitle: "手機怎麼知道我在哪裡？",
           gpsDesc: "接收衛星訊號，看看手機怎麼算出地圖上的藍點。走進高樓區，再試試哪些網站能跟著你移動。",
-          gpsTag1: "衛星定位", gpsTag2: "光速與時間", gpsTag3: "位置隱私",
+          gpsTag1: "通訊", gpsTag2: "定位", gpsTag3: "衛星",
           gpsBtn: "試試定位",
           gpsBtnAgain: "再定位一次",
           gpsSearching: "接收衛星訊號中…",
@@ -1859,11 +2083,18 @@
           aiSoon: "COMING SOON · 敬請期待",
           bioTitle: "手機怎麼知道是我？",
           bioDesc: "戴上眼鏡、關掉燈，手機還認得你嗎？替小岳換個造型，從感測器的角度看看一張臉和一張照片有什麼不同。",
-          bioFace: "人臉辨識", bioDepth: "深度感測", bioPrint: "指紋辨識",
+          bioFace: "感測", bioDepth: "安全", bioPrint: "影像",
+          comingSoon: "即將登場", soonNote: "準備中",
+          pendTitle: "單擺為什麼這樣擺？", pendDesc: "繩子拉長、擺錘變重，擺動會變快還是變慢？親手調一調，找出週期到底跟什麼有關。",
+          pendTag1: "物理", pendTag2: "週期", pendTag3: "重力", pendBtn: "把繩子拉長",
+          acidTitle: "酸鹼指示劑在變什麼色？", acidDesc: "滴一滴酸、加一點鹼，溶液就換了顏色。指示劑到底「看見」了什麼，才會這樣變臉？",
+          acidTag1: "化學", acidTag2: "酸鹼", acidTag3: "pH 值", acidBtn: "滴一滴鹼",
+          leverTitle: "槓桿為什麼能撬起重物？", leverDesc: "10 公斤對 2 公斤，移動支點就能平衡？阿基米德說給他一個支點，他能撬起地球。",
+          leverTag1: "物理", leverTag2: "力矩", leverTag3: "支點", leverBtn: "把支點往左移",
           bioScan: "掃描小岳", bioBack: "看原貌", bioRead: "深度圖裡，青色較近，紫色較遠。",
           aiTitle: "AI 怎麼回答我？",
           aiDesc: "你問它一個問題，它幾秒內寫出一整段話。它不是先想好再打出來，而是每一步都在猜「下一個字最可能是什麼」——所以它很會說話，也因此會說錯話。",
-          aiTag1: "下一個字預測", aiTag2: "幻覺", aiTag3: "AI 資安",
+          aiTag1: "人工智慧", aiTag2: "語言模型", aiTag3: "幻覺",
           aiBtn: "猜下一個字",
           aiBtnAgain: "再猜一次",
           aiPicked: "AI 擲骰子選了「{w}」",
@@ -1871,7 +2102,7 @@
           wifiTitle: "Wi-Fi 為什麼有時候這麼慢？",
           wifiDesc: "走進廁所就沒訊號、滿格卻打不開網頁、家人一下載遊戲就 Lag——把路由器拖來拖去，親手找出答案。",
           wifiHint: "也可以直接拖路由器 ↔",
-          wifiTag1: "訊號與牆壁", wifiTag2: "頻段與頻道", wifiTag3: "頻寬分配",
+          wifiTag1: "通訊", wifiTag2: "連線", wifiTag3: "Wi-Fi",
           wifiRoom1: "臥室", wifiRoom2: "書房", wifiRoom3: "浴室", wifiRoom4: "客廳", wifiRoom5: "廚房",
           wifiBtn: "把路由器搬到家中央", wifiBtn2: "再搬到浴室門口", wifiBtn3: "搬回角落",
           wifiStat1: "浴室手機：轉圈圈中…",
@@ -1910,7 +2141,7 @@
           recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
           recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "八段旅程，繼續往前走。",
+          footLine: "八段已上線，09–11 準備中，繼續往前走。",
           shareTitle: '如果覺得還不錯，<span class="hl">歡迎分享給朋友</span>',
           shareFb: "分享到 Facebook",
           shareThreads: "分享到 Threads",
@@ -1944,19 +2175,19 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer, the location and Wi-Fi inside your phone — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "8 journeys",
+          worksCount: "8 live · 09–11 coming soon",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
           msgDesc: "After you tap send, how does a sentence split into packets, cross the network, and reassemble?",
-          msgTag1: "Network", msgTag2: "Packets", msgTag3: "Interactive explainer",
+          msgTag1: "Communication", msgTag2: "Encryption", msgTag3: "Network",
           msgBtn: "Send the message",
           msgSending: "Packets on their way across the network…",
           msgDone: "Delivered! One sentence, quite a long road.",
           bufferLabel: "BUFFER",
           songTitle: "The Journey of a Song",
           songDesc: "After you press play, how does a song download in pieces, buffer, and stream to your headphones?",
-          songTag1: "Streaming", songTag2: "Buffer & quality", songTag3: "A playable player",
+          songTag1: "Audio", songTag2: "Streaming", songTag3: "Compression",
           songBtn: "Play a little",
           songBtnStop: "Pause",
           songBuffering: "Buffering — saving a little before playing…",
@@ -1964,14 +2195,14 @@
           songStopped: "Paused, with a little buffer to spare.",
           photoTitle: "The Journey of a Photo",
           photoDesc: "After the shutter clicks, how is a photo sensed, processed, compressed, and uploaded — then appear on a friend's screen, blurry first, sharp later?",
-          photoTag1: "Images", photoTag2: "Compression", photoTag3: "Secrets in a photo",
+          photoTag1: "Optics", photoTag2: "Image sensor", photoTag3: "Imaging",
           photoBtn: "Develop it",
           photoBtnHide: "Hide the print",
           photoShown: "Developed — enter the journey to walk the full road.",
           photoHidden: "",
           computerTitle: "A Day Inside a Computer",
           computerDesc: "Boot a virtual PC, trace a keystroke to the screen and swap parts to find out why games stutter.",
-          computerTag1: "Computer", computerTag2: "Hardware", computerTag3: "Cache",
+          computerTag1: "CPU", computerTag2: "Memory", computerTag3: "Operating system",
           computerBtn: "Power on",
           computerBtnOff: "Power it down",
           computerBooting: "Beep! The lid opens, the system is waking…",
@@ -1979,7 +2210,7 @@
           computerOff: "",
           gpsTitle: "How Does My Phone Know Where I Am?",
           gpsDesc: "Turn satellite signals into a blue dot. Walk among tall buildings and see when a website can follow your location.",
-          gpsTag1: "Satellite positioning", gpsTag2: "Light speed & time", gpsTag3: "Location privacy",
+          gpsTag1: "Communication", gpsTag2: "Positioning", gpsTag3: "Satellites",
           gpsBtn: "Try locating",
           gpsBtnAgain: "Locate again",
           gpsSearching: "Receiving satellite signals…",
@@ -1987,11 +2218,18 @@
           aiSoon: "COMING SOON",
           bioTitle: "How Does My Phone Know It’s Me?",
           bioDesc: "Glasses on, lights off. Can your phone still recognize you? Give Yue a new look and see how a sensor tells a face from a photo.",
-          bioFace: "Face recognition", bioDepth: "Depth sensing", bioPrint: "Fingerprints",
+          bioFace: "Sensing", bioDepth: "Security", bioPrint: "Imaging",
+          comingSoon: "Coming soon", soonNote: "In the works",
+          pendTitle: "Why Does a Pendulum Swing Like That?", pendDesc: "Longer string, heavier bob — does it swing faster or slower? Adjust it yourself and find what the period really depends on.",
+          pendTag1: "Physics", pendTag2: "Period", pendTag3: "Gravity", pendBtn: "Lengthen the string",
+          acidTitle: "Why Does the Indicator Change Colour?", acidDesc: "A drop of acid, a little base, and the solution changes colour. What does the indicator actually \u201csee\u201d?",
+          acidTag1: "Chemistry", acidTag2: "Acid & base", acidTag3: "pH", acidBtn: "Add a drop of base",
+          leverTitle: "How Does a Lever Lift So Much?", leverDesc: "10 kg against 2 kg — can moving the fulcrum balance them? Archimedes claimed he could move the Earth.",
+          leverTag1: "Physics", leverTag2: "Torque", leverTag3: "Fulcrum", leverBtn: "Move the fulcrum left",
           bioScan: "Scan Yue", bioBack: "Show face", bioRead: "Mint is closer. Violet is farther away.",
           aiTitle: "How Does AI Answer Me?",
           aiDesc: "You ask a question and it writes a whole paragraph in seconds. It does not plan the text first — at every step it guesses the most likely next token. That is why it sounds fluent, and why it can be wrong.",
-          aiTag1: "Next-token prediction", aiTag2: "Hallucination", aiTag3: "AI security",
+          aiTag1: "AI", aiTag2: "Language models", aiTag3: "Hallucination",
           aiBtn: "Guess the next token",
           aiBtnAgain: "Guess again",
           aiPicked: "The AI rolled the dice and picked “{w}”",
@@ -1999,7 +2237,7 @@
           wifiTitle: "Why Is My Wi-Fi So Slow?",
           wifiDesc: "No signal in the bathroom, full bars but pages won't load, lag when family downloads — drag the router around and find the answer yourself.",
           wifiHint: "You can also drag the router ↔",
-          wifiTag1: "Signal & walls", wifiTag2: "Bands & channels", wifiTag3: "Bandwidth sharing",
+          wifiTag1: "Communication", wifiTag2: "Connectivity", wifiTag3: "Wi-Fi",
           wifiRoom1: "Bedroom", wifiRoom2: "Study", wifiRoom3: "Bathroom", wifiRoom4: "Living room", wifiRoom5: "Kitchen",
           wifiBtn: "Move the router to the centre", wifiBtn2: "Now to the bathroom door", wifiBtn3: "Back to the corner",
           wifiStat1: "Bathroom phone: buffering…",
@@ -2038,7 +2276,7 @@
           recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
           recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "Eight journeys and counting.",
+          footLine: "Eight journeys live, 09–11 on the way.",
           shareTitle: 'Enjoyed it? <span class="hl">Share it with a friend</span>',
           shareFb: "Share on Facebook",
           shareThreads: "Share on Threads",
@@ -3055,6 +3293,244 @@
       setLang(/^zh/i.test(navigator.language || "") ? "zh" : "en");
       route();
       if (currentView === "home" && window.__openGuide) window.__openGuide(null);
+    </script>
+
+    <script>
+    /* Homepage draft: categories + keyword search + pagination.
+       Layout/filtering only — card visuals and interactions untouched. */
+    (function () {
+      var PER_PAGE = 6;
+      var cards = Array.prototype.slice.call(document.querySelectorAll(".cards .card"));
+      var catBtns = Array.prototype.slice.call(document.querySelectorAll(".cat-btn"));
+      var input = document.getElementById("works-search");
+      var clearBtn = document.getElementById("works-clear");
+      var info = document.getElementById("works-result-info");
+      var empty = document.getElementById("works-empty");
+      var emptyTitle = document.getElementById("works-empty-title");
+      var emptyText = document.getElementById("works-empty-text");
+      var emptyClear = document.getElementById("works-empty-clear");
+      var pager = document.getElementById("works-pager");
+      if (!cards.length || !input) return;
+      var cat = "all", page = 1;
+
+      function isEn() { return document.documentElement.lang === "en"; }
+      function norm(t) { return (t || "").toLowerCase().replace(/\s+/g, " ").trim(); }
+
+      /* category counts */
+      catBtns.forEach(function (b) {
+        var c = b.getAttribute("data-cat");
+        var n = c === "all" ? cards.length :
+          cards.filter(function (card) {
+            return (card.getAttribute("data-cats") || "").split(" ").indexOf(c) >= 0;
+          }).length;
+        b.querySelector(".cat-count").textContent = n;
+      });
+
+      function matched() {
+        var q = norm(input.value);
+        var terms = q ? q.split(" ") : [];
+        return cards.filter(function (card) {
+          if (cat !== "all" &&
+              (card.getAttribute("data-cats") || "").split(" ").indexOf(cat) < 0) return false;
+          if (!terms.length) return true;
+          var hay = norm(card.getAttribute("data-search") + " " + card.textContent);
+          return terms.every(function (t) { return hay.indexOf(t) >= 0; });
+        });
+      }
+
+      function render() {
+        var list = matched();
+        var pages = Math.max(1, Math.ceil(list.length / PER_PAGE));
+        if (page > pages) page = pages;
+        var start = (page - 1) * PER_PAGE;
+        var visible = list.slice(start, start + PER_PAGE);
+        cards.forEach(function (card) {
+          card.style.display = visible.indexOf(card) >= 0 ? "" : "none";
+        });
+        clearBtn.hidden = !input.value;
+        info.textContent = isEn()
+          ? list.length + " journeys · page " + page + " / " + pages
+          : "共 " + list.length + " 段 · 第 " + page + " / " + pages + " 頁";
+        /* empty state */
+        if (!list.length) {
+          empty.hidden = false;
+          var subject = cat === "physics" || cat === "chemistry";
+          if (subject && !input.value) {
+            emptyTitle.textContent = isEn() ? "Coming soon" : "即將登場";
+            emptyText.textContent = isEn()
+              ? "Physics and chemistry journeys are on the way — interactive experiments you can play with."
+              : "物理、化學單元規劃中，之後會有可以動手玩的互動實驗，敬請期待。";
+          } else {
+            emptyTitle.textContent = isEn() ? "No journeys found" : "找不到符合的單元";
+            emptyText.textContent = isEn()
+              ? "Try another keyword, or pick a popular topic above."
+              : "換個關鍵字試試，或點上面的熱門選項。";
+          }
+          emptyClear.textContent = isEn() ? "Show all journeys" : "看全部單元";
+        } else {
+          empty.hidden = true;
+        }
+        /* pager */
+        pager.innerHTML = "";
+        if (pages > 1) {
+          function btn(label, target, opts) {
+            opts = opts || {};
+            var b = document.createElement("button");
+            b.type = "button"; b.textContent = label;
+            if (opts.current) b.setAttribute("aria-current", "page");
+            if (opts.disabled) b.disabled = true;
+            b.addEventListener("click", function () { page = target; render(); });
+            pager.appendChild(b);
+          }
+          btn(isEn() ? "‹ Prev" : "‹ 上一頁", page - 1, { disabled: page <= 1 });
+          for (var i = 1; i <= pages; i++) btn(String(i), i, { current: i === page });
+          btn(isEn() ? "Next ›" : "下一頁 ›", page + 1, { disabled: page >= pages });
+        }
+      }
+
+      function reset() { page = 1; render(); }
+      catBtns.forEach(function (b) {
+        b.addEventListener("click", function () {
+          cat = b.getAttribute("data-cat");
+          catBtns.forEach(function (x) {
+            x.setAttribute("aria-pressed", x === b ? "true" : "false");
+          });
+          reset();
+        });
+      });
+      input.addEventListener("input", reset);
+      function clearAll() {
+        input.value = "";
+        cat = "all";
+        catBtns.forEach(function (x) {
+          x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false");
+        });
+        reset();
+      }
+      clearBtn.addEventListener("click", function () { input.value = ""; reset(); input.focus(); });
+      emptyClear.addEventListener("click", clearAll);
+      document.querySelectorAll(".hot-chip").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          cat = "all";
+          catBtns.forEach(function (x) {
+            x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false");
+          });
+          input.value = isEn() ? chip.getAttribute("data-q-en") : chip.getAttribute("data-q-zh");
+          reset();
+        });
+      });
+      document.querySelectorAll(".kw-tag").forEach(function (tag) {
+        tag.addEventListener("click", function () {
+          cat = "all";
+          catBtns.forEach(function (x) {
+            x.setAttribute("aria-pressed", x.getAttribute("data-cat") === "all" ? "true" : "false");
+          });
+          input.value = tag.textContent.trim();
+          reset();
+          document.getElementById("works-tools").scrollIntoView({ behavior: "smooth", block: "start" });
+        });
+      });
+
+      /* bilingual toolbar follows the page language toggle */
+      function applyLang() {
+        var en = isEn();
+        document.querySelectorAll("#works-tools [data-zh]").forEach(function (el) {
+          el.textContent = en ? el.getAttribute("data-en") : el.getAttribute("data-zh");
+        });
+        document.querySelectorAll(".hot-chip").forEach(function (chip) {
+          chip.textContent = en ? chip.getAttribute("data-q-en") : chip.getAttribute("data-q-zh");
+          if (en && chip.textContent === "technology") chip.textContent = "Technology";
+          if (en && chip.textContent === "computer") chip.textContent = "Computers";
+          if (en && chip.textContent === "physics") chip.textContent = "Physics";
+          if (en && chip.textContent === "chemistry") chip.textContent = "Chemistry";
+          if (en && chip.textContent === "communication") chip.textContent = "Communication";
+          if (en && chip.textContent === "positioning") chip.textContent = "Positioning";
+        });
+        input.placeholder = en ? input.getAttribute("data-ph-en") : input.getAttribute("data-ph-zh");
+        render();
+      }
+      new MutationObserver(applyLang).observe(document.documentElement,
+        { attributes: true, attributeFilter: ["lang"] });
+      applyLang();
+    })();
+    </script>
+  
+    <script>
+    /* 09-11 preview card mini interactions */
+    (function () {
+      function en() { return document.documentElement.lang === "en"; }
+      /* pendulum: cycle string length, period T=2pi*sqrt(L/g) */
+      var pendSteps = [
+        { L: 1.0, y: 150, cy: 162 },
+        { L: 1.6, y: 168, cy: 180 },
+        { L: 0.5, y: 104, cy: 116 }
+      ], pi = 0;
+      var pendBtn = document.getElementById("pend-btn");
+      function pendRender() {
+        var st = pendSteps[pi], T = 2 * Math.PI * Math.sqrt(st.L / 9.8);
+        var arm = document.getElementById("pend-arm");
+        document.getElementById("pend-string").setAttribute("y2", st.y);
+        var bob = document.getElementById("pend-bob");
+        bob.setAttribute("cy", st.cy);
+        arm.style.animationDuration = (T / 2).toFixed(2) + "s";
+        document.getElementById("pend-label").textContent = "L = " + st.L.toFixed(1) + " m · T ≈ " + T.toFixed(1) + " s";
+        document.getElementById("pend-status").textContent = en()
+          ? (pi === 0 ? "Period depends on length" : pi === 1 ? "Longer string, slower swing" : "Shorter string, faster swing")
+          : (pi === 0 ? "週期跟繩長有關" : pi === 1 ? "繩子越長，擺得越慢" : "繩子越短，擺得越快");
+        pendBtn.textContent = en()
+          ? (pi === 0 ? "Lengthen the string" : pi === 1 ? "Shorten the string" : "Back to 1 metre")
+          : (pi === 0 ? "把繩子拉長" : pi === 1 ? "把繩子縮短" : "回到 1 公尺");
+      }
+      if (pendBtn) pendBtn.addEventListener("click", function () { pi = (pi + 1) % 3; pendRender(); });
+      /* acid/base indicator */
+      var acidSteps = [
+        { ph: 7, color: "#58b368", zh: "pH 7 · 中性", en: "pH 7 · neutral", zhS: "中性是綠色", enS: "Neutral is green" },
+        { ph: 10, color: "#3a7bd5", zh: "pH 10 · 鹼性", en: "pH 10 · alkaline", zhS: "加鹼變藍", enS: "Base turns it blue" },
+        { ph: 13, color: "#6a3fa0", zh: "pH 13 · 強鹼", en: "pH 13 · strong base", zhS: "更鹼變紫", enS: "Stronger base, purple" },
+        { ph: 3, color: "#e07b2a", zh: "pH 3 · 酸性", en: "pH 3 · acidic", zhS: "加酸變橘", enS: "Acid turns it orange" },
+        { ph: 1, color: "#d93b2b", zh: "pH 1 · 強酸", en: "pH 1 · strong acid", zhS: "強酸是紅色", enS: "Strong acid is red" }
+      ], ai = 0;
+      var acidBtn = document.getElementById("acid-btn");
+      function acidRender() {
+        var st = acidSteps[ai];
+        document.getElementById("acid-liquid").setAttribute("fill", st.color);
+        document.getElementById("acid-label").textContent = en() ? st.en : st.zh;
+        document.getElementById("acid-status").textContent = en() ? st.enS : st.zhS;
+        acidBtn.textContent = en()
+          ? (ai < 2 ? "Add a drop of base" : ai === 2 ? "Now add acid" : ai === 3 ? "Add more acid" : "Back to neutral")
+          : (ai < 2 ? "滴一滴鹼" : ai === 2 ? "換滴酸看看" : ai === 3 ? "再加一點酸" : "回到中性");
+      }
+      if (acidBtn) acidBtn.addEventListener("click", function () {
+        ai = (ai + 1) % acidSteps.length;
+        var drop = document.getElementById("acid-drop");
+        drop.setAttribute("opacity", "1");
+        setTimeout(function () { drop.setAttribute("opacity", "0"); }, 450);
+        acidRender();
+      });
+      /* lever: move fulcrum, torque balance 10kg vs 2kg */
+      var leverSteps = [
+        { x: 0, rot: -7, zh: "支點在中間：左邊比較重", en: "Fulcrum centred: left side heavier", zhS: "左邊沉下去了", enS: "Left side sinks" },
+        { x: -72, rot: 0, zh: "支點左移：力矩平衡了！", en: "Fulcrum left: torques balance!", zhS: "平衡了！10×1 = 2×5", enS: "Balanced! 10×1 = 2×5" },
+        { x: 60, rot: 8, zh: "支點右移：更不平衡", en: "Fulcrum right: even less balanced", zhS: "左邊沉得更低", enS: "Left sinks further" }
+      ], li = 0;
+      var leverBtn = document.getElementById("lever-btn");
+      function leverRender() {
+        var st = leverSteps[li];
+        document.getElementById("lever-fulcrum").style.transform = "translateX(" + st.x + "px)";
+        var beam = document.getElementById("lever-beam");
+        beam.style.transformOrigin = (220 + st.x) + "px 132px";
+        beam.style.transform = "rotate(" + st.rot + "deg)";
+        document.getElementById("lever-label").textContent = en() ? st.en : st.zh;
+        document.getElementById("lever-status").textContent = en() ? st.enS : st.zhS;
+        leverBtn.textContent = en()
+          ? (li === 0 ? "Move the fulcrum left" : li === 1 ? "Move the fulcrum right" : "Back to the middle")
+          : (li === 0 ? "把支點往左移" : li === 1 ? "把支點往右移" : "支點回中間");
+      }
+      if (leverBtn) leverBtn.addEventListener("click", function () { li = (li + 1) % 3; leverRender(); });
+      function renderAll() { pendRender(); acidRender(); leverRender(); }
+      new MutationObserver(renderAll).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      renderAll();
+    })();
     </script>
   </body>
 </html>
