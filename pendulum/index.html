@@ -1,0 +1,1243 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<meta name="description" content="繩子拉長、擺錘變重，擺動會變快還是變慢？岳讀AI 第九單元物理互動教學：拖擺錘、調繩長與重力、碼錶量週期，親手找出單擺週期跟什麼有關。作者：岳朝泉 Brady (Chao-Cyuan Yue)。">
+<meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<link rel="canonical" href="https://yuereadsai.github.io/pendulum/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI / YUE Reads AI">
+<meta property="og:title" content="單擺為什麼這樣擺？ · 岳讀AI">
+<meta property="og:description" content="繩子拉長、擺錘變重，擺動會變快還是變慢？拖擺錘、調繩長、碼錶量週期，親手找出單擺週期跟什麼有關。岳讀AI 互動教學。">
+<meta property="og:url" content="https://yuereadsai.github.io/pendulum/">
+<meta property="og:image" content="https://yuereadsai.github.io/og-pendulum.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-pendulum.png">
+<meta name="twitter:title" content="單擺為什麼這樣擺？ · 岳讀AI">
+<meta name="twitter:description" content="繩子拉長、擺錘變重，擺動會變快還是變慢？拖擺錘、調繩長、碼錶量週期，親手找出單擺週期跟什麼有關。岳讀AI 互動教學。">
+<title>單擺為什麼這樣擺？ · 岳讀AI｜岳朝泉 Brady</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Noto+Serif+TC:wght@700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f6f3ef; --panel:#fffdfa; --panel2:#f1ebe3; --ink:#2b211c; --muted:#7a6a60;
+  --line:#e3d8cc; --accent:#c2402a; --accent2:#e0643f; --accent-soft:#fbe9e2;
+  --gold:#b9822e; --good:#2e7d52; --stage:#fdfaf4; --grid:#eadfd2;
+  --shadow:0 10px 30px rgba(90,45,25,.10); --radius:18px;
+}
+[data-theme="dark"]{
+  --bg:#171210; --panel:#211a16; --panel2:#2a211b; --ink:#f3e9df; --muted:#b8a393;
+  --line:#3d2f27; --accent:#ff7a55; --accent2:#ffa07e; --accent-soft:#3a231b;
+  --gold:#e0aa55; --good:#6fce9c; --stage:#1d1612; --grid:#33271f;
+  --shadow:0 10px 30px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  line-height:1.65;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));}
+button,input,select{font:inherit;color:inherit}
+button{min-height:48px;cursor:pointer}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px 48px}
+.topbar{position:sticky;top:0;z-index:30;display:flex;justify-content:space-between;align-items:center;
+  gap:10px 14px;flex-wrap:wrap;margin:0 -18px;padding:10px 18px;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);backdrop-filter:blur(14px) saturate(1.25);
+  border-bottom:1px solid var(--line)}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:inherit}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:"Noto Serif TC",serif;font-size:19px;font-weight:900;letter-spacing:.03em}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:.24em;color:var(--muted)}
+.seal{display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:9px;flex:none;
+  background:var(--accent);color:#fff;font-family:"Noto Serif TC",serif;font-size:21px;font-weight:900;
+  box-shadow:var(--shadow)}
+[data-theme="dark"] .seal{color:#241109}
+.live-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.live-strip .cell{background:var(--panel2);border-radius:11px;padding:7px 10px;text-align:center}
+.live-strip .k{font-size:11px;color:var(--muted);font-weight:700}
+.live-strip .v{font-family:ui-monospace,Menlo,monospace;font-weight:700;font-size:18px;color:var(--accent);white-space:nowrap}
+.live-strip-mobile{display:none}
+.toggles{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.toggles button,.toggles a{background:var(--panel);border:1px solid var(--line);border-radius:9px;
+  padding:7px 13px;font-weight:700;font-size:14px;min-height:38px;display:inline-flex;align-items:center;
+  color:inherit;text-decoration:none;line-height:1.2}
+.toggles button:hover,.toggles a:hover{border-color:var(--accent);color:var(--accent)}
+.hero{padding:20px 2px 14px;max-width:820px}
+h1{font-family:"Noto Serif TC",serif;font-size:clamp(24px,3.4vw,38px);line-height:1.25;margin:0 0 8px;font-weight:900}
+h1 .hl,h1 .no{color:var(--accent)}
+.lede{font-size:clamp(16px,2vw,19px);color:var(--muted);margin:0;max-width:680px;font-weight:500}
+.lab{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(320px,.8fr);gap:18px;align-items:start}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}
+.stage-card{padding:14px 14px 10px;position:sticky;top:72px}
+.stage-head{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:2px 4px 8px;flex-wrap:wrap}
+.stage-head .t{font-weight:900;font-size:15px}
+.badge{font-size:12px;font-weight:700;color:var(--accent);background:var(--accent-soft);
+  border-radius:999px;padding:3px 11px;white-space:nowrap}
+svg#scene{width:100%;height:auto;display:block;background:var(--stage);border-radius:12px}
+#bobHit{cursor:grab;touch-action:none}
+#bobHit:active{cursor:grabbing}
+.stage-foot{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  font-size:12.5px;color:var(--muted);padding:8px 4px 2px}
+canvas#wave{width:100%;height:74px;display:block}
+.wave-label{font-size:12px;color:var(--muted);padding:6px 4px 0;display:flex;justify-content:space-between}
+.panel{padding:18px}
+.panel h2,.section h2{font-family:"Noto Serif TC",serif;font-size:21px;margin:0 0 4px}
+.panel .sub{color:var(--muted);font-size:13.5px;margin:0 0 14px}
+.ctrl{margin:0 0 15px}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;font-size:16.5px;margin-bottom:2px}
+.ctrl label output{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-weight:700;color:var(--accent);font-size:18px}
+.ctrl .hint{font-size:12px;color:var(--muted);margin:1px 0 0}
+input[type=range]{width:100%;accent-color:var(--accent);height:48px;margin:0;cursor:pointer}
+.presets{display:flex;gap:7px;flex-wrap:wrap;margin-top:4px}
+.presets button,.seg button{background:var(--panel2);border:1px solid var(--line);border-radius:999px;
+  padding:8px 16px;font-size:15px;font-weight:700;min-height:48px}
+.presets button.on,.seg button.on{background:var(--accent);border-color:var(--accent);color:#fff}
+[data-theme="dark"] .presets button.on,[data-theme="dark"] .seg button.on{color:#241109}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--accent);color:#fff;border:1px solid var(--accent);border-radius:12px;
+  padding:11px 22px;font-weight:900;font-size:16.5px;min-height:52px}
+[data-theme="dark"] .btn{color:#241109}
+.btn.ghost{background:var(--panel);color:var(--ink);border-color:var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent)}
+.btn.small{padding:8px 16px;font-size:15px;border-radius:10px;min-height:48px}
+.seg{display:flex;gap:6px}
+.switch{display:flex;align-items:center;gap:9px;font-size:15.5px;font-weight:700;cursor:pointer;min-height:48px}
+.switch input{width:26px;height:26px;accent-color:var(--accent);margin:0}
+.formula{background:var(--accent-soft);border-radius:12px;padding:12px 15px;margin:16px 0 4px}
+.formula .f{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:15px;font-weight:700;word-break:break-all}
+.formula .note{font-size:12.5px;color:var(--muted);margin-top:3px}
+.readouts{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.ro{background:var(--panel2);border-radius:12px;padding:10px 13px}
+.ro .k{font-size:12px;color:var(--muted);font-weight:700}
+.ro .v{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:23px;font-weight:700;line-height:1.3}
+.ro .v small{font-size:12.5px;color:var(--muted)}
+.ro.big{grid-column:1/-1;background:var(--accent);color:#fff}
+[data-theme="dark"] .ro.big{color:#241109}
+.ro.big .k{color:inherit;opacity:.85}
+.ro.big .v{font-size:42px}
+.ro.big .v small{color:inherit;opacity:.8}
+.energy{margin-top:16px}
+.energy .t{font-weight:900;font-size:14px;margin-bottom:7px}
+.ebar{display:grid;grid-template-columns:86px 1fr 76px;align-items:center;gap:9px;font-size:12.5px;margin-bottom:6px}
+.ebar .track{height:13px;background:var(--panel2);border-radius:99px;overflow:hidden}
+.ebar .fill{height:100%;border-radius:99px;transition:width .05s linear}
+.ebar .val{font-family:ui-monospace,Menlo,monospace;text-align:right}
+.section{margin-top:28px}
+.section .sub{color:var(--muted);margin:0 0 16px;font-size:14.5px;max-width:720px}
+.progress{font-weight:900;color:var(--accent)}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(320px,100%),1fr));gap:14px}
+.task{padding:16px 18px;display:flex;flex-direction:column;gap:7px}
+.task .head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.task h3{margin:0;font-size:18.5px}
+.task .num{font-family:ui-monospace,Menlo,monospace;color:var(--accent);font-weight:700;font-size:13px}
+.task p{margin:0;font-size:15.5px;color:var(--ink)}
+.task p b{color:var(--ink)}
+.task .done{font-size:14.5px;font-weight:900;color:var(--good);min-height:20px}
+.task .hint-note{display:none;background:var(--accent-soft);color:var(--accent);border-radius:10px;padding:8px 11px;font-size:13px;font-weight:700}
+.task .hint-note.show{display:block}
+.task .spacer{flex:1}
+.task.is-done{border-color:var(--good)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+.two>*,.lab>*{min-width:0}
+.stopwatch{text-align:center;padding:6px 0 2px}
+.sw-time{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:52px;font-weight:700;line-height:1.15}
+.sw-meta{color:var(--muted);font-size:13.5px;min-height:22px}
+.sw-result{background:var(--accent-soft);border-radius:12px;padding:11px 14px;font-size:14px;margin-top:13px;text-align:left;display:none}
+.sw-result.show{display:block}
+.sw-result .mono{font-family:ui-monospace,Menlo,monospace;font-weight:700}
+.mini-wrap{display:flex;flex-direction:column;align-items:center;gap:2px;margin-bottom:2px}
+.mini-wrap svg{width:150px;height:auto;display:block}
+.lamp-row{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--muted)}
+.lamp{width:16px;height:16px;border-radius:50%;background:var(--panel2);border:2px solid var(--line);flex:none;transition:background .08s,border-color .08s}
+.lamp.on{background:var(--gold);border-color:var(--gold)}
+.sw-warn,.csv-msg{display:none;background:var(--accent-soft);color:var(--accent);border-radius:10px;
+  padding:9px 12px;font-size:13.5px;font-weight:700;margin-top:11px;text-align:left}
+.sw-warn.show,.csv-msg.show{display:block}
+.csv-msg{margin:0 0 12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 14px;text-align:left}
+.step{background:var(--panel2);border:2px solid transparent;border-radius:12px;padding:9px 11px;
+  font-size:14px;font-weight:700;line-height:1.45;color:var(--muted);transition:border-color .15s,color .15s}
+.step .n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border-radius:50%;
+  background:var(--panel);color:var(--muted);font-weight:900;margin-bottom:4px}
+.step.on{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+.step.on .n{background:var(--accent);color:#fff}
+[data-theme="dark"] .step.on .n{color:#241109}
+.record-insight{display:none;background:var(--accent-soft);border-radius:10px;padding:9px 12px;
+  font-size:14px;font-weight:700;margin-top:12px}
+.record-insight.show{display:block}
+.count-in{display:flex;align-items:center;gap:8px;justify-content:center;margin-top:10px;font-size:14px;font-weight:700}
+.count-in input{width:84px;padding:9px 9px;font-size:17px;border:1px solid var(--line);border-radius:9px;background:var(--panel);
+  font-family:ui-monospace,Menlo,monospace;text-align:center;min-height:52px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{padding:8px 7px;text-align:right;border-bottom:1px solid var(--line);
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;white-space:nowrap}
+th{font-family:inherit;color:var(--muted);font-size:12px}
+td:first-child,th:first-child{text-align:left}
+.del{background:none;border:none;color:var(--muted);font-size:16px;padding:4px 8px;min-height:36px;min-width:36px}
+.del:hover{color:var(--accent)}
+.empty{color:var(--muted);font-size:14px;text-align:center;padding:20px 8px}
+.table-scroll{overflow-x:auto}
+details{border:1px solid var(--line);border-radius:13px;background:var(--panel);margin-bottom:9px}
+summary{padding:14px 17px;font-weight:800;cursor:pointer;min-height:52px;font-size:16px;display:flex;align-items:center}
+details .body{padding:0 17px 15px;color:var(--muted);font-size:14.5px}
+details .body b{color:var(--ink)}
+footer{margin-top:38px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:13px;
+  display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+@media (min-width:881px){
+  .hero{display:grid;grid-template-columns:auto 1fr;column-gap:36px;align-items:end;max-width:none}
+  .hero h1{margin:0}
+  .hero .lede{padding-bottom:4px}
+  svg#scene{max-height:60vh}
+}
+@media (max-width:560px){th,td{padding:7px 4px;font-size:12.5px}th{white-space:normal}.steps{grid-template-columns:1fr}.step{display:flex;gap:9px;align-items:flex-start}.step .n{flex:none;margin:0}}
+@media (max-width:880px){
+  .lab{grid-template-columns:1fr}
+  .stage-card{position:static}
+  .two{grid-template-columns:1fr}
+  .wrap{padding:0 13px 48px}
+  .topbar{margin:0 -13px;padding:9px 13px}
+  .toggles{gap:6px}
+  .toggles button,.toggles a{padding:6px 10px;font-size:13px;min-height:36px}
+  .hero{padding-top:16px}
+  .sw-time{font-size:44px}
+  .live-strip-mobile{display:grid;grid-template-columns:repeat(3,1fr);position:sticky;top:126px;z-index:7;
+    background:var(--panel);padding:6px 0 8px;margin:0 0 8px}
+  .live-strip-mobile .v{font-size:14.5px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+footer.share-foot{display:block;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+footer .hbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none;display:inline-grid;place-items:center;min-height:36px}
+footer .hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(30,15,5,.55);display:none;place-items:center;z-index:100;padding:18px}
+.modal.show{display:grid}
+.modal .mbox{background:var(--panel);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow);line-height:1.75;font-size:15px}
+.modal h3{font-family:"Noto Serif TC",serif;margin:0 0 10px;font-size:20px}
+.trybtn{background:var(--accent);color:#fff7ea;border:none;border-radius:11px;font-weight:900;padding:10px 18px;font-size:15px;min-height:44px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="topbar">
+    <a class="brand" href="../" aria-label="岳讀AI 首頁 / YUE Reads AI home">
+      <span class="seal" aria-hidden="true">岳</span>
+      <span class="brand-text"><span class="brand-name">岳讀AI</span><span class="brand-sub">YUE READS AI</span></span>
+    </a>
+    <div class="toggles">
+      <button id="langBtn" type="button">EN</button>
+      <button id="themeBtn" type="button">☾ 暗色</button>
+      <a href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" data-i18n="personalSite">個人網頁</a>
+      <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG @yue_cyuan</a>
+    </div>
+  </div>
+
+  <header class="hero">
+    <h1 data-i18n-html="title"><span class="no">09</span> 單擺為什麼這樣<span class="hl">擺</span>？</h1>
+    <p class="lede" data-i18n="lede">拖一拖擺錘，猜猜看：什麼決定它擺得多快？</p>
+  </header>
+
+  <div class="lab">
+    <section class="card stage-card" id="stageCard">
+      <div class="stage-head">
+        <span class="t" data-i18n="stageTitle">單擺實驗室</span>
+        <span class="badge" data-i18n="simBadge">教學模擬 · 數字真算</span>
+      </div>
+      <svg id="scene" viewBox="0 0 680 520" role="img" aria-label="Pendulum simulation">
+        <defs>
+          <radialGradient id="bobGrad" cx="35%" cy="32%" r="80%">
+            <stop offset="0%" stop-color="#ffb59a"></stop>
+            <stop offset="45%" stop-color="#e0643f"></stop>
+            <stop offset="100%" stop-color="#a8321f"></stop>
+          </radialGradient>
+        </defs>
+        <g id="gridLines"><line x1="70" y1="46" x2="70" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="160" y1="46" x2="160" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="250" y1="46" x2="250" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="340" y1="46" x2="340" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="430" y1="46" x2="430" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="520" y1="46" x2="520" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="610" y1="46" x2="610" y2="492" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="60" y1="148" x2="620" y2="148" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="60" y1="238" x2="620" y2="238" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="60" y1="328" x2="620" y2="328" stroke="var(--grid)" stroke-width="1"></line>
+          <line x1="60" y1="418" x2="620" y2="418" stroke="var(--grid)" stroke-width="1"></line>
+          <text x="94" y="142" font-size="12.5" font-weight="700" fill="var(--muted)">0.5 m</text>
+          <text x="94" y="232" font-size="12.5" font-weight="700" fill="var(--muted)">1 m</text>
+          <text x="94" y="322" font-size="12.5" font-weight="700" fill="var(--muted)">1.5 m</text>
+          <text x="94" y="412" font-size="12.5" font-weight="700" fill="var(--muted)">2 m</text></g>
+        <line id="beam" x1="60" y1="46" x2="620" y2="46" stroke="var(--ink)" stroke-width="7" stroke-linecap="round" opacity=".8"></line>
+        <line x1="86" y1="46" x2="86" y2="492" stroke="var(--ink)" stroke-width="5" opacity=".35"></line>
+        <line x1="594" y1="46" x2="594" y2="492" stroke="var(--ink)" stroke-width="5" opacity=".35"></line>
+        <line x1="60" y1="492" x2="620" y2="492" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".35"></line>
+        <g id="protractor"><path d="M 223.8 78.5 A 118 118 0 0 0 456.2 78.5" fill="none" stroke="var(--line)" stroke-width="2"></path>
+          <line x1="233.7" y1="86.5" x2="226.0" y2="88.5" stroke="var(--muted)" stroke-width="1.2" opacity=".7"></line>
+          <line x1="249.9" y1="110.0" x2="237.8" y2="117.0" stroke="var(--muted)" stroke-width="2" opacity=".7"></line>
+          <line x1="262.2" y1="135.8" x2="256.6" y2="141.4" stroke="var(--muted)" stroke-width="1.2" opacity=".7"></line>
+          <line x1="288.0" y1="148.1" x2="281.0" y2="160.2" stroke="var(--muted)" stroke-width="2" opacity=".7"></line>
+          <line x1="311.5" y1="164.3" x2="309.5" y2="172.0" stroke="var(--muted)" stroke-width="1.2" opacity=".7"></line>
+          <line x1="340.0" y1="162.0" x2="340.0" y2="176.0" stroke="var(--muted)" stroke-width="2" opacity=".7"></line>
+          <line x1="368.5" y1="164.3" x2="370.5" y2="172.0" stroke="var(--muted)" stroke-width="1.2" opacity=".7"></line>
+          <line x1="392.0" y1="148.1" x2="399.0" y2="160.2" stroke="var(--muted)" stroke-width="2" opacity=".7"></line>
+          <line x1="417.8" y1="135.8" x2="423.4" y2="141.4" stroke="var(--muted)" stroke-width="1.2" opacity=".7"></line>
+          <line x1="430.1" y1="110.0" x2="442.2" y2="117.0" stroke="var(--muted)" stroke-width="2" opacity=".7"></line>
+          <line x1="446.3" y1="86.5" x2="454.0" y2="88.5" stroke="var(--muted)" stroke-width="1.2" opacity=".7"></line></g>
+        <line id="vertical" x1="340" y1="58" x2="340" y2="470" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5 6" opacity=".65"></line>
+        <path id="angleArc" fill="none" stroke="var(--gold)" stroke-width="2.5"></path>
+        <rect id="angleTextBg" rx="9" fill="var(--stage)" stroke="var(--gold)" stroke-width="1" opacity=".94" display="none"></rect>
+        <text id="angleText" font-size="16" font-weight="700" fill="var(--gold)" text-anchor="middle"></text>
+        <path id="trail" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round" opacity=".35"></path>
+        <line id="string" x1="340" y1="58" x2="340" y2="380" stroke="var(--ink)" stroke-width="2.5"></line>
+        <line id="velArrow" stroke="var(--gold)" stroke-width="3.5" stroke-linecap="round"></line>
+        <circle id="pivot" cx="340" cy="58" r="8" fill="var(--panel)" stroke="var(--ink)" stroke-width="3"></circle>
+        <g id="bobHit">
+          <circle id="bobHitCircle" cx="340" cy="380" r="46" fill="transparent"></circle>
+          <circle id="bob" cx="340" cy="380" r="26" fill="url(#bobGrad)"></circle>
+          <text id="bobLabel" font-size="13" font-weight="900" fill="#fff" text-anchor="middle" dy="4.5">0.5kg</text>
+        </g>
+        <rect id="lenTextBg" rx="9" fill="var(--stage)" stroke="var(--accent)" stroke-width="1" opacity=".94"></rect>
+        <text id="lenText" font-size="14.5" font-weight="900" fill="var(--accent)" text-anchor="middle"></text>
+        <g id="edgeHint" display="none">
+          <rect id="edgeHintBg" width="168" height="32" rx="16" fill="var(--accent)"></rect>
+          <text id="edgeHintText" font-size="14" font-weight="900" fill="var(--panel)" text-anchor="middle"></text>
+        </g>
+        <g id="scaleBar">
+          <line x1="72" y1="504" x2="252" y2="504" stroke="var(--muted)" stroke-width="3" stroke-linecap="round"></line>
+          <line x1="72" y1="497" x2="72" y2="511" stroke="var(--muted)" stroke-width="2.5"></line>
+          <line x1="162" y1="499" x2="162" y2="509" stroke="var(--muted)" stroke-width="2"></line>
+          <line x1="252" y1="497" x2="252" y2="511" stroke="var(--muted)" stroke-width="2.5"></line>
+          <text id="scaleText" x="262" y="509" font-size="13" font-weight="700" fill="var(--muted)">1 m</text>
+        </g>
+      </svg>
+      <div class="wave-label"><span data-i18n="waveLabel">角度 θ 隨時間的變化</span><span class="mono" id="simClock">t = 0.0 s</span></div>
+      <canvas id="wave" width="900" height="150"></canvas>
+      <div class="live-strip">
+        <div class="cell"><div class="k" data-i18n="liveT">週期 T</div><div class="v" id="liveT">–</div></div>
+        <div class="cell"><div class="k" data-i18n="liveF">頻率 f</div><div class="v" id="liveF">–</div></div>
+        <div class="cell"><div class="k" data-i18n="liveSwings">完整來回</div><div class="v" id="liveSwings">0</div></div>
+        <div class="cell"><div class="k" data-i18n="liveTime">計時</div><div class="v" id="liveTime">0.0 s</div></div>
+      </div>
+      <div class="stage-foot">
+        <span data-i18n="dragHint">👆 拖擺錘，拉開再放手</span>
+        <span data-i18n="scaleNote">一格 = 0.5 m · 比例固定，繩子真的變長變短</span>
+      </div>
+    </section>
+
+    <section class="card panel">
+      <h2 data-i18n="ctrlTitle">動手調一調</h2>
+      <div class="live-strip live-strip-mobile" aria-hidden="true">
+        <div class="cell"><div class="k" data-i18n="liveT">週期 T</div><div class="v" id="mLiveT">–</div></div>
+        <div class="cell"><div class="k" data-i18n="liveF">頻率 f</div><div class="v" id="mLiveF">–</div></div>
+        <div class="cell"><div class="k" data-i18n="liveSwings">完整來回</div><div class="v" id="mLiveSwings">0</div></div>
+      </div>
+
+      <div class="ctrl">
+        <label for="len"><span data-i18n="lenLabel">繩長 L</span><output id="lenOut">1.00 m</output></label>
+        <input type="range" id="len" min="0.2" max="2" step="0.01" value="1">
+        
+      </div>
+      <div class="ctrl">
+        <label for="mass"><span data-i18n="massLabel">擺錘質量 m</span><output id="massOut">0.50 kg</output></label>
+        <input type="range" id="mass" min="0.1" max="2" step="0.05" value="0.5">
+        <p class="hint" data-i18n="massHint">變重會更快嗎？先猜，再試！</p>
+      </div>
+      <div class="ctrl">
+        <label for="ang"><span data-i18n="angLabel">放開角度 θ₀</span><output id="angOut">30°</output></label>
+        <input type="range" id="ang" min="5" max="75" step="1" value="30">
+        
+      </div>
+      <div class="ctrl">
+        <label for="grav"><span data-i18n="gravLabel">重力加速度 g</span><output id="gravOut">9.80 m/s²</output></label>
+        <input type="range" id="grav" min="1" max="25" step="0.01" value="9.8">
+        <div class="presets" id="gravPresets">
+          <button type="button" data-g="9.8" class="on" data-i18n="earth">地球 9.81</button>
+          <button type="button" data-g="1.62" data-i18n="moon">月球 1.62</button>
+          <button type="button" data-g="3.71" data-i18n="mars">火星 3.71</button>
+          <button type="button" data-g="24.79" data-i18n="jupiter">木星 24.79</button>
+        </div>
+      </div>
+
+      <div class="row">
+        <button class="btn" id="playBtn" type="button" data-i18n="pause">暫停</button>
+        <button class="btn ghost" id="resetBtn" type="button" data-i18n="release">重新放開</button>
+        <div class="seg" id="speedSeg" role="group" aria-label="speed">
+          <button type="button" data-speed="0.25">0.25×</button>
+          <button type="button" data-speed="0.5">0.5×</button>
+          <button type="button" data-speed="1" class="on">1×</button>
+        </div>
+      </div>
+      <label class="switch"><input type="checkbox" id="damping"><span data-i18n="damping">加上空氣阻力（振幅慢慢變小）</span></label>
+
+      <div class="formula">
+        <div class="f" id="formulaLine">T = 2π√(L/g)</div>
+        <div class="note" id="formulaNote"></div>
+      </div>
+
+      <div class="readouts">
+        <div class="ro big"><div class="k" id="roPeriodK" data-i18n="roPeriod">週期 T（來回一次）</div>
+          <div class="v"><span id="roT">–</span> <small>s</small></div></div>
+        <div class="ro"><div class="k" data-i18n="roFreq">頻率 f = 1/T</div><div class="v"><span id="roF">–</span> <small>Hz</small></div></div>
+        <div class="ro"><div class="k" data-i18n="roMeasured">模擬實測週期</div><div class="v"><span id="roTm">–</span> <small>s</small></div></div>
+        <div class="ro"><div class="k" id="roVmaxK" data-i18n="roVmax">最低點最大速率</div><div class="v"><span id="roV">–</span> <small>m/s</small></div></div>
+        <div class="ro"><div class="k" id="roHeightK" data-i18n="roHeight">擺錘升高的高度 h</div><div class="v"><span id="roH">–</span> <small>m</small></div></div>
+      </div>
+
+      <div class="energy">
+        <div class="t" data-i18n="energyTitle">能量交換</div>
+        <div class="ebar"><span data-i18n="peLabel">位能（高度）</span>
+          <div class="track"><div class="fill" id="peFill" style="background:var(--gold);width:100%"></div></div>
+          <span class="val" id="peVal">–</span></div>
+        <div class="ebar"><span data-i18n="keLabel">動能（速度）</span>
+          <div class="track"><div class="fill" id="keFill" style="background:var(--accent);width:0%"></div></div>
+          <span class="val" id="keVal">–</span></div>
+        
+      </div>
+    </section>
+  </div>
+
+  <section class="section" id="tasks">
+    <h2 data-i18n="tasksTitle">六個任務</h2>
+    <p class="sub"><span data-i18n="tasksSub">按「帶我做」開始，完成會自動打勾 ✓</span>
+      <span class="progress" id="taskProgress"></span></p>
+    <div class="tasks" id="taskGrid"></div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="measureTitle">碼錶量週期</h2>
+    <p class="sub" data-i18n="measureSub">像課本實驗一樣，自己用碼錶量一次週期，再跟公式比一比。</p>
+    <div class="two">
+      <div class="card panel">
+        <div class="stopwatch">
+          <div class="steps" id="swSteps">
+            <div class="step on" id="swStep1"><span class="n">1</span><div data-i18n="swStep1">等燈亮 💡，按「開始計時」</div></div>
+            <div class="step" id="swStep2"><span class="n">2</span><div data-i18n="swStep2">心裡數擺錘來回：1、2、3… 數到 10</div></div>
+            <div class="step" id="swStep3"><span class="n">3</span><div data-i18n="swStep3">按「停止」，看量到的週期跟公式差多少</div></div>
+          </div>
+          <div class="mini-wrap">
+            <svg id="miniScene" viewBox="0 0 160 104" role="img" aria-label="Mini pendulum">
+              <line x1="24" y1="12" x2="136" y2="12" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" opacity=".7"></line>
+              <line x1="80" y1="12" x2="80" y2="96" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="4 5" opacity=".7"></line>
+              <line id="miniString" x1="80" y1="12" x2="116" y2="74" stroke="var(--ink)" stroke-width="2"></line>
+              <circle cx="80" cy="12" r="4.5" fill="var(--panel)" stroke="var(--ink)" stroke-width="2.5"></circle>
+              <circle id="miniBob" cx="116" cy="74" r="11" fill="url(#bobGrad)"></circle>
+            </svg>
+            <div class="lamp-row"><span class="lamp" id="bottomLamp" aria-hidden="true"></span><span data-i18n="swBottomHint">過最低點，燈會亮 💡</span></div>
+          </div>
+          <div class="sw-time" id="swTime">0.00</div>
+          <div class="sw-meta" id="swMeta"></div>
+          <div class="row" style="justify-content:center;margin-top:8px">
+            <button class="btn" id="swStart" type="button" data-i18n="swStart">開始計時</button>
+            <button class="btn ghost" id="swReset" type="button" data-i18n="swReset">歸零</button>
+          </div>
+          <div class="count-in">
+            <label for="swCount" data-i18n="swCountLabel">你數了幾次來回？</label>
+            <input type="number" id="swCount" min="1" max="100" step="1" value="10">
+          </div>
+          <div class="sw-warn" id="swWarn" role="status"></div>
+          <div class="sw-result" id="swResult"></div>
+        </div>
+      </div>
+      <div class="card panel">
+        <h2 data-i18n="recordTitle">實驗紀錄表</h2>
+        <p class="sub" data-i18n="recordSub">把每次調好的設定記下來，換繩長再記一筆，比較繩長和週期怎麼變。</p>
+        <div class="row" style="margin-bottom:12px">
+          <button class="btn small" id="recordBtn" type="button" data-i18n="recordBtn">記錄這一組</button>
+          <button class="btn ghost small" id="csvBtn" type="button" data-i18n="csvBtn">下載 CSV</button>
+        </div>
+        <div class="csv-msg" id="csvMsg" role="status"></div>
+        <div class="table-scroll">
+          <table id="recordTable">
+            <thead><tr>
+              <th data-i18n="thL">繩長 L (m)</th><th data-i18n="thM">質量 (kg)</th>
+              <th data-i18n="thA">角度 (°)</th><th>g (m/s²)</th><th data-i18n="thT">週期 T (s)</th><th></th>
+            </tr></thead>
+            <tbody id="recordBody"></tbody>
+          </table>
+          <div class="empty" id="recordEmpty" data-i18n="recordEmpty">還沒有紀錄。先按「記錄這一組」記第一筆，再換一個繩長記第二筆，比比看。</div>
+        </div>
+        <div class="record-insight" id="recordInsight" role="status"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2 data-i18n="faqTitle">想多知道一點？</h2>
+    <div id="faqList"></div>
+  </section>
+
+  <footer class="share-foot">
+    <div data-i18n="shareLine">如果覺得還不錯，歡迎分享給朋友</div>
+    <div class="flinks">
+      <a class="hbtn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fpendulum%2F" target="_blank" rel="noopener">Facebook</a>
+      <a class="hbtn" href="https://www.threads.net/intent/post?text=%E5%96%AE%E6%93%BA%E7%82%BA%E4%BB%80%E9%BA%BC%E9%80%99%E6%A8%A3%E6%93%BA%EF%BC%9F%20%C2%B7%20%E5%B2%B3%E8%AE%80AI%0Ahttps%3A//yuereadsai.github.io/pendulum/" target="_blank" rel="noopener">Threads</a>
+      <button class="hbtn" id="igShare" data-i18n="igStory">IG 限動</button>
+      <button class="hbtn" id="copyLink" data-i18n="copyLink">複製連結</button>
+      <span id="shareStatus"></span>
+      <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG @yue_cyuan</a>
+      <a class="hbtn" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" data-i18n="personalSite">個人網頁</a>
+      <button class="hbtn" id="usageBtn" data-i18n="usage">使用說明</button>
+    </div>
+    <div>岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</div>
+    <div data-i18n="footerNote">教學模擬 · 數字真算</div>
+  </footer>
+  <div class="modal" id="usageModal" role="dialog" aria-modal="true">
+    <div class="mbox">
+      <h3 data-i18n="usageTitle">歡迎來到岳讀AI</h3>
+      <div id="usageBody"></div>
+      <p style="text-align:right;margin:14px 0 0"><button class="trybtn" id="usageClose" data-i18n="closeBtn">知道了</button></p>
+    </div>
+  </div>
+</div>
+<script>
+"use strict";
+var I18N = {
+zh:{
+  brand:"岳讀AI", subject:"物理", themeDark:"暗色", themeLight:"亮色", personalSite:"個人網頁",
+  title:"<span class=\"no\">09</span> 單擺為什麼這樣<span class=\"hl\">擺</span>？",
+  lede:"拖一拖擺錘，猜猜看：什麼決定它擺得多快？",
+  stageTitle:"單擺實驗室", simBadge:"教學模擬 · 數字真算",
+  waveLabel:"角度 θ", liveT:"週期 T", liveF:"頻率 f", liveSwings:"完整來回", liveTime:"計時", dragHint:"👆 拖擺錘，拉開再放手", scaleNote:"一格 = 0.5 m · 比例固定，繩子真的變長變短", scaleText:"＝ 1 公尺（固定比例）", edgeOutL:"← 擺錘在畫面外", edgeOutR:"擺錘在畫面外 →",
+  ctrlTitle:"動手調一調",
+  lenLabel:"繩長 L",
+  massLabel:"擺錘質量 m", massHint:"變重會更快嗎？先猜，再試！",
+  angLabel:"放開角度 θ₀",
+  gravLabel:"重力加速度 g",
+  earth:"地球 9.8", moon:"月球 1.62", mars:"火星 3.71", jupiter:"木星 24.79",
+  pause:"暫停", play:"繼續擺", release:"重新放開", damping:"空氣阻力（越擺越小）",
+  roPeriod:"週期 T（來回一次）", roFreq:"頻率 f = 1/T", roMeasured:"模擬實測週期",
+  roVmax:"最低點最大速率", roHeight:"擺錘升高的高度 h",
+  energyTitle:"能量交換", peLabel:"位能（高度）", keLabel:"動能（速度）",
+  tasksTitle:"六個任務",
+  tasksSub:"按「帶我做」開始，完成會自動打勾 ✓",
+  measureTitle:"碼錶量週期",
+  measureSub:"像課本實驗一樣，自己用碼錶量一次週期，再跟公式比一比。",
+  swStep1:"等燈亮 💡，按「開始計時」", swStep2:"心裡數擺錘來回：1、2、3… 數到 10", swStep3:"按「停止」，看量到的週期跟公式差多少",
+  swStart:"開始計時", swStop:"停止", swReset:"歸零", swCountLabel:"你數了幾次來回？",
+  recordTitle:"實驗紀錄表",
+  recordSub:"把每次調好的設定記下來，換繩長再記一筆，比較繩長和週期怎麼變。",
+  recordBtn:"記錄這一組", csvBtn:"下載 CSV",
+  thL:"繩長 (m)", thM:"擺錘質量 (kg)", thA:"放開角度 (°)", thT:"週期 T (s)",
+  recordEmpty:"還沒有紀錄。先按「記錄這一組」記第一筆，再換一個繩長記第二筆，比比看。",
+  recordInsightSame:"再換一個繩長記一筆，就能比較了。",
+  recordInsightMixed:"這兩筆不只繩長不同，重力或角度也變了。一次只改繩長，才能公平比較喔。",
+  recordInsight:function(l1,t1,l2,t2){return "看出來了嗎？繩長 "+l1+" m → "+l2+" m，週期 "+t1+" s → "+t2+" s：繩子越長，擺得越慢，但不是等比例變長喔。";},
+  faqTitle:"想多知道一點？",
+  footerBrand:"岳讀AI · YUE Reads AI",
+  footerNote:"教學模擬 · 數字真算", shareLine:"如果覺得還不錯，歡迎分享給朋友", igStory:"IG 限動", copyLink:"複製連結", usage:"使用說明", usageTitle:"歡迎來到岳讀AI", closeBtn:"知道了",
+  formulaNoteSmall:"週期只跟繩長和重力有關。",
+  formulaNoteBig:function(pct){return "角度大，公式會偏短約 "+pct+"%——T 已修正。";},
+  swings:function(n){return "已完整來回 "+n+" 次";},
+  timeLabel:function(s){return "計時 "+s+" s";},
+  taskProgress:function(a,b){return "已完成 "+a+" / "+b;},
+  taskGo:"帶我做", taskDone:"完成！",
+  task6Hint:"要地球 g、角度 10°，只動繩長喔！",
+  initialSuffix:"（放開時初始值）",
+  swMetaIdle:"準備好，看著燈，等它亮",
+  swMetaRunning:function(n){return "計時中…已來回 "+n+" 次，數滿 10 次按停止";},
+  swWarnSpeed:"切回 1× 再量，時間才對得上。",
+  swBottomHint:"過最低點，燈會亮 💡",
+  swWarnSpeedChange:"計時中改了速度，這次不準，歸零重測吧。",
+  swWarnPause:"計時中暫停了，這次不準，歸零重測吧。",
+  csvEmptyMsg:"先記錄一組，再下載。",
+  swVerdictGood:"量得很準！🎉", swVerdictOk:"很接近了，差一點點是按碼錶的反應時間。",
+  swVerdictBad:"差有點多，可能數錯次數，或開始／停止的時機不對。歸零再量一次看看。",
+  swResult:function(total,n,tMeas,tTheory,err,gEst,gTrue,verdict){
+    return n+" 次來回用了 <span class=\"mono\">"+total+" s</span>，除以 "+n+"：<br>"+
+    "你量到的週期 <span class=\"mono\">T ≈ "+tMeas+" s</span>；公式算的是 <span class=\"mono\">"+tTheory+" s</span>（誤差約 "+err+"%）<br>"+
+    "<b>"+verdict+"</b><br>"+
+    "<span style=\"color:var(--muted);font-size:12.5px\">進階：反推重力 g = 4π²L/T² ≈ "+gEst+" m/s²（目前設定 g = "+gTrue+"，小角度近似）</span>";},
+  tasks:[
+    {t:"拉開放手，數一次來回", d:"<b>拖擺錘拉開、放手</b>，讓它完整來回一次。", done:"來回一次的時間，就是週期 T。"},
+    {t:"繩子變長，週期變？", d:"記住短繩的 T，再把<b>繩長拉到 1.00 m</b>。", done:"繩長 4 倍，週期只變 2 倍（T 跟 √L 走）。"},
+    {t:"換重一點的錘", d:"把<b>質量拉到最重 2.00 kg</b>，其他別動。T 變了嗎？", done:"質量不影響週期！只是能量變大。"},
+    {t:"角度大一點，公式還準嗎？", d:"把<b>角度拉到 60° 以上</b>，看公式的提醒。", done:"角度越大，公式越不準——這叫小角度近似。"},
+    {t:"用碼錶量 10 次", d:"到下方碼錶：燈亮按<b>開始</b>，數滿 <b>10 次</b>按<b>停止</b>。", done:"量 10 次再除以 10，誤差變小！"},
+    {t:"挑戰：2.00 秒的秒擺", d:"只動<b>繩長</b>，把 T 調到 <b>2.00 ± 0.02 秒</b>。", done:"繩長約 0.99 m——擺鐘的秘密！"}
+  ],
+  faqs:[
+    {q:"老師／家長：這一頁怎麼帶？",
+     a:"先讓孩子<b>猜</b>，再動手驗證：繩長、質量、角度、重力一次只改一個，看大字的週期 T。六個任務由淺到深，第五個是課本經典的「量 10 次除以 10」，第六個連到擺鐘。紀錄表可下載 CSV 交作業。"},
+    {q:"週期、頻率、公式，一次看懂",
+     a:"<b>週期 T</b>＝來回一次的時間；<b>頻率 f＝1/T</b>。小角度時 <b>T＝2π√(L/g)</b>：只跟繩長 L 和重力 g 有關，跟質量無關。繩長 4 倍，週期 2 倍。"},
+    {q:"為什麼質量不影響週期？重的東西不是掉得比較快嗎？",
+     a:"重的擺錘受到的重力比較大，但它也比較難被加速（慣性大）。兩個效應剛好抵消，所以節奏只由繩長和重力決定。這跟「真空中羽毛和鐵球同時落地」是同一個道理。<b>質量影響的是能量</b>：重的錘撞起來比較痛，但擺得一樣快。"},
+    {q:"「小角度近似」是什麼？為什麼課本都用它？",
+     a:"單擺真正的運動方程式裡有 sinθ，很難直接解。當角度小（大約 15° 以內），sinθ ≈ θ（弧度）幾乎成立，方程式就變簡單，解出 <b>T = 2π√(L/g)</b>。角度拉大後這個近似慢慢失效，真實週期會比公式長——60° 時大約長 7%。這個模擬的擺動是用完整方程式算的，所以你量到的週期會跟著變長。"},
+    {q:"擺鐘為什麼準？搬到月球會怎樣？",
+     a:"擺鐘靠單擺的固定節奏計時：繩長固定，週期就固定。搬到月球，g 變成地球的約六分之一，週期變成約 2.5 倍長，鐘會走得超慢——用上方月球按鈕試試看。反過來，科學家也曾用單擺測量各地重力的微小差異。"},
+    {q:"鞦韆盪高一點，來回會變慢嗎？",
+     a:"會一點點。鞦韆就是一個大單擺：盪得越高（角度越大），週期越長，雖然差別不大。想盪得更快？把繩子（鏈條）縮短最有效——這也是為什麼小朋友的鞦韆通常比較短、節奏比較快。"},
+    {q:"真實的單擺跟模擬有什麼不一樣？",
+     a:"模擬忽略了繩子的質量、支點摩擦，空氣阻力可以自己打開試試。真實世界裡振幅會慢慢變小，但只要角度不大，週期幾乎不變——這正是擺鐘能用的原因：它只需要固定節奏，不需要固定高度。模擬忽略繩子質量與支點摩擦，地球 g 取 9.8 m/s²。"}
+  ]
+},
+en:{
+  brand:"YUE Reads AI", subject:"Physics", themeDark:"Dark", themeLight:"Light", personalSite:"Website",
+  title:"<span class=\"no\">09</span> Why does a pendulum <span class=\"hl\">swing</span> like that?",
+  lede:"Drag the bob and guess: what sets its tempo?",
+  stageTitle:"Pendulum Lab", simBadge:"Teaching simulation · real calculations",
+  waveLabel:"Angle θ", liveT:"Period T", liveF:"Frequency f", liveSwings:"Full swings", liveTime:"Timer", dragHint:"👆 Drag the bob, pull it out, let go", scaleNote:"One grid = 0.5 m · fixed scale, the string really grows and shrinks", scaleText:"= 1 metre (fixed scale)", edgeOutL:"← Bob is off-screen", edgeOutR:"Bob is off-screen →",
+  ctrlTitle:"Try adjusting it",
+  lenLabel:"String length L",
+  massLabel:"Bob mass m", massHint:"Heavier = faster? Guess, then test!",
+  angLabel:"Release angle θ₀",
+  gravLabel:"Gravity g",
+  earth:"Earth 9.8", moon:"Moon 1.62", mars:"Mars 3.71", jupiter:"Jupiter 24.79",
+  pause:"Pause", play:"Resume", release:"Release again", damping:"Air resistance (swing dies down)",
+  roPeriod:"Period T (one full swing)", roFreq:"Frequency f = 1/T", roMeasured:"Measured period in simulation",
+  roVmax:"Top speed at the bottom", roHeight:"Height the bob rises h",
+  energyTitle:"Energy swap", peLabel:"Potential (height)", keLabel:"Kinetic (speed)",
+  tasksTitle:"Six missions",
+  tasksSub:"Tap “Set it up” to start — done missions tick themselves ✓",
+  measureTitle:"Time the period",
+  measureSub:"Like the textbook experiment: time the period yourself, then compare with the formula.",
+  swStep1:"Wait for the lamp 💡, press Start", swStep2:"Count the swings in your head: 1, 2, 3… up to 10", swStep3:"Press Stop — how close is your period to the formula?",
+  swStart:"Start timing", swStop:"Stop", swReset:"Reset", swCountLabel:"How many swings did you count?",
+  recordTitle:"Experiment notebook",
+  recordSub:"Record each setup, change the length, record again — compare how length and period change together.",
+  recordBtn:"Record this setup", csvBtn:"Download CSV",
+  thL:"Length (m)", thM:"Bob mass (kg)", thA:"Release angle (°)", thT:"Period T (s)",
+  recordEmpty:"Nothing yet. Press \u201cRecord this setup\u201d for your first row, then change the length and record a second one to compare.",
+  recordInsightSame:"Record another length and you can compare.",
+  recordInsightMixed:"These rows differ in more than length — gravity or angle changed too. Change only the length for a fair comparison.",
+  recordInsight:function(l1,t1,l2,t2){return "See it? Length "+l1+" m → "+l2+" m, period "+t1+" s → "+t2+" s: a longer string swings slower — but not in direct proportion.";},
+  faqTitle:"Want to know more?",
+  footerBrand:"YUE Reads AI · 岳讀AI",
+  footerNote:"Teaching simulation · real calculations", shareLine:"If you enjoyed it, feel free to share it with a friend", igStory:"IG Story", copyLink:"Copy link", usage:"About this site", usageTitle:"Welcome to YUE Reads AI", closeBtn:"Got it",
+  formulaNoteSmall:"The period depends only on length and gravity.",
+  formulaNoteBig:function(pct){return "Big angle: the formula runs ~"+pct+"% short — T is corrected.";},
+  swings:function(n){return n+" full swings so far";},
+  timeLabel:function(s){return "t = "+s+" s";},
+  taskProgress:function(a,b){return a+" / "+b+" done";},
+  taskGo:"Set it up", taskDone:"Done!",
+  task6Hint:"Earth gravity, 10° angle — move only the length!",
+  initialSuffix:" (initial, at release)",
+  swMetaIdle:"Get ready — watch for the lamp",
+  swMetaRunning:function(n){return "Timing… "+n+" swings so far, stop at 10";},
+  swWarnSpeed:"Switch back to 1× so the timing matches.",
+  swBottomHint:"Lamp lights at the bottom 💡",
+  swWarnSpeedChange:"Speed changed mid-timing — reset and retry.",
+  swWarnPause:"Paused mid-timing — reset and retry.",
+  csvEmptyMsg:"Record a setup first, then download.",
+  swVerdictGood:"Spot on! 🎉", swVerdictOk:"Very close — the small gap is your reaction time on the stopwatch.",
+  swVerdictBad:"That\u2019s quite far off — maybe a miscount, or start/stop timing. Reset and try again.",
+  swResult:function(total,n,tMeas,tTheory,err,gEst,gTrue,verdict){
+    return n+" swings took <span class=\"mono\">"+total+" s</span>, divided by "+n+":<br>"+
+    "Your period <span class=\"mono\">T ≈ "+tMeas+" s</span>; the formula says <span class=\"mono\">"+tTheory+" s</span> (about "+err+"% off)<br>"+
+    "<b>"+verdict+"</b><br>"+
+    "<span style=\"color:var(--muted);font-size:12.5px\">Advanced: estimate gravity g = 4π²L/T² ≈ "+gEst+" m/s² (current setting g = "+gTrue+", small-angle approximation)</span>";},
+  tasks:[
+    {t:"Pull it back, count one swing", d:"<b>Drag the bob out and let go</b> — one full swing.", done:"One full swing's time is the period T."},
+    {t:"Longer string, what period?", d:"Note T, then drag the <b>length to 1.00 m</b>.", done:"4× length, only 2× period (T follows √L)."},
+    {t:"Try a heavier bob", d:"Drag the <b>mass to 2.00 kg</b>, change nothing else. Did T change?", done:"Mass doesn't affect the period — just more energy!"},
+    {t:"Bigger angle — still accurate?", d:"Push the <b>angle past 60°</b> and read the formula note.", done:"Bigger angle, less accurate formula — the small-angle approximation."},
+    {t:"Time 10 swings", d:"At the stopwatch: lamp lights, press <b>Start</b>; count <b>10</b>, press <b>Stop</b>.", done:"Time 10, divide by 10 — smaller error!"},
+    {t:"Challenge: the 2.00 s pendulum", d:"Move only the <b>length</b> to hit <b>T = 2.00 ± 0.02 s</b>.", done:"About 0.99 m — the secret inside pendulum clocks!"}
+  ],
+  faqs:[
+    {q:"Teachers / parents: how to run this page",
+     a:"Let kids <b>guess first</b>, then test: change one thing at a time — length, mass, angle, gravity — and watch the big period T. Six missions run easy to hard; #5 is the classic \u201ctime 10, divide by 10\u201d, #6 links to pendulum clocks. The notebook downloads as CSV for homework."},
+    {q:"Period, frequency and the formula in one go",
+     a:"<b>Period T</b> = time for one full swing; <b>frequency f = 1/T</b>. At small angles <b>T = 2π√(L/g)</b>: only length L and gravity g matter, not mass. 4× the length, 2× the period."},
+    {q:"Why doesn't mass affect the period? Don't heavy things fall faster?",
+     a:"A heavier bob is pulled harder by gravity, but it's also harder to accelerate (more inertia). The two effects cancel exactly, so the tempo depends only on length and gravity — the same reason a feather and a hammer land together in a vacuum. <b>Mass changes the energy</b>: a heavy bob hits harder, but swings at the same rate."},
+    {q:"What is the “small-angle approximation”, and why do textbooks use it?",
+     a:"The pendulum's true equation contains sinθ, which is hard to solve directly. For small angles (roughly under 15°), sinθ ≈ θ in radians, the equation becomes simple, and out pops <b>T = 2π√(L/g)</b>. At larger angles the approximation fades and the real period runs longer — about 7% longer at 60°. This simulation integrates the full equation, so your measured period grows too."},
+    {q:"Why are pendulum clocks accurate? What if one moved to the Moon?",
+     a:"A pendulum clock counts on a fixed tempo: fixed length, fixed period. On the Moon, g is about one sixth of Earth's, so the period stretches about 2.5× and the clock runs hopelessly slow — try the Moon button above. In reverse, scientists once used pendulums to measure tiny differences in gravity around the world."},
+    {q:"Does a swing go slower when you swing higher?",
+     a:"Slightly. A playground swing is one big pendulum: the higher you go (bigger angle), the longer the period, though the difference is small. Want a faster tempo? Shorten the chains — that's why little kids' swings are usually shorter and quicker."},
+    {q:"How is a real pendulum different from this simulation?",
+     a:"The simulation ignores the string's mass and pivot friction; air resistance is a switch you can turn on. In real life the swing slowly dies down, but at modest angles the period barely changes — exactly why pendulum clocks work: they need a steady tempo, not a steady height."}
+  ]
+}};
+</script>
+<script>
+"use strict";
+function $(id){return document.getElementById(id);}
+var lang="zh";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var theme=window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";
+document.documentElement.setAttribute("data-theme",theme);
+
+var S={L:1,m:0.5,ang:30,g:9.8,theta:30*Math.PI/180,omega:0,running:!reduced,speed:1,
+  damping:false,time:0,swings:0,lastCross:null,measuredT:null,trail:[],history:[],
+  dragging:false,releaseTime:0,swingAnchor:1,swingLeft:false,bottomFlashUntil:0};
+var flags={active:-1,sawShort:false,sawLight:false,sawSmall:false,task6Left:false,task1Released:false};
+var taskDone=[false,false,false,false,false,false];
+var records=[];
+
+function agm(a,b){for(var i=0;i<24;i++){var an=(a+b)/2,bn=Math.sqrt(a*b);a=an;b=bn;}return a;}
+function periodSmall(){return 2*Math.PI*Math.sqrt(S.L/S.g);}
+function periodActual(){
+  var half=S.ang*Math.PI/360;
+  var K=Math.PI/(2*agm(1,Math.cos(half)));
+  return 4*Math.sqrt(S.L/S.g)*K;
+}
+function fmt(x,d){return x.toFixed(d);}
+function markRelease(sign){
+  S.swingAnchor=(sign<0?-1:1);S.swingLeft=false;S.swings=0;
+}
+function dict(){return I18N[lang];}
+
+/* ---------- language & theme ---------- */
+function applyLang(){
+  var d=dict();
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var v=d[el.getAttribute("data-i18n")];
+    if(typeof v==="string")el.textContent=v;
+  });
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){
+    var v=d[el.getAttribute("data-i18n-html")];
+    if(typeof v==="string")el.innerHTML=v;
+  });
+  document.documentElement.lang=(lang==="zh"?"zh-Hant":"en");
+  $("langBtn").textContent=(lang==="zh"?"EN":"中文");
+  $("themeBtn").textContent=(theme==="dark"?"☀ "+d.themeLight:"☾ "+d.themeDark);
+  updatePlayBtn(); updateSwBtn(); renderTasks(); renderFaq(); updateReadouts(); updateSwMeta(); renderSwResult(); renderSwWarn(); renderCsvMsg(); renderRecords();
+}
+$("langBtn").addEventListener("click",function(){lang=(lang==="zh"?"en":"zh");applyLang();});
+$("themeBtn").addEventListener("click",function(){
+  theme=(theme==="dark"?"light":"dark");
+  document.documentElement.setAttribute("data-theme",theme);
+  $("themeBtn").textContent=(theme==="dark"?"☀ "+dict().themeLight:"☾ "+dict().themeDark);
+});
+
+/* ---------- controls ---------- */
+var lenEl=$("len"),massEl=$("mass"),angEl=$("ang"),gravEl=$("grav");
+function syncOutputs(){
+  $("lenOut").textContent=fmt(S.L,2)+" m";
+  $("massOut").textContent=fmt(S.m,2)+" kg";
+  $("angOut").textContent=Math.round(S.ang)+"°";
+  $("gravOut").textContent=fmt(S.g,2)+" m/s²";
+  document.querySelectorAll("#gravPresets button").forEach(function(b){
+    b.classList.toggle("on",Math.abs(parseFloat(b.getAttribute("data-g"))-S.g)<0.005);
+  });
+}
+function updateReadouts(){
+  syncOutputs();
+  var T=periodActual(),Ts=periodSmall(),pct=(T/Ts-1)*100;
+  $("formulaLine").textContent="T = 2π√(L/g) = 2π√("+fmt(S.L,2)+"/"+fmt(S.g,2)+") = "+fmt(Ts,2)+" s";
+  $("formulaNote").textContent=(pct>=1?dict().formulaNoteBig(fmt(pct,1)):dict().formulaNoteSmall);
+  $("roT").textContent=fmt(T,2);
+  $("roF").textContent=fmt(1/T,2);
+  $("roTm").textContent=(S.measuredT?fmt(S.measuredT,2):"–");
+  var h=S.L*(1-Math.cos(S.ang*Math.PI/180));
+  $("roV").textContent=fmt(Math.sqrt(2*S.g*h),2);
+  $("roH").textContent=fmt(h,3);
+  $("liveT").textContent=fmt(T,2)+"s";
+  $("liveF").textContent=fmt(1/T,2)+"Hz";
+  $("mLiveT").textContent=fmt(T,2)+"s";
+  $("mLiveF").textContent=fmt(1/T,2)+"Hz";
+  var suf=S.damping?dict().initialSuffix:"";
+  $("roPeriodK").textContent=dict().roPeriod+suf;
+  $("roVmaxK").textContent=dict().roVmax+suf;
+  $("roHeightK").textContent=dict().roHeight+suf;
+  checkTasks();
+}
+lenEl.addEventListener("input",function(){S.L=parseFloat(lenEl.value);S.lastCross=null;S.measuredT=null;updateReadouts();});
+massEl.addEventListener("input",function(){S.m=parseFloat(massEl.value);updateReadouts();});
+angEl.addEventListener("input",function(){
+  S.ang=parseFloat(angEl.value);S.theta=S.ang*Math.PI/180;S.omega=0;
+  S.lastCross=null;S.measuredT=null;S.trail=[];S.releaseTime=S.time;markRelease(1);updateReadouts();
+});
+gravEl.addEventListener("input",function(){S.g=parseFloat(gravEl.value);S.lastCross=null;S.measuredT=null;updateReadouts();});
+document.querySelectorAll("#gravPresets button").forEach(function(b){
+  b.addEventListener("click",function(){
+    S.g=parseFloat(b.getAttribute("data-g"));gravEl.value=S.g;
+    S.lastCross=null;S.measuredT=null;updateReadouts();
+  });
+});
+function updatePlayBtn(){$("playBtn").textContent=S.running?dict().pause:dict().play;}
+$("playBtn").addEventListener("click",function(){
+  var wasRunning=S.running;
+  S.running=!S.running;
+  if(wasRunning&&sw.running)setSwWarn("pause");
+  if(!wasRunning&&flags.active===0&&!flags.task1Released){
+    flags.task1Released=true;S.releaseTime=S.time;markRelease(S.theta);
+  }
+  updatePlayBtn();
+});
+function releaseAgain(){
+  S.theta=S.ang*Math.PI/180;S.omega=0;S.time=0;S.swings=0;S.lastCross=null;
+  S.measuredT=null;S.trail=[];S.history=[];S.releaseTime=0;S.running=true;markRelease(1);
+  if(flags.active===0)flags.task1Released=true;
+  updatePlayBtn();updateReadouts();
+}
+$("resetBtn").addEventListener("click",releaseAgain);
+document.querySelectorAll("#speedSeg button").forEach(function(b){
+  b.addEventListener("click",function(){
+    var newSpeed=parseFloat(b.getAttribute("data-speed"));
+    if(sw.running&&newSpeed!==S.speed)setSwWarn("speed");
+    S.speed=newSpeed;
+    document.querySelectorAll("#speedSeg button").forEach(function(x){x.classList.toggle("on",x===b);});
+    updateSwMeta();
+  });
+});
+$("damping").addEventListener("change",function(){S.damping=$("damping").checked;updateReadouts();});
+
+function setPreset(p,run){
+  if(p.L!==undefined){S.L=p.L;lenEl.value=p.L;}
+  if(p.m!==undefined){S.m=p.m;massEl.value=p.m;}
+  if(p.ang!==undefined){S.ang=p.ang;angEl.value=p.ang;}
+  if(p.g!==undefined){S.g=p.g;gravEl.value=p.g;}
+  if(p.speed!==undefined){
+    S.speed=p.speed;
+    document.querySelectorAll("#speedSeg button").forEach(function(x){
+      x.classList.toggle("on",parseFloat(x.getAttribute("data-speed"))===p.speed);});
+  }
+  S.theta=S.ang*Math.PI/180;S.omega=0;S.time=0;S.swings=0;S.lastCross=null;
+  S.measuredT=null;S.trail=[];S.history=[];S.releaseTime=0;S.running=run;markRelease(1);
+  updatePlayBtn();updateReadouts();
+}
+
+/* ---------- tasks ---------- */
+var taskPresets=[
+  function(){flags.active=0;flags.task1Released=false;setPreset({L:1,m:0.5,ang:30,g:9.8,speed:1},false);scrollToId("stageCard");},
+  function(){flags.active=1;flags.sawShort=false;setPreset({L:0.25,ang:15,g:9.8,speed:1},true);scrollToId("stageCard");},
+  function(){flags.active=2;flags.sawLight=false;setPreset({L:1,m:0.1,ang:20,g:9.8,speed:1},true);scrollToId("stageCard");},
+  function(){flags.active=3;flags.sawSmall=false;setPreset({L:1,ang:10,g:9.8,speed:1},true);scrollToId("stageCard");},
+  function(){flags.active=4;setPreset({L:1,ang:10,g:9.8,speed:1},true);scrollToId("swStart");},
+  function(){flags.active=5;flags.task6Left=false;setPreset({L:0.6,ang:10,g:9.8,speed:1},true);scrollToId("stageCard");}
+];
+function scrollToId(id){
+  var el=$(id);if(el)el.scrollIntoView({behavior:reduced?"auto":"smooth",block:"center"});
+}
+function renderTasks(){
+  var grid=$("taskGrid");grid.textContent="";
+  dict().tasks.forEach(function(task,i){
+    var card=document.createElement("article");
+    card.className="card task"+(taskDone[i]?" is-done":"");
+    var head=document.createElement("div");head.className="head";
+    var h=document.createElement("h3");h.textContent=task.t;
+    var num=document.createElement("span");num.className="num";num.textContent="0"+(i+1);
+    head.appendChild(h);head.appendChild(num);
+    var p=document.createElement("p");p.innerHTML=task.d;
+    var done=document.createElement("div");done.className="done";
+    done.textContent=taskDone[i]?("✓ "+dict().taskDone+" "+task.done):"";
+    var hint=null;
+    if(i===5){hint=document.createElement("div");hint.className="hint-note";hint.id="task6Hint";hint.setAttribute("role","status");}
+    var spacer=document.createElement("div");spacer.className="spacer";
+    var btn=document.createElement("button");btn.type="button";btn.className="btn ghost small";
+    btn.textContent=dict().taskGo;
+    btn.addEventListener("click",taskPresets[i]);
+    var row=document.createElement("div");row.appendChild(btn);
+    card.appendChild(head);card.appendChild(p);card.appendChild(done);
+    if(hint)card.appendChild(hint);
+    card.appendChild(spacer);card.appendChild(row);
+    grid.appendChild(card);
+  });
+  var n=taskDone.filter(Boolean).length;
+  $("taskProgress").textContent=" "+dict().taskProgress(n,6);
+  updateTask6Hint();
+}
+function updateTask6Hint(){
+  var el=$("task6Hint");if(!el)return;
+  var drifted=flags.active===5&&!taskDone[5]&&(Math.abs(S.g-9.8)>=0.05||Math.abs(S.ang-10)>1);
+  el.textContent=drifted?dict().task6Hint:"";
+  el.className="hint-note"+(drifted?" show":"");
+}
+function completeTask(i){
+  if(taskDone[i])return;
+  taskDone[i]=true;renderTasks();
+}
+function checkTasks(){
+  if(flags.active===1&&S.L<=0.3)flags.sawShort=true;
+  if(flags.active===2&&S.m<=0.15)flags.sawLight=true;
+  if(flags.active===3&&S.ang<=12)flags.sawSmall=true;
+  if(flags.active===1&&flags.sawShort&&Math.abs(S.L-1)<=0.01)completeTask(1);
+  if(flags.active===2&&flags.sawLight&&S.m>=1.99)completeTask(2);
+  if(flags.active===3&&flags.sawSmall&&S.ang>=60)completeTask(3);
+  if(flags.active===5){
+    var inTarget=Math.abs(S.g-9.8)<0.05&&Math.abs(S.ang-10)<=1&&Math.abs(periodActual()-2)<=0.02;
+    if(!inTarget)flags.task6Left=true;
+    else if(flags.task6Left)completeTask(5);
+  }
+  updateTask6Hint();
+}
+
+/* ---------- FAQ ---------- */
+function renderFaq(){
+  var list=$("faqList");list.textContent="";
+  dict().faqs.forEach(function(f){
+    var det=document.createElement("details");
+    var sum=document.createElement("summary");sum.textContent=f.q;
+    var body=document.createElement("div");body.className="body";body.innerHTML=f.a;
+    det.appendChild(sum);det.appendChild(body);list.appendChild(det);
+  });
+}
+
+/* ---------- drag the bob ---------- */
+var svg=$("scene"),bobHit=$("bobHit");
+function svgPoint(ev){
+  var r=svg.getBoundingClientRect();
+  var sc=Math.min(r.width/680,r.height/520);
+  var ox=(r.width-680*sc)/2,oy=(r.height-520*sc)/2;
+  return {x:(ev.clientX-r.left-ox)/sc,y:(ev.clientY-r.top-oy)/sc};
+}
+bobHit.addEventListener("pointerdown",function(ev){
+  S.dragging=true;bobHit.setPointerCapture(ev.pointerId);ev.preventDefault();
+});
+bobHit.addEventListener("pointermove",function(ev){
+  if(!S.dragging)return;
+  var p=svgPoint(ev);
+  var deg=Math.atan2(p.x-340,p.y-58)*180/Math.PI;
+  deg=Math.max(-75,Math.min(75,deg));
+  var sign=deg<0?-1:1;
+  S.ang=Math.max(5,Math.round(Math.abs(deg)));
+  angEl.value=S.ang;
+  S.theta=sign*S.ang*Math.PI/180;S.omega=0;S.trail=[];
+  S.lastCross=null;S.measuredT=null;
+  updateReadouts();
+});
+function endDrag(){
+  if(!S.dragging)return;
+  S.dragging=false;S.running=true;S.releaseTime=S.time;markRelease(S.theta);
+  if(flags.active===0)flags.task1Released=true;
+  updatePlayBtn();
+}
+bobHit.addEventListener("pointerup",endDrag);
+bobHit.addEventListener("pointercancel",endDrag);
+
+/* ---------- physics ---------- */
+function deriv(th,om){
+  return [om,-(S.g/S.L)*Math.sin(th)-(S.damping?0.07*om:0)];
+}
+function step(dt){
+  var prevTheta=S.theta,prevTime=S.time,prevOmega=S.omega;
+  var k1=deriv(S.theta,S.omega);
+  var k2=deriv(S.theta+k1[0]*dt/2,S.omega+k1[1]*dt/2);
+  var k3=deriv(S.theta+k2[0]*dt/2,S.omega+k2[1]*dt/2);
+  var k4=deriv(S.theta+k3[0]*dt,S.omega+k3[1]*dt);
+  S.theta+=dt*(k1[0]+2*k2[0]+2*k3[0]+k4[0])/6;
+  S.omega+=dt*(k1[1]+2*k2[1]+2*k3[1]+k4[1])/6;
+  S.time+=dt;
+  if(prevTheta<0&&S.theta>=0&&S.omega>0){
+    var frac=(0-prevTheta)/(S.theta-prevTheta||1);
+    var crossTime=prevTime+frac*dt;
+    if(S.lastCross!==null){
+      S.measuredT=crossTime-S.lastCross;
+      $("roTm").textContent=fmt(S.measuredT,2);
+    }
+    S.lastCross=crossTime;
+  }
+  if((prevTheta<0&&S.theta>=0)||(prevTheta>0&&S.theta<=0)){
+    S.bottomFlashUntil=performance.now()+300;
+    if(sw.running){
+      var dir=S.omega>0?1:-1;
+      if(sw.dir===0)sw.dir=dir;
+      else if(dir===sw.dir)sw.auto++;
+    }
+  }
+  if(S.swingAnchor>0){
+    if(S.theta<=0)S.swingLeft=true;
+    if(S.swingLeft&&prevOmega>0&&S.omega<=0&&S.theta>0){
+      S.swings++;S.swingLeft=false;
+      if(flags.active===0&&flags.task1Released)completeTask(0);
+    }
+  }else{
+    if(S.theta>=0)S.swingLeft=true;
+    if(S.swingLeft&&prevOmega<0&&S.omega>=0&&S.theta<0){
+      S.swings++;S.swingLeft=false;
+      if(flags.active===0&&flags.task1Released)completeTask(0);
+    }
+  }
+}
+
+/* ---------- rendering ---------- */
+var PIV={x:340,y:58};
+var SCALE=180; /* fixed: 180px = 1m, grid = 0.5m. Camera never zooms. */
+function render(){
+  var angRad=S.ang*Math.PI/180;
+  var lenPx=S.L*SCALE;
+  var bx=PIV.x+lenPx*Math.sin(S.theta),by=PIV.y+lenPx*Math.cos(S.theta);
+  var r=14+13*Math.cbrt(S.m);
+  var bob=$("bob");
+  bob.setAttribute("cx",bx);bob.setAttribute("cy",by);bob.setAttribute("r",r);
+  var hit=$("bobHitCircle");
+  hit.setAttribute("cx",bx);hit.setAttribute("cy",by);
+  var label=$("bobLabel");
+  label.setAttribute("x",bx);label.setAttribute("y",by);
+  label.setAttribute("font-size",Math.max(10.5,r*0.5));
+  label.textContent=fmt(S.m,2)+"kg";
+  var str=$("string");
+  str.setAttribute("x2",bx);str.setAttribute("y2",by);
+  /* angle arc */
+  var arcR=Math.min(76,Math.max(30,lenPx*0.5)),deg=S.theta*180/Math.PI;
+  if(Math.abs(deg)>0.6){
+    var ex=PIV.x+arcR*Math.sin(S.theta),ey=PIV.y+arcR*Math.cos(S.theta);
+    $("angleArc").setAttribute("d","M "+PIV.x+" "+(PIV.y+arcR)+" A "+arcR+" "+arcR+" 0 0 "+(deg>0?1:0)+" "+ex.toFixed(1)+" "+ey.toFixed(1));
+    var mid=S.theta/2,labR=Math.max(arcR+32,Math.min(132,lenPx+42)),tx=PIV.x+labR*Math.sin(mid),ty=PIV.y+labR*Math.cos(mid);
+    var at=$("angleText"),bg=$("angleTextBg");
+    at.setAttribute("x",tx);at.setAttribute("y",ty+5);
+    at.textContent=Math.round(Math.abs(deg))+"°";
+    var bw=at.textContent.length*11+16;
+    bg.setAttribute("x",tx-bw/2);bg.setAttribute("y",ty-12);
+    bg.setAttribute("width",bw);bg.setAttribute("height",24);
+    bg.setAttribute("display","");
+  }else{
+    $("angleArc").setAttribute("d","");
+    $("angleText").textContent="";
+    $("angleTextBg").setAttribute("display","none");
+  }
+  /* velocity arrow */
+  var v=S.L*S.omega,arrow=$("velArrow");
+  if(Math.abs(v)>0.08&&!S.dragging){
+    var alen=Math.min(92,Math.abs(v)*52),sgn=v>0?1:-1;
+    var txv=Math.cos(S.theta)*sgn,tyv=-Math.sin(S.theta)*sgn;
+    arrow.setAttribute("x1",bx+txv*(r+3));arrow.setAttribute("y1",by+tyv*(r+3));
+    arrow.setAttribute("x2",bx+txv*(r+3+alen));arrow.setAttribute("y2",by+tyv*(r+3+alen));
+    arrow.setAttribute("opacity","0.9");
+  }else arrow.setAttribute("opacity","0");
+  /* trail */
+  if(S.running&&!S.dragging){
+    S.trail.push([bx,by]);if(S.trail.length>44)S.trail.shift();
+  }
+  $("trail").setAttribute("d",S.trail.map(function(p,i){
+    return (i===0?"M":"L")+p[0].toFixed(1)+" "+p[1].toFixed(1);}).join(" "));
+  /* length label along the string + off-screen hint (scale stays fixed) */
+  var sgn=S.theta<0?-1:1;
+  var lx=PIV.x+lenPx*0.82*Math.sin(S.theta)+sgn*Math.cos(S.theta)*48;
+  var ly=PIV.y+lenPx*0.82*Math.cos(S.theta)-Math.abs(Math.sin(S.theta))*48;
+  var lt=$("lenText"),lbg=$("lenTextBg");
+  lt.setAttribute("x",lx);lt.setAttribute("y",ly+5);
+  lt.textContent="L = "+fmt(S.L,2)+" m";
+  var lw=lt.textContent.length*8.6+16;
+  lbg.setAttribute("x",lx-lw/2);lbg.setAttribute("y",ly-12);
+  lbg.setAttribute("width",lw);lbg.setAttribute("height",24);
+  var off=bx<34||bx>646;
+  bob.setAttribute("opacity",(bx<0||bx>680)?"0.45":"1");
+  var eh=$("edgeHint");
+  if(off){
+    var ex=Math.max(8,Math.min(680-176,bx<340?8:680-176));
+    var ey=Math.max(60,Math.min(452,by-16));
+    $("edgeHintBg").setAttribute("x",ex);$("edgeHintBg").setAttribute("y",ey);
+    var et=$("edgeHintText");
+    et.setAttribute("x",ex+84);et.setAttribute("y",ey+21);
+    et.textContent=bx<340?dict().edgeOutL:dict().edgeOutR;
+    eh.setAttribute("display","");
+  }else eh.setAttribute("display","none");
+  $("scaleText").textContent=dict().scaleText;
+  /* energy */
+  var pe=S.m*S.g*S.L*(1-Math.cos(S.theta));
+  var ke=0.5*S.m*Math.pow(S.L*S.omega,2);
+  var eMax=S.m*S.g*S.L*(1-Math.cos(angRad))||1;
+  $("peFill").style.width=Math.min(100,pe/eMax*100)+"%";
+  $("keFill").style.width=Math.min(100,ke/eMax*100)+"%";
+  $("peVal").textContent=fmt(pe,2)+" J";
+  $("keVal").textContent=fmt(ke,2)+" J";
+  /* mini pendulum in stopwatch card */
+  var miniLen=72,mx=80+miniLen*Math.sin(S.theta),my=12+miniLen*Math.cos(S.theta);
+  var ms=$("miniString");ms.setAttribute("x2",mx);ms.setAttribute("y2",my);
+  var mb=$("miniBob");mb.setAttribute("cx",mx);mb.setAttribute("cy",my);
+  $("bottomLamp").className="lamp"+((performance.now()<S.bottomFlashUntil||Math.abs(S.theta)<0.03)?" on":"");
+  /* clocks */
+  $("simClock").textContent=dict().timeLabel(fmt(S.time,1))+" · "+dict().swings(S.swings);
+  $("liveSwings").textContent=S.swings;
+  $("mLiveSwings").textContent=S.swings;
+  $("liveTime").textContent=fmt(S.time,1)+"s";
+  drawWave();
+}
+function drawWave(){
+  var cv=$("wave"),ctx=cv.getContext("2d");
+  var W=cv.width,H=cv.height;
+  ctx.clearRect(0,0,W,H);
+  var cs=getComputedStyle(document.documentElement);
+  ctx.strokeStyle=cs.getPropertyValue("--line");ctx.lineWidth=2;
+  ctx.beginPath();ctx.moveTo(0,H/2);ctx.lineTo(W,H/2);ctx.stroke();
+  if(S.history.length<2)return;
+  var tEnd=Math.max(8,S.time),tStart=tEnd-8;
+  var yMax=Math.max(S.ang,12)*1.18;
+  ctx.strokeStyle=cs.getPropertyValue("--accent");ctx.lineWidth=4;ctx.lineJoin="round";
+  ctx.beginPath();
+  var started=false;
+  S.history.forEach(function(p){
+    if(p.t<tStart)return;
+    var x=(p.t-tStart)/8*W,y=H/2-(p.deg/yMax)*(H/2-10);
+    if(!started){ctx.moveTo(x,y);started=true;}else ctx.lineTo(x,y);
+  });
+  ctx.stroke();
+}
+
+/* ---------- stopwatch ---------- */
+var sw={running:false,startReal:0,elapsed:0,auto:0,dir:0,warn:"",last:null};
+function setSwWarn(kind){sw.warn=kind;renderSwWarn();}
+function renderSwWarn(){
+  var el=$("swWarn");if(!el)return;
+  var msg=sw.warn==="speed"?dict().swWarnSpeedChange:(sw.warn==="pause"?dict().swWarnPause:(sw.warn==="speedNot1"?dict().swWarnSpeed:""));
+  el.textContent=msg;el.className="sw-warn"+(msg?" show":"");
+}
+function renderSwResult(){
+  var res=$("swResult");if(!res)return;
+  if(!sw.last){res.className="sw-result";res.innerHTML="";return;}
+  var r=sw.last;
+  var verdict=r.err<5?dict().swVerdictGood:(r.err<15?dict().swVerdictOk:dict().swVerdictBad);
+  res.innerHTML=dict().swResult(fmt(r.total,2),r.n,fmt(r.tMeas,3),fmt(r.tTheory,3),fmt(r.err,1),fmt(r.gEst,2),fmt(r.gTrue,2),verdict);
+  res.className="sw-result show";
+}
+function updateSwBtn(){
+  $("swStart").textContent=sw.running?dict().swStop:dict().swStart;
+  var cur=sw.running?2:(sw.last?3:1);
+  [1,2,3].forEach(function(i){
+    var el=$("swStep"+i);if(el)el.className="step"+(i===cur?" on":"");
+  });
+}
+function updateSwMeta(){
+  var meta=$("swMeta");
+  if(S.speed!==1&&!sw.running){meta.textContent=dict().swWarnSpeed;return;}
+  meta.textContent=sw.running?dict().swMetaRunning(sw.auto):dict().swMetaIdle;
+}
+$("swStart").addEventListener("click",function(){
+  if(!sw.running){
+    sw.running=true;sw.auto=0;sw.elapsed=0;sw.last=null;sw.warn="";
+    sw.dir=(Math.abs(S.theta)<0.35&&S.omega!==0)?(S.omega>0?1:-1):0;
+    sw.startReal=performance.now();
+    renderSwResult();renderSwWarn();
+    if(S.speed!==1)setSwWarn("speedNot1");
+  }else{
+    sw.running=false;
+    sw.elapsed=(performance.now()-sw.startReal)/1000;
+    var n=Math.max(1,parseInt($("swCount").value,10)||10);
+    var tMeas=sw.elapsed/n,tTheory=periodActual();
+    var err=Math.abs(tMeas-tTheory)/tTheory*100;
+    var gEst=4*Math.PI*Math.PI*S.L/(tMeas*tMeas);
+    sw.last={total:sw.elapsed,n:n,tMeas:tMeas,tTheory:tTheory,err:err,gEst:gEst,gTrue:S.g};
+    renderSwResult();
+    if(n>=10&&err<25)completeTask(4);
+  }
+  updateSwBtn();updateSwMeta();
+});
+$("swReset").addEventListener("click",function(){
+  sw.running=false;sw.elapsed=0;sw.auto=0;sw.dir=0;sw.warn="";sw.last=null;
+  $("swTime").textContent="0.00";
+  renderSwResult();renderSwWarn();
+  updateSwBtn();updateSwMeta();
+});
+
+/* ---------- lab notebook ---------- */
+function renderRecords(){
+  var body=$("recordBody");body.textContent="";
+  var ins=$("recordInsight");
+  if(ins){
+    if(records.length>=2){
+      var sorted=records.slice().sort(function(a,b){return a.L-b.L;});
+      var a=sorted[0],b=sorted[sorted.length-1];
+      if(b.L-a.L<=0.01)ins.textContent=dict().recordInsightSame;
+      else if(Math.abs(a.g-b.g)<0.01&&Math.abs(a.ang-b.ang)<=1&&b.T>a.T)
+        ins.textContent=dict().recordInsight(fmt(a.L,2),fmt(a.T,2),fmt(b.L,2),fmt(b.T,2));
+      else ins.textContent=dict().recordInsightMixed;
+      ins.className="record-insight show";
+    }else{ins.textContent="";ins.className="record-insight";}
+  }
+  $("recordEmpty").style.display=records.length?"none":"block";
+  records.forEach(function(rec,i){
+    var tr=document.createElement("tr");
+    [fmt(rec.L,2),fmt(rec.m,2),Math.round(rec.ang),fmt(rec.g,2),fmt(rec.T,3)].forEach(function(v){
+      var td=document.createElement("td");td.textContent=v;tr.appendChild(td);
+    });
+    var td=document.createElement("td");
+    var del=document.createElement("button");
+    del.type="button";del.className="del";del.textContent="×";
+    del.setAttribute("aria-label","delete");
+    del.addEventListener("click",function(){records.splice(i,1);renderRecords();});
+    td.appendChild(del);tr.appendChild(td);
+    body.appendChild(tr);
+  });
+}
+var csvMsgShown=false;
+function renderCsvMsg(){
+  var el=$("csvMsg");if(!el)return;
+  el.textContent=csvMsgShown?dict().csvEmptyMsg:"";
+  el.className="csv-msg"+(csvMsgShown?" show":"");
+}
+$("recordBtn").addEventListener("click",function(){
+  records.push({L:S.L,m:S.m,ang:S.ang,g:S.g,T:periodActual()});
+  csvMsgShown=false;renderCsvMsg();
+  renderRecords();
+});
+$("csvBtn").addEventListener("click",function(){
+  if(!records.length){
+    csvMsgShown=true;renderCsvMsg();
+    $("recordBtn").focus({preventScroll:true});
+    return;
+  }
+  csvMsgShown=false;renderCsvMsg();
+  var lines=["length_m,mass_kg,angle_deg,g_m_s2,period_s"];
+  records.forEach(function(r){
+    lines.push([fmt(r.L,2),fmt(r.m,2),Math.round(r.ang),fmt(r.g,2),fmt(r.T,3)].join(","));
+  });
+  var blob=new Blob([lines.join("\n")],{type:"text/csv"});
+  var a=document.createElement("a");
+  a.href=URL.createObjectURL(blob);a.download="pendulum-records.csv";
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(function(){URL.revokeObjectURL(a.href);},2000);
+});
+
+/* ---------- main loop ---------- */
+var lastReal=performance.now();
+function frame(now){
+  var dtReal=Math.min(0.05,(now-lastReal)/1000);lastReal=now;
+  if(S.running&&!S.dragging){
+    var dtSim=dtReal*S.speed,steps=Math.max(1,Math.ceil(dtSim/(1/240))),h=dtSim/steps;
+    for(var i=0;i<steps;i++)step(h);
+    S.history.push({t:S.time,deg:S.theta*180/Math.PI});
+    while(S.history.length&&S.history[0].t<S.time-9)S.history.shift();
+  }
+  if(sw.running){
+    $("swTime").textContent=fmt((performance.now()-sw.startReal)/1000,2);
+    updateSwMeta();
+  }
+  render();
+  requestAnimationFrame(frame);
+}
+applyLang();
+renderRecords();
+updateReadouts();
+requestAnimationFrame(frame);
+</script>
+<script>
+(function(){
+var URL_W="https://yuereadsai.github.io/pendulum/";
+function isEn(){return document.documentElement.lang==="en";}
+function status(t){var e=document.getElementById("shareStatus");if(e)e.textContent=t;}
+function copy(msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_W).then(function(){status(msg)}).catch(function(){status(URL_W)})}else status(URL_W)}
+document.getElementById("copyLink").onclick=function(){copy(isEn()?"Link copied — share it with a friend.":"連結已複製，貼給朋友吧。")};
+var igPromise=null;
+function loadIg(){if(!igPromise){igPromise=fetch("https://yuereadsai.github.io/og-pendulum.png").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new File([b],"og-pendulum.png",{type:b.type||"image/png"})}).catch(function(){igPromise=null;return null})}return igPromise}
+function fallback(){copy(isEn()?"Link copied — open an IG Story and paste the link sticker.":"連結已複製——打開 IG 限動，貼上連結貼紙就可以了。")}
+["pointerdown","mouseenter","focus"].forEach(function(ev){document.getElementById("igShare").addEventListener(ev,function(){if(navigator.share&&navigator.canShare)loadIg()})});
+document.getElementById("igShare").onclick=function(){
+ if(!(navigator.share&&navigator.canShare)){fallback();return}
+ loadIg().then(function(f){
+  if(f&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"單擺為什麼這樣擺？ · 岳讀AI",text:"單擺為什麼這樣擺？ · 岳讀AI\n"+URL_W,url:URL_W});
+  fallback();
+ }).catch(function(e){if(e&&e.name==="AbortError")return;fallback()});
+};
+function usageHtml(){
+ return isEn()?
+  "<p><b>Stores none of your data</b>: this page records nothing you drag or tap.</p>"+
+  "<p><b>Input stays in your browser</b>: every simulation runs on your device; no uploads, no permissions.</p>"+
+  "<p><b>Purely static site</b>: no accounts, no ads.</p>"+
+  "<p><b>Made with AI</b>: for learning reference — verify before important decisions; report errors via IG @yue_cyuan.</p>"+
+  "<p><b>Sharing welcome</b>; teachers may use it as class material.</p>"
+ :"<p><b>不儲存你的資料</b>：這一頁不會記錄你拖了什麼、按了什麼。</p>"+
+  "<p><b>輸入只留在你的瀏覽器</b>：所有模擬都在你的裝置上即時計算，不上傳、不要求任何權限。</p>"+
+  "<p><b>純靜態網站</b>：沒有帳號、沒有廣告。</p>"+
+  "<p><b>與 AI 協作完成</b>：內容供學習參考，重要決定請自行查證；發現錯誤歡迎到 IG @yue_cyuan 回報。</p>"+
+  "<p><b>歡迎分享</b>，老師也可以拿來當教材。</p>";
+}
+var modal=document.getElementById("usageModal");
+document.getElementById("usageBtn").onclick=function(){document.getElementById("usageBody").innerHTML=usageHtml();modal.classList.add("show");};
+document.getElementById("usageClose").onclick=function(){modal.classList.remove("show");};
+modal.addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+})();
+</script>
+</body>
+</html>
