@@ -1,0 +1,1545 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>為什麼前面沒車，還是會塞車？ · 岳讀AI｜岳朝泉 Brady</title><meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<meta name="description" content="點車急煞、換到駕駛座，從 300 公尺環道觀察車距和車速如何改變車流。點選塞車波上的紅點，回到那一秒，看幽靈塞車怎麼形成。">
+<link rel="canonical" href="https://yuereadsai.github.io/traffic/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://yuereadsai.github.io/traffic/">
+<meta property="og:title" content="為什麼前面沒車，還是會塞車？ · 岳讀AI">
+<meta property="og:description" content="點車急煞、換到駕駛座，從 300 公尺環道觀察車距和車速如何改變車流。點選塞車波上的紅點，回到那一秒，看幽靈塞車怎麼形成。">
+<meta property="og:image" content="https://yuereadsai.github.io/og-traffic.png?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="為什麼前面沒車，還是會塞車？ · 岳讀AI">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="為什麼前面沒車，還是會塞車？ · 岳讀AI">
+<meta name="twitter:description" content="點車急煞、換到駕駛座，從 300 公尺環道觀察車距和車速如何改變車流。點選塞車波上的紅點，回到那一秒，看幽靈塞車怎麼形成。">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-traffic.png?v=1">
+<meta name="twitter:image:alt" content="為什麼前面沒車，還是會塞車？ · 岳讀AI">
+<style>:root{--paper:#f6f0e4;--paper2:#efe5d2;--card:#fffaf0;--ink:#241a12;--muted:#6f5f4e;--line:#ddcfb6;
+--red:#c8401f;--red-deep:#9c2d12;--red-soft:#f3d9c8;--gold:#b07d2b;--good:#3f6b3a;
+--xray:#221812;--xray2:#2e2016;--xink:#f6ead6;--xmuted:#c4ab8a;--xline:#4a3722;
+--shadow:0 14px 34px rgba(80,45,15,.13)}
+html[data-theme="dark"]{--paper:#17120e;--paper2:#1f1812;--card:#241b13;--ink:#f2e7d5;--muted:#b8a58c;
+--line:#43331f;--red:#e05c33;--red-deep:#f07a52;--red-soft:#4a2417;--gold:#d3a24d;--good:#8fc48a;
+--xray:#0f0b08;--xray2:#1a130d;--shadow:0 14px 34px rgba(0,0,0,.45)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans TC",system-ui,sans-serif;line-height:1.6;
+padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+background-image:radial-gradient(rgba(160,110,60,.07) 1px,transparent 1px);background-size:22px 22px}
+button,input{font:inherit;color:inherit}button{min-height:40px;cursor:pointer}
+button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,.xscan:focus-visible{outline:2.5px solid var(--red);outline-offset:2px}
+a{color:var(--red-deep)}
+.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.hbar{display:flex;align-items:center;gap:12px;padding:10px 0;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;color:var(--ink);min-height:40px}
+.seal{width:40px;height:40px;background:#fff;color:var(--red);border:2px solid var(--red);display:grid;place-items:center;font-family:"Noto Serif TC",serif;font-weight:900;font-size:22px;border-radius:7px;flex:none}
+html[data-theme="dark"] .seal{background:var(--card)}
+.brand b{font-family:"Noto Serif TC",serif;font-size:19px;display:block;line-height:1.15}
+.brand small{color:var(--muted);letter-spacing:.14em;font-size:10.5px}
+.jtag{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.18em;color:var(--red-deep);border:1px solid var(--red);border-radius:999px;padding:4px 11px}
+.hsp{flex:1}
+.hbtn{background:var(--card);border:1px solid var(--line);border-radius:9px;padding:7px 13px;font-size:13.5px;font-weight:700;text-decoration:none;color:var(--ink);display:inline-flex;align-items:center;min-height:40px}
+.hbtn:hover{border-color:var(--red);color:var(--red-deep)}
+:root{--paper:#f4f6f2;--card:white;--ink:#102d36;--red:#cb482a;--red-deep:#ab371f;--muted:#46616b;--line:#ccd9d7;--soft:#e1f2ed;--sea:#00685b}
+html[data-theme=dark]{--paper:#0e1c25;--card:#182d38;--ink:#eef7f5;--muted:#b6ced1;--red-deep:#ffa786;--line:#385360;--soft:#143d40;--sea:#8ef3d7}
+.hbar{padding:8px 18px}.wrap{max-width:1100px}
+button,.hbtn{border-radius:10px;background:var(--card);border:1px solid var(--line);font-weight:700;min-height:44px;touch-action:manipulation;padding:7px 12px}
+button:hover{border-color:var(--sea)}button:active{transform:scale(.98)}
+h1,h2,p{margin:0}h1{font:900 clamp(24px,3.8vw,43px)/1.25 serif;letter-spacing:-.03em;text-wrap:balance}h1 span{color:var(--red-deep)}
+.intro{margin:24px 0 16px}.intro p{margin-top:6px;color:var(--muted)}
+.lab,details{border:1px solid var(--line);background:var(--card);border-radius:18px;overflow:hidden}
+.lab{display:grid;grid-template-columns:1.85fr 1fr;box-shadow:0 12px 35px #0b37410a}
+.stage{background:#112e3c;color:white;min-width:0}
+.strip,.row,.legend{display:flex;align-items:center;gap:8px}.strip{justify-content:space-between;padding:11px 17px;font:700 13px monospace;letter-spacing:.05em;color:#afe8db}
+canvas{width:100%;display:block;touch-action:manipulation;cursor:pointer}
+.deck{padding:12px 16px 16px}.row>*{flex:1;min-width:0}.row button{font-size:15px;padding-inline:5px}
+.row .hot{background:#ffb948;color:#222e36;border:0;flex:1.65}
+.deck button:not(.hot){background:#214757;border-color:#456474}
+.legend{justify-content:space-between;font-size:14px;margin-bottom:10px}
+.legend b{color:#ffd054}.legend strong{color:#ffaba2}
+input{width:100%;margin:0;accent-color:#ffbf52;min-height:40px} .row output{flex:none;white-space:nowrap;font:14px monospace}
+aside{padding:20px;display:flex;flex-direction:column;gap:13px}
+h2{font-size:19px}small,footer{color:var(--muted)}
+button[aria-pressed=true]{background:var(--soft);border-color:var(--sea);color:var(--sea)}
+.stats{display:flex;gap:12px}.stats div{flex:1;border-top:1px solid var(--line);padding-top:9px}
+.stats b{display:block;font:700 25px monospace;margin-top:5px}.stats b span{font-size:14px}
+.note{background:var(--soft);padding:14px;border-radius:12px;font-size:15px}.note b{display:block;color:var(--sea);margin-bottom:3px}
+#compare{margin-top:auto;color:var(--sea)}
+#pair{padding-top:18px;scroll-margin-top:75px}#pair canvas{border-radius:14px;cursor:default;background:#122f3d}
+details{margin:14px 0;padding:13px 18px}summary{cursor:pointer;font-weight:bold}details p,#pair p{margin:10px 0}
+footer{text-align:center;font-size:13px;margin:24px 0}
+@media(max-width:840px){.lab{display:block}.wrap{max-width:660px;padding:0 12px}.hbar{padding:6px 12px}.jtag{display:none}aside{padding:14px;gap:10px}.intro{margin:14px 2px}.intro p{font-size:14px}}
+@media(max-width:540px){.hbar{gap:5px}.brand{gap:5px}.brand b{font-size:15px}.brand small{font-size:8px}.seal{width:31px;height:33px}.hbtn{font-size:12px;padding:6px;min-width:34px;justify-content:center}.deck{padding:9px}.legend{font-size:12px}.strip{font-size:11px;padding:9px}.row{gap:5px}.row button{font-size:14px}.wrap{padding-inline:8px}.lab{border-radius:13px}h1{font-size:clamp(19px,5.65vw,28px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(max-width:359px){.hbar{gap:3px}.brand small{letter-spacing:0}.brand b{font-size:12px}.hbtn{padding:4px;font-size:11px}.seal{width:26px}.brand small{font-size:7px}}
+[hidden]{display:none!important}
+#views{scroll-margin-top:70px;margin:12px 0;gap:2px;background:var(--line);border-radius:13px;padding:3px}
+#views button{border:none;color:var(--muted);background:var(--card)}
+#views button[aria-pressed=true]{background:#174657;color:#fff}
+#views button:first-child{border-radius:10px 4px 4px 10px}#views button:last-child{border-radius:4px 10px 10px 4px}
+#views button:nth-child(2){border-radius:4px}
+#pilot{margin-bottom:10px}#pilot button[aria-pressed=true]{background:#9ef1d8;color:#103944;border-color:#9ef1d8}
+#pilot .row{gap:6px}#pilot small{color:#bce2ea;display:block;margin:0 0 6px}
+#pilot button{line-height:1.3}#pilot button span{display:block;font-size:12px}
+#brief{padding:10px 15px;font-size:14px;background:#1c4353;color:#ffe5aa}
+#match{padding:12px;background:var(--soft);border-radius:12px}
+#match p{font-size:14px;margin:6px 0}
+#match button{width:100%;background:var(--sea);color:var(--card);border:0}
+#score{padding:10px 14px;background:#092633;line-height:1.4}
+#score b{color:#ffcc6f}#score div{display:flex;justify-content:space-between;gap:8px}
+#score small{color:#b4e5da;display:block;font-size:13px}
+#score progress{width:100%;height:7px;accent-color:#67dec4}
+#city{aspect-ratio:36/23}
+#driveHint{font-size:14px;margin:0 0 9px;color:#ffe3af}
+.wrap{max-width:1200px}.lab{grid-template-columns:minmax(0,2.1fr) minmax(310px,1fr)}
+.intro{margin:18px 0 8px}
+@media(max-width:840px){.wrap{max-width:700px}#views{margin:8px 0}#views button{font-size:14px}.intro{margin:10px 2px 5px}#score{font-size:14px}#pilot button{min-height:48px}}
+@media(max-width:370px){#views button,#pilot button{font-size:12px}#driveHint,#brief{font-size:13px}}
+#quick,#pulse{padding:5px 10px;min-height:40px;background:#1e4756;color:#ffda8b;border-color:#678788;font:700 14px system-ui}
+.strip{padding:5px 12px}
+#wave{display:flex;align-items:center;gap:10px;justify-content:space-between;background:#1c4353;color:#b4e5da;font-size:14px;padding:6px 12px}
+#pulse{flex:none}
+#gears button[aria-pressed=true]{box-shadow:inset 0 -3px 0 #35ae98}
+#tools{display:grid;grid-template-columns:repeat(5,1fr);gap:5px}
+#tools button{font-size:14px;line-height:1.25;padding:6px 2px;min-width:0}
+#tools button[aria-pressed=true]{color:#102f40;background:#9cead4}
+#tools svg{display:block;margin:0 auto 4px;width:34px;height:27px}
+#workbench{margin-bottom:10px}
+#tip{font-size:14px;color:#bfe4ed;min-height:26px;margin:7px 0 0}
+#options{display:flex;gap:6px;flex-wrap:wrap}
+#options button{flex:auto;padding:6px;font-size:14px}
+#options:not(:empty){margin-top:6px}
+.strip{font-variant-numeric:tabular-nums;min-height:44px}
+#timer{font-size:14px;white-space:nowrap;color:#fff}
+#history{padding:8px 12px;background:#0b2330;border-radius:10px;margin:8px 0}
+#history small{color:#acd7df}
+#history .row{justify-content:space-between}
+#time{flex:1}
+#transport{margin-top:8px}
+#transport button{font-size:14px}
+#clear{color:#cdf2e5;border:0;background:none;font-size:14px;padding:3px;min-height:40px}
+#optional{padding:0;margin:0;border-radius:12px}
+#optional summary{padding:12px 14px;font-size:15px}
+#match{border-radius:0}
+#roadScene{background:#183e4b;padding:8px 14px;color:#ffe5a5;font-size:14px}
+@media(max-width:390px){#tools button,#options button,#transport button{font-size:12px}#tip{font-size:13px}.strip{padding:3px 10px}.row .hot{flex:1.3}}
+#limitPanel{border-radius:12px;background:#0a2330;padding:9px 12px 3px;margin:0 0 10px}
+#limitPanel label{font-size:14px;color:#c0eee1;display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;align-items:center}
+#limitPanel output,#actual{font-variant-numeric:tabular-nums;white-space:nowrap}
+#limitPanel output{font-weight:bold;color:white}
+#limitPanel .adjust{display:flex;align-items:center;gap:9px}
+#limitPanel button{height:40px;min-width:40px;padding:0;font-size:20px}
+#limitPanel input{min-width:0;flex:1;accent-color:#79e2c9;cursor:pointer}
+#limitWhy{display:block;font-size:13px;color:#b5d0dc;padding:3px 0}
+#actual{font-size:14px;color:#ffcf6e;font-weight:700;letter-spacing:0}
+#brake{background:#ffbe4b;touch-action:manipulation}
+#brake.pressed{background:#ff725b;color:#211820;box-shadow:inset 0 -4px #b33c28}
+#city{user-select:none;-webkit-touch-callout:none}
+#speed{font-variant-numeric:tabular-nums}
+.strip{letter-spacing:0;gap:5px;flex-wrap:wrap}
+#clear{font-size:13px}
+@media(max-width:540px){#road{display:none}#actual{font-size:13px}#limitPanel{padding:7px 9px 4px}#limitPanel label{font-size:13px}#limitWhy{font-size:12px}#tools button{min-height:54px}#tip{min-height:20px}#workbench{margin-bottom:6px}.legend{margin-bottom:6px}}
+#skins{padding:6px 10px;gap:6px;background:#0e2837}
+#skins button{min-height:40px;border-color:#456474;background:#193d4e;color:#daeced;padding:5px 2px;font-size:14px}
+#skins button[aria-pressed=true]{background:#a2ecd6;color:#173542}
+#skins #unlock{background:#47295b;border-color:#bb87de;color:#ffe29d;font-weight:900}
+#bonus{width:min(700px,96vw);max-width:none;max-height:95dvh;background:#112d3b;color:#fff;border:1px solid #7baeb9;border-radius:18px;padding:12px;margin:auto}
+#bonus::backdrop{background:#07121fd9}
+#bonus button{background:#25495c;border-color:#5b8297;color:white}
+#bonus .strip{font-size:15px;color:#9ff5d7}
+#bonus #boost{background:#ffca63;color:#33213c}
+#bonus #gameBrake{background:#f98569;color:#291620}
+#bonus h2{color:#ffe5a5;font-size:19px}
+#bonus p{font-size:14px;margin:8px 0}
+#bonus small{display:block;font-size:13px;color:#c1dce5;margin-top:10px}
+#track{width:min(100%,85vh);margin:auto;border-radius:10px}
+#dismiss{flex:none}
+#counts button{padding-inline:0}
+@media(max-width:410px){#skins button,#counts button,#bonus .row button{font-size:12px}#skins{padding:6px}#bonus{padding:9px}}
+#cabnav{background:#0c2230;padding:8px 12px}
+#cabnav button,#cabProps button{font-size:14px;min-height:44px;padding:5px 2px;background:#1d4252;color:#ccf0eb;border:1px solid #487180}
+#cabnav #exitSeat{background:#ffe09c;color:#143448}
+#cabProps{margin-top:8px}
+#cabProps small{color:#bddee5;font-size:13px}
+#cabProps .row{margin-top:4px}
+#pilot{margin-bottom:8px}
+#reviewBar{background:#193e51;display:flex;align-items:center;justify-content:space-between;gap:6px;color:#ffe59f;padding:6px 12px;font-size:14px}
+#toNow{background:#214757;color:#fff;border-color:#6991a1;padding:5px 10px;font-size:14px}
+#city{scroll-margin-top:75px}
+#attractions{padding:12px;margin:0}
+#attractions div{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:10px}
+#attractions button{font-size:14px;padding:4px}
+#lens{font-size:14px!important;color:#ffda81!important}
+#bonus .strip{padding:4px 0}
+
+@media(max-width:420px){#cabnav{padding:6px}#cabnav button,#cabProps button,#gears button{font-size:12px}#cabProps small{font-size:12px}#driveHint{font-size:13px}#bonus .strip{font-size:13px}}
+#share{margin-top:28px;border:1px solid var(--line);background:var(--card);text-align:center;border-radius:16px;padding:22px 12px 10px}
+#share h2{font-size:17px;margin:0 0 12px}
+.share-btns{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+.share-btn:hover{color:var(--red);border-color:var(--red)}
+.share-btn svg{width:18px;height:18px}
+.share-hint{font-size:13px;min-height:24px;color:var(--sea);overflow-wrap:anywhere;margin-top:7px}
+@media(max-width:540px){.share-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.share-btn{padding-inline:4px}}
+#usage{font-size:14px;text-decoration:underline;color:var(--sea);background:none;border:none}
+#about{width:min(460px,92vw);padding:24px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:18px}
+#about::backdrop{background:#0a1b28c9}
+#about p{margin:14px 0}
+#about button{width:100%;background:var(--sea);color:var(--card)}
+</style></head><body><header><div class="wrap hbar">
+  <a class="brand" href="../"><span class="seal">岳</span>
+    <span><b data-zh="岳讀AI" data-en="YUE Reads AI">岳讀AI</b><small>YUE READS AI</small></span></a>
+  <span class="jtag">JOURNEY 12</span><span class="hsp"></span>
+  <button class="hbtn" id="langBtn" type="button">EN</button>
+  <button class="hbtn" id="themeBtn" type="button">暗色</button>
+  <a class="hbtn" href="https://chaocyuanyue.github.io/" data-zh="個人網站" data-en="Website">個人網站</a>
+  <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG</a>
+</div></header>
+<main class="wrap">
+<div class="intro"><h1 data-zh="為什麼前面沒車，還是會塞車？" data-en="Why do traffic jams appear out of nowhere?"></h1>
+<p data-zh="點一輛車，看看它前後的車流。" data-en="Tap a car to see the traffic around it."></p></div>
+<div id="views" class="row"><button data-zh="① 空中看車流" data-en="① Overhead"></button><button data-zh="② 換我開車" data-en="② Drive"></button><button data-zh="③ 追蹤塞車波" data-en="③ Trace waves"></button></div>
+<div class="lab">
+<section class="stage">
+<div class="strip"><button id="quick"></button><button id="clear"></button><span id="actual"></span><output id="timer"></output><span id="road"></span></div>
+<div class="row" id="skins"><button data-zh="晴日" data-en="Day"></button><button data-zh="櫻花" data-en="Bloom"></button><button data-zh="霓虹夜" data-en="Neon"></button><button id="unlock" data-zh="∞ 無限速" data-en="∞ Turbo"></button></div>
+<canvas width="1440" height="920" id="city" role="img"></canvas>
+<div class="row" id="cabnav" hidden>
+<button id="exitSeat" data-zh="↖ 回全景" data-en="↖ Map"></button>
+<button id="hopBack" data-zh="換後車" data-en="Car behind"></button>
+<button id="mirror"></button>
+<button id="hopFront" data-zh="換前車" data-en="Car ahead"></button></div>
+<div id="reviewBar" hidden><span id="reviewText"></span><button id="toNow" data-zh="回到最新" data-en="Go live"></button></div>
+<div id="wave"><span id="chartHint"></span><button id="pulse" data-zh="前方急煞" data-en="Hazard"></button></div><div id="roadScene" hidden></div><div id="score" hidden></div>
+<div class="deck">
+<div id="pilot" hidden>
+<p id="driveHint"></p><div class="row" id="gears">
+<button data-zh="慢行" data-en="Slow"></button><button data-zh="緩行" data-en="Ease off"></button><button data-zh="正常跟車" data-en="Cruise"></button><button data-zh="前方急煞" data-en="Hazard"></button>
+</div></div>
+<div id="workbench"><div id="tools"><button><svg viewBox="0 0 36 28" aria-hidden="true"><rect x="3" y="5" width="30" height="18" rx="6" fill="#ffcb58"/><rect x="9" y="7" width="19" height="14" rx="4" fill="#203847"/><path d="M14 7h9v14h-9z" fill="#ffcb58"/></svg><span data-zh="點車煞車" data-en="Brake"></span></button><button><svg viewBox="0 0 36 28" aria-hidden="true"><rect x="2" y="5" width="32" height="18" rx="6" fill="#122733"/><circle cx="11" cy="14" r="6" fill="#ff7264"/><circle cx="25" cy="14" r="6" fill="#51e7ab"/></svg><span data-zh="紅綠燈" data-en="Lights"></span></button><button><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M5 25h26L21 3h-6z" fill="#ff813a"/><path d="M10 15h16l2 5H8z" fill="#fff"/><rect x="2" y="23" width="32" height="4" rx="2" fill="#ffbd56"/></svg><span data-zh="施工區" data-en="Works"></span></button><button><svg viewBox="0 0 36 28" aria-hidden="true"><ellipse cx="16" cy="19" rx="13" ry="8" fill="#ffd348"/><circle cx="24" cy="10" r="8" fill="#ffe067"/><path d="M29 10h7l-6 5" fill="#ff8125"/><circle cx="25" cy="8" r="1.8" fill="#132a38"/><ellipse cx="13" cy="19" rx="7" ry="4" fill="#e9a530"/></svg><span data-zh="小鴨過街" data-en="Ducks"></span></button><button><svg viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="14" r="12" fill="none" stroke="#9edafa" stroke-width="3"/><path d="M6 11L18 15L30 11M18 15V25" stroke="#9edafa" stroke-width="4" fill="none"/><circle cx="18" cy="15" r="5" fill="#ffbb52"/></svg><span data-zh="搭便車" data-en="Ride"></span></button></div><div id="tip" role="status"></div><div id="options"></div></div><div id="legend" class="legend"><b data-zh="◆ 目前選的車" data-en="◆ Selected car"></b><strong data-zh="▰ 紅帶＝慢車區" data-en="▰ Slow zone"></strong><span data-zh="順時針 ↻" data-en="Clockwise ↻"></span></div>
+<div class="row"><button class="hot" id="brake"></button><button id="pause"></button><button id="reset" data-zh="↺ 重來" data-en="↺ Reset"></button></div>
+<div id="cabProps" hidden><small data-zh="改變路況 · 新道具放在車前 45 公尺" data-en="New props appear 45 m ahead"></small><div class="row">
+<button id="cablight"></button><button id="cabwork"></button><button id="cabduck"></button>
+</div></div>
+<div id="limitPanel" style="margin-top:10px">
+<label for="limit"><span data-zh="全路段速限" data-en="Road speed limit"></span><output id="limitText" for="limit"></output></label>
+<div class="adjust"><button id="less">−</button><input id="limit" type="range" min="10" max="150" step="0.1" value="43.2"><button id="more">＋</button></div>
+<small id="limitWhy"></small></div>
+<div id="history" hidden><div class="row"><small data-zh="拖動回看最近 60 秒" data-en="Review up to 60 s"></small><button id="live" data-zh="回到最新" data-en="Go live"></button></div><input id="time" type="range" min="0" max="0" step=".1" value="0"></div>
+<div class="row" id="transport"><button id="rewind"></button><button id="step" data-zh="＋ 1 秒" data-en="+ 1 sec"></button><button id="speed"></button><button id="view"></button></div>
+</div></section>
+<aside>
+<h2 data-zh="300 公尺環道 · 換個車距" data-en="300 m loop · Change the gap"></h2>
+<div class="row" id="counts"><button>6</button><button>10</button><button>16</button><button>18</button><button>20</button></div>
+<small id="gap"></small>
+<div class="stats"><div><small data-zh="黃車時速" data-en="Lead speed"></small><b id="velocity"></b></div><div><small data-zh="慢車數" data-en="Slow cars"></small><b id="slow"></b></div></div>
+<details id="attractions"><summary data-zh="探索地圖 · 7 個地標" data-en="Explore 7 landmarks"></summary><div id="places"></div></details>
+<details id="optional"><summary data-zh="加碼玩 · 30 秒救援挑戰" data-en="Extra · 30-second rescue"></summary><div id="match">
+<p data-zh="前方第 4 輛車急煞。試著提早放慢，讓全隊少點走走停停，同時保持行進距離。" data-en="The fourth car ahead brakes. Ease off early to reduce slow driving while keeping the fleet moving."></p>
+<div id="levels" class="row"><button>16</button><button>18</button><button>20</button></div>
+<p id="best"></p><button id="launch" data-zh="開始新挑戰 ↗" data-en="Start a new run ↗"></button></div></details>
+<div class="note" role="status" id="hint"></div>
+<button id="compare"></button>
+</aside></div>
+<details><summary data-zh="路況怎麼改變車流？" data-en="How do road tools affect traffic?"></summary>
+<p data-zh="選工具，再點環道放置或移動。各能放一處，也可以混用。紅燈會攔下還來得及停的車，切綠燈就放行。橘色路段長 30 公尺，車在區內的速度上限可調。小鴨會先等路清空，再花 6 秒過街。試試撤掉施工區，看看慢車區會不會一起消失。" data-en="Select a tool and tap the loop to place or move it. Use one of each together. Red holds approaching traffic. Green releases it. The orange stretch covers 30 m with a configurable speed cap. Ducks wait for a gap and cross for six seconds. Watch the queue after removing the work zone."></p>
+<p data-zh="一般跟車與路況在每個整秒更新。已經貼近停止線的車會先通過。施工區按每秒開始時的位置判斷。這些是簡化示意，並未模擬真實的號誌時相或煞停距離。點「清空路況」可移除道具，現有車流會繼續行駛。回看時修改路況會從當時重新推算。" data-en="Traffic and road settings update on whole seconds. Cars already at the line pass first. Zone limits use positions at the start of each step. Signal timing and stopping distances are simplified. Clear removes props without resetting traffic. Editing history branches from that moment."></p></details>
+<details><summary data-zh="怎麼開車？挑戰怎麼算？" data-en="How do I drive and how is the challenge scored?"></summary>
+<p data-zh="用「點車煞車」讓指定車輛減速，或用「搭便車」直接進入駕駛座。兩種操作都會把選中的車標成黃色。切到駕駛座後，用三個速度上限控制黃車，前車太近時系統會自動減速。「前方急煞」讓前面第 4 輛車煞車。「急煞」立即控制自己的車。車速設定於下一個整秒生效，播放倍率只改變觀看快慢。點後照鏡看後方，點最近的車換座，點小地圖回全景。自由玩時，也能在「追蹤塞車波」點車線，回看那一秒的駕駛座。換車不會改變原車設定。彎道與透視經過簡化，前後車距以儀表為準。" data-en="Use Brake to slow a car or Ride to enter without braking. Your selection turns yellow. Set a speed cap. The model also slows for a close car ahead. Hazard brakes the fourth car ahead. Brake slows your car immediately. Limits apply next second. Playback speed changes only how fast time passes. Tap the mirror to look back, the car to ride along or the inset to return to the map. In free play, tap a path in Trace waves to ride at that second. Switching cars preserves speed settings. Perspective and bends are stylised. Read gaps on the dash."></p>
+<p data-zh="新挑戰會重設車流，先等你選擇速度。兩隊的起步車距和前方急煞完全相同。對照隊維持正常跟車，你可隨時改變速度。選慢行或緩行後，試著在第 8 秒左右恢復正常跟車。倒帶可以換一種開法。" data-en="A new challenge resets the road and waits for your choice. Both fleets start with identical gaps and a single brake event. The reference fleet cruises. Try easing off for about eight seconds, then resume cruising. Rewind to try a different approach."></p>
+<p data-zh="從第 1 秒到第 31 秒，每有一輛車低於 10 km/h 持續一秒，就累加 1 車秒。全隊慢行車秒少於對照隊，且全隊總行程至少達對照的 98%，就完成挑戰。98% 是遊戲目標。紀錄只保留到重新整理。這些操作只用來理解模型，不能當道路駕駛建議。" data-en="Over 30 intervals starting at second 1, each car below 10 km/h adds one car-second per second. Reduce the total while covering at least 98% of the reference fleet distance. This threshold is a game rule. Records last until reload. This model is not driving advice."></p></details>
+<section hidden id="pair"><h2 data-zh="同一腳煞車，兩種結果" data-en="One brake, two outcomes"></h2>
+<p data-zh="兩邊同時起跑。注意紅帶消失的時間，還有黃車離開後，誰接著慢下來。" data-en="Watch when each red band fades and who slows down after the yellow car leaves."></p>
+<canvas width="1440" height="640" id="twins" role="img"></canvas>
+<div class="row"><button id="resumePair"></button><button id="again" data-zh="↺ 重來" data-en="↺ Reset"></button><input type="range" style="min-width:60px" hidden id="both" min="0" max="0" step=".1" value="0"><output id="bt"></output></div>
+<p id="result"></p></section>
+<details><summary data-zh="為什麼車往前，塞車卻往後？" data-en="Why does a jam travel backwards?"></summary>
+<p data-zh="想像排隊買飲料。前面的人停下來，你跟著停，你身後的人再停。每個人都朝櫃台前進，「輪到誰停」卻往隊尾傳。" data-en="Think of a queue. The person in front stops, then you stop, then the person behind you stops. People move towards the counter while the stop travels back."></p>
+<p data-zh="試試 20 輛，按下煞車，等 8 秒再暫停，按幾次「＋ 1 秒」。紅帶標出低於 10 km/h 的車，從車頂的顏色看，慢下來的已經換成別輛車了。即使沒有固定障礙，車流也可能形成走走停停的波，這就是幽靈塞車。" data-en="With 20 cars, pause 8 seconds after braking and step forward. The red band marks cars below 10 km/h. Look at the roof colours to see who is slowing now. Stop-and-go waves can form without a fixed obstacle. This is a phantom jam."></p></details>
+<details><summary data-zh="這個實驗怎麼算？跟真實道路有什麼不同？" data-en="How does this model differ from a real road?"></summary>
+<p data-zh="環道一圈 300 公尺，車長 4.5 公尺。速限可調到 150 km/h，僅用於比較，不考慮彎道抓地力。每秒重新決定車速，最多加速 2.5 m/s，下一秒走的距離不能超過前方空隙減 2 公尺，也要遵守路段和個別車輛的速限。車多時，調高上限也可能跑不快。" data-en="The 300 m loop has 4.5 m cars. The 150 km/h setting is illustrative and ignores cornering limits. Speeds update each second and can rise by at most 2.5 m/s per update. Cars obey road and individual caps and may travel no farther than the available gap minus 2 m. Dense traffic can limit speed even if you raise the cap."></p>
+<p data-zh="手動急煞會立即減速，在 0.4 個模擬秒內停住，從按下算起至少 1.2 秒後才會在整秒重新起步。這是為了看清車流反應而設計的快速動作，不能用來估算真車煞停距離。挑戰的前方事件與雙路對照使用固定的三秒減速，方便重複比較。" data-en="Manual braking begins immediately and stops the car within 0.4 simulated seconds. It can resume on a whole second at least 1.2 seconds after the tap. This deliberately fast action demonstrates the response of traffic, not real stopping distances. The scripted incident and twin-road experiment use a fixed three-second slowdown for repeatability."></p>
+<p data-zh="紅帶表示時速低於 10 公里的車，這是方便觀察的門檻。單線模型不考慮換道或個別駕駛差異，僅供教學。" data-en="Red marks speeds below 10 km/h for visibility. This single-lane teaching model leaves out lane changes and individual driving differences."></p>
+<a href="https://doi.org/10.1088/1367-2630/10/3/033001" target="_blank" rel="noopener">Sugiyama et al. (2008) · Traffic jams without bottlenecks ↗</a></details>
+  <section id="share">
+    <div class="share-box">
+      <h2 data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+      <div class="share-btns">
+        <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Ftraffic%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z" fill="currentColor"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="share-btn" id="shareThreads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fyuereadsai.github.io%2Ftraffic%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c0 2.8 1.2 4.5 3 4.5 2.3 0 3.3-2.4 3.3-4.9C21.5 7 17.6 3.5 12 3.5 6.8 3.5 3 7.3 3 12s3.8 8.5 9 8.5c2.4 0 4.4-.8 5.9-2.2"/></svg>
+          <span>Threads</span>
+        </a>
+        <button class="share-btn" id="shareIg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="shareIg">IG 限動</span>
+        </button>
+        <button class="share-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+          <span id="copyLabel" data-i18n="shareCopy">複製連結</span>
+        </button>
+      </div>
+      <p class="share-hint" id="shareHint" aria-live="polite"></p>
+    </div>
+  </section>
+<footer>岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)　<button id="usage" data-zh="使用說明" data-en="About this site"></button></footer>
+<dialog id="about" aria-labelledby="aboutTitle">
+<h2 id="aboutTitle" data-zh="使用說明" data-en="About this site"></h2>
+<p data-zh="岳讀AI 是託管在 GitHub Pages 的靜態網站。車流模擬只在你的瀏覽器裡執行，本站不儲存你的個人資料。重新整理後，實驗進度與挑戰紀錄會清空。" data-en="YUE Reads AI is a static site hosted on GitHub Pages. The simulation runs in your browser. We do not store personal information. Reloading clears your progress and scores."></p>
+<p data-zh="作者與 AI 協作製作，僅供學習參考，請自行核對內容。模擬的車速與煞停距離經過簡化，請勿用於實際駕駛。" data-en="Created by the author with AI for learning. Please verify the information independently. Speeds and braking distances are simplified and should never guide real driving."></p>
+<p><span data-zh="發現錯誤，歡迎透過 Instagram 回報給 " data-en="Report errors on Instagram to "></span><a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">@yue_cyuan</a></p>
+<form method="dialog"><button data-zh="關閉" data-en="Close"></button></form>
+</dialog>
+</main>
+<dialog id="bonus" aria-labelledby="bonusName">
+<div class="row"><h2 id="bonusName" data-zh="∞ 無限速 · 追撞彩蛋" data-en="∞ Turbo · Bumper cars"></h2><button id="dismiss" data-zh="✕ 回實驗" data-en="✕ Exit"></button></div>
+<div class="strip"><span data-zh="黃車" data-en="Your car"></span><span id="raceSpeed"></span><span id="hits"></span><button id="lens"></button></div>
+<canvas id="track" width="1440" height="920"></canvas>
+<p id="news"></p>
+<div class="row"><button id="boost" data-zh="⚡ 加速" data-en="Boost"></button><button id="gameBrake" data-zh="急煞" data-en="Brake"></button><button id="gamePause"></button><button id="gameReset" data-zh="重來" data-en="Reset"></button></div>
+<small data-zh="獨立遊戲 · 黃車加速較快，所有車都關閉了自動跟車。碰撞效果與速度是遊戲設定，不代表取消速限就一定會撞車。原實驗已暫停。" data-en="Arcade only. Your car accelerates faster and automatic following is off for everyone. Speeds and impacts are fictional. Removing a speed limit alone does not guarantee a crash. Your experiment is on hold."></small>
+</dialog>
+<script>
+// Shared road model and overhead illustration
+// Each car updates once a second. Taps enter the next synchronous update.
+// Keep the last minute of states, including which car the user picked.
+const STOP=.4, HOLD=1.2
+function run(n,limit=43.2){
+ const x=Array.from({length:n},(_,i)=>300*i/n)
+ const v=x.map(()=>Math.min(limit/3.6,300/n-6.5))
+ return {n,frames:[{x,v,lead:0,until:x.map(()=>0),last:-1,taps:[],scene:{},limit,stop:x.map(()=>-10),release:x.map(()=>0),caps:x.map(()=>Infinity),slow:0,meters:0}],base:0,end:0}
+}
+function state(m,t,k=Math.floor(t)){
+ const f=m.frames[k-m.base]
+ if(!f.taps.length)return f
+ const until=f.until.slice(),caps=f.caps.slice(),stop=f.stop.slice(),release=f.release.slice()
+ let lead=f.lead,last=f.last,scene=f.scene,limit=f.limit
+ for(const e of f.taps)if(e.at<=t){
+  if(e.limit!==undefined)limit=e.limit
+  else if(e.instant){
+   lead=e.i
+   last=e.at
+   if(e.at>=release[lead]){stop[lead]=e.at;release[lead]=Math.ceil(e.at+HOLD)}
+   else release[lead]++
+  }
+  else if(e.scene)scene=e.scene
+  else if(e.cap!==undefined)caps[e.i]=e.cap
+  else {
+   until[e.i]=k+4
+   if(!e.hazard){lead=e.i;last=k+1}
+  }
+ }
+ return {...f,until,lead,last,caps,scene,limit,stop,release}
+}
+// Integrate the portion of the braking ramp in this one-second interval.
+// f.v is the speed at its left edge, including any carry from the previous step.
+function motion(f,i,k,dt){
+ const v=f.v[i],start=f.stop[i]-k
+ if(k>=f.release[i]||start>=dt)return {dx:v*dt,v,slow:v*3.6<10?dt:0}
+ const before=Math.max(0,start),remaining=Math.max(0,start+STOP-before)
+ if(!remaining||!v)return {dx:0,v:0,slow:dt}
+ const braking=Math.min(remaining,dt-before)
+ const end=v*Math.max(0,1-braking/remaining)
+ const slow=v*3.6<10?dt:Math.max(0,dt-before-remaining*(1-10/(3.6*v)))
+ return {dx:before*v+braking*(v+end)/2,v:end,slow}
+}
+function advance(m,t){
+ while(m.base+m.frames.length<=t){
+  const k=m.base+m.frames.length,f=state(m,k,k-1)
+  const moves=f.x.map((_,i)=>motion(f,i,k-1,1))
+  const x=f.x.map((p,i)=>(p+moves[i].dx)%300)
+  const scene={...f.scene}
+  if(scene.duck){
+   const duck=scene.duck
+   if(duck.start==null&&x.every(p=>separation(p,duck.d)>=3))scene.duck={...duck,start:k}
+   else if(duck.start!=null&&k>=duck.start+6)delete scene.duck
+  }
+  const v=x.map((p,i)=>{
+   const gap=(x[(i+1)%m.n]-p+300)%300-6.5
+   const delta=k<f.release[i]?0:k<f.until[i]?-4:2.5
+   return Math.max(0,Math.min(roadLimit(scene,p),f.limit/3.6,f.caps[i],gap,moves[i].v+delta))
+  })
+  // Integrate the 30 complete intervals after the initial brake.
+  const scoring=k>=2&&k<=31
+  const slow=f.slow+(scoring?moves.reduce((sum,m)=>sum+m.slow,0):0)
+  const meters=f.meters+(scoring?moves.reduce((a,m)=>a+m.dx,0):0)
+  m.frames.push({...f,x,v,taps:[],slow,meters,scene})
+  if(m.frames.length>61){m.frames.shift();m.base++}
+ }
+ m.end=Math.max(m.end,t)
+}
+function brakeAt(m,t,i,action={}){
+ const k=Math.floor(t),f=m.frames[k-m.base]
+ // A new input while reviewing branches from the displayed state.
+ m.frames.length=k-m.base+1
+ m.end=t
+ f.taps=f.taps.filter(e=>e.at<=t)
+ if(action.limit!==undefined)f.taps=f.taps.filter(e=>e.at!==t||e.limit===undefined)
+ f.taps.push({at:t,i,...action})
+}
+function sample(m,t){
+ const f=state(m,t)
+ return f.x.map((p,i)=>{
+  const m=motion(f,i,Math.floor(t),t%1)
+  return {d:p+m.dx,v:m.v,first:i===f.lead,i,braking:f.release[i]>t}
+ })
+}
+const pi=Math.PI,R=146,S=310,P=2*(S+pi*R)
+function point(d){
+ let a=((d/300%1+1)%1)*P
+ if(a<S)return [205+a,84,0]
+ a-=S
+ if(a<pi*R)return [515+R*Math.sin(a/R),230-R*Math.cos(a/R),a/R]
+ a-=pi*R
+ if(a<S)return [515-a,376,pi]
+ a=a-S
+ return [205-R*Math.sin(a/R),230+R*Math.cos(a/R),pi+a/R]
+}
+function box(c,x,y,w,h,r,fill,edge,width=1){
+ c.beginPath();c.roundRect(x,y,w,h,r)
+ if(fill){c.fillStyle=fill;c.fill()}
+ if(edge){c.strokeStyle=edge;c.lineWidth=width;c.stroke()}
+}
+function dot(c,x,y,r,col){
+ c.beginPath();c.arc(x,y,r,0,pi*2);c.fillStyle=col;c.fill()
+}
+function label(c,x,y,s,size,col){
+ c.textAlign='center';c.font='bold '+size+'px system-ui';c.fillStyle=col;c.fillText(s,x,y)
+}
+let landscape=0,attraction=-1,peekStart=0
+const centres=[[200,226,74,69],[534,227,53,63],[365,224,68,54]]
+function placeName(i){
+ return [T('風車','Windmill'),T('摩天輪','Ferris wheel'),T('咖啡店','Coffee shop'),T('鐘樓','Clock tower'),T('帆船湖','Sailboat lake'),T('籃球場','Basketball'),T('岳讀市','YUE CITY')][i]
+}
+function spotAt(x,y){
+ const inner=centres.findIndex(([a,b,w,h])=>Math.abs(x-a)<=w&&Math.abs(y-b)<=h)
+ if(inner>=0)return inner+4
+ return corners.findIndex(([u,v])=>Math.abs(x-u)<=46&&Math.abs(y-v)<=48)
+}
+function visit(i){
+ attraction=i;peekStart=performance.now()
+ if(bonus.open)paintGame()
+ else render()
+}
+for(let i=0;i<7;i++){
+ const b=document.createElement('button')
+ b.onclick=()=>{
+  modes(0)
+  $('city').scrollIntoView({block:'center',behavior:'instant'})
+  visit(i)
+ }
+ document.getElementById('places').appendChild(b)
+}
+function centreEffect(c,elapsed){
+ const [x,y,w,h]=centres[attraction-4],phase=still?.4:elapsed/2.2
+ c.save()
+ c.globalAlpha=still?1:Math.min(1,(2.2-elapsed)*4)
+ if(attraction===4){
+  for(let j=0;j<3;j++){
+   const s=(phase*2+j/3)%1
+   c.save();c.translate(x-34+j*35,y+25-18*(j%2))
+   c.strokeStyle='#dffff6';c.lineWidth=2;c.beginPath();c.ellipse(0,0,6+13*s,3+5*s,0,0,pi*2);c.stroke()
+   c.translate(-12+24*s,-Math.sin(s*pi)*37);c.rotate(s*pi-1.5)
+   poly(c,'#ff8c41',[-14,-6],[-5,0],[-14,6]);box(c,-8,-5,18,10,5,j===1?'#fff6c2':'#ff963c')
+   dot(c,5,-1,1.6,'#284959');c.restore()
+  }
+ }else if(attraction===5){
+  for(const k of [-1,1]){
+   const v=y+k*46
+   c.beginPath();c.arc(x,v,8,0,pi*2);c.strokeStyle='#fff';c.lineWidth=3;c.stroke()
+   for(let j=0;j<8;j++){
+    const a=j*pi/4,r=10+12*((phase*3)%1)
+    dot(c,x+r*Math.cos(a),v+r*Math.sin(a),2.6,'#ffe95d')
+   }
+  }
+ }else{
+  for(let j=0;j<5;j++){
+   const s=(phase*1.6+j*.2)%1
+   const u=x+(j-2)*57,v=y-47+(j%2)*96
+   for(let k=0;k<14;k++){
+    const a=k*pi/7,r=4+42*s
+    line(c,['#ffd86a','#ff87a3','#8eefff'][j%3],3,u+Math.cos(a)*r,v+Math.sin(a)*r+s*s*12,u+Math.cos(a)*(r+7),v+Math.sin(a)*(r+7)+s*s*12)
+   }
+  }
+ }
+ box(c,x-w,y-h,w*2,h*2,attraction===4?65:14,null,'#ffed93',3)
+ box(c,x-83,y+h-10,166,34,10,'#0c2836','#ffe090',2)
+ label(c,x,y+h+14,placeName(attraction),21,'#fff7da')
+ c.restore()
+}
+
+const corners=[[61,59],[659,59],[61,401],[659,401]]
+function landmarkTag(c){
+ if(attraction<0)return
+ const elapsed=(performance.now()-peekStart)/1000
+ if(elapsed>=2.2){attraction=-1;return}
+ if(attraction>=4){centreEffect(c,elapsed);return}
+ const [x,y]=corners[attraction]
+ const name=placeName(attraction)
+ c.save()
+ const dy=y<200?1:-1,dx=x<360?1:-1
+ c.globalAlpha=still?1:Math.min(1,(2.2-elapsed)*4)
+ box(c,x-42,y-42,84,84,19,null,'#ffe383',4)
+ const u=x+dx*117,v=y+dy*32
+ box(c,u-76,v-21,152,42,13,'#092635','#f8d377',2)
+ label(c,u,v+8,name,22,'#ffecab')
+ if(!still)for(let i=0;i<6;i++){
+  const a=elapsed+i*pi/3,b=48+7*Math.sin(i+elapsed*7)
+  dot(c,x+b*Math.cos(a),y+b*Math.sin(a),4,'#ffdd73')
+ }
+ c.restore()
+}
+const still=matchMedia('(prefers-reduced-motion: reduce)').matches
+const seasons=[
+ ['#89b998','#9fcd93','#206451','#368263','#74ad69','#435765','#5cbac0','#df9262','#e9deb6'],
+ ['#a5c4a7','#c5dbac','#af6176','#ee909e','#ffd6d5','#545569','#70bed7','#be736a','#fff0da'],
+ ['#122e46','#194356','#0b253c','#185368','#337571','#25334e','#125982','#563f77','#69d9ce']
+]
+function line(c,color,w,x,y,u,v){
+ c.beginPath();c.moveTo(x,y);c.lineTo(u,v);c.lineWidth=w;c.strokeStyle=color;c.stroke()
+}
+function landmarks(c,seconds){
+ const age=attraction<0||still?0:Math.min(2.2,(performance.now()-peekStart)/1000)
+ const spin=i=>attraction===i?pi*2*age/2.2:0
+ const dark=landscape===2, time=still?0:seconds,cream=dark?'#ffdd84':'#fff3cf'
+ c.save()
+ for(const [x,y] of corners){
+  box(c,x-36,y+21,74,15,7,'#11283f55')
+  box(c,x-35,y+18,70,12,6,dark?'#44978b':'#a4cb69')
+ }
+ // Windmill
+ c.save();c.translate(61,51)
+ poly(c,'#fff3ca',[-12,0],[12,0],[21,35],[-21,35])
+ poly(c,'#d65742',[-19,0],[0,-21],[19,0])
+ box(c,-6,19,12,16,5,'#673e34')
+ c.rotate(time*.95+spin(0))
+ for(let j=0;j<4;j++){
+  c.rotate(pi/2);line(c,'#663c39',4,0,0,0,-33)
+  box(c,-3,-35,11,25,2,cream,'#88473d',1.6)
+  for(let y=-30;y<-12;y+=6)line(c,'#bf6846',1.5,-2,y,7,y)
+ }
+ dot(c,0,0,7,'#a84939');dot(c,0,0,3,'#ffdd79');c.restore()
+ // Ferris wheel with freely hanging gondolas
+ c.save();c.translate(658,52)
+ for(const side of [-1,1])line(c,'#293c60',7,side*21,36,0,0)
+ c.beginPath();c.arc(0,0,31,0,2*pi);c.strokeStyle=cream;c.lineWidth=4;c.stroke()
+ for(let i=0;i<8;i++){
+  const angle=i*pi/4+time*.37+spin(1),x=31*Math.cos(angle),y=31*Math.sin(angle)
+  line(c,cream,2,0,0,x,y)
+  box(c,x-7,y-4,14,13,4,['#f3725c','#ffd655','#52dec8','#ac96ff'][i%4],'#293c60',1.5)
+  box(c,x-4,y-2,8,5,2,dark?'#ffe7a6':'#365069')
+ }
+ dot(c,0,0,8,'#f87954');dot(c,0,0,4,cream);c.restore()
+ // Coffee kiosk
+ c.save();c.translate(59,400)
+ box(c,-29,-13,58,40,3,'#ffdc9a','#774339',2)
+ box(c,-23,1,26,20,1,dark?'#ffb552':'#255263')
+ box(c,10,0,13,27,1,'#743b38')
+ for(let i=0;i<9;i++)box(c,-36+i*8,-17,8,17,3,i%2?'#fff6dd':'#ec5843')
+ box(c,-15,-36,29,18,8,cream,'#774339',2)
+ box(c,11,-33,10,10,4,null,cream,4)
+ for(let j=0;j<2;j++){
+  const age=(time*.55+spin(2)/pi+j*.5)%1
+  c.globalAlpha=1-age
+  dot(c,-3+5*Math.sin(age*6),-39-16*age,3+age*3,'white')
+ }
+ c.restore()
+ // Clock tower
+ c.save();c.translate(658,396)
+ box(c,-22,-7,44,39,3,'#e79c5d','#784937',2)
+ poly(c,'#22576a',[-29,-7],[0,-38],[29,-7])
+ line(c,'#f6dd76',3,0,-36,0,-45)
+ dot(c,0,1,19,'#673e34');dot(c,0,1,15,cream)
+ for(const a of [time*.08-1,time*.96+spin(3)])line(c,'#333853',3,0,1,11*Math.cos(a),1+11*Math.sin(a))
+ for(const x of [-12,0,12])box(c,x-3,21,6,10,2,dark?cream:'#714342')
+ c.restore()
+ // Small sailboat and two players rallying on the court.
+ c.save();c.translate(199+29*Math.sin(time*.6+spin(4)),224+17*Math.cos(time*.6+spin(4)))
+ c.rotate(.1*Math.sin(time*2))
+ poly(c,'#9b493b',[-21,8],[20,8],[11,16],[-12,16])
+ poly(c,cream,[-2,-20],[-2,5],[-17,5])
+ poly(c,'#ff8652',[1,-15],[1,5],[14,5]);c.restore()
+ const ballX=534+19*Math.sin(time*2+spin(5))
+ for(const k of [-1,1]){
+  const x=534+17*Math.sin(time*2+k*.6),y=227+34*k
+  dot(c,x+2,y+2,9,'#452d4155');dot(c,x,y,8,k===1?'#73d9ed':'#fff4ae');dot(c,x,y,5,'#683e38')
+ }
+ const arc=spin(5)
+ dot(c,ballX,227+28*Math.cos(time*3+arc*2),4.5+6*Math.sin(arc/2),'#ffef76')
+ if(dark){
+  for(let i=0;i<36;i++){
+   const [x,y,a]=point(300*i/36),u=x-38*Math.sin(a),v=y+38*Math.cos(a)
+   dot(c,u,v,6,'#ffd45f25');dot(c,u,v,2.6,cream)
+  }
+ }else if(landscape===1){
+  for(let i=0;i<42;i++){
+   c.save();c.translate((i*119+16*time+12*Math.sin(time+i))%720,(i*173+28*time)%460);c.rotate(time+i)
+   box(c,-4,-2,8,5,2,'#ffdae8');c.restore()
+  }
+ }
+ c.restore()
+}
+
+const park=document.createElement('canvas')
+park.width=1440;park.height=920
+function paintPark(){
+ const pal=seasons[landscape];let c=park.getContext('2d');c.setTransform(2,0,0,2,0,0)
+ box(c,0,0,720,460,0,pal[0])
+ for(let y=0;y<460;y+=23)for(let x=0;x<720;x+=23)dot(c,x,y,1,landscape===2?'#345071':'#adcda6')
+ for(const y of [26,434])box(c,0,y-6,720,12,0,landscape===2?'#29445e':'#e1d6ae')
+ for(const x of [165,360,555])box(c,x,0,14,460,0,landscape===2?'#29445e':'#e1d6ae')
+ box(c,0,220,720,18,0,landscape===2?'#29445e':'#ebdeb8')
+ function tree(x,y,s=10){
+  dot(c,x+4,y+6,s+1,'#1f604c55');dot(c,x,y,s,pal[2]);dot(c,x-2,y-3,s*.85,pal[3]);dot(c,x-4,y-5,s*.54,pal[4])
+ }
+ for(let i=0;i<24;i++)for(const y of [14,444])tree(13+i*30,y+4*Math.sin(i),9+i%4)
+ for(const x of [16,704])for(let i=0;i<12;i++)tree(x,57+i*31,10)
+ for(const [w,col] of [[88,landscape===2?'#142741':'#69927c'],[78,landscape===2?'#b78bf7':'#f2e9ca'],[62,'#334655'],[50,pal[5]]])
+  box(c,59,84,602,292,R,null,col,w)
+ c.setLineDash([11,10]);box(c,35,60,650,340,170,null,'#fdf1bd',2);c.setLineDash([])
+ for(let i=0;i<12;i++){
+  const [x,y,a]=point(i*25+12)
+  c.save();c.translate(x,y);c.rotate(a);c.strokeStyle='#e4ecdf';c.lineWidth=3;c.beginPath();c.moveTo(-5,12);c.lineTo(2,17);c.lineTo(-5,22);c.stroke();c.restore()
+ }
+ box(c,107,132,506,196,98,pal[1],pal[8],9)
+ box(c,136,164,130,126,60,pal[6],'#cde7cb',5)
+ for(let i=0;i<9;i++)box(c,158+i*31%72,184+10*i,14+i%4*3,2,1,'#baebdf')
+ box(c,489,173,91,109,6,pal[7],'#fff3d9',3)
+ box(c,499,182,71,91,1,null,'#fff1c9',2)
+ for(const y of [182,250])box(c,523,y,23,22,0,null,'#fff1c9',2)
+ box(c,490,226,89,2,0,'#fff1c9');dot(c,535,227,9,'#fff1c9');dot(c,535,227,7,pal[7])
+ for(let i=0;i<13;i++)for(const y of [148,310])tree(196+i*27,y+6*Math.sin(i),9+i%5)
+ for(const x of [286,461])for(let i=0;i<4;i++)tree(x,181+i*30)
+ box(c,308,183,126,96,16,'#43745e55')
+ box(c,302,176,126,96,16,landscape===2?'#35205a':'#19434b','#f5e9c9',4)
+ label(c,365,211,'YUE',28,'#fff4ce');label(c,365,241,'CITY',26,'#fff4ce')
+ box(c,345,251,40,4,2,'#f9b650')
+}
+paintPark()
+function draw(c,cars,heat=false,seconds=t){
+ c.drawImage(park,0,0,720,460)
+ landmarks(c,seconds)
+ for(const car of cars)if(car.v*3.6<10){
+  c.beginPath()
+  for(let j=-4;j<=4;j++)c.lineTo(...point(car.d+j).slice(0,2))
+  c.lineWidth=52;c.lineCap='round';c.strokeStyle='#dc473d';c.stroke()
+ }
+ for(const {d,v,i,first,braking} of cars){
+  const [x,y,a]=point(d)
+  c.save();c.translate(x,y);c.rotate(a)
+  if(landscape===2){
+   poly(c,'#fffabb42',[12,-7],[43,-14],[43,14],[12,7])
+  }
+  if(braking){
+   box(c,-18,-14,36,28,10,null,'#ff6951',4)
+   for(const h of [-6,6])box(c,-24,h-2,10,4,2,'#ffdac9')
+  }
+  const color=first?'#ffca32':heat?(v*3.6<10?'#ff8972':'#72efd2'):paint[i%5]
+  if(first){
+   c.fillStyle='#ffca32';c.beginPath();c.moveTo(0,-16);c.lineTo(-10,-30);c.lineTo(10,-30);c.fill()
+   box(c,-16,-12,32,24,8,null,'#fff8d2',2)
+  }
+  box(c,-12,-7,26,18,5,'#12283988')
+  box(c,-13,-9,26,18,5,color,'#102d36',1.5)
+  box(c,-9,-7,17,14,4,'#23414c')
+  box(c,-6,-6,9,12,2,color)
+  for(const y of [-6,4]){
+   box(c,10,y,2,3,1,'#fffadc');box(c,-13,y,3,3,1,braking||v<3?'#ff4433':'#922e30')
+  }
+  c.restore()
+ }
+}
+// End shared road
+const $=id=>document.getElementById(id)
+let en=false,night=matchMedia('(prefers-color-scheme: dark)').matches
+let model=run(16),t=0,paused=matchMedia('(prefers-reduced-motion: reduce)').matches,rate=1,heat=false
+let paired=false,bt=0,playing=false
+const T=(z,e)=>en?e:z
+let mode=0,race=false,level=16,ref,runLevel=16
+const records={}
+function modes(i){if(i!==mode){rear=false;attraction=-1}mode=i;fixed();render()}
+;[...$('views').children].forEach((b,i)=>b.onclick=()=>modes(i))
+function levelsUI(){
+ for(const [i,b] of [...$('levels').children].entries()){
+  const n=[16,18,20][i]
+  b.textContent=n+T(' 輛',' cars')
+  b.setAttribute('aria-pressed',level===n)
+  b.onclick=()=>{level=n;fixed()}
+ }
+ $('best').textContent=records[level]===undefined?T('重設環道，選好速度才起跑。','Resets the loop. Pick a speed to begin.'):T('本頁最佳 · '+Number(records[level].toFixed(1))+' 慢行車秒','Best · '+Number(records[level].toFixed(1))+' slow car-seconds')
+}
+function hazard(m,time){
+ brakeAt(m,time,((m===model?seat():state(m,time).lead)+4)%m.n,{hazard:true})
+}
+$('launch').onclick=()=>{
+ passenger=null;rear=false;tool=0;review=false;runLevel=level;model=run(level);ref=run(level);t=0;race=true;paused=true;rate=1
+ hazard(model,0);hazard(ref,0);advance(ref,31)
+ modes(1)
+ $('views').scrollIntoView({block:'start'})
+}
+;[...$('gears').children].forEach((b,i)=>b.onclick=()=>{
+ if(i===3)hazard(model,t)
+ else brakeAt(model,t,seat(),{cap:[6,8,Infinity][i]})
+ paused=false;fixed();render()
+})
+function score(f){
+ const other=state(ref,Math.min(31,t)),done=t>=31
+ const ratio=other.meters?100*f.meters/other.meters:100
+ const ok=f.slow<other.slow&&ratio>=98
+ const delta=Number((other.slow-f.slow).toFixed(1))
+ if(done&&ok&&f.slow<(records[model.n]??Infinity)){
+  records[model.n]=f.slow;levelsUI()
+ }
+ const a=T('慢行車秒','Slow car-s'),b=T('全隊總行程','Fleet distance')
+ const title=done?(ok?T('★ 救援成功','★ Success'):T('這次的結果','Result')):T('救援挑戰','Rescue')
+ const note=done?(delta>0?T('少了 '+delta+' 車秒。','Saved '+delta+' car-s. '):T('試著提早慢行。','Try slowing earlier. '))+(ratio<98?T('距離不足，早點恢復跟車。','Too little distance. Cruise sooner.'):T('換一種開法再試試。','Try another approach.')):
+ t===0?T('先選下方速度。前方第 4 輛將急煞。','Pick a speed below. Car 4 ahead will brake.'):T('減少慢行，保留至少 98% 行程。','Reduce slow time and keep 98% of the distance.')
+ const html='<div><b>'+title+' · '+model.n+'</b><span>'+Math.min(30,Math.max(0,Math.floor(t)-1))+' / 30 s</span><span>'+T('你 / 對照','You / Ref')+'</span></div><progress max="30" value="'+Math.max(0,Math.min(30,t-1)).toFixed(1)+'"></progress><div>'+a+'<b>'+Number(f.slow.toFixed(1))+' / '+other.slow+'</b></div><div>'+b+'<span>'+Math.round(f.meters)+' / '+Math.round(other.meters)+' m</span></div><small>'+note+'</small>'
+ if($('score').dataset.value!==html){$('score').innerHTML=html;$('score').dataset.value=html}
+}
+function poly(c,color,...pts){
+ c.fillStyle=color;c.beginPath()
+ for(const [x,y] of pts)c.lineTo(x,y)
+ c.closePath();c.fill()
+}
+function sedan(c,x,y,w,color,lit,rear=false){
+ c.save();c.translate(x,y);c.scale(w/180,w/180)
+ box(c,-91,-7,182,11,6,'#08152355')
+ for(const a of [-78,55])box(c,a,-32,23,33,5,'#121e2b')
+ box(c,-69,-105,138,72,30,color)
+ box(c,-59,-98,118,41,13,'#264356')
+ poly(c,'#537085',[-52,-92],[8,-92],[-20,-64],[-54,-64])
+ for(const a of [-91,74])box(c,a,-68,17,11,5,color)
+ box(c,-83,-65,166,54,15,color)
+ box(c,-82,-26,164,14,6,'#304451')
+ box(c,-27,-42,54,19,4,'#faf5db')
+ if(rear)box(c,-40,-52,80,12,5,'#21404b')
+ for(const a of [-74,36]){
+  if(lit){c.shadowBlur=24;c.shadowColor=rear?'#ffe3a8':'#ff4627'}
+  box(c,a,-56,38,15,5,rear?'#fff5bf':lit?'#ff251b':'#9e3641')
+  box(c,a+4,-53,30,4,2,lit?'#fff4bf':'#fac6ad')
+  c.shadowBlur=0
+ }
+ if(lit&&!rear)box(c,-22,-68,44,6,2,'#ff5033')
+ c.restore()
+}
+// Camera selection is independent of the road history. Looking around never
+// truncates a replay or changes a car's velocity or individual speed cap.
+let passenger=null, rear=false, arcadeSeat=false,arcadeRear=false
+const seat=(f=state(model,t))=>passenger??f.lead
+const number=i=>'#'+String(i+1).padStart(2,'0')
+const paint=['#9caff3','#ecf5ee','#66d6c9','#ffad8a','#c9b6fc']
+const wrap=d=>(d%300+300)%300
+function board(i){
+ passenger=(i+model.n)%model.n
+ rear=false;tool=4;attraction=-1
+ modes(1)
+}
+$('hopFront').onclick=()=>board(seat()+1)
+$('hopBack').onclick=()=>board(seat()-1)
+$('mirror').onclick=()=>{rear=!rear;render()}
+$('exitSeat').onclick=()=>{if(!race)tool=4;modes(0)}
+function roadAction(key){
+ const scene={...state(model,t).scene}
+ const d=wrap(sample(model,t)[seat()].d+45)
+ if(key==='light')scene.light=scene.light?{...scene.light,red:!scene.light.red}:{d,red:true}
+ else if(scene[key])delete scene[key]
+ else scene[key]=key==='duck'?{d,start:null}:{d,cap:2.5}
+ editRoad(scene)
+}
+for(const k of ['light','work','duck'])$('cab'+k).onclick=()=>roadAction(k)
+function dashActions(f){
+ const {light,work,duck}=f.scene
+ textIf($('mirror'),rear?T('看前方','Look ahead'):T('看後方','Look back'))
+ textIf($('cablight'),!light?T('＋ 紅燈','+ Red light'):light.red?T('切綠燈','Go green'):T('切紅燈','Go red'))
+ textIf($('cabwork'),work?T('撤施工','End works'):T('＋ 施工','+ Works'))
+ textIf($('cabduck'),duck?T('移走小鴨','Clear ducks'):T('＋ 小鴨','+ Ducks'))
+ const cap=f.caps[f.lead]
+ const capText=cap===Infinity?T('依速限','road limit'):cap*3.6+' km/h'
+ textIf($('driveHint'),T('這輛車的速度上限','This car’s speed cap')+' · '+capText)
+ ;[6,8,Infinity].forEach((u,j)=>{
+  const b=$('gears').children[j],v=String(f.caps[f.lead]===u)
+  if(b.getAttribute('aria-pressed')!==v)b.setAttribute('aria-pressed',v)
+ })
+}
+function inset(c,cars,id,scene){
+ box(c,539,12,166,99,18,'#0c2233ee','#98d9dc',2)
+ c.save();c.translate(544,12);c.scale(.217,.217)
+ box(c,59,84,602,292,R,null,'#749fa6',29)
+ for(const item of cars){
+  const [x,y]=point(item.d)
+  dot(c,x,y,item.i===id?28:13,item.i===id?'#ffd558':item.v*3.6<10?'#ff684d':'#f2fff9')
+ }
+ for(const key of ['light','work','duck'])if(scene[key]){
+  const [x,y,a]=point(scene[key].d)
+  dot(c,x+55*Math.sin(a),y-55*Math.cos(a),18,key==='light'?(scene.light.red?'#ff504c':'#54f9a7'):'#ffb75c')
+ }
+ c.restore()
+ label(c,622,69,T('全景 ↗','MAP ↗'),23,'#ebfdff')
+}
+function bird(c,x,y,s){
+ c.save();c.translate(x,y);c.scale(s,s)
+ dot(c,0,-8,10,'#ffbb25');dot(c,5,-18,8,'#ffe067')
+ dot(c,8,-20,1.5,'#182532');poly(c,'#f37b30',[12,-19],[19,-16],[12,-15])
+ dot(c,-3,-9,5,'#ffe783');c.restore()
+}
+function panorama(c,cars,id,scene,back,now,game){
+ const n=cars.length,me=cars[id],sign=back?-1:1
+ const next=cars[(id+sign+n)%n],opposite=cars[(id-sign+n)%n]
+ const distance=d=>wrap((d-me.d)*sign)
+ const zCar=distance(next.d),zMirror=300-distance(opposite.d)
+ const night=landscape===2,spring=landscape===1
+ const sky=c.createLinearGradient(0,0,0,195)
+ sky.addColorStop(0,night?'#161636':spring?'#8acadd':'#66c2e4')
+ sky.addColorStop(1,night?'#825387':spring?'#ffdfce':'#ffedbf')
+ c.fillStyle=sky;c.fillRect(0,0,720,200)
+ // Perspective is stylised. All vehicle and landmark offsets use ring metres.
+ const ang=d=>point(d)[2]+Math.floor(d/300)*2*pi
+ const heading=ang(me.d)+(back?pi:0)
+ const hw=sign*(ang(me.d+sign*34)-ang(me.d))
+ const cx=z=>360+sign*hw*114*((z-5)/(z+32))
+ const y=z=>159+1410/(z+3)
+ const bg=heading*720/pi
+ if(night)for(let j=0;j<52;j++)dot(c,((j*117-bg+7200)%720),20+j*43%120,j%2+1,'#fbf9edca')
+ dot(c,486,102,26,night?'#e3f7ff':'#fff4c5')
+ for(let j=0;j<16;j++){
+  const x=(j*118-bg*1888/1440+7552)%1888-130
+  poly(c,night?'#3e4264':'#81b5b0',[x-113,185],[x,100+(j*39)%47],[x+118,185])
+ }
+ for(let j=0;j<36;j++){
+  const x=(j*40-bg+7200)%1440-40,h=22+j*53%66
+  box(c,x,177-h,36,h,2,night?'#263051':'#7297ac')
+  for(let row=186-h;row<174;row+=14)for(let col=0;col<3;col++)box(c,x+5+col*10,row,5,6,1,night?'#ffcf8e':'#cce1e4')
+ }
+ box(c,0,172,720,288,0,night?'#163648':spring?'#99ba82':'#6faf7c')
+ function stripe(z,q,l,r,color){
+  const x=cx(z),u=cx(q)
+  poly(c,color,[x+l/(z+3),y(z)],[x+r/(z+3),y(z)],[u+r/(q+3),y(q)],[u+l/(q+3),y(q)])
+ }
+ const objects=[]
+ const add=(z,fn)=>{if(z>0&&z<112)objects.push({z,fn})}
+ const within=d=>scene.work&&wrap(d-scene.work.d)<30
+ for(let z=106;z>=1;z--){
+  const zone=within(me.d+sign*z)
+  stripe(z,z+1.12,-2300,2300,night?'#242947':'#425565')
+  for(const side of [-1,1]){
+   const edge=side*2110
+   stripe(z,z+1.12,edge-165,edge+165,zone?'#ff903b':night?'#a887e0':'#e9ce99')
+   if(wrap(me.d+sign*z)%6<3)stripe(z,z+1.1,side*1580-49,side*1580+49,'#fff6df')
+  }
+ }
+ for(let j=0;j<30;j++){
+  const z=distance(j*10)
+  add(z,()=>{
+   const s=500/(z+3)
+   for(const side of [-1,1]){
+    const x=cx(z)+side*6*s,v=y(z)
+    box(c,x-.10*s,v-2.2*s,.20*s,2.2*s,0,'#71524b')
+    dot(c,x,v-2.85*s,1.18*s,seasons[landscape][2])
+    dot(c,x-.20*s,v-3.23*s,.89*s,seasons[landscape][3])
+    dot(c,x-.49*s,v-3.49*s,.53*s,seasons[landscape][4])
+    if(night){
+     line(c,'#829ab1',.09*s,x-side*s,v,x-side*s,v-2*s)
+     dot(c,x-side*s,v-2*s,.35*s,'#ffce7833');dot(c,x-side*s,v-2*s,.16*s,'#ffedac')
+    }
+   }
+  })
+ }
+ if(scene.work)for(let j=0;j<=30;j+=5){
+  const z=distance(scene.work.d+j)
+  add(z,()=>{
+   const scale=35/(z+3)
+   for(const h of [-1,1]){
+    c.save();c.translate(cx(z)+h*52*scale,y(z));c.scale(scale,scale)
+    poly(c,'#ff7933',[-6,0],[0,-19],[6,0]);box(c,-3,-9,6,3,0,'white');box(c,-8,-2,16,3,1,'#472c32');c.restore()
+   }
+  })
+ }
+ if(scene.light){
+  const z=distance(scene.light.d),red=scene.light.red
+  add(z,()=>{
+   const s=Math.min(3.65,48/(z+4)),x=cx(z)-sign*Math.min(246,39*48/(z+4))
+   stripe(z,z+.4,-1830,1830,'#f7f1d0')
+   const base=Math.min(347,y(z))
+   line(c,'#1c3140',3*s,x,base,x,base-41*s)
+   box(c,x-6*s,base-53*s,12*s,24*s,4*s,'#112433','#e2ebd5',s*.6)
+   for(let i=0;i<2;i++)dot(c,x,base-(47-i*11)*s,4*s,red===(i===0)?(red?'#ff4939':'#55ffb7'):'#546170')
+  })
+ }
+ if(scene.duck){
+  const z=distance(scene.duck.d)
+  add(z,()=>{
+   for(let i=-4;i<=4;i++)stripe(z,z+1.2,i*390-116,i*390+116,'#e5eee9')
+   for(let j=0;j<3;j++){
+    const progress=scene.duck.start==null?0:Math.min(1,Math.max(0,(now-scene.duck.start)/4-j*.25))
+    const s=21/(Math.max(5,z)+3)
+    c.save();c.translate(cx(z)+sign*(progress*2-1)*(1680+130*j)/(Math.max(z,5)+3),Math.min(334,y(z))-s*2*Math.sin(now*8+j))
+    c.scale(sign,1);bird(c,0,0,s*(j?.78:1));c.restore()
+   }
+  })
+ }
+ const lastSpeed=game?null:state(model,Math.max(model.base,Math.floor(t)-1)).v
+ const target=game?arcadeTarget:carTarget
+ target.x=cx(zCar);target.y=y(zCar);target.w=1690/(zCar+2)
+ for(const car of cars)if(car.i!==id){
+  const z=distance(car.d)
+  add(z,()=>{
+   const w=1690/(z+2)
+   const lit=car.braking||car.v<.1||car.v<lastSpeed?.[car.i]
+   sedan(c,cx(z),y(z),w,paint[car.i%5],back?night:lit,back)
+   if(car===next){
+    const h=Math.max(123,y(z)-w*.60-35)
+    box(c,cx(z)-41,h,82,30,9,'#102735ef')
+    label(c,cx(z),h+22,number(car.i)+(game||!race?' ↗':''),19,'#fff7cc')
+   }
+  })
+ }
+ objects.sort((a,b)=>b.z-a.z).forEach(o=>o.fn())
+ if(spring&&!still)for(let j=0;j<16;j++)dot(c,(j*113+now*27)%720,130+(j*57+now*35)%222,3,'#ffd2ec')
+ // Tappable mirror, opposite view and live location inset.
+ box(c,240,-10,240,105,19,'#0c1e2d','#526878',4)
+ c.save();c.beginPath();c.roundRect(250,4,220,81,12);c.clip()
+ box(c,250,4,220,81,0,night?'#6e5583':'#a6dced')
+ box(c,250,27,220,58,0,seasons[landscape][0])
+ poly(c,'#435769',[339,27],[381,27],[484,90],[236,90])
+ sedan(c,360,84,Math.min(94,1060/(zMirror+2)),paint[opposite.i%5],back?opposite.braking:night,!back)
+ c.restore()
+ box(c,254,91,212,29,10,'#102636de')
+ label(c,360,112,back?T('↻ 看前方','↻ Front'):T('↻ 後照鏡','↻ Rear view'),20,'#fff')
+ inset(c,cars,id,scene)
+ box(c,14,12,193,47,12,'#09283aeb')
+ label(c,110,44,number(id)+(back?T(' · 後方',' · REAR'):T(' · 前方',' · FRONT')),24,'#ffdf87')
+ let warn=me.braking?T('煞車中','Braking'):null
+ if(!game&&!warn){
+  const event=['light','duck','work'].filter(k=>scene[k]).map(k=>({key:k,d:distance(scene[k].d)})).sort((a,b)=>a.d-b.d)[0]
+  if(!back&&within(me.d))warn=T('施工慢行','Roadworks')
+  else if(event&&event.d<75){
+   const what=event.key==='light'?(scene.light.red?T('紅燈','Red'):T('綠燈','Green')):event.key==='duck'?T('小鴨','Ducks'):T('施工','Works')
+   warn=what+' · '+Math.round(event.d)+' m'
+  }else if(!back&&next.braking)warn=T('前車煞車','Brake lights')
+  else if(!back&&cars.some(a=>a.braking))warn=T('車隊減速','Fleet braking')
+ }
+ if(warn){box(c,14,65,193,42,10,'#122e37ed');label(c,110,94,warn,22,'#fff1c6')}
+ poly(c,back?'#63d3cf':'#ffc345',[0,356],[210,345],[510,345],[720,356],[720,402],[0,402])
+ poly(c,'#10283a',[0,369],[213,356],[505,356],[720,369],[720,460],[0,460])
+ const gap=(back?zMirror:zCar)-4.5,behind=(back?zCar:zMirror)-4.5
+ for(const [x,txt,val,color] of [[110,T('前車距離','AHEAD'),gap.toFixed(1)+' m',gap<5?'#ffa589':'#a2f3d9'],[360,T('車速','SPEED'),(me.v*3.6).toFixed(1)+' km/h','#ffdc83'],[610,T('後車距離','BEHIND'),behind.toFixed(1)+' m',behind<5?'#ffa589':'#a2f3d9']]){
+  label(c,x,398,txt,21,'#cde6e7');label(c,x,435,val,28,color)
+ }
+}
+function drive(c,cars,f){
+ panorama(c,cars,f.lead,f.scene,rear,t,false)
+ dashActions(f)
+}
+const carTarget={},arcadeTarget={}
+function cabTap(x,y,game){
+ const target=game?arcadeTarget:carTarget
+ const facing=game?arcadeRear:rear
+ if(y<=131&&x>=518){
+  if(game)gameView(false)
+  else modes(0)
+ }else if(y<132&&x>=225&&x<511){
+  if(game)arcadeRear=!arcadeRear
+  else rear=!rear
+ }else if(y>=120&&y<354&&Math.abs(x-target.x)<Math.max(67,target.w*.54)&&y>target.y-target.w*.60-69&&y<target.y+42){
+  if(game)focusCar=(focusCar+(facing?-1:1)+arcade.length)%arcade.length
+  else if(!race)board(seat()+(facing?-1:1))
+ }
+ if(game)paintGame()
+ else render()
+}
+
+function chart(c,f){
+ box(c,0,0,720,460,0,'#102f40')
+ const k=Math.floor(t),from=Math.max(model.base,k-20)
+ const x=d=>65+(d%300)*2,y=s=>365-14*(k-s)
+ for(let j=0;j<=3;j++){
+  box(c,65+j*200,68,1,300,0,'#42616b')
+  label(c,65+j*200,47,j*100+'m',22,'#bbd5d6')
+ }
+ for(let j=0;j<=20;j+=5){
+  box(c,65,365-j*14,600,1,0,'#42616b')
+  label(c,31,372-j*14,j===0?T('現在','Now'):'−'+j,20,'#bbd5d6')
+ }
+ for(let s=from;s<=k;s++){
+  const a=state(model,s),segment=s<k?state(model,s+1,s):a
+  a.x.forEach((d,i)=>{
+   if(s<k){
+    const xx=x(d),end=xx+2*motion(segment,i,s,1).dx
+    c.beginPath();c.moveTo(xx,y(s));c.lineTo(Math.min(665,end),end>665?y(s+(665-xx)/(end-xx)):y(s+1))
+    if(end>665){c.moveTo(65,y(s+(665-xx)/(end-xx)));c.lineTo(end-600,y(s+1))}
+    c.strokeStyle=i===f.lead?'#ffd363':'#7ab2be';c.lineWidth=i===f.lead?5:2;c.stroke()
+   }
+   if(a.v[i]*3.6<10)dot(c,x(d),y(s),6,'#ff7769')
+   else if(s===k)dot(c,x(d),y(s),4,'#92dacc')
+  })
+ }
+ dot(c,x(f.x[f.lead]),365,8,'#ffdb6a')
+ label(c,360,423,T('黃線＝選的車　紅點＝慢車　時間 ↓','Yellow = selected · Red = slow · Time ↓'),24,'#fff2d5')
+}
+
+// Project the tap onto plotted paths, including the wrap from 300 to 0 m.
+// Board at the nearer endpoint so the displayed second matches a stored frame.
+function rideFromChart(x,y){
+ const k=Math.floor(t),from=Math.max(model.base,k-20)
+ let best=27,hit
+ for(let s=from;s<=k;s++){
+  const dy=y-(365-14*(k-s))
+  if(dy < -best||dy>14+best)continue
+  const f=state(model,s),segment=s<k?state(model,s+1,s):null
+  f.x.forEach((d,i)=>{
+   const dx=segment?2*motion(segment,i,s,1).dx:0
+   const px=65+2*d
+   for(const origin of px+dx>665?[px,px-600]:[px]){
+    const along=segment?Math.min(1,Math.max(0,((x-origin)*dx+dy*14)/(dx*dx+196))):0
+    const pos=origin+along*dx
+    if(pos<65||pos>665)continue
+    const dist=Math.hypot(pos-x,dy-along*14)
+    if(dist<best){best=dist;hit={i,s:s+Math.round(along)}}
+   }
+  })
+ }
+ if(!hit)return
+ paused=true;t=hit.s;review=true;board(hit.i)
+}
+
+// Road props belong to the same rewindable timeline as driver input.
+let tool=4,review=false,menuKey=''
+const tools=['','light','work','duck']
+function separation(a,b){return Math.abs((a-b+450)%300-150)}
+function roadLimit(scene,p){
+ let limit=Infinity
+ if(scene.work&&(p-scene.work.d+300)%300<30)limit=scene.work.cap
+ for(const item of [scene.light?.red&&scene.light,scene.duck]){
+  if(!item)continue
+  const dist=(item.d-p+300)%300
+  if(dist>=3)limit=Math.min(limit,Math.max(0,dist-5))
+ }
+ return limit
+}
+function editRoad(scene){
+ brakeAt(model,t,0,{scene})
+ paused=false;fixed();render()
+}
+function place(d){
+ const scene={...state(model,t).scene},key=tools[tool]
+ if(key==='light')scene.light={d,red:scene.light?.red??true}
+ if(key==='work')scene.work={d,cap:scene.work?.cap??2.5}
+ if(key==='duck')scene.duck={d,start:null}
+ editRoad(scene)
+}
+const roadTools=[...$('tools').children]
+roadTools.forEach((btn,i)=>btn.onclick=()=>{tool=i;render()})
+$('tools').prepend(roadTools[4])
+$('clear').onclick=()=>{tool=4;editRoad({})}
+function sceneUI(scene){
+ const {light,work,duck}=scene
+ const parts=[]
+ if(light)parts.push(light.red?T('紅燈','Red'):T('綠燈','Green'))
+ if(work)parts.push(T('施工 ','Works ')+work.cap*3.6+' km/h')
+ if(duck)parts.push(duck.start==null?T('小鴨等車','Ducks waiting'):T('小鴨過街','Ducks crossing'))
+ $('roadScene').hidden=!parts.length||mode!==2
+ if(parts.length&&mode===2)$('roadScene').textContent=parts.join(' · ')
+ if(mode!==0||race)return
+ const key=tools[tool],current=scene[key]
+ const hash=[en,tool,...parts,current?.d].join('/')
+ if(hash===menuKey)return
+ menuKey=hash
+ roadTools.forEach((b,i)=>b.setAttribute('aria-pressed',tool===i))
+ $('clear').disabled=!parts.length
+ const options=$('options')
+ options.replaceChildren()
+ function action(label,fn){
+  const b=document.createElement('button')
+  b.textContent=label;b.onclick=fn;options.appendChild(b)
+ }
+ function change(patch){
+  const s={...state(model,t).scene}
+  if(patch)s[key]={...s[key],...patch}
+  else delete s[key]
+  editRoad(s)
+ }
+ let tip=T('點任何車讓它煞車，或選一個道具。','Tap a car to brake or choose a prop.')
+ if(tool===4){
+  tip=T('點小車就能上車。車太快時可先暫停。','Tap to ride. Pause to pick a fast car.')
+ }else if(tool&&!current){
+  tip=[null,T('點路面放紅燈，再按綠燈放行。','Tap the road to stop traffic, then turn it green.'),
+   T('點路面拉出一段 30 公尺的慢行區。','Tap the road to add a 30 m slow zone.'),
+   T('點路面讓小鴨排隊，等車停下再過街。','Tap the road. Ducks wait for a gap to cross.')][tool]
+  action(T('放在黃車前方','Place ahead'),()=>place((sample(model,t)[seat()].d+45)%300))
+ }else if(current){
+  if(tool===1){
+   tip=light.red?T('紅燈攔車中。點別處可以移動號誌。','Red holds traffic. Tap elsewhere to move it.'):T('綠燈放行中。觀察隊尾何時起步。','Green. Watch when the last car starts.')
+   action(light.red?T('切綠燈放行','Go green'):T('切紅燈攔車','Go red'),()=>change({red:!light.red}))
+  }else if(tool===2){
+   tip=T('橘線內限速 ','Zone cap ')+work.cap*3.6+T(' km/h，點路面可移動。',' km/h. Tap to move it.')
+   action(work.cap===2.5?T('放寬到 18 km/h','Raise to 18 km/h'):T('降到 9 km/h','Lower to 9 km/h'),()=>change({cap:work.cap===2.5?5:2.5}))
+  }else tip=duck.start==null?T('小鴨正在等路面淨空。','The ducks are waiting for a gap.'):T('小鴨過街中，走完會自動放行。','The road reopens after the last duck.')
+  action(T('移除','Remove'),()=>change(null))
+ }
+ $('tip').textContent=tip
+}
+function paintScene(c,scene){
+ const {light,duck,work}=scene
+ if(work){
+  for(let j=0;j<30;j++){
+   const [x,y,a]=point(work.d+j)
+   c.save();c.translate(x,y);c.rotate(a)
+   box(c,-1,-30,7,8,1,j%4<2?'#ff882c':'#fff3cb')
+   box(c,-1,22,7,8,1,'#ffaf3a')
+   if(j%6===0){
+    poly(c,'#ff6827',[-8,-29],[0,-48],[8,-29])
+    box(c,-4,-38,8,4,0,'#fff')
+    box(c,-10,-31,20,4,1,'#843c25')
+   }
+   c.restore()
+  }
+  const [x,y,a]=point(work.d+15)
+  const X=x-Math.sin(a)*53,Y=y+Math.cos(a)*53
+  dot(c,X,Y,21,'#bb3726');dot(c,X,Y,17,'white');label(c,X,Y+7,String(work.cap*3.6),21,'#142e35')
+ }
+ if(light){
+  const [x,y,a]=point(light.d)
+  c.save();c.translate(x,y);c.rotate(a)
+  box(c,-3,-27,6,54,1,'#fff5c4');c.restore()
+  const X=x+Math.sin(a)*51,Y=y-Math.cos(a)*51
+  box(c,X-15,Y-28,30,56,9,'#132835','#fff5d2',2)
+  for(let i=0;i<2;i++){
+   const on=light.red===(i===0),col=i?'#4ef399':'#ff4d42'
+   c.save();if(on){c.shadowBlur=20;c.shadowColor=col}
+   dot(c,X,Y+(i?12:-12),10,on?col:'#44525a');c.restore()
+  }
+ }
+ if(duck){
+  const [x,y,a]=point(duck.d)
+  c.save();c.translate(x,y);c.rotate(a)
+  for(let j=-4;j<=4;j++)box(c,-11,j*7-2,22,4,0,'#fff9de99')
+  const progress=duck.start==null?0:(t-duck.start)/6
+  for(let j=0;j<3;j++){
+   const h=Math.min(1,Math.max(0,progress*1.5-j*.25))
+   const u=-35-10*j+h*(90-4*j)
+   c.save();c.translate(2*Math.sin(t*9+j),u);c.scale(j ? .83 : 1.14,j ? .83 : 1.14)
+   dot(c,0,0,10,'#704928');dot(c,0,0,8,'#ffcf32')
+   dot(c,0,6,6.6,'#ffeb66');dot(c,-3,7,1.6,'#172f34')
+   box(c,-3,11,7,4,2,'#ff8527');c.restore()
+  }
+  c.restore()
+ }
+}
+
+function skinUI(){
+ $('skins').hidden=mode===2
+ for(const [i,b] of [...$('skins').children].slice(0,3).entries()){
+  b.setAttribute('aria-pressed',landscape===i)
+  b.onclick=()=>{landscape=i;paintPark();skinUI();render();if(paired)compare()}
+ }
+}
+function fixed(){
+ skinUI()
+ for(const [i,b] of [...$('places').children].entries())textIf(b,placeName(i))
+ document.documentElement.lang=T('zh-Hant','en')
+ document.documentElement.dataset.theme=night?'dark':'light'
+ document.querySelectorAll('[data-zh]').forEach(el=>el.textContent=T(el.dataset.zh,el.dataset.en))
+ $('langBtn').textContent=T('EN','中')
+ $('themeBtn').textContent=night?T('亮色','Light'):T('暗色','Dark')
+ $('city').ariaLabel=T('環道，可選搭車、煞車、放道具，或點七個地標','Loop. Ride, brake, add props or tap landmarks.')
+ $('twins').ariaLabel=T('左邊十輛，右邊二十輛','Ten cars on left, twenty on right')
+ $('city').ariaLabel=mode===0?$('city').ariaLabel:mode===1?T('黃車駕駛座與後照鏡','Inside the yellow car'):T('時間往下，位置往右，紅點是慢車。','Time runs down, position runs right. Red dots are slow cars.')
+ $('cabnav').hidden=mode!==1
+ $('cabProps').hidden=mode!==1||race
+ $('hopBack').hidden=$('hopFront').hidden=race
+ $('city').style.cursor=mode===2&&race?'default':'pointer'
+ $('quick').hidden=!race
+ $('quick').textContent=T('← 自由玩','← Free play')
+ $('workbench').hidden=race||mode!==0
+ $('clear').hidden=race||mode!==0
+ $('clear').textContent=T('清空路況','Clear road')
+ $('legend').hidden=mode!==0
+ $('rewind').textContent=review?T('收起','Hide'):T('↶ 回看','↶ Review')
+ $('history').hidden=!review
+ $('both').hidden=playing
+ $('wave').hidden=mode!==2
+ $('chartHint').textContent=race?T('紅點是慢車，黃線是你。','Red dots are slow cars. Your path is yellow.'):T('點紅點或車線，回到那一秒上車。','Tap a red dot or line to ride at that second.')
+ $('pulse').hidden=race&&t<31
+ $('pilot').hidden=mode!==1
+ $('legend').hidden=mode!==0
+ $('view').hidden=mode!==0
+ $('score').hidden=!race
+ for(const [i,b] of [...$('views').children].entries())b.setAttribute('aria-pressed',i===mode)
+ document.querySelector('.intro p').textContent=[race?T('挑戰中固定控制黃車，切到「換我開車」調整速度。','Control the yellow car in Drive during the challenge.'):T('用「搭便車」上車。也能點湖、球場、招牌和四角地標。','Use Ride to hop aboard, or tap one of seven landmarks.'),race?T('點後照鏡回頭看，點小地圖回全景。','Tap the mirror to look back or the inset for the map.'):T('點車換座、點後照鏡回頭、點小地圖回全景。','Tap a car to switch seats, the mirror to turn or the inset for the map.'),T('把環道攤平，車往右開。紅點往哪裡移？','The loop unrolls to the right. Which way do red dots travel?')][mode]
+ for(const [i,b] of [...$('gears').children].entries())if(i<3)b.innerHTML+='<span>'+[21.6,28.8,T('依速限','Limit')][i]+'</span>'
+ $('gears').lastElementChild.disabled=race&&t<31
+ $('gears').lastElementChild.title=T('讓前方第 4 輛車煞車','Brake the fourth car ahead')
+ $('gears').lastElementChild.hidden=race&&t<31
+ $('time').ariaLabel=T('回看最近 60 秒','Review the last 60 seconds')
+ $('both').ariaLabel=T('對照時間','Comparison time')
+ $('view').textContent=heat?T('看車色','Car colours'):T('看車速','Speed map')
+ $('speed').textContent=T('播放 ','Play ')+rate+'×'
+ $('pause').textContent=paused?T('▶ 播放','▶ Play'):T('Ⅱ 暫停','Ⅱ Pause')
+ $('limitPanel').hidden=race
+ $('less').ariaLabel=T('速限降低 5 公里每小時','Lower limit by 5 km/h')
+ $('more').ariaLabel=T('速限提高 5 公里每小時','Raise limit by 5 km/h')
+ $('compare').textContent=paired?T('收起雙路對照','Close comparison'):T('對照 10 輛和 20 輛 ↓','Compare 10 vs 20 ↓')
+ $('resumePair').textContent=playing?T('Ⅱ 暫停','Ⅱ Pause'):T('▶ 播放','▶ Play')
+ ;[...$('counts').children].forEach((b,i)=>{
+  const n=[6,10,16,18,20][i];b.textContent=n+T(' 輛',' cars');b.setAttribute('aria-pressed',n===model.n)
+  b.onclick=()=>{if(n!==model.n)reset(n)}
+ })
+ levelsUI()
+ const gap=+(300/model.n-4.5).toFixed(1)
+ $('gap').textContent=T('起步時前後車相隔 '+gap+' 公尺。換車數或重來會重設。','Initial gap '+gap+' m. Only a new count or Reset clears the run.')
+}
+function setLimit(value){
+ if(race)return
+ const limit=Math.round(Math.max(10,Math.min(150,value))*10)/10
+ if(limit===state(model,t).limit)return
+ brakeAt(model,t,0,{limit})
+ render()
+}
+$('limit').oninput=e=>setLimit(+e.target.value)
+$('less').onclick=()=>setLimit(state(model,t).limit-5)
+$('more').onclick=()=>setLimit(state(model,t).limit+5)
+function textIf(el,s){if(el.textContent!==s)el.textContent=s}
+function speedPanel(f,lead){
+ const km=(lead.v*3.6).toFixed(1)
+ textIf($('actual'),number(f.lead)+' · '+km+' km/h')
+ textIf($('velocity'),km+' km/h')
+ const stopped=lead.braking&&lead.v<.01
+ textIf($('brake'),lead.braking?(stopped?T('已停 · ＋1 秒','Stopped +1s'):T('急煞中','Braking')):T('急煞','Brake'))
+ $('brake').classList.toggle('pressed',lead.braking)
+ if(race)return
+ if(+$('limit').value!==f.limit)$('limit').value=f.limit
+ textIf($('limitText'),f.limit+' km/h')
+ $('less').disabled=f.limit<=10
+ $('more').disabled=f.limit>=150
+ const hint=lead.braking?T('每再按一次多停 1 秒，之後自動起步。','Tap again for one more second before restarting.'):
+ f.caps[f.lead]<f.limit/3.6?T('黃車另有限速，到駕駛座切換「正常跟車」。','Your car has its own cap. Choose Cruise in Drive.'):
+ f.limit>3.6*(300/model.n-6.5)?T('車距限制了全隊等速行駛的速度。試試換成 6 輛。','Spacing limits uniform speeds. Try 6 cars.'):
+ T('整秒生效。車距太短或遇到路況，實際車速會更低。','Applies next second. Gaps and road conditions can limit speed.')
+ textIf($('limitWhy'),hint)
+}
+
+function timeline(input,m,time){
+ input.min=Math.max(0,Math.ceil((m.end-60)*10)/10)
+ input.max=m.end
+ input.disabled=m.end===0
+ input.value=time
+}
+function render(){
+ const frame=state(model,t),f={...frame,lead:seat(frame)},cars=sample(model,t),lead=cars[f.lead]
+ for(const a of cars)a.first=a.i===f.lead
+ const slow=cars.filter(p=>p.v*3.6<10).length
+ const c=$('city').getContext('2d');c.setTransform(2,0,0,2,0,0)
+ if(mode===0){draw(c,cars,heat);paintScene(c,f.scene);landmarkTag(c)}
+ else if(mode===1)drive(c,cars,f)
+ else chart(c,f)
+ if(race){
+  $('gears').lastElementChild.hidden=t<31
+  $('gears').lastElementChild.disabled=t<31
+  $('pulse').hidden=t<31
+  score(f)
+ }
+ sceneUI(f.scene)
+ if(!paused&&review){review=false;$('history').hidden=true;$('rewind').textContent=T('↶ 回看','↶ Review')}
+ $('reviewBar').hidden=mode!==1||t>=model.end
+ if(!$('reviewBar').hidden){
+  const lag=Math.ceil(model.end-t)
+  textIf($('reviewText'),T('回看 '+lag+' 秒前','Replay −'+lag+' s')+(paused?T(' · 按播放繼續',' · Press Play'):''))
+ }
+ textIf($('timer'),(t<model.end?'↶ ':'')+(paused?t.toFixed(1):Math.floor(t))+' s')
+ if(review)timeline($('time'),model,t)
+ speedPanel(f,lead)
+ textIf($('slow'),slow+' / '+model.n)
+ if(mode===0)textIf($('road'),heat?T('綠 ≥ 10 km/h','Mint ≥ 10 km/h'):T('慢車 < 10 km/h','Slow < 10 km/h'))
+ if(mode===1)textIf($('road'),T('駕駛座 · 示意','Driver · schematic'))
+ if(mode===2)textIf($('road'),T('最近 20 秒','Last 20 s'))
+ let msg=t<model.end?[T('正在回看','Reviewing'),T('按播放看原本的車流。可以自由換車。改路況、調車速或煞車會改寫後續車流。','Play to review. Look around freely. Changing speed, braking or editing the road branches from here.')]:
+ f.last<0?[T('試著點一輛車','Tap any car'),T('用「點車煞車」讓車減速，或用「搭便車」坐進車裡。','Use Brake to slow a car or Ride to hop aboard.')]:
+ lead.braking?[T('黃車急煞','Emergency stop'),T('留意後方第一輛車，它何時開始慢下來？','Watch the first car behind. When does it slow down?')]:
+ slow?[T('煞車已經放開了','The brake is off'),T('空隙小，後車也得減速。看紅帶和黃車，哪一個在往後移？','A smaller gap forces followers to slow. Watch the red band move relative to the car.')]:
+ [T('沒有車低於 10 km/h','All cars at least 10 km/h'),T('紅帶消失了，車速仍可能不同。換 20 輛，看看同樣的煞車能影響多久。','The red band has gone. Speeds may still vary. Try 20 cars and compare.')]
+ if(t>=model.end&&mode===0&&f.until.some((k,j)=>j!==f.lead&&k>t))msg=[T('留意前方車流','Watch the traffic'),T('其他車輛有煞車指令。切到追蹤塞車波，看看減速傳到哪裡。','Another car has a brake command. Trace the slowdown in the wave view.')]
+ if(t>=model.end&&mode===1&&!race)msg=[T('換個位置看車流','Ride with another driver'),T('按急煞後點後照鏡。再按「換後車」，看剛才的黃車何時起步。每輛車會保留自己的速度設定。','Brake and check the mirror. Switch to the car behind to watch your old car start moving. Each car keeps its speed cap.')]
+ if(t>=model.end&&mode===1&&!race){
+  const follower=cars[(f.lead+model.n-1)%model.n]
+  if(lead.braking)msg=[T('看看後面那輛車','Watch the car behind'),T('你踩了煞車。點後照鏡，看看後車距離和它的車速怎麼變。','You braked. Tap the mirror and watch the gap change.')+
+   T(' 後車',' Car ')+number(follower.i)+' · '+Math.round(follower.v*3.6)+' km/h']
+  else if(slow&&!Object.keys(f.scene).length)msg=[T('誰還在慢行？','Who is still slow?'),T('有 '+slow+' 輛車低於 10 km/h。點「追蹤塞車波」，再點紅點，回到當時的慢車上。',slow+' cars below 10 km/h. Open Trace waves and tap a red dot to ride in that car.')]
+ }
+ if(t>=model.end&&mode===1&&race)msg=[T('留點空間試試','Make room'),T('前方急煞時，先慢行幾秒再恢復跟車。切回空中看，注意後方的紅帶。','When a car brakes ahead, ease off for a few seconds. Check the red band overhead.')]
+ if(t>=model.end&&mode===2)msg=[T('往上看過去，往下看現在','Time runs down'),T('每條線是一輛車。紅點串往左下方延伸，代表慢行區逆著車流移動。車從右端離開，會從左端接回。','Each line is a car. Red dots trailing down to the left show a slowdown moving upstream. Cars wrap from right to left.')]
+ if(mode===0&&tool===4&&f.last<0&&t>=model.end&&!Object.keys(f.scene).length)msg=[T('想坐哪一輛？','Pick your seat'),T('可以先暫停再點車。切回空中時，你剛剛搭的車會標成黃色。','Pause to select a car. It will be yellow in the overhead view.')]
+ else if(t>=model.end&&mode===0&&Object.keys(f.scene).length)msg=[T('路通了，車就會立刻散嗎？','Does the queue vanish at once?'),T('等車排成一列後按「清空路況」，觀察每一輛車重新起步的時間差。','Let cars queue, clear the road, then watch cars start one by one.')]
+ const html='<b>'+msg[0]+'</b>'+msg[1]
+ if($('hint').dataset.value!==html){$('hint').innerHTML=html;$('hint').dataset.value=html}
+}
+function reset(n=model.n){
+ const limit=state(model,t).limit
+ attraction=-1;passenger=null;rear=false;tool=4;review=false;race=false;t=0;model=run(n,limit);fixed();render()
+}
+function start(i){
+ passenger=i
+ brakeAt(model,t,i,{instant:true})
+ paused=false;$('pause').textContent=T('Ⅱ 暫停','Ⅱ Pause');render()
+}
+$('city').onclick=e=>{
+ const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)*720/r.width,y=(e.clientY-r.top)*460/r.height
+ if(mode===2){if(!race)rideFromChart(x,y);return}
+ if(mode===1){cabTap(x,y,false);return}
+ const spot=spotAt(x,y)
+ if(spot>=0){visit(spot);return}
+ if(!race&&tool&&tool!==4){
+  let nearest=65,d=-1
+  for(let j=0;j<300;j++){
+   const [a,b]=point(j),dist=Math.hypot(x-a,y-b)
+   if(dist<nearest){nearest=dist;d=j}
+  }
+  if(d>=0)place(d)
+  return
+ }
+ const cars=sample(model,t)
+ let nearest=45,index=-1
+ cars.forEach(({d,i})=>{const [a,b]=point(d),dist=Math.hypot(x-a,y-b);if(dist<nearest){index=i;nearest=dist}})
+ if(index>=0){
+  if(race)return
+  if(tool===4)board(index)
+  else start(index)
+ }
+}
+$('reset').onclick=()=>{
+ if(race){level=runLevel;$('launch').click()}
+ else reset()
+}
+$('quick').onclick=()=>{
+ if(race){race=false;tool=4;fixed();render()}
+ else{$('launch').click()}
+}
+$('pulse').onclick=()=>{hazard(model,t);paused=false;fixed();render()}
+$('brake').onclick=()=>start(seat())
+$('rewind').onclick=()=>{review=!review;paused=true;fixed();render()}
+$('time').oninput=e=>{paused=true;t=+e.target.value;fixed();render()}
+$('step').onclick=()=>{paused=true;t+=1;advance(model,t);fixed();render()}
+$('pause').onclick=()=>{paused=!paused;fixed();render()}
+$('live').onclick=()=>{t=model.end;paused=false;fixed();render()}
+$('toNow').onclick=()=>$('live').click()
+$('speed').onclick=()=>{rate=rate===1?2:rate===2?.5:1;fixed()}
+$('view').onclick=()=>{heat=!heat;fixed();render()}
+$('themeBtn').onclick=()=>{night=!night;fixed()}
+$('langBtn').onclick=()=>{en=!en;updateSharing();fixed();render();if(paired)compare()}
+let twins
+function resetPair(){
+ twins=[run(10),run(20)]
+ for(const m of twins)brakeAt(m,0,0)
+ bt=0;playing=true;fixed();compare()
+}
+
+function compare(){
+ const c=$('twins').getContext('2d')
+ c.setTransform(1,0,0,1,0,0);c.clearRect(0,0,1440,640)
+ const counts=twins.map((m,i)=>{
+  const a=sample(m,bt);c.setTransform(.97,0,0,.97,11+i*720,100);draw(c,a,false,bt)
+  label(c,360,-27,m.n+T(' 輛',' cars'),53,'#ffe09d')
+  const count=a.filter(p=>p.v*3.6<10).length
+  label(c,360,530,T('慢車 ','Slow ')+count,46,'white')
+  return count
+ })
+ $('both').hidden=playing
+ if(!playing)timeline($('both'),twins[0],bt)
+ $('bt').textContent=(playing?Math.floor(bt):bt.toFixed(1))+' s'
+ $('result').textContent=counts[0]===0&&counts[1]>0?T('左邊已沒有慢車。右邊車距短，減速的影響還在往後傳。','No slow cars on the left. With smaller gaps on the right, the slowdown still travels back.'):T('左邊起步空隙 25.5 公尺，右邊只有 10.5 公尺。觀察第 12 秒的差異。','Initial gaps are 25.5 m and 10.5 m. Watch at 12 seconds.')
+}
+$('compare').onclick=()=>{
+ paired=!paired;$('pair').hidden=!paired
+ if(paired){
+  if(!twins)resetPair()
+  else {playing=true;compare()}
+  $('pair').scrollIntoView({block:'nearest'})
+ }else playing=false
+ fixed()
+}
+$('again').onclick=resetPair
+$('resumePair').onclick=()=>{playing=!playing;fixed();compare()}
+$('both').oninput=e=>{bt=+e.target.value;playing=false;fixed();compare()}
+// Standalone one-lane arcade. The experiment's state and history stay untouched.
+const bonus=$('bonus'),track=$('track')
+function gameView(on){
+ attraction=-1;arcadeSeat=on;arcadeRear=false
+ textIf($('lens'),on?T('↗ 全景','Map'):T('↘ 上車','Ride'))
+ paintGame()
+}
+$('lens').onclick=()=>gameView(!arcadeSeat)
+let arcade=[],bursts=[],clock=0,hits=0,focusCar=0,frozen=false
+function newGame(){
+ attraction=-1;arcadeRear=false;clock=0;hits=0;focusCar=0;bursts=[];frozen=false
+ arcade=Array.from({length:6},(_,i)=>({d:50*i,v:18,i,hold:0}))
+ paintGame()
+}
+function gameStep(dt){
+ clock+=dt
+ for(const car of arcade){
+  if(car.hold>clock)car.v=0
+  else car.v+=dt*(car.i===focusCar?11:6)
+ }
+ // Bound travel per step by the free space plus the leader's travel.
+ // Propagate a stop upstream, including across the loop seam.
+ const travel=arcade.map(a=>dt*a.v)
+ for(let pass=0;pass<arcade.length;pass++){
+  for(let i=arcade.length-1;i>=0;i--){
+   const car=arcade[i],j=(i+1)%arcade.length,front=arcade[j]
+   const room=Math.max(0,(front.d-car.d+300)%300-5.5)
+   if(travel[i]<=room+travel[j]+1e-8)continue
+   travel[i]=room+travel[j]
+   if(car.hold>clock)continue
+   hits++
+   bursts.push({at:clock,i,j,d:(front.d+travel[j]-2.75+300)%300})
+   car.v=front.v=0
+   front.hold=Math.max(clock+1,front.hold)
+   car.hold=clock+1.55
+  }
+ }
+ arcade.forEach((a,i)=>a.d=(a.d+travel[i])%300)
+ bursts=bursts.filter(b=>clock-b.at<1)
+}
+function paintGame(){
+ const c=track.getContext('2d')
+ c.setTransform(2,0,0,2,0,0)
+ if(arcadeSeat){
+  panorama(c,arcade.map(a=>({...a,braking:a.hold>clock})),focusCar,{},arcadeRear,clock,true)
+ }else draw(c,arcade.map(a=>({...a,first:a.i===focusCar,braking:a.hold>clock})),false,clock)
+ for(const car of arcade)if(!arcadeSeat&&car.v>30&&!still){
+  const [x,y,a]=point(car.d)
+  c.save();c.translate(x,y);c.rotate(a)
+  for(const k of [-6,0,6])line(c,k?'#fff3a4aa':'#ffe77b',3,-15,k,-Math.min(65,car.v)+Math.abs(k),k)
+  c.restore()
+ }
+ for(const burst of bursts){
+  if(arcadeSeat&&burst.i!==focusCar&&burst.j!==focusCar)continue
+  const age=clock-burst.at,[x,y]=arcadeSeat?[360,238]:point(burst.d)
+  c.save();c.translate(x,y);c.globalAlpha=Math.min(1,2-2*age)
+  if(!still)for(let j=0;j<12;j++){
+   const a=2*pi*j/12,r=15+age*(42+j%4*9)
+   line(c,j%2?'#ff8b48':'#ffe97d',4,r*Math.cos(a),r*Math.sin(a),(r+10)*Math.cos(a),(r+10)*Math.sin(a))
+  }
+  const pts=Array.from({length:20},(_,j)=>{
+   const a=j*pi/10,r=j%2?22:35
+   return [r*Math.cos(a),r*Math.sin(a)]
+  })
+  poly(c,'#ffb13a',...pts);dot(c,0,0,19,'#ce422f')
+  label(c,0,10,'!',30,'white');c.restore()
+ }
+ if(!arcadeSeat)landmarkTag(c)
+ const hero=arcade[focusCar]
+ textIf($('raceSpeed'),Math.round(hero.v*3.6)+' km/h')
+ textIf($('hits'),T('碰撞 ','Bumps ')+hits)
+ textIf($('gamePause'),frozen?T('▶ 繼續','▶ Resume'):T('Ⅱ 暫停','Ⅱ Pause'))
+ textIf($('news'),arcadeSeat?T('點後照鏡看後方，點車換座。','Tap the mirror to look back. Tap a car to switch.'):bursts.length?T('砰！留意後車有沒有追上來。','Bump! Watch the next car.'):
+ hero.hold>clock?T('黃車停下了，稍後自動起步。','Stopped. The car restarts shortly.'):
+ T('點車換成黃車。加速追前車，或急煞看後方。','Tap a car to select it. Boost or brake to see what follows.'))
+}
+$('unlock').onclick=()=>{
+ bonus.showModal()
+ newGame();gameView(false)
+}
+bonus.onclose=()=>{attraction=-1;render()}
+$('dismiss').onclick=()=>bonus.close()
+$('gamePause').onclick=()=>{frozen=!frozen;paintGame()}
+$('gameReset').onclick=newGame
+$('boost').onclick=()=>{
+ const car=arcade[focusCar]
+ car.hold=0;car.v+=15;frozen=false;paintGame()
+}
+$('gameBrake').onclick=()=>{
+ const car=arcade[focusCar]
+ car.hold=clock+1.5;car.v=0;frozen=false;paintGame()
+}
+track.onclick=e=>{
+ const rect=track.getBoundingClientRect()
+ if(arcadeSeat){cabTap((e.clientX-rect.left)*720/rect.width,(e.clientY-rect.top)*460/rect.height,true);return}
+ const spot=spotAt((e.clientX-rect.left)*720/rect.width,(e.clientY-rect.top)*460/rect.height)
+ if(spot>=0){visit(spot);return}
+ let best=50
+ for(const car of arcade){
+  const [x,y]=point(car.d)
+  const dist=Math.hypot(x-(e.clientX-rect.left)*720/rect.width,y-(e.clientY-rect.top)*460/rect.height)
+  if(dist<best){best=dist;focusCar=car.i}
+ }
+ paintGame()
+}
+function arcadeTick(dt){
+ if(frozen){if(attraction>=0)paintGame();return}
+ const steps=Math.ceil(dt*120)
+ for(let i=0;i<steps;i++)gameStep(dt/steps)
+ paintGame()
+}
+
+let prev=0
+function loop(now){
+ const dt=Math.min(.1,(now-prev)/1000)
+ if(dt>=.014){
+  prev=now
+  if($('about').open){requestAnimationFrame(loop);return}
+  if(bonus.open){arcadeTick(dt);requestAnimationFrame(loop);return}
+  if(!paused){
+   const old=t;t+=dt*rate;advance(model,t);if(race&&old<31&&t>=31)fixed();render()
+  }
+  if(paused&&mode===0&&attraction>=0)render()
+  if(playing){bt+=dt;for(const m of twins)advance(m,bt);compare()}
+ }
+ requestAnimationFrame(loop)
+}
+const socialTitle=()=>T(document.querySelector('meta[property="og:title"]').content,'Why do traffic jams appear out of nowhere? · YUE Reads AI');
+const shareURL='https://yuereadsai.github.io/traffic/';
+let shareFile,copyTimer;
+function updateSharing(){
+ const texts={shareTitle:'如果覺得還不錯，歡迎分享給朋友|If you enjoyed it, feel free to share it with friends',shareIg:'IG 限動|IG Story',shareCopy:'複製連結|Copy link'
+ };
+ document.querySelectorAll('#share [data-i18n]').forEach(el=>el.textContent=T(...texts[el.dataset.i18n].split('|')));
+ $('shareThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(socialTitle()+' '+shareURL);
+ $('shareHint').textContent='';
+}
+async function copyURL(story){
+ let ok=false;
+ try{await navigator.clipboard.writeText(shareURL);ok=true}catch{
+  const tmp=document.createElement('textarea');tmp.value=shareURL;tmp.style.cssText='position:fixed;top:0;opacity:0';
+  const focus=document.activeElement;document.body.append(tmp);tmp.select();
+  try{ok=document.execCommand('copy')}catch{}finally{tmp.remove();focus?.focus({preventScroll:true})}
+ }
+ $('shareHint').textContent=ok?(story?T('已複製連結，請貼到 IG 限動的連結貼紙。','Link copied. Paste it into your IG Story link sticker.'):T('已複製','Copied')):T('請手動複製連結 ','Copy this link manually ')+shareURL;
+ if(ok&&!story){
+  clearTimeout(copyTimer);$('copyLabel').textContent=T('已複製','Copied');
+  copyTimer=setTimeout(()=>$('copyLabel').textContent=T('複製連結','Copy link'),2200);
+ }
+}
+function prepareImage(){
+ if(navigator.share&&navigator.canShare&&window.File&&window.fetch){
+  shareFile??=fetch('../og-traffic.png?v=1').then(async r=>{
+   if(!r.ok)return null;
+   const blob=await r.blob();
+   return blob.type==='image/png'?new File([blob],'og-traffic.png',{type:blob.type}):null;
+  }).catch(()=>null);
+ }
+ return shareFile;
+}
+$('shareIg').onpointerenter=$('shareIg').onfocus=prepareImage;
+$('shareIg').onclick=async()=>{
+ $('shareHint').textContent='';
+ try{
+  const file=await prepareImage();
+  const data={files:[file],title:socialTitle(),text:socialTitle(),url:shareURL};
+  if(file&&navigator.canShare(data)){await navigator.share(data);return}
+ }catch(e){if(e.name==='AbortError')return}
+ await copyURL(true);
+};
+$('copyBtn').onclick=()=>copyURL(false);
+
+$('usage').onclick=()=>$('about').showModal()
+$('about').onclose=()=>{prev=performance.now()}
+updateSharing()
+fixed();render();requestAnimationFrame(loop)
+</script></body></html>

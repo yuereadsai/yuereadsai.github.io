@@ -1190,6 +1190,10 @@
       @keyframes pendSwing { from { transform: rotate(24deg);} to { transform: rotate(-24deg);} }
       #pend-arm { transform-origin: 220px 28px; animation: pendSwing 1.6s ease-in-out infinite alternate; }
       @media (prefers-reduced-motion: reduce) { #pend-arm { animation: none; } }
+      #card-traffic { --card-accent: var(--teal); }
+      .visual-traffic { padding:0; overflow:hidden; background:#88bd9b; }
+      #traffic-loop { position:absolute; width:min(100%,440px); height:auto; max-height:100%; cursor:pointer; touch-action:manipulation; }
+      .btn-traffic { background:#116858; color:white; }
       /* uniform cards: same visual height + title size, buttons anchored */
       .cards .card-visual { height: 212px; }
       .cards .card h3 { font-size: 1.32rem; }
@@ -1282,7 +1286,7 @@
       <div class="works-head">
         <h2 data-i18n="worksTitle">小作品</h2>
         <span class="rule" aria-hidden="true"></span>
-        <span class="count" data-i18n="worksCount">10 段已上線 · 11 準備中</span>
+        <span class="count" data-i18n="worksCount">11 段已上線 · 1 段準備中</span>
       </div>
 
 
@@ -1752,6 +1756,27 @@
             </div>
           </div>
         </article>
+        <!-- JOURNEY 12 -->
+        <article class="card" id="card-traffic" data-cats="physics life" data-search="為什麼前面沒車 還是會塞車 物理 生活 交通 車流 幽靈塞車 塞車波 煞車 剎車 車距 環道 回堵 駕駛 模擬 實驗 traffic jams traffic flow spacing traffic waves jam waves congestion phantom jam stop-and-go waves braking cars physics daily life simulation">
+          <div class="card-visual visual-traffic">
+            <canvas width="880" height="424" id="traffic-loop" aria-hidden="true"></canvas>
+          </div>
+          <div class="card-body">
+            <span class="card-no">JOURNEY 12 · PHYSICS</span>
+            <h3><a class="card-title-link" href="./traffic/"><span data-i18n="trafficTitle">為什麼前面沒車，還是會塞車？</span></a><span class="en-sub" data-i18n="trafficSub">WHY DO TRAFFIC JAMS APPEAR OUT OF NOWHERE?</span></h3>
+            <p class="desc" data-i18n="trafficDesc">沒有紅燈，也沒有車禍。讓一輛車踩下煞車，看看車子往前開，塞車的隊尾怎麼往後跑。</p>
+            <div class="tags">
+              <button type="button" class="tag kw-tag" data-i18n="trafficTag1">車流</button>
+              <button type="button" class="tag kw-tag" data-i18n="trafficTag2">車距</button>
+              <button type="button" class="tag kw-tag" data-i18n="trafficTag3">塞車波</button>
+            </div>
+            <div class="card-foot">
+              <button type="button" class="play-btn btn-traffic" id="traffic-btn" data-i18n="trafficBrake">讓黃車急煞</button>
+              <a class="enter-link" href="./traffic/"><span data-i18n="enterJourney">進入這段旅程</span><span aria-hidden="true">→</span></a>
+              <span class="status" id="traffic-status" role="status" data-i18n="trafficTip">也可以直接點任一輛車。</span>
+            </div>
+          </div>
+        </article>
       </section>
       <div class="cards-empty" id="works-empty" hidden>
         <div class="empty-title" id="works-empty-title"></div>
@@ -1955,7 +1980,7 @@
 
       <footer>
         <span class="foot-brand" data-i18n="footBrand">岳讀AI / YUE Reads AI</span>
-        <span data-i18n="footLine">十段已上線，11 準備中，繼續往前走。</span>
+        <span data-i18n="footLine">第 12 段已上線，第 11 段準備中。</span>
         <span class="foot-sign">岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</span>
         <button type="button" class="foot-guide" id="guide-open" data-i18n="guideLink">使用說明</button>
         <span class="spacer"></span>
@@ -2040,7 +2065,7 @@
           heroLede: "這裡收藏 Brady 用 AI 慢慢做的小網站。每一個，都跟著日常裡的東西——一句話、一首歌、一張照片、一台電腦、手機裡的定位與 Wi-Fi——走完它背後那段平常看不見的路。",
           ridgeAlt: "標題下方的閱讀路線",
           worksTitle: "小作品",
-          worksCount: "10 段已上線 · 11 準備中",
+          worksCount: "11 段已上線 · 1 段準備中",
           bubbleOut: "在嗎？",
           bubbleIn: "收到！",
           msgTitle: "一句訊息的旅程",
@@ -2081,6 +2106,10 @@
           gpsSearching: "接收衛星訊號中…",
           gpsFound: "模擬定位完成！進入旅程，看看藍點怎麼來。",
           aiSoon: "COMING SOON · 敬請期待",
+          trafficSub: "WHY DO TRAFFIC JAMS APPEAR OUT OF NOWHERE?", trafficTitle: "為什麼前面沒車，還是會塞車？",
+          trafficDesc: "沒有紅燈，也沒有車禍。讓一輛車踩下煞車，看看車子往前開，塞車的隊尾怎麼往後跑。",
+          trafficTag1: "車流", trafficTag2: "車距", trafficTag3: "塞車波",
+          trafficBrake: "讓黃車急煞", trafficTip: "也可以直接點任一輛車。", trafficWave: "看後面的車一輛接一輛慢下來。",
           bioTitle: "手機怎麼知道是我？",
           bioDesc: "戴上眼鏡、關掉燈，手機還認得你嗎？替小岳換個造型，從感測器的角度看看一張臉和一張照片有什麼不同。",
           bioFace: "感測", bioDepth: "安全", bioPrint: "影像",
@@ -2141,7 +2170,7 @@
           recap3: "<strong>照片帶著 EXIF 身分證。</strong>時間、裝置、甚至 GPS 位置都可能在裡面，分享原始檔案前先檢查。",
           recap4: "<strong>先糊後清是故意的。</strong>伺服器準備多種尺寸、放在離你近的節點，小圖先到、大圖補細節。",
           footBrand: "岳讀AI / YUE Reads AI",
-          footLine: "十段已上線，11 準備中，繼續往前走。",
+          footLine: "第 12 段已上線，第 11 段準備中。",
           shareTitle: '如果覺得還不錯，<span class="hl">歡迎分享給朋友</span>',
           shareFb: "分享到 Facebook",
           shareThreads: "分享到 Threads",
@@ -2175,7 +2204,7 @@
           heroLede: "A small collection of websites Brady builds slowly with AI. Each one follows an everyday thing — a message, a song, a photo, a computer, the location and Wi-Fi inside your phone — along the hidden road it travels.",
           ridgeAlt: "The reading line beneath the headline",
           worksTitle: "Small works",
-          worksCount: "10 live · 11 coming soon",
+          worksCount: "11 live · 1 coming soon",
           bubbleOut: "You there?",
           bubbleIn: "Got it!",
           msgTitle: "The Journey of a Message",
@@ -2216,6 +2245,10 @@
           gpsSearching: "Receiving satellite signals…",
           gpsFound: "Simulated fix ready! See how the blue dot works.",
           aiSoon: "COMING SOON",
+          trafficSub: "PHANTOM TRAFFIC JAMS", trafficTitle: "Why do traffic jams appear out of nowhere?",
+          trafficDesc: "No red lights, no crashes. Make one car brake and watch the queue spread backwards as cars move forwards.",
+          trafficTag1: "Traffic flow", trafficTag2: "Spacing", trafficTag3: "Jam waves",
+          trafficBrake: "Brake yellow car", trafficTip: "You can also tap any car.", trafficWave: "Watch the cars behind slow in turn.",
           bioTitle: "How Does My Phone Know It’s Me?",
           bioDesc: "Glasses on, lights off. Can your phone still recognize you? Give Yue a new look and see how a sensor tells a face from a photo.",
           bioFace: "Sensing", bioDepth: "Security", bioPrint: "Imaging",
@@ -2276,7 +2309,7 @@
           recap3: "<strong>A photo carries an EXIF ID card.</strong> Time, device, even GPS location may be inside — check before sharing the original file.",
           recap4: "<strong>Blurry-then-sharp is deliberate.</strong> Servers keep several sizes on nodes near you: the small one arrives first, the large one adds detail.",
           footBrand: "YUE Reads AI / 岳讀AI",
-          footLine: "Ten journeys live, 11 on the way.",
+          footLine: "Journey 12 is live. Journey 11 is on the way.",
           shareTitle: 'Enjoyed it? <span class="hl">Share it with a friend</span>',
           shareFb: "Share on Facebook",
           shareThreads: "Share on Threads",
@@ -3532,5 +3565,111 @@
       renderAll();
     })();
     </script>
-  </body>
+      <script>
+    // Miniature ring road. Each driver reacts to the previous gap.
+    (function () {
+      const canvas = document.getElementById("traffic-loop");
+      const c = canvas.getContext("2d");
+      const status = document.getElementById("traffic-status");
+      const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+      const radius = 66, straight = 210, lap = 2 * (straight + radius * Math.PI);
+      const fleet = Array.from({length: 14}, (_, i) => ({d:i * lap / 14, v:32, hold:0}));
+      let selected = 1, last = 0, frame = 0, visible = false;
+      function point(d) {
+        if (d >= lap / 2) {
+          const [x,y,a] = point(d - lap / 2);
+          return [440 - x, 212 - y, Math.PI + a];
+        }
+        if (d < straight) return [115 + d, 40, 0];
+        const a = (d - straight) / radius;
+        return [325 + radius * Math.sin(a), 106 - radius * Math.cos(a), a];
+      }
+      function box(x,y,w,h,r,col) {
+        c.fillStyle = col; c.beginPath(); c.roundRect(x,y,w,h,r); c.fill();
+      }
+      function draw() {
+        c.setTransform(2,0,0,2,0,0);
+        box(0,0,440,212,0,"#88bd9b");
+        box(0,102,440,8,0,"#e1d5ad");
+        box(25,16,390,180,90,"#f6dbad");
+        box(30,21,380,170,85,"#35475a");
+        c.strokeStyle="#fff4c9"; c.lineWidth=1.6; c.setLineDash([7,6]);
+        c.beginPath(); c.roundRect(35,26,370,160,80); c.stroke(); c.setLineDash([]);
+        box(68,59,304,94,47,"#f6dbad");
+        box(73,64,294,84,42,"#a6cf8c");
+        function tree(x,y) {
+          box(x-5,y-4,16,16,8,"#669373");
+          box(x-8,y-8,16,16,8,"#246557");
+          box(x-7,y-8,12,11,6,"#4e9967");
+          box(x-5,y-7,6,6,3,"#a6d37f");
+        }
+        for(let i=0;i<21;i++) {
+          tree(10+21*i,8); tree(10+21*i,202);
+        }
+        for(const x of [14,424]) for(const y of [31,53,77,132,155,178]) tree(x,y);
+        for(const x of [48,391,154,282]) for(const y of x<100||x>340?[29,179]:[78,132]) tree(x,y);
+        box(86,74,62,64,31,"#fff3c5"); box(89,77,56,58,28,"#55b5bc");
+        for(let i=0;i<5;i++) box(100+i*13%23,87+i*9,14,1.5,1,"#cbf1df");
+        box(294,76,47,59,5,"#fff3d8"); box(296,78,43,55,4,"#e69652");
+        box(296,105,43,2,0,"#fff3d8"); box(310,98,15,15,8,"#fff3d8"); box(312,100,11,11,6,"#e69652");
+        const jam = fleet.some(car=>car.v<19);
+        box(157,82,123,48,12,"#ffe6a4"); box(159,84,119,44,10,"#133847");
+        c.textAlign="center"; c.font="bold 16px system-ui"; c.fillStyle=jam?"#ff9c7e":"#fff3c4";
+        const en = document.documentElement.lang==="en";
+        c.fillText(jam?(en?"SLOW":"塞車波"):(en?"Tap a car":"點車急煞"),218,112);
+        for(const [i,car] of fleet.entries()) {
+          const [x,y,a]=point(car.d), slow=car.v<19;
+          c.save(); c.translate(x,y); c.rotate(a);
+          if(slow) box(-20,-16,40,32,13,"#ed4539");
+          if(i===selected) box(-16,-12,32,24,9,"#fff6cd");
+          const color=i===selected?"#ffc335":["#eeeff6","#69e0d4","#b1acf9","#ffa57d"][i%4];
+          box(-14,-10,28,20,6,"#122c3b"); box(-13,-9,26,18,5,color);
+          box(-9,-7,18,14,3,"#214359"); box(-6,-6,10,12,2,color);
+          for(const y of [-7,3]) {
+            box(10,y,2,4,1,"#fffae1"); box(-13,y,3,4,1,slow?"#fff5cc":"#b62b31");
+          }
+          c.restore();
+        }
+      }
+      function step(dt) {
+        const speeds=fleet.map((car,i)=>{
+          car.hold=Math.max(0,car.hold-dt);
+          const gap=(fleet[(i+1)%fleet.length].d-car.d+lap)%lap;
+          return car.hold ? 0 : Math.max(0,Math.min(32,car.v+dt*36,(gap-32)*1.65));
+        });
+        fleet.forEach((car,i)=>{car.v=speeds[i];car.d=(car.d+dt*car.v)%lap;});
+      }
+      function tick(now) {
+        if(!visible || reduced.matches) {frame=0;return;}
+        const dt=Math.min(.05,(now-last)/1000); last=now;
+        step(dt);draw();frame=requestAnimationFrame(tick);
+      }
+      function refresh() {
+        draw();
+        if(!frame && visible && !reduced.matches) {last=performance.now();frame=requestAnimationFrame(tick);}
+      }
+      function brake(i) {
+        selected=i; fleet[i].hold=1.6;fleet[i].v=0;
+        if(reduced.matches) for(let j=0;j<45;j++) step(.05);
+        status.dataset.i18n="trafficWave";
+        status.textContent=document.documentElement.lang==="en"?"Watch the cars behind slow in turn.":"看後面的車一輛接一輛慢下來。";
+        draw();
+      }
+      canvas.onclick=function(e){
+        const b=canvas.getBoundingClientRect(), x=(e.clientX-b.left)*440/b.width, y=(e.clientY-b.top)*212/b.height;
+        let near=selected,best=36;
+        fleet.forEach((car,i)=>{
+          const [u,v]=point(car.d),dist=Math.hypot(x-u,y-v);
+          if(dist<best){best=dist;near=i;}
+        });
+        brake(near);
+      };
+      document.getElementById("traffic-btn").onclick=()=>brake(selected);
+      new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;refresh();}).observe(canvas);
+      new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:["lang"]});
+      reduced.addEventListener("change",refresh);
+      draw();
+    })();
+    </script>
+</body>
 </html>
