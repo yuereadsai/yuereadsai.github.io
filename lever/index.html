@@ -1,0 +1,1135 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>槓桿為什麼能撬起重物？ · 岳讀AI｜岳朝泉 Brady</title>
+<meta name="description" content="給我一個支點，我就能撬起地球。岳讀AI 第十一單元物理互動教學：拖支點、調力臂與推力角度，即時算出力矩，看懂槓桿為什麼省力、又為什麼要走更遠，還能陪阿基米德試著撬起地球。作者：岳朝泉 Brady (Chao-Cyuan Yue)。">
+<meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<link rel="canonical" href="https://yuereadsai.github.io/lever/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI / YUE Reads AI">
+<meta property="og:title" content="槓桿為什麼能撬起重物？ · 岳讀AI">
+<meta property="og:description" content="給我一個支點，我就能撬起地球。拖支點、調力臂，即時算出力矩，看懂槓桿為什麼省力、又為什麼要走更遠。岳讀AI 互動教學。">
+<meta property="og:url" content="https://yuereadsai.github.io/lever/">
+<meta property="og:image" content="https://yuereadsai.github.io/og-lever.png">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_TW">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-lever.png">
+<meta name="twitter:title" content="槓桿為什麼能撬起重物？ · 岳讀AI">
+<meta name="twitter:description" content="給我一個支點，我就能撬起地球。拖支點、調力臂，即時算出力矩，看懂槓桿為什麼省力、又為什麼要走更遠。岳讀AI 互動教學。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;800;900&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fdfaf4;--panel:#fffdfa;--panel2:#f6efe4;--ink:#2b1a12;--muted:#756355;
+  --line:#e7dac9;--accent:#c2402a;--accent-ink:#a8321f;--accent-soft:#fbe9e2;
+  --amber:#a8741f;--good:#2e7d4f;--good-soft:#e3f2e7;--beam:#8a5a34;--beam-top:#a9713f;
+  --rock:#9a8d80;--rock-d:#756657;--on-accent:#fff;--on-badge:#fff;--shadow:0 10px 30px rgba(90,45,20,.10);
+  --sky:#e8f0fa;--earth:#4a90d9;--land:#57a773;--skin:#f2c49b;--hair:#e8e2d8;--toga:#fffaf0;
+}
+[data-theme="dark"]{
+  --bg:#1d100a;--panel:#2a1a11;--panel2:#241109;--ink:#f6e9dc;--muted:#c8b09a;
+  --line:#4a3222;--accent:#ff7a55;--accent-ink:#ffb59a;--accent-soft:#3d2013;
+  --amber:#e0aa55;--good:#6fce9c;--good-soft:#17301f;--beam:#a9713f;--beam-top:#c98a4e;
+  --rock:#8d7d6c;--rock-d:#a08b74;--on-accent:#331708;--on-badge:#2b1408;--shadow:0 10px 30px rgba(0,0,0,.45);
+  --sky:#131d33;--earth:#3f7fc4;--land:#4c9568;--skin:#eab98f;--hair:#d8d0c2;--toga:#f3ead8;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);line-height:1.65;
+  font-family:"Noto Sans TC",system-ui,-apple-system,"PingFang TC","Microsoft JhengHei",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+button{font:inherit;cursor:pointer;min-height:2.75rem;line-height:1.3}
+.wrap{max-width:1080px;margin:0 auto;padding:6px 18px 64px}
+/* Shared unit header (aligned with 07 Wi-Fi): sticky glass bar */
+.site-header{position:sticky;top:0;z-index:50;
+  background:color-mix(in srgb,var(--bg) 82%,transparent);
+  -webkit-backdrop-filter:blur(12px) saturate(1.2);backdrop-filter:blur(12px) saturate(1.2);
+  border-bottom:1px solid var(--line)}
+.header-inner{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:10px 24px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.seal{width:38px;height:38px;border-radius:9px;background:var(--accent);color:var(--on-accent);line-height:1;display:grid;place-items:center;
+  font-family:"Noto Serif TC",serif;font-weight:900;font-size:1.25rem;flex:none}
+.brand-text{display:flex;flex-direction:column;line-height:1.15}
+.brand-name{font-family:"Noto Serif TC",serif;font-weight:900;font-size:19px;color:var(--ink);white-space:nowrap}
+.brand-sub{font-size:9.5px;font-weight:700;letter-spacing:.22em;color:var(--muted);white-space:nowrap}
+.header-actions{display:flex;gap:8px;align-items:center;flex:none}
+.header-actions button,.header-actions a{display:inline-flex;align-items:center;justify-content:center;
+  min-height:38px;background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;
+  padding:6px 14px;font-weight:700;font-size:.92rem;text-decoration:none;white-space:nowrap;line-height:1.2}
+.header-actions button:hover,.header-actions a:hover{border-color:var(--accent);color:var(--accent-ink)}
+#themeBtn{font-size:1rem;padding:6px 12px;line-height:1}
+h1{font-family:"Noto Serif TC",serif;font-weight:900;font-size:clamp(24px,3.4vw,38px);line-height:1.3;margin:18px 0 6px}
+h1 .num{color:var(--accent-ink);font-size:.68em;margin-right:.35em;vertical-align:.06em;font-variant-numeric:tabular-nums}
+h1 .hl{color:var(--accent-ink)}
+@media(max-width:640px){
+  .header-inner{padding:8px 10px;gap:6px}
+  .brand{gap:6px}
+  .seal{width:34px;height:34px;font-size:1.1rem}
+  .brand-name{font-size:15px}
+  .brand-sub{font-size:7.5px;letter-spacing:.1em}
+  .header-actions{gap:5px}
+  .header-actions button,.header-actions a{min-height:36px;padding:5px 7px;font-size:.78rem}
+  #themeBtn{padding:5px 7px;font-size:.88rem}
+}
+.lede{font-size:1.1rem;font-weight:600;color:var(--muted);max-width:60em;margin:0;line-height:1.55}
+section{margin-top:28px}
+section#lab{margin-top:10px}
+h2{font-family:"Noto Serif TC",serif;font-size:1.45rem;margin:0 0 6px;line-height:1.4}
+.sub{color:var(--muted);margin:0 0 10px;max-width:64em;line-height:1.55}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:18px}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 17px;font-weight:700;font-size:1rem}
+.presets button.on{background:var(--accent);border-color:var(--accent);color:var(--on-accent)}
+.stage{width:100%;height:auto;display:block;touch-action:none}
+@media(min-width:841px){.stage{width:min(100%,860px);margin:0 auto}.panel{padding:14px 18px}}
+.stage text{font-family:"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.cls svg text{font-variant-numeric:tabular-nums;dominant-baseline:central}
+.hint{color:var(--muted);font-size:.9rem;text-align:center;margin:2px 0 0;line-height:1.5}
+.status{margin:8px 0 0;padding:11px 16px;border-radius:12px;background:var(--accent-soft);font-weight:700;
+  text-align:center;font-size:1.18rem;min-height:2.9em;line-height:1.45;font-variant-numeric:tabular-nums;display:flex;align-items:center;justify-content:center}
+.status.good{background:var(--good-soft);color:var(--good)}
+.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.summary div{display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:10px;padding:7px 6px;text-align:center}
+.summary .k{display:block;font-size:.8rem;color:var(--muted);font-weight:700;line-height:1.35}
+.summary .v{display:block;margin-top:auto;font-weight:800;font-variant-numeric:tabular-nums;font-size:1.22rem;line-height:1.3}
+.ro .subv{display:block;font-size:.82rem;color:var(--muted);font-weight:600;line-height:1.45;font-variant-numeric:tabular-nums}
+.legend{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:var(--muted);font-size:.9rem;margin:0 0 12px;line-height:1.5}
+.legend .dot{display:inline-grid;place-items:center;width:1.7em;height:1.7em;flex:none;border-radius:50%;color:var(--on-badge);line-height:1;font-weight:800;font-size:.85em}
+@media(max-width:640px){
+.summary{position:sticky;top:66px;z-index:20;background:var(--panel);border:1px solid var(--line);
+  border-radius:12px;box-shadow:var(--shadow);padding:6px;gap:6px}
+.summary div{min-width:0;padding:5px 2px}
+.summary .k{white-space:nowrap;font-size:.64rem}
+.summary .v{white-space:nowrap;font-size:.8rem}
+}
+@media(max-width:640px){h1{margin:14px 0 4px}.lede{font-size:.97rem;line-height:1.55}
+section{margin-top:20px}.panel{padding:12px}#lab .sub{display:none}.hint{display:none}
+.presets{gap:6px}.presets button{padding:8px 12px;font-size:.92rem}
+.summary .v{font-size:.84rem}.summary .k{font-size:.68rem}.status{font-size:.95rem;min-height:2.6em}}
+.labgrid{display:grid;grid-template-columns:1.05fr .95fr;gap:20px;align-items:start;margin-top:8px}
+@media(max-width:840px){.labgrid{grid-template-columns:1fr}}
+.ctrl{margin:9px 0}
+.ctrl label{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-weight:700;font-size:.96rem;line-height:1.45}
+.ctrl output{color:var(--accent-ink);font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1.3}
+.ctrl .note{color:var(--muted);font-size:.85rem;line-height:1.5;margin-top:2px;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;accent-color:var(--accent);height:46px;margin:0;touch-action:pan-y}
+input[type=range]::-webkit-slider-thumb{width:30px;height:30px}
+.bars .row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:.9rem;font-weight:700;line-height:1.35}
+.bars .lab{width:6.4em;flex:none}
+.bars .track{flex:1;background:var(--panel2);border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+.bars .fill{height:100%;border-radius:999px;transition:width .35s ease}
+.fill.load{background:var(--rock-d)}.fill.eff{background:var(--accent)}
+.fill.hand{background:var(--accent)}.fill.rise{background:var(--amber)}
+.bars .num{width:8.2em;flex:none;text-align:right;font-variant-numeric:tabular-nums}
+.bars h3{margin:14px 0 2px;font-size:.98rem;line-height:1.45}
+.readout{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.ro{display:flex;flex-direction:column;background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.ro .k{font-size:.82rem;color:var(--muted);font-weight:700;line-height:1.4}
+.ro .v{margin-top:auto;font-size:1.32rem;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.35}
+.ro .u{font-size:.85rem;color:var(--muted);font-weight:500}
+.formula{margin-top:14px;background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:11px 15px;font-size:.96rem;line-height:1.7;font-variant-numeric:tabular-nums}
+.formula b{color:var(--accent-ink)}
+.fine{color:var(--muted);font-size:.86rem;margin-top:10px;line-height:1.55}
+.formulaWrap{margin-top:14px}.formulaWrap .formula{margin:0 0 12px;border:0;padding:0;background:transparent}
+.tasks{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px}
+.task{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:15px 17px;position:relative}
+.task .no{display:flex;align-items:center;gap:8px;font-size:.85rem;font-weight:800;color:var(--amber);letter-spacing:.06em;line-height:1.3}
+.task .no .badge{display:grid;place-items:center;width:24px;height:24px;flex:none;border-radius:50%;background:var(--accent-soft);color:var(--accent-ink);font-size:.88rem;font-weight:800;line-height:1;letter-spacing:0;font-variant-numeric:tabular-nums}
+.task h3{margin:8px 30px 4px 0;font-size:1.06rem;line-height:1.45}
+.task p{margin:0;color:var(--muted);font-size:.93rem;line-height:1.6;font-variant-numeric:tabular-nums}
+.task .act{margin-top:auto;padding-top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.task .act button{display:inline-flex;align-items:center;justify-content:center;background:var(--panel2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:9px 15px;font-weight:700;font-size:.95rem}
+.explore-note{color:var(--muted);margin:0 0 12px;line-height:1.55}
+.classes{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.cls{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.cls h3{margin:0;font-size:1.08rem;line-height:1.4}.cls .mid{color:var(--accent-ink);font-weight:800;line-height:1.45;margin-top:3px}
+.cls p{color:var(--muted);font-size:.93rem;margin:6px 0 0;line-height:1.6}
+.cls svg{width:100%;height:auto;display:block;margin:10px 0 4px}
+.cls .ex{background:var(--panel2);border-radius:10px;padding:9px 12px;margin-top:11px;font-size:.92rem;color:var(--ink)}
+.game{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+.card h3{margin:0;font-size:1.12rem;line-height:1.4}
+.card .where{color:var(--muted);font-size:.95rem;margin:5px 0 12px;min-height:3.1em;line-height:1.55}
+.card .cls-badge{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin-top:auto;
+  background:var(--accent-soft);color:var(--accent-ink);border:1px solid var(--line);border-radius:999px;
+  padding:5px 13px;font-weight:800;font-size:.92rem;line-height:1.4}
+.card .why{font-size:.92rem;margin:10px 0 0;line-height:1.6;color:var(--muted)}
+.card svg{width:100%;height:auto;display:block;margin:8px 0 2px}
+.card svg text{font-variant-numeric:tabular-nums;dominant-baseline:central}
+.arch .big{font-family:"Noto Serif TC",serif;font-size:clamp(1.3rem,4vw,1.9rem);font-weight:800;margin:10px 0 2px;line-height:1.35;font-variant-numeric:tabular-nums;text-align:center}
+.arch .big span{color:var(--accent-ink)}
+.arch .big small{display:block;font-family:"Noto Sans TC",sans-serif;font-size:.52em;font-weight:700;color:var(--muted);margin-top:2px}
+.arch-stage{width:100%;height:auto;display:block;background:var(--sky);border:1px solid var(--line);border-radius:14px}
+.arch-stage text{font-family:"Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+#archBeamG{transition:transform .55s ease;transform-origin:215px 250px}
+#archEarth,#archMan,#archForce{transition:transform .55s ease}
+.arch-ctrls{display:grid;grid-template-columns:1fr 1fr;gap:4px 22px;margin-top:6px}
+@media(max-width:640px){.arch-ctrls{grid-template-columns:1fr}}
+.milestone{text-align:center;font-weight:800;color:var(--amber);margin:10px 0 0;min-height:1.6em;line-height:1.55;font-variant-numeric:tabular-nums}
+.arch .readout{grid-template-columns:repeat(4,1fr)}
+@media(max-width:640px){.arch .readout{grid-template-columns:1fr 1fr}}
+@keyframes twinkle{0%,100%{opacity:.25}50%{opacity:.95}}
+.arch-stage .tw{animation:twinkle 2.6s ease-in-out infinite}
+details{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 18px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer;padding:12px 0;min-height:2.25rem;line-height:1.5}
+details p{margin:0 0 14px;color:var(--muted);line-height:1.7;font-variant-numeric:tabular-nums}details p b{color:var(--ink)}
+footer{margin-top:48px;border-top:1px solid var(--line);padding-top:16px;color:var(--muted);font-size:.9rem;
+  display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;line-height:1.55;font-variant-numeric:tabular-nums}
+@keyframes sweatFall{0%{transform:translateY(0);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
+.arch-stage .sweat-drop{animation:sweatFall 1.5s ease-in infinite}
+.arch-stage .sweat-drop.d2{animation-delay:.5s}.arch-stage .sweat-drop.d3{animation-delay:1s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+#archEarthInner{animation:bob 4.5s ease-in-out infinite}
+@keyframes strainShake{0%,100%{transform:translateX(0)}25%{transform:translateX(.8px)}75%{transform:translateX(-.8px)}}
+#archManInner.straining{animation:strainShake .28s ease-in-out infinite}
+@keyframes sparkPulse{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.15)}}
+.arch-stage .spark{transform-origin:center;transform-box:fill-box;animation:sparkPulse 1.4s ease-in-out infinite}
+.arch-stage .spark.s2{animation-delay:.45s}.arch-stage .spark.s3{animation-delay:.9s}
+@keyframes upBounce{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+#archUp{animation:upBounce 1.2s ease-in-out infinite}
+@keyframes shoot{0%,72%{transform:translate(0,0);opacity:0}78%{opacity:1}92%,100%{transform:translate(-120px,52px);opacity:0}}
+.arch-stage .shooting{animation:shoot 7s ease-in infinite}
+@keyframes cloudDrift{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+.arch-stage .clouds{animation:cloudDrift 9s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* share footer + usage modal (site-wide, cf. acid-base page) */
+footer.share-foot{display:block;text-align:center;color:var(--muted);font-size:14px;line-height:1.9}
+footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+footer .hbtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 12px;font-weight:700;font-size:14px;text-decoration:none;display:inline-grid;place-items:center;min-height:36px;cursor:pointer;font-family:inherit}
+footer .hbtn:hover{border-color:var(--accent);color:var(--accent)}
+.modal{position:fixed;inset:0;background:rgba(30,15,5,.55);display:none;place-items:center;z-index:100;padding:18px}
+.modal.show{display:grid}
+.modal .mbox{background:var(--panel);color:var(--ink);border-radius:18px;max-width:520px;width:100%;padding:24px;box-shadow:var(--shadow);line-height:1.75;font-size:15px}
+.modal h3{font-family:"Noto Serif TC",serif;margin:0 0 10px;font-size:20px}
+.modal .trybtn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:9px;padding:6px 14px;font-weight:700;font-size:14px;min-height:36px;cursor:pointer;font-family:inherit}
+.modal .trybtn:hover{border-color:var(--accent);color:var(--accent)}
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="../" aria-label="岳讀AI 首頁">
+      <span class="seal" aria-hidden="true">岳</span>
+      <span class="brand-text"><span class="brand-name">岳讀AI</span><span class="brand-sub">YUE READS AI</span></span>
+    </a>
+    <nav class="header-actions" aria-label="Site">
+      <button id="langBtn" type="button">EN</button>
+      <button id="themeBtn" type="button" aria-label="切換暗色模式">☾</button>
+      <a href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" data-zh="個人網頁" data-en="Website">個人網頁</a>
+      <a href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG @yue_cyuan</a>
+    </nav>
+  </div>
+</header>
+<div class="wrap">
+  <h1 data-zh-html="<span class=&quot;num&quot;>11</span>給我一個支點——槓桿怎麼把<span class=&quot;hl&quot;>力氣放大</span>？" data-en-html="<span class=&quot;num&quot;>11</span>Give me a fulcrum — how do levers <span class=&quot;hl&quot;>multiply force</span>?"><span class="num">11</span>給我一個支點——槓桿怎麼把<span class="hl">力氣放大</span>？</h1>
+  <p class="lede" data-zh="拖支點、壓一壓：輕的人，怎麼贏重的人？" data-en="Drag the fulcrum and push: how can a lighter person win?">拖支點、壓一壓：輕的人，怎麼贏重的人？</p>
+
+  <section id="lab">
+    <h2 data-zh="槓桿實驗室" data-en="The lever lab">槓桿實驗室</h2>
+    <p class="sub" data-zh="左邊石頭、右邊你的手。紅色支點可以直接拖！" data-en="Rock on the left, your hand on the right. Drag the red fulcrum!">左邊石頭、右邊你的手。紅色支點可以直接拖！</p>
+    <div class="panel">
+      <div class="presets" id="presets">
+        <button type="button" data-preset="seesaw" data-zh="蹺蹺板" data-en="Seesaw">蹺蹺板</button>
+        <button type="button" data-preset="rock" data-zh="撬石頭" data-en="Pry the rock">撬石頭</button>
+        <button type="button" data-preset="free" data-zh="自由玩" data-en="Free play">自由玩</button>
+      </div>
+
+      <!-- Key visuals baked into HTML/SVG; JS only moves them and updates labels. -->
+      <svg class="stage" id="stage" viewBox="0 0 720 360" role="img" aria-label="Lever diagram">
+        <line x1="30" y1="294" x2="690" y2="294" stroke="var(--line)" stroke-width="3" stroke-linecap="round"/>
+        <g id="beamG">
+          <rect id="beam" x="140" y="198" width="440" height="16" rx="7" fill="var(--beam)"/>
+          <rect id="beamTop" x="140" y="198" width="440" height="6" rx="3" fill="var(--beam-top)"/>
+          <g id="rockG">
+            <path d="M-36 0 L-42 -28 L-18 -47 L15 -51 L38 -32 L36 0 Z" fill="var(--rock)" stroke="var(--rock-d)" stroke-width="2"/>
+            <text id="rockLab" x="0" y="-19" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">80 kg</text>
+          </g>
+          <g id="effG">
+            <g id="effArrowG">
+              <line x1="0" y1="-88" x2="0" y2="-14" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+              <path d="M-13 -24 L0 -3 L13 -24 Z" fill="var(--accent)"/>
+            </g>
+            <text id="effLab" x="0" y="-98" text-anchor="middle" font-size="15" font-weight="700" fill="var(--accent-ink)">250 N</text>
+          </g>
+        </g>
+        <g id="fulG" style="cursor:grab">
+          <path d="M-36 294 L0 216 L36 294 Z" fill="var(--accent)"/>
+          <circle cx="0" cy="254" r="7" fill="#fff"/>
+          <text id="fulLab" x="0" y="282" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-accent)">支點</text>
+          <rect x="-52" y="204" width="104" height="96" fill="transparent"/>
+        </g>
+        <g font-size="14" font-weight="700">
+          <line id="dimA" x1="140" y1="318" x2="360" y2="318" stroke="var(--rock-d)" stroke-width="2"/>
+          <text id="dimALab" x="250" y="340" text-anchor="middle" fill="var(--rock-d)">抗力臂 1.0 m</text>
+          <line id="dimB" x1="360" y1="318" x2="580" y2="318" stroke="var(--accent)" stroke-width="2"/>
+          <text id="dimBLab" x="470" y="340" text-anchor="middle" fill="var(--accent-ink)">施力臂 1.2 m</text>
+        </g>
+      </svg>
+      <p class="hint" data-zh="拖支點試試看 👆" data-en="Try dragging the fulcrum 👆">拖支點試試看 👆</p>
+      <div class="status" id="status" aria-live="polite"></div>
+      <div class="summary" aria-live="off">
+        <div><span class="k" data-zh="抗力力矩" data-en="Load torque">抗力力矩</span><span class="v" id="sumLoad"></span></div>
+        <div><span class="k" data-zh="施力力矩" data-en="Effort torque">施力力矩</span><span class="v" id="sumEff"></span></div>
+        <div><span class="k" data-zh="平衡要壓" data-en="To balance">平衡要壓</span><span class="v" id="sumNeed"></span></div>
+        <div><span class="k" data-zh="放大倍率" data-en="Force ×">放大倍率</span><span class="v" id="sumMA"></span></div>
+      </div>
+
+      <div class="labgrid">
+        <div>
+          <div class="ctrl">
+            <label><span data-zh="石頭多重？" data-en="Load weight">石頭多重？</span><output id="oMass"></output></label>
+            <input type="range" id="inMass" min="5" max="300" step="5" value="80">
+          </div>
+          <div class="ctrl">
+            <label><span data-zh="抗力臂（支點→石頭）" data-en="Load arm (fulcrum→load)">抗力臂（支點→石頭）</span><output id="oA"></output></label>
+            <input type="range" id="inA" min="0.2" max="3" step="0.1" value="1">
+          </div>
+          <div class="ctrl">
+            <label><span data-zh="施力臂（支點→手）" data-en="Effort arm (fulcrum→hand)">施力臂（支點→手）</span><output id="oB"></output></label>
+            <input type="range" id="inB" min="0.2" max="3" step="0.1" value="1.2">
+          </div>
+          <div class="ctrl">
+            <label><span data-zh="你壓多用力？" data-en="How hard do you push?">你壓多用力？</span><output id="oF"></output></label>
+            <input type="range" id="inF" min="0" max="1200" step="5" value="250">
+            <div class="note" id="fNote"></div>
+          </div>
+          <div class="ctrl">
+            <label><span data-zh="推力角度" data-en="Push angle">推力角度</span><output id="oAng"></output></label>
+            <input type="range" id="inAng" min="15" max="90" step="5" value="90">
+          </div>
+        </div>
+        <div>
+          <div class="bars">
+            <h3 data-zh="力矩誰贏？" data-en="Who wins the torque?">力矩誰贏？</h3>
+            <div class="row"><span class="lab" data-zh="抗力力矩" data-en="Load torque">抗力力矩</span>
+              <div class="track"><div class="fill load" id="barLoad"></div></div><span class="num" id="numLoad"></span></div>
+            <div class="row"><span class="lab" data-zh="施力力矩" data-en="Effort torque">施力力矩</span>
+              <div class="track"><div class="fill eff" id="barEff"></div></div><span class="num" id="numEff"></span></div>
+            <h3 data-zh="手走多遠，石頭升多高？" data-en="Hand travel vs. load rise">手走多遠，石頭升多高？</h3>
+            <div class="row"><span class="lab" data-zh="手走的距離" data-en="Hand travels">手走的距離</span>
+              <div class="track"><div class="fill hand" id="barHand"></div></div><span class="num" id="numHand"></span></div>
+            <div class="row"><span class="lab" data-zh="東西上升" data-en="Load rises">東西上升</span>
+              <div class="track"><div class="fill rise" id="barRise"></div></div><span class="num" id="numRise"></span></div>
+          </div>
+          <div class="readout">
+            <div class="ro"><div class="k" data-zh="平衡要壓" data-en="To balance">平衡要壓</div><div class="v" id="roNeed"></div></div>
+            <div class="ro"><div class="k" data-zh="放大倍率" data-en="Force multiplier">放大倍率</div><div class="v" id="roMA"></div></div>
+            <div class="ro"><div class="k" data-zh="支點撐住" data-en="Fulcrum holds">支點撐住</div><div class="v" id="roFul"></div></div>
+            <div class="ro"><div class="k" data-zh="角度折扣" data-en="Angle keeps">角度折扣</div><div class="v" id="roSin"></div></div>
+          </div>
+          <details class="formulaWrap"><summary data-zh="公式（想看再打開）" data-en="The formula (open if curious)">公式（想看再打開）</summary><div class="formula" id="formula"></div></details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-zh="六個小探索" data-en="Six little explorations">六個小探索</h2>
+    <p class="explore-note" data-zh="不用作答，擺好、拖拖看，觀察會發生什麼。" data-en="No answers to give — set it up, drag things, and watch what happens.">不用作答，擺好、拖拖看，觀察會發生什麼。</p>
+    <div class="tasks">
+      <div class="task" id="task1"><div class="no"><span class="badge" aria-hidden="true">1</span><span data-zh="探索 1" data-en="Explore 1">探索 1</span></div>
+        <h3 data-zh="蹺蹺板：輕的人能贏嗎？" data-en="Seesaw: can the lighter person win?">蹺蹺板：輕的人能贏嗎？</h3>
+        <p data-zh="80 kg 大人坐 1 m，40 kg 小孩坐 2 m。擺好看看：誰沉下去？再把小孩往外挪一挪。" data-en="80 kg adult at 1 m, 40 kg child at 2 m. Set it up: who sinks? Then slide the child farther out.">80 kg 大人坐 1 m，40 kg 小孩坐 2 m。擺好看看：誰沉下去？再把小孩往外挪一挪。</p>
+        <div class="act">
+          <button type="button" data-apply="seesaw" data-zh="擺好蹺蹺板，看看會怎樣" data-en="Set up the seesaw and see">擺好蹺蹺板，看看會怎樣</button>
+        </div>
+      </div>
+      <div class="task" id="task2"><div class="no"><span class="badge" aria-hidden="true">2</span><span data-zh="探索 2" data-en="Explore 2">探索 2</span></div>
+        <h3 data-zh="撬起 100 kg 大石頭" data-en="Pry up a 100 kg rock">撬起 100 kg 大石頭</h3>
+        <p data-zh="100 kg 石頭，慢慢加壓撬起來。手走了幾倍遠？" data-en="A 100 kg rock — push until it lifts. How far does your hand travel?">100 kg 石頭，慢慢加壓撬起來。手走了幾倍遠？</p>
+        <div class="act"><button type="button" data-apply="rock" data-zh="擺好石頭" data-en="Set up the rock">擺好石頭</button></div>
+      </div>
+      <div class="task" id="task3"><div class="no"><span class="badge" aria-hidden="true">3</span><span data-zh="探索 3" data-en="Explore 3">探索 3</span></div>
+        <h3 data-zh="支點搬家：只准拖支點" data-en="Move only the fulcrum">支點搬家：只准拖支點</h3>
+        <p data-zh="只拖紅色支點，讓平衡要壓降到 20 kg 等效以下。" data-en="Drag only the fulcrum until balancing takes under 20 kg equivalent.">只拖紅色支點，讓平衡要壓降到 20 kg 等效以下。</p>
+        <div class="act"><button type="button" data-apply="rock" data-zh="擺好情境，回實驗室" data-en="Set up &amp; back to the lab">擺好情境，回實驗室</button></div>
+      </div>
+      <div class="task" id="task4"><div class="no"><span class="badge" aria-hidden="true">4</span><span data-zh="探索 4" data-en="Explore 4">探索 4</span></div>
+        <h3 data-zh="日常裡的槓桿" data-en="Levers in daily life">日常裡的槓桿</h3>
+        <p data-zh="九樣用品，看看誰站在中間。" data-en="Nine everyday tools — see who stands in the middle.">九樣用品，看看誰站在中間。</p>
+        <div class="act"><button type="button" data-scroll="game" data-zh="去看看" data-en="Take a look">去看看</button></div>
+      </div>
+      <div class="task" id="task5"><div class="no"><span class="badge" aria-hidden="true">5</span><span data-zh="探索 5" data-en="Explore 5">探索 5</span></div>
+        <h3 data-zh="斜著推比較虧" data-en="Slanted pushes waste force">斜著推比較虧</h3>
+        <p data-zh="先平衡，再把角度調到 30°，加壓救回來！" data-en="Balance it, tilt to 30°, then push harder to save it!">先平衡，再把角度調到 30°，加壓救回來！</p>
+        <div class="act"><button type="button" data-apply="tilt" data-zh="擺好情境，回實驗室" data-en="Set up &amp; back to the lab">擺好情境，回實驗室</button></div>
+      </div>
+      <div class="task" id="task6"><div class="no"><span class="badge" aria-hidden="true">6</span><span data-zh="探索 6" data-en="Explore 6">探索 6</span></div>
+        <h3 data-zh="阿基米德：撬起地球" data-en="Archimedes: move the Earth">阿基米德：撬起地球</h3>
+        <p data-zh="拉長棍子，讓阿基米德真的撬起地球。" data-en="Stretch the stick until Archimedes really lifts Earth.">拉長棍子，讓阿基米德真的撬起地球。</p>
+        <div class="act"><button type="button" data-scroll="arch" data-zh="去撬地球" data-en="Go move the Earth">去撬地球</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-zh="三類槓桿，看誰站在中間" data-en="Three classes: who stands in the middle?">三類槓桿，看誰站在中間</h2>
+    <p class="sub" data-zh="看誰站在中間，就知道第幾類。" data-en="Whoever is in the middle decides the class.">看誰站在中間，就知道第幾類。</p>
+    <p class="legend"><span class="dot" style="background:var(--rock-d)" data-zh="抗" data-en="L">抗</span>
+      <span data-zh="= 抗力" data-en="= Load">= 抗力</span>
+      <span class="dot" style="background:var(--accent)" data-zh="施" data-en="E">施</span>
+      <span data-zh="= 施力；▲ = 支點" data-en="= Effort; ▲ = fulcrum">= 施力；▲ = 支點</span></p>
+    <div class="classes">
+      <div class="cls">
+        <h3 data-zh="第一類" data-en="Class 1">第一類</h3>
+        <div class="mid" data-zh="支點在中間 · 可省可費" data-en="Fulcrum in the middle · either way">支點在中間 · 可省可費</div>
+        <svg viewBox="0 0 300 74" aria-hidden="true">
+          <rect x="20" y="26" width="260" height="9" rx="4" fill="var(--beam)"/>
+          <path d="M132 66 L150 36 L168 66 Z" fill="var(--accent)"/>
+          <circle cx="45" cy="30" r="13" fill="var(--rock-d)"/><text x="45" y="30.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-badge)" data-zh="抗" data-en="L">抗</text>
+          <circle cx="255" cy="30" r="13" fill="var(--accent)"/><text x="255" y="30.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-badge)" data-zh="施" data-en="E">施</text>
+        </svg>
+        <p data-zh="支點偏哪邊，哪邊力臂短。可省力，也可換速度。" data-en="Fulcrum nearer one side shortens that arm. Save force, or trade for speed.">支點偏哪邊，哪邊力臂短。可省力，也可換速度。</p>
+      </div>
+      <div class="cls">
+        <h3 data-zh="第二類" data-en="Class 2">第二類</h3>
+        <div class="mid" data-zh="抗力在中間 · 一定省力" data-en="Load in the middle · always saves force">抗力在中間 · 一定省力</div>
+        <svg viewBox="0 0 300 74" aria-hidden="true">
+          <rect x="20" y="26" width="260" height="9" rx="4" fill="var(--beam)"/>
+          <path d="M24 66 L42 36 L60 66 Z" fill="var(--accent)"/>
+          <circle cx="140" cy="30" r="13" fill="var(--rock-d)"/><text x="140" y="30.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-badge)" data-zh="抗" data-en="L">抗</text>
+          <circle cx="255" cy="30" r="13" fill="var(--accent)"/><text x="255" y="30.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-badge)" data-zh="施" data-en="E">施</text>
+        </svg>
+        <p data-zh="施力臂較長，一定省力；手要走更遠。" data-en="Longer effort arm: always saves force, hand travels farther.">施力臂較長，一定省力；手要走更遠。</p>
+        
+      </div>
+      <div class="cls">
+        <h3 data-zh="第三類" data-en="Class 3">第三類</h3>
+        <div class="mid" data-zh="施力在中間 · 費力換靈巧" data-en="Effort in the middle · costs force, buys dexterity">施力在中間 · 費力換靈巧</div>
+        <svg viewBox="0 0 300 74" aria-hidden="true">
+          <rect x="20" y="26" width="260" height="9" rx="4" fill="var(--beam)"/>
+          <path d="M24 66 L42 36 L60 66 Z" fill="var(--accent)"/>
+          <circle cx="140" cy="30" r="13" fill="var(--accent)"/><text x="140" y="30.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-badge)" data-zh="施" data-en="E">施</text>
+          <circle cx="255" cy="30" r="13" fill="var(--rock-d)"/><text x="255" y="30.5" text-anchor="middle" font-size="12" font-weight="800" fill="var(--on-badge)" data-zh="抗" data-en="L">抗</text>
+        </svg>
+        <p data-zh="施力臂較短，一定費力；末端快又靈巧。" data-en="Shorter effort arm: costs force, but the tip is fast and nimble.">施力臂較短，一定費力；末端快又靈巧。</p>
+        
+      </div>
+    </div>
+  </section>
+
+  <section id="game">
+    <h2 data-zh="日常裡的槓桿" data-en="Levers in daily life">日常裡的槓桿</h2>
+    <p class="sub" data-zh="每一樣都標好誰在中間，慢慢看。" data-en="Each one shows who is in the middle. Take your time.">每一樣都標好誰在中間，慢慢看。</p>
+    <div class="game" id="gameGrid"></div>
+  </section>
+
+  <section id="arch">
+    <h2 data-zh="阿基米德真的撬得起地球嗎？" data-en="Could Archimedes really move the Earth?">阿基米德真的撬得起地球嗎？</h2>
+    <p class="sub" data-zh="Q 版阿基米德站在棍子尾端。拉長棍子，看要多長才撬得起地球！" data-en="Chibi Archimedes stands on the end of the stick. Stretch it — how long until Earth lifts?">Q 版阿基米德站在棍子尾端。拉長棍子，看要多長才撬得起地球！</p>
+    <div class="panel arch">
+      <!-- Key visuals baked into HTML/SVG; JS only moves them and updates labels. -->
+      <svg class="arch-stage" id="archStage" viewBox="0 0 720 392" role="img" aria-label="Archimedes levering the Earth">
+        <defs>
+          <clipPath id="earthClip"><circle cx="0" cy="0" r="60"/></clipPath>
+          <clipPath id="beamClip"><rect id="archBeamClipRect" x="72" y="243" width="360" height="14" rx="7"/></clipPath>
+          <clipPath id="saturnClip"><circle cx="656" cy="54" r="17"/></clipPath>
+          <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--sky)"/><stop offset="1" style="stop-color:var(--panel2)"/>
+          </linearGradient>
+          <radialGradient id="earthGrad" cx="35%" cy="28%" r="85%">
+            <stop offset="0" stop-color="#9fd8ff"/><stop offset=".45" style="stop-color:var(--earth)"/><stop offset="1" stop-color="#1f4e86"/>
+          </radialGradient>
+          <linearGradient id="landGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#8fd3a4"/><stop offset="1" style="stop-color:var(--land)"/>
+          </linearGradient>
+          <radialGradient id="shadeGrad" cx="32%" cy="26%" r="90%">
+            <stop offset=".55" stop-color="#0b1e3a" stop-opacity="0"/><stop offset="1" stop-color="#0b1e3a" stop-opacity=".48"/>
+          </radialGradient>
+          <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" style="stop-color:var(--beam-top)"/><stop offset=".55" style="stop-color:var(--beam)"/><stop offset="1" stop-color="#5f3a1e"/>
+          </linearGradient>
+          <linearGradient id="rockGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#c4b49c"/><stop offset=".6" style="stop-color:var(--rock)"/><stop offset="1" style="stop-color:var(--rock-d)"/>
+          </linearGradient>
+          <linearGradient id="fulGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#ff9a76"/><stop offset=".55" style="stop-color:var(--accent)"/><stop offset="1" stop-color="#8f2d1a"/>
+          </linearGradient>
+          <linearGradient id="togaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#fffef8"/><stop offset=".7" style="stop-color:var(--toga)"/><stop offset="1" stop-color="#e3d2b2"/>
+          </linearGradient>
+          <radialGradient id="skinGrad" cx="38%" cy="30%" r="85%">
+            <stop offset="0" stop-color="#ffdcb8"/><stop offset=".65" style="stop-color:var(--skin)"/><stop offset="1" stop-color="#dd9c68"/>
+          </radialGradient>
+          <radialGradient id="hairGrad" cx="40%" cy="30%" r="85%">
+            <stop offset="0" stop-color="#ffffff"/><stop offset=".65" style="stop-color:var(--hair)"/><stop offset="1" stop-color="#bfb09a"/>
+          </radialGradient>
+          <radialGradient id="moonGrad" cx="36%" cy="30%" r="85%">
+            <stop offset="0" stop-color="#fdf6df"/><stop offset=".7" stop-color="#e3d5ae"/><stop offset="1" stop-color="#b8a67e"/>
+          </radialGradient>
+          <linearGradient id="saturnGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#f6ddab"/><stop offset=".5" stop-color="#e8c98a"/><stop offset="1" stop-color="#c39a58"/>
+          </linearGradient>
+          <radialGradient id="shadowGrad" cx="50%" cy="50%" r="50%">
+            <stop offset="0" stop-color="#000" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/>
+          </radialGradient>
+          <filter id="softBlur" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
+        </defs>
+        <rect x="0" y="0" width="720" height="392" fill="url(#skyGrad)"/>
+        <!-- milky way -->
+        <g transform="rotate(-18 360 120)" opacity=".55">
+          <ellipse cx="360" cy="105" rx="430" ry="46" fill="#ffffff" opacity=".16" filter="url(#softBlur)"/>
+          <ellipse cx="330" cy="100" rx="330" ry="24" fill="#cfe4ff" opacity=".18" filter="url(#softBlur)"/>
+          <ellipse cx="430" cy="116" rx="240" ry="13" fill="#ffe9c9" opacity=".16" filter="url(#softBlur)"/>
+        </g>
+        <g fill="var(--amber)">
+          <circle class="tw" cx="52" cy="42" r="2.4"/><circle cx="150" cy="26" r="1.8"/><circle cx="208" cy="84" r="1.5"/>
+          <circle class="tw" style="animation-delay:.7s" cx="262" cy="52" r="2.2"/><circle cx="352" cy="30" r="1.7"/>
+          <circle cx="402" cy="78" r="1.4"/><circle class="tw" style="animation-delay:1.3s" cx="448" cy="58" r="2.4"/>
+          <circle cx="540" cy="34" r="1.8"/><circle cx="584" cy="72" r="1.4"/>
+          <circle class="tw" style="animation-delay:.4s" cx="606" cy="96" r="2"/><circle cx="688" cy="150" r="1.8"/>
+          <circle cx="310" cy="110" r="1.6"/><circle cx="500" cy="128" r="1.6"/><circle cx="452" cy="168" r="1.3"/>
+          <circle class="tw" style="animation-delay:1.8s" cx="96" cy="300" r="1.8"/><circle cx="660" cy="300" r="2"/>
+          <circle cx="420" cy="300" r="1.5"/><circle cx="40" cy="180" r="1.7"/><circle cx="700" cy="228" r="1.5"/>
+          <circle cx="560" cy="210" r="1.3"/><circle cx="330" cy="196" r="1.2"/><circle cx="120" cy="120" r="1.3"/>
+          <path d="M238 140 l1.8 4.6 4.6 1.8 -4.6 1.8 -1.8 4.6 -1.8 -4.6 -4.6 -1.8 4.6 -1.8Z"/>
+          <path d="M520 160 l1.5 3.8 3.8 1.5 -3.8 1.5 -1.5 3.8 -1.5 -3.8 -3.8 -1.5 3.8 -1.5Z"/>
+          <path d="M86 222 l1.4 3.6 3.6 1.4 -3.6 1.4 -1.4 3.6 -1.4 -3.6 -3.6 -1.4 3.6 -1.4Z"/>
+        </g>
+        <g class="shooting" stroke="#fff" stroke-linecap="round">
+          <line x1="618" y1="38" x2="664" y2="18" stroke-width="2.6" opacity=".9"/>
+          <line x1="618" y1="38" x2="650" y2="24" stroke-width="5" opacity=".25"/>
+          <circle cx="616" cy="39" r="3" fill="#fff" stroke="none"/>
+        </g>
+        <!-- Saturn, moon, distant planet -->
+        <g aria-hidden="true">
+          <ellipse cx="656" cy="54" rx="36" ry="10" fill="none" stroke="#a9854e" stroke-width="5" opacity=".55" transform="rotate(-14 656 54)"/>
+          <circle cx="656" cy="54" r="17" fill="url(#saturnGrad)"/>
+          <g clip-path="url(#saturnClip)" fill="none" stroke="#c39a58" stroke-width="3" opacity=".7">
+            <path d="M638 46 Q656 52 674 46"/><path d="M638 56 Q656 62 674 56"/><path d="M640 65 Q656 70 672 65"/>
+          </g>
+          <path d="M623 62 A36 10 -14 0 0 689 46" fill="none" stroke="#e6c98f" stroke-width="5" stroke-linecap="round"/>
+          <path d="M623 62 A36 10 -14 0 0 689 46" fill="none" stroke="#fff3d6" stroke-width="1.6" stroke-linecap="round" opacity=".8"/>
+          <circle cx="288" cy="62" r="11" fill="url(#moonGrad)"/>
+          <circle cx="284" cy="58" r="2.8" fill="#c9b98f"/><circle cx="293" cy="66" r="2" fill="#c9b98f"/>
+          <circle cx="289" cy="69" r="1.4" fill="#c9b98f"/>
+          <path d="M288 51 A11 11 0 0 1 288 73 A8.5 11 0 0 0 288 51Z" fill="#8a7a58" opacity=".35"/>
+          <circle cx="470" cy="104" r="6" fill="#7fc8bc"/><circle cx="468" cy="102" r="2" fill="#a8e0d4"/>
+          <ellipse cx="470" cy="104" rx="11" ry="3" fill="none" stroke="#7fc8bc" stroke-width="1.6" opacity=".6" transform="rotate(-16 470 104)"/>
+        </g>
+        <!-- asteroid ground -->
+        <g aria-hidden="true">
+          <ellipse cx="215" cy="342" rx="112" ry="20" fill="url(#shadowGrad)"/>
+          <path d="M108 334 Q128 312 172 310 L258 310 Q302 314 322 334 L296 346 L268 340 L238 354 L206 344 L176 356 L148 344 L124 348 Z" fill="url(#rockGrad)" stroke="var(--rock-d)" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M108 334 Q160 322 215 324 Q275 322 322 334 Q300 344 215 345 Q132 344 108 334Z" fill="#fff" opacity=".16"/>
+          <ellipse cx="160" cy="336" rx="20" ry="6" fill="var(--rock-d)" opacity=".5"/>
+          <ellipse cx="266" cy="340" rx="15" ry="5" fill="var(--rock-d)" opacity=".5"/>
+          <ellipse cx="215" cy="349" rx="11" ry="3.6" fill="var(--rock-d)" opacity=".4"/>
+          <path d="M138 326 l12 6 -8 5 M292 326 l-11 7 7 4" fill="none" stroke="var(--rock-d)" stroke-width="1.8" stroke-linecap="round" opacity=".7"/>
+          <g fill="var(--land)" opacity=".8">
+            <circle cx="146" cy="318" r="3"/><circle cx="156" cy="315" r="2.2"/><circle cx="282" cy="317" r="2.8"/><circle cx="272" cy="314" r="2"/>
+          </g>
+          <circle cx="88" cy="322" r="5" fill="url(#rockGrad)" stroke="var(--rock-d)"/>
+          <circle cx="348" cy="330" r="4" fill="url(#rockGrad)" stroke="var(--rock-d)"/>
+          <circle cx="372" cy="312" r="2.6" fill="url(#rockGrad)" stroke="var(--rock-d)"/>
+        </g>
+        <g id="archBeamG">
+          <rect id="archBeam" x="72" y="243" width="360" height="14" rx="7" fill="url(#beamGrad)" stroke="#5f3a1e" stroke-width="1.6"/>
+          <g clip-path="url(#beamClip)" fill="none" stroke="#5f3a1e" stroke-linecap="round">
+            <path d="M70 248 Q180 245 300 248 T540 248 T720 247" stroke-width="1.7" opacity=".5"/>
+            <path d="M70 252 Q200 255 330 252 T590 252 T720 253" stroke-width="1.4" opacity=".4"/>
+            <path d="M70 245.5 Q240 243.5 420 245.5 T720 245" stroke="#e8b57e" stroke-width="1.3" opacity=".65"/>
+            <ellipse cx="168" cy="250" rx="7" ry="2.6" stroke-width="1.5" opacity=".55"/>
+            <ellipse cx="168" cy="250" rx="3" ry="1.2" stroke-width="1.2" opacity=".55"/>
+            <ellipse cx="352" cy="251" rx="6" ry="2.3" stroke-width="1.5" opacity=".5"/>
+            <ellipse cx="540" cy="249" rx="7" ry="2.6" stroke-width="1.5" opacity=".5"/>
+          </g>
+          <rect id="archBeamTop" x="72" y="243" width="360" height="5" rx="2.5" fill="var(--beam-top)" opacity=".85"/>
+          <g id="archBeamEnd" transform="translate(432 250)">
+            <ellipse cx="0" cy="0" rx="4.5" ry="7" fill="#d9a86c" stroke="#5f3a1e" stroke-width="1.4"/>
+            <ellipse cx="0" cy="0" rx="2.4" ry="4" fill="none" stroke="#a9713f" stroke-width="1.2"/>
+            <circle cx="0" cy="0" r="1" fill="#8a5a34"/>
+          </g>
+          <ellipse cx="130" cy="245" rx="46" ry="5" fill="url(#shadowGrad)"/>
+          <g id="archBreak" stroke="var(--sky)" stroke-width="4" stroke-linecap="round" style="visibility:hidden">
+            <line x1="-14" y1="258" x2="-2" y2="242"/><line x1="2" y1="258" x2="14" y2="242"/>
+          </g>
+          <g id="archEarth" transform="translate(130 181)">
+            <g id="archEarthInner">
+              <circle cx="0" cy="0" r="67" fill="none" stroke="#7fc4ff" stroke-width="7" opacity=".28"/>
+              <circle cx="0" cy="0" r="62.5" fill="none" stroke="#a8dcff" stroke-width="2.4" opacity=".65"/>
+              <circle cx="0" cy="0" r="60" fill="url(#earthGrad)"/>
+              <g clip-path="url(#earthClip)">
+                <path d="M-60 18 Q-20 34 22 26 Q48 20 60 28 L60 60 L-60 60Z" fill="#2f6db3" opacity=".35"/>
+                <g fill="url(#landGrad)" stroke="#2e6b47" stroke-width="1.6" stroke-linejoin="round">
+                  <path d="M-56 -24 Q-48 -42 -30 -44 Q-16 -48 -8 -38 Q0 -30 -8 -20 Q-4 -10 -16 -6 Q-26 0 -30 -8 Q-44 -4 -50 -14 Q-58 -16 -56 -24Z"/>
+                  <path d="M-24 2 Q-12 -2 -6 8 Q0 22 -8 34 Q-14 46 -24 40 Q-32 28 -30 14 Q-30 6 -24 2Z"/>
+                  <path d="M14 -50 Q34 -54 46 -42 Q56 -30 48 -18 Q40 -8 28 -12 Q16 -14 13 -28 Q10 -42 14 -50Z"/>
+                  <path d="M24 -6 Q40 -10 46 2 Q48 16 36 24 Q26 30 20 18 Q14 4 24 -6Z"/>
+                  <path d="M38 34 Q52 30 57 40 Q54 52 42 52 Q32 46 38 34Z"/>
+                </g>
+                <g fill="url(#landGrad)"><circle cx="-44" cy="24" r="4"/><circle cx="8" cy="-34" r="3.4"/><circle cx="52" cy="14" r="3"/></g>
+                <path d="M-34 -56 Q0 -66 34 -56 Q18 -47 0 -49 Q-18 -47 -34 -56Z" fill="#fff" opacity=".95"/>
+                <path d="M-26 56 Q0 64 26 56 Q12 50 0 51 Q-12 50 -26 56Z" fill="#fff" opacity=".9"/>
+                <g class="clouds" fill="#fff">
+                  <g opacity=".88"><ellipse cx="-32" cy="-34" rx="17" ry="5.5"/><ellipse cx="-22" cy="-38" rx="11" ry="4.5"/></g>
+                  <g opacity=".8"><ellipse cx="28" cy="8" rx="19" ry="5.5"/><ellipse cx="38" cy="4" rx="11" ry="4.2"/></g>
+                  <g opacity=".75"><ellipse cx="-12" cy="42" rx="15" ry="4.6"/><ellipse cx="-3" cy="38" rx="9" ry="3.6"/></g>
+                  <path d="M-52 8 Q-34 0 -18 6" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".55"/>
+                  <path d="M16 -38 Q34 -44 48 -36" fill="none" stroke="#fff" stroke-width="3.6" stroke-linecap="round" opacity=".5"/>
+                </g>
+                <circle cx="0" cy="0" r="60" fill="url(#shadeGrad)"/>
+                <ellipse cx="-24" cy="-34" rx="22" ry="11" fill="#fff" opacity=".34" transform="rotate(-28 -24 -34)"/>
+              </g>
+              <circle cx="0" cy="0" r="60" fill="none" stroke="#245a96" stroke-width="2.5"/>
+              <g id="earthBrowsCalm" stroke="#20303f" stroke-width="3" stroke-linecap="round" fill="none">
+                <path d="M-21 -14 Q-15 -17 -9 -14"/><path d="M9 -14 Q15 -17 21 -14"/>
+              </g>
+              <g id="earthBrowsUp" stroke="#20303f" stroke-width="3" stroke-linecap="round" fill="none" style="display:none">
+                <path d="M-21 -20 Q-15 -24 -9 -20"/><path d="M9 -20 Q15 -24 21 -20"/>
+              </g>
+              <circle cx="-15" cy="-4" r="4" fill="#20303f"/><circle cx="15" cy="-4" r="4" fill="#20303f"/>
+              <circle cx="-16.4" cy="-5.6" r="1.4" fill="#fff"/><circle cx="13.6" cy="-5.6" r="1.4" fill="#fff"/>
+              <path d="M-20 -8 l-3 -2.4 M20 -8 l3 -2.4" stroke="#20303f" stroke-width="2.2" stroke-linecap="round"/>
+              <circle cx="-27" cy="8" r="6.5" fill="#f2a49b" opacity=".8"/><circle cx="27" cy="8" r="6.5" fill="#f2a49b" opacity=".8"/>
+              <path d="M-30 6 l5 3 M25 9 l5 -3" stroke="#e0786b" stroke-width="1.8" stroke-linecap="round" opacity=".8"/>
+              <path id="earthMouthCalm" d="M-8 8 Q0 15 8 8" fill="none" stroke="#20303f" stroke-width="3" stroke-linecap="round"/>
+              <g id="earthMouthWow" style="display:none">
+                <ellipse cx="0" cy="13" rx="6.5" ry="8.5" fill="#20303f"/>
+                <ellipse cx="0" cy="17" rx="3.8" ry="3" fill="#e0788b"/>
+              </g>
+              <g id="earthSweat" fill="#5aa7e8" style="display:none">
+                <path class="sweat-drop" d="M-52 -34 Q-59 -20 -52 -15 Q-45 -20 -52 -34Z"/>
+                <path class="sweat-drop d2" d="M54 -26 Q47 -13 54 -8 Q61 -13 54 -26Z"/>
+                <path class="sweat-drop d3" d="M44 -48 Q38 -37 44 -33 Q50 -37 44 -48Z"/>
+              </g>
+            </g>
+          </g>
+          <g id="archSpark" fill="var(--amber)" style="display:none">
+            <path class="spark" d="M52 96 l3.5 9 9 3.5 -9 3.5 -3.5 9 -3.5 -9 -9 -3.5 9 -3.5Z"/>
+            <path class="spark s2" d="M196 84 l3 7.5 7.5 3 -7.5 3 -3 7.5 -3 -7.5 -7.5 -3 7.5 -3Z"/>
+            <path class="spark s3" d="M66 196 l2.6 6.6 6.6 2.6 -6.6 2.6 -2.6 6.6 -2.6 -6.6 -6.6 -2.6 6.6 -2.6Z"/>
+            <path class="spark s2" d="M188 180 l2.4 6 6 2.4 -6 2.4 -2.4 6 -2.4 -6 -6 -2.4 6 -2.4Z"/>
+          </g>
+          <g id="archUp" style="display:none">
+            <line x1="48" y1="212" x2="48" y2="168" stroke="var(--good)" stroke-width="6" stroke-linecap="round"/>
+            <path d="M36 180 L48 158 L60 180 Z" fill="var(--good)"/>
+            <text x="48" y="234" text-anchor="middle" font-size="13" font-weight="800" fill="var(--good)">1 cm</text>
+          </g>
+          <g id="archMan" transform="translate(390 243)">
+            <ellipse cx="0" cy="2" rx="34" ry="5" fill="url(#shadowGrad)"/>
+            <g id="archSpeechG" style="opacity:0;transition:opacity .4s ease">
+              <path d="M-8 -164 L4 -146 L14 -164Z" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/>
+              <rect x="-62" y="-200" width="124" height="38" rx="17" fill="var(--panel)" stroke="var(--line)" stroke-width="1.6"/>
+              <text id="archSpeech" x="0" y="-175" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">還不夠長…</text>
+            </g>
+            <g id="archManInner">
+              <!-- legs & sandals -->
+              <path d="M-12 -26 Q-18 -14 -14 -4" fill="none" stroke="url(#skinGrad)" stroke-width="10" stroke-linecap="round"/>
+              <path d="M14 -26 Q20 -15 16 -4" fill="none" stroke="url(#skinGrad)" stroke-width="10" stroke-linecap="round"/>
+              <g>
+                <ellipse cx="-14" cy="-1.5" rx="12" ry="4.6" fill="#8a5a34"/><ellipse cx="17" cy="-1.5" rx="12" ry="4.6" fill="#8a5a34"/>
+                <path d="M-22 -5 L-8 -5 M-16 -8 L-14 -3 M9 -5 L23 -5 M15 -8 L17 -3" stroke="#5f3a1e" stroke-width="2.2" stroke-linecap="round"/>
+                <circle cx="-23" cy="-4" r="2.2" fill="var(--skin)"/><circle cx="26" cy="-4" r="2.2" fill="var(--skin)"/>
+              </g>
+              <!-- toga -->
+              <path d="M-24 -64 Q0 -74 24 -64 L30 -16 Q16 -9 0 -11 Q-16 -9 -30 -16 Z" fill="url(#togaGrad)" stroke="#c9b48c" stroke-width="2"/>
+              <path d="M-16 -58 Q-14 -38 -18 -18 M-4 -62 Q-3 -40 -5 -14 M10 -60 Q12 -40 10 -15 M20 -54 Q23 -36 22 -18" fill="none" stroke="#d8c9ae" stroke-width="2.2" stroke-linecap="round"/>
+              <path d="M-29 -19 Q0 -11 29 -19" fill="none" stroke="var(--accent)" stroke-width="3" opacity=".75"/>
+              <g fill="var(--amber)"><circle cx="-18" cy="-17.5" r="1.8"/><circle cx="-6" cy="-14.5" r="1.8"/><circle cx="6" cy="-14.5" r="1.8"/><circle cx="18" cy="-17.5" r="1.8"/></g>
+              <!-- sash -->
+              <path d="M-23 -66 L27 -25 L30 -14 L-15 -53 Z" fill="var(--accent)" opacity=".94"/>
+              <path d="M-23 -66 L27 -25 M-15 -53 L30 -14" stroke="#ffd9a8" stroke-width="2" opacity=".85"/>
+              <circle cx="-19" cy="-61" r="5.5" fill="var(--amber)" stroke="#8a5f14" stroke-width="1.6"/>
+              <circle cx="-19" cy="-61" r="2.2" fill="#ffe9b8"/>
+              <path d="M-25 -38 Q0 -32 26 -38" fill="none" stroke="#b08a4f" stroke-width="3.4" stroke-linecap="round"/>
+              <!-- arms: balancing / straining -->
+              <path d="M-22 -58 Q-40 -52 -42 -36 Q-42 -28 -34 -26" fill="none" stroke="url(#skinGrad)" stroke-width="10.5" stroke-linecap="round"/>
+              <path d="M22 -58 Q40 -54 41 -38 Q41 -29 34 -27" fill="none" stroke="url(#skinGrad)" stroke-width="10.5" stroke-linecap="round"/>
+              <circle cx="-33" cy="-25" r="7.5" fill="url(#skinGrad)"/><circle cx="33" cy="-26" r="7.5" fill="url(#skinGrad)"/>
+              <path d="M-38 -29 q4 3 9 2 M28 -30 q5 2 9 -1" fill="none" stroke="#c98d5f" stroke-width="2" stroke-linecap="round"/>
+              <!-- head -->
+              <circle cx="-27" cy="-86" r="6" fill="url(#skinGrad)"/><circle cx="27" cy="-86" r="6" fill="url(#skinGrad)"/>
+              <path d="M-28 -87 q3 2 0 5 M28 -87 q-3 2 0 5" fill="none" stroke="#c98d5f" stroke-width="1.8" stroke-linecap="round"/>
+              <circle cx="0" cy="-88" r="27" fill="url(#skinGrad)"/>
+              <ellipse cx="-11" cy="-99" rx="13" ry="8" fill="#fff" opacity=".28" transform="rotate(-24 -11 -99)"/>
+              <!-- beard curls -->
+              <g fill="url(#hairGrad)" stroke="#bfb09a" stroke-width="1.3">
+                <circle cx="-22" cy="-72" r="8"/><circle cx="-13" cy="-64" r="8.5"/><circle cx="0" cy="-61" r="9"/>
+                <circle cx="13" cy="-64" r="8.5"/><circle cx="22" cy="-72" r="8"/>
+                <circle cx="-17" cy="-56" r="6.5"/><circle cx="0" cy="-53" r="7"/><circle cx="17" cy="-56" r="6.5"/>
+              </g>
+              <path d="M-18 -66 q4 4 9 1 M9 -65 q5 3 9 -1 M-7 -55 q7 4 14 0" fill="none" stroke="#bfb09a" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- hair curls -->
+              <g fill="url(#hairGrad)" stroke="#bfb09a" stroke-width="1.3">
+                <circle cx="-24" cy="-98" r="10"/><circle cx="-14" cy="-110" r="11"/><circle cx="1" cy="-113" r="11.5"/>
+                <circle cx="16" cy="-108" r="10.5"/><circle cx="25" cy="-96" r="9.5"/>
+                <circle cx="-27" cy="-84" r="8"/><circle cx="27" cy="-84" r="8"/>
+              </g>
+              <path d="M-18 -108 q5 -4 10 0 M4 -112 q6 -3 10 2 M-27 -94 q4 -4 8 -1" fill="none" stroke="#bfb09a" stroke-width="1.8" stroke-linecap="round"/>
+              <!-- laurel wreath -->
+              <g fill="var(--land)" stroke="#2e6b47" stroke-width="1.1">
+                <path d="M-28 -100 Q-38 -108 -34 -118 Q-25 -114 -24 -104Z"/>
+                <path d="M-20 -110 Q-27 -121 -20 -128 Q-13 -120 -15 -111Z"/>
+                <path d="M-8 -116 Q-11 -128 -3 -132 Q2 -122 -3 -114Z"/>
+                <path d="M28 -100 Q38 -108 34 -118 Q25 -114 24 -104Z"/>
+                <path d="M20 -110 Q27 -121 20 -128 Q13 -120 15 -111Z"/>
+                <path d="M8 -116 Q11 -128 3 -132 Q-2 -122 3 -114Z"/>
+              </g>
+              <g fill="#c2402a"><circle cx="-26" cy="-104" r="2.4"/><circle cx="26" cy="-104" r="2.4"/><circle cx="-13" cy="-115" r="2.2"/><circle cx="13" cy="-115" r="2.2"/></g>
+              <!-- face -->
+              <path d="M-16 -97 L-6 -93 M16 -97 L6 -93" stroke="#8a7a68" stroke-width="3.6" stroke-linecap="round"/>
+              <circle cx="-10" cy="-88" r="3.4" fill="#33241a"/><circle cx="10" cy="-88" r="3.4" fill="#33241a"/>
+              <circle cx="-11.2" cy="-89.4" r="1.2" fill="#fff"/><circle cx="8.8" cy="-89.4" r="1.2" fill="#fff"/>
+              <path d="M0 -86 Q3.5 -80 0 -77 Q-2.5 -75.5 -4 -77" fill="none" stroke="#c98d5f" stroke-width="2.6" stroke-linecap="round"/>
+              <circle cx="-18" cy="-79" r="5" fill="#f2a49b" opacity=".65"/><circle cx="18" cy="-79" r="5" fill="#f2a49b" opacity=".65"/>
+              <path d="M-11 -74 Q-5 -78 0 -74 Q5 -78 11 -74 Q6 -70 0 -71 Q-6 -70 -11 -74Z" fill="url(#hairGrad)" stroke="#bfb09a" stroke-width="1.1"/>
+              <path id="manMouthStrain" d="M-8 -67 Q-4 -71 0 -67 Q4 -71 8 -67" fill="none" stroke="#7a4a35" stroke-width="3" stroke-linecap="round"/>
+              <path id="manMouthHappy" d="M-9 -69 Q0 -59 9 -69" fill="none" stroke="#7a4a35" stroke-width="3.4" stroke-linecap="round" style="display:none"/>
+              <g id="manSweat" fill="#5aa7e8">
+                <path class="sweat-drop" d="M-40 -104 Q-47 -91 -40 -86 Q-33 -91 -40 -104Z"/>
+                <path class="sweat-drop d2" d="M42 -94 Q36 -82 42 -77 Q48 -82 42 -94Z"/>
+                <path class="sweat-drop d3" d="M34 -116 Q28 -105 34 -100 Q40 -105 34 -116Z"/>
+              </g>
+            </g>
+            <text id="archManLab" x="0" y="-138" text-anchor="middle" font-size="15" font-weight="800" fill="var(--ink)"
+              style="paint-order:stroke" stroke="var(--sky)" stroke-width="5">阿基米德</text>
+          </g>
+          <g id="archForce" transform="translate(436 243)">
+            <line id="archForceLine" x1="0" y1="-64" x2="0" y2="-12" stroke="#fff" stroke-width="11" stroke-linecap="round" opacity=".55"/>
+            <line id="archForceCore" x1="0" y1="-64" x2="0" y2="-12" stroke="var(--accent)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M-12 -22 L0 -2 L12 -22 Z" fill="var(--accent)" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+            <text id="archForceLab" x="0" y="-76" text-anchor="middle" font-size="14" font-weight="800" fill="var(--accent-ink)"
+              style="paint-order:stroke" stroke="var(--sky)" stroke-width="5">600 N</text>
+          </g>
+        </g>
+        <!-- fulcrum: faceted rock with accent shading -->
+        <g aria-hidden="true">
+          <path d="M178 334 L215 250 L252 334 Z" fill="url(#fulGrad)" stroke="#8f2d1a" stroke-width="2" stroke-linejoin="round"/>
+          <path d="M215 250 L252 334 L215 334 Z" fill="#000" opacity=".16"/>
+          <path d="M215 250 L196 300 L215 334 L178 334Z" fill="#fff" opacity=".14"/>
+          <path d="M202 292 l10 12 -7 9 M230 286 l-8 14 9 8" fill="none" stroke="#8f2d1a" stroke-width="2" stroke-linecap="round" opacity=".55"/>
+          <circle cx="215" cy="258" r="8" fill="#e8dcc4" stroke="#8f2d1a" stroke-width="2"/>
+          <circle cx="215" cy="258" r="3.2" fill="#8a5a34"/>
+          <path d="M188 326 Q215 318 242 326" fill="none" stroke="#ffd9a8" stroke-width="2.4" opacity=".7"/>
+        </g>
+        <text id="archFulLab" x="215" y="316" text-anchor="middle" font-size="13" font-weight="800" fill="var(--on-accent)">支點</text>
+        <g>
+          <rect x="38" y="74" width="184" height="28" rx="14" fill="var(--panel)" stroke="var(--line)"/>
+          <circle cx="56" cy="88" r="7" fill="url(#earthGrad)"/>
+          <path d="M51 85 Q56 81 61 85 Q57 90 52 89Z" fill="var(--land)"/>
+          <text id="archEarthLab" x="138" y="93" text-anchor="middle" font-size="14" font-weight="800" fill="var(--ink)">地球 5.97×10²⁴ kg</text>
+        </g>
+        <g font-size="13" font-weight="700">
+          <line x1="130" y1="360" x2="215" y2="360" stroke="var(--rock-d)" stroke-width="2"/>
+          <line x1="130" y1="354" x2="130" y2="366" stroke="var(--rock-d)" stroke-width="2"/>
+          <line x1="215" y1="354" x2="215" y2="366" stroke="var(--rock-d)" stroke-width="2"/>
+          <text id="archDimALab" x="172" y="380" text-anchor="middle" fill="var(--rock-d)">抗力臂 1 m</text>
+          <line id="archDimB" x1="215" y1="360" x2="390" y2="360" stroke="var(--accent)" stroke-width="2"/>
+          <text id="archDimBLab" x="302" y="380" text-anchor="middle" fill="var(--accent-ink)">施力臂</text>
+        </g>
+      </svg>
+      <p class="milestone" id="archMile" aria-live="polite"></p>
+      <div class="arch-ctrls">
+        <div class="ctrl">
+          <label><span data-zh="棍子多長？" data-en="How long is the stick?">棍子多長？</span><output id="oArch"></output></label>
+          <input type="range" id="inArch" min="0" max="24" step="0.01" value="7">
+        </div>
+        <div class="ctrl">
+          <label><span data-zh="阿基米德壓多用力？" data-en="How hard does Archimedes push?">阿基米德壓多用力？</span><output id="oArchF"></output></label>
+          <input type="range" id="inArchF" min="100" max="2000" step="50" value="600">
+        </div>
+      </div>
+      <p class="big" id="archBig"></p>
+      <div class="readout">
+        <div class="ro"><div class="k" data-zh="現在的棍子繞地球" data-en="This stick wraps Earth">現在的棍子繞地球</div><div class="v" id="archWrap"></div></div>
+        <div class="ro"><div class="k" data-zh="到月球的距離 ×" data-en="× the distance to the Moon">到月球的距離 ×</div><div class="v" id="archMoon"></div></div>
+        <div class="ro"><div class="k" data-zh="現在的棍子（光年）" data-en="This stick (light-years)">現在的棍子（光年）</div><div class="v" id="archLy"></div></div>
+        <div class="ro"><div class="k" data-zh="地球升 1 cm，他要壓下" data-en="Earth +1 cm, he travels down">地球升 1 cm，他要壓下</div><div class="v" id="archTravel"></div></div>
+      </div>
+      <div class="status" id="archStatus" aria-live="polite"></div>
+      <p class="fine" data-zh="好玩估算：抗力臂 1 m、地球 5.97×10²⁴ kg、忽略棍子重量；畫面長度用對數尺度壓縮。真要撬，還得先找地方放支點、站人。" data-en="Playful estimate: 1 m load arm, Earth 5.97×10²⁴ kg, stick weight ignored; the picture compresses length on a log scale. Really doing it also needs somewhere to put the fulcrum — and to stand.">好玩估算：抗力臂 1 m、地球 5.97×10²⁴ kg、忽略棍子重量；畫面長度用對數尺度壓縮。真要撬，還得先找地方放支點、站人。</p>
+    </div>
+  </section>
+
+  <section>
+    <h2 data-zh="想多知道一點？" data-en="Want to know more?">想多知道一點？</h2>
+    <details><summary data-zh="公式怎麼算？（老師備註）" data-en="How is it calculated? (teacher notes)">公式怎麼算？（老師備註）</summary>
+      <p data-zh="力矩 τ = 力 × 力臂；斜推時 τ = F × d × sinθ。理想機械利益 = 施力臂 ÷ 抗力臂，有效值再乘 sinθ；手走距離的比例 = 施力臂 ÷ 抗力臂，不隨角度改變。教學模擬忽略桿身重量與支點摩擦；「kg 等效」= 力 ÷ 9.81，像提起那麼多公斤。" data-en="Torque τ = force × arm; for a slanted push, τ = F × d × sinθ. Ideal mechanical advantage = effort arm ÷ load arm, effective value × sinθ; the hand-travel ratio = effort arm ÷ load arm regardless of angle. This teaching model ignores bar weight and fulcrum friction; “kg equivalent” = force ÷ 9.81.">力矩 τ = 力 × 力臂；斜推時 τ = F × d × sinθ。理想機械利益 = 施力臂 ÷ 抗力臂，有效值再乘 sinθ；手走距離的比例 = 施力臂 ÷ 抗力臂，不隨角度改變。教學模擬忽略桿身重量與支點摩擦；「kg 等效」= 力 ÷ 9.81，像提起那麼多公斤。</p></details>
+    <details><summary data-zh="為什麼坐遠一點，比較有力？" data-en="Why does sitting farther out make you “stronger”?">為什麼坐遠一點，比較有力？</summary>
+      <p data-zh="你的體重沒變，變的是力臂。力矩 = 力 × 力臂，坐得越遠，同樣的體重產生的力矩越大。所以蹺蹺板上輕的小孩坐遠一點，能和重的大人打平手——探索 1 就是這樣。" data-en="Your weight does not change; the arm does. Torque = force × arm, so sitting farther out turns the same weight into more torque. That is how a light child far out ties a heavy adult in Explore 1.">你的體重沒變，變的是力臂。力矩 = 力 × 力臂，坐得越遠，同樣的體重產生的力矩越大。所以蹺蹺板上輕的小孩坐遠一點，能和重的大人打平手——探索 1 就是這樣。</p></details>
+    <details><summary data-zh="省力為什麼不省功？" data-en="Why does saving force not save work?">省力為什麼不省功？</summary>
+      <p data-zh="功 = 力 × 距離。槓桿讓你用比較小的力，但手要走比較遠的距離，兩者乘起來（理想情況下）一模一樣。實驗室裡的距離條就是這個意思：省下的力氣，全部用距離還回去。" data-en="Work = force × distance. A lever lets you push with less force, but your hand travels farther; ideally the product is identical. The distance bars in the lab show exactly that trade.">功 = 力 × 距離。槓桿讓你用比較小的力，但手要走比較遠的距離，兩者乘起來（理想情況下）一模一樣。實驗室裡的距離條就是這個意思：省下的力氣，全部用距離還回去。</p></details>
+    <details><summary data-zh="為什麼鑷子故意費力？" data-en="Why are tweezers deliberately “wasteful”?">為什麼鑷子故意費力？</summary>
+      <p data-zh="因為它要換的不是力氣，是控制。第三類槓桿的末端移動距離比手指大、速度比手指快，夾起一根細毛時，手只要動一點點、力道也被「縮小」，才不會把東西夾飛。費力，是為了靈巧。" data-en="Because what it buys is control. In a class-3 lever the tip moves farther and faster than your fingers, and your squeeze is scaled down — so you can pick up something tiny without launching it. The wasted force buys dexterity.">因為它要換的不是力氣，是控制。第三類槓桿的末端移動距離比手指大、速度比手指快，夾起一根細毛時，手只要動一點點、力道也被「縮小」，才不會把東西夾飛。費力，是為了靈巧。</p></details>
+    <details><summary data-zh="力臂為什麼要量垂直距離？" data-en="Why is the arm the perpendicular distance?">力臂為什麼要量垂直距離？</summary>
+      <p data-zh="只有垂直於桿身的那部分力會讓桿子轉動，沿著桿身推的那部分只是在「拉扯」支點。所以力矩 = F × d × sinθ：垂直推（90°）全部有效，30° 只剩一半（sin30° = 0.5），探索 5 可以親手試試。" data-en="Only the part of the force perpendicular to the bar makes it turn; the part along the bar just tugs at the fulcrum. Hence torque = F × d × sinθ: full effect at 90°, half at 30° (sin 30° = 0.5). Explore 5 lets you try it.">只有垂直於桿身的那部分力會讓桿子轉動，沿著桿身推的那部分只是在「拉扯」支點。所以力矩 = F × d × sinθ：垂直推（90°）全部有效，30° 只剩一半（sin30° = 0.5），探索 5 可以親手試試。</p></details>
+    <details><summary data-zh="真實的槓桿為什麼沒那麼理想？" data-en="Why are real levers less perfect?">真實的槓桿為什麼沒那麼理想？</summary>
+      <p data-zh="這一頁忽略了三件事：桿身自己的重量（長桿子自己就很重）、支點的摩擦（轉動會被吃掉一點力）、桿身彎曲（力氣先花在把棍子壓彎）。真實世界裡，這些都會讓你需要比公式多出一點力。" data-en="This page ignores three things: the bar's own weight (a long bar is heavy), friction at the fulcrum, and the bar bending (some force is spent flexing it). In reality you always need a bit more force than the formula says.">這一頁忽略了三件事：桿身自己的重量（長桿子自己就很重）、支點的摩擦（轉動會被吃掉一點力）、桿身彎曲（力氣先花在把棍子壓彎）。真實世界裡，這些都會讓你需要比公式多出一點力。</p></details>
+    <details><summary data-zh="自己撬東西時要注意什麼？" data-en="What should I watch out for when prying real things?">自己撬東西時要注意什麼？</summary>
+      <p data-zh="支點要穩、不會滑；不要站在重物可能落下的方向；手不要放在桿子和重物之間。撬真正的重物請大人陪同——槓桿放大的不只是力氣，滑掉的時候速度也被放大了。" data-en="Make sure the fulcrum is stable and cannot slip; never stand where the load could fall; keep hands out from between bar and load. Pry real heavy things only with an adult around — a lever multiplies speed on the way down, too.">支點要穩、不會滑；不要站在重物可能落下的方向；手不要放在桿子和重物之間。撬真正的重物請大人陪同——槓桿放大的不只是力氣，滑掉的時候速度也被放大了。</p></details>
+  </section>
+
+  <footer class="share-foot">
+    <div data-zh="如果覺得還不錯，歡迎分享給朋友" data-en="If you enjoyed it, feel free to share it with a friend">如果覺得還不錯，歡迎分享給朋友</div>
+    <div class="flinks">
+      <a class="hbtn" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Flever%2F" target="_blank" rel="noopener">Facebook</a>
+      <a class="hbtn" href="https://www.threads.net/intent/post?text=%E6%A7%93%E6%A1%BF%E7%82%BA%E4%BB%80%E9%BA%BC%E8%83%BD%E6%92%AC%E8%B5%B7%E9%87%8D%E7%89%A9%EF%BC%9F%20%C2%B7%20%E5%B2%B3%E8%AE%80AI%0Ahttps%3A%2F%2Fyuereadsai.github.io%2Flever%2F" target="_blank" rel="noopener">Threads</a>
+      <button class="hbtn" id="igShare" type="button" data-zh="IG 限動" data-en="IG Story">IG 限動</button>
+      <button class="hbtn" id="copyLink" type="button" data-zh="複製連結" data-en="Copy link">複製連結</button>
+      <span id="shareStatus"></span>
+      <a class="hbtn" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG @yue_cyuan</a>
+      <a class="hbtn" href="https://chaocyuanyue.github.io/" target="_blank" rel="noopener" data-zh="個人網頁" data-en="Website">個人網頁</a>
+      <button class="hbtn" id="usageBtn" type="button" data-zh="使用說明" data-en="About this site">使用說明</button>
+    </div>
+    <div>岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)</div>
+    <div data-zh="教學模擬 · 數字真算 · 力矩 τ = 力 × 力臂 · g = 9.81 m/s²" data-en="Teaching simulation · real maths · Torque τ = force × arm · g = 9.81 m/s²">教學模擬 · 數字真算 · 力矩 τ = 力 × 力臂 · g = 9.81 m/s²</div>
+  </footer>
+
+  <div class="modal" id="usageModal" role="dialog" aria-modal="true">
+    <div class="mbox">
+      <h3 data-zh="歡迎來到岳讀AI" data-en="Welcome to YUE Reads AI">歡迎來到岳讀AI</h3>
+      <div id="usageBody"></div>
+      <p style="text-align:right;margin:14px 0 0"><button class="trybtn" id="usageClose" type="button" data-zh="知道了" data-en="Got it">知道了</button></p>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+"use strict";
+var G=9.81, lang="zh";
+var $=function(id){return document.getElementById(id)};
+var inMass=$("inMass"),inA=$("inA"),inB=$("inB"),inF=$("inF"),inAng=$("inAng"),inArch=$("inArch"),inArchF=$("inArchF");
+inA.step=0.05; inB.step=0.05;
+var wasUpAt90=false;
+var T={
+ zh:{ful:"支點",loadArm:"抗力臂",effArm:"施力臂",kgEq:"kg 等效",
+   bal:function(x){return "平衡！兩邊都是約 "+x+" N·m 🎉"},
+   lift:function(x){return "撬起來了！贏 "+x+" N·m 🎉"},
+   sink:function(x){return "還差 "+x+" N·m：加壓，或把支點拖近石頭。"},
+   need:function(n,k){return n+" N <span class='u'>≈ "+k+" kg 等效</span>"},
+   ma:function(eff,ideal){return eff+" <span class='u'>倍</span><span class='subv'>理想機械利益（垂直推）"+ideal+" 倍</span>"},
+   fulF:function(n,v,h){return n+" N<span class='subv'>垂直分量 "+v+" N · 水平分量 "+h+" N</span>"},
+   sin:function(p){return p+"% <span class='u'>的力氣在轉動</span>"},
+   fNote:function(k){return "≈ 提起 "+k+" kg"},
+   formula:function(W,a,tl,F,b,s,te,ma,maEff){return "<b>力矩 τ = 力 × 力臂</b><br>抗力力矩 = "+W+" N × "+a+" m = <b>"+tl+" N·m</b><br>施力力矩 = "+F+" N × "+b+" m × sinθ("+s+") = <b>"+te+" N·m</b><br>理想機械利益（垂直推）= 施力臂 ÷ 抗力臂 = <b>"+ma+" 倍</b><br>有效機械利益 = 理想值 × sinθ = <b>"+maEff+" 倍</b>"},
+   archNeed:function(x,ly){return "需要的棍子：<span>"+x+"</span><small>約 "+ly+" 光年</small>"},
+   archFar:function(x){return "地球紋絲不動——還差約 "+x+" 倍，繼續拉長棍子！"},
+   archClose:function(x){return "地球在晃了！只差 "+x+" 倍，再拉長一點！"},
+   archYes:function(travel){return "撬起來了！地球升 1 cm，阿基米德要往下走 "+travel+"——省力，但超費距離！"},
+   archEarthLab:"地球 5.97×10²⁴ kg",archManLab:"阿基米德",archDimA:"抗力臂 1 m",
+   archDimB:function(x){return "施力臂 "+x},archWrapU:" 圈",archMoonU:" 倍",archLyU:" ly",
+   archMileDone:"棍子夠長了——地球被撬起來了！",
+   speechFar:"還不夠長…",speechClose:"快了快了！",speechYes:"撬起來了！",clsNames:["第一類 · 支點在中間","第二類 · 抗力在中間","第三類 · 施力在中間"],
+   cm:function(x){return x+" cm"},torque:function(x){return x+" N·m"}},
+ en:{ful:"Fulcrum",loadArm:"Load arm",effArm:"Effort arm",kgEq:"kg equiv.",
+   bal:function(x){return "Balanced! Both sides ≈ "+x+" N·m 🎉"},
+   lift:function(x){return "It lifts! Ahead by "+x+" N·m 🎉"},
+   sink:function(x){return "Short by "+x+" N·m: push harder, or drag the fulcrum toward the rock."},
+   need:function(n,k){return n+" N <span class='u'>≈ "+k+" kg equiv.</span>"},
+   ma:function(eff,ideal){return eff+"<span class='u'>×</span><span class='subv'>Ideal MA (vertical push) "+ideal+"×</span>"},
+   fulF:function(n,v,h){return n+" N<span class='subv'>Vertical "+v+" N · Horizontal "+h+" N</span>"},
+   sin:function(p){return p+"% <span class='u'>of your force turns the bar</span>"},
+   fNote:function(k){return "≈ lifting "+k+" kg"},
+   formula:function(W,a,tl,F,b,s,te,ma,maEff){return "<b>Torque τ = force × arm</b><br>Load torque = "+W+" N × "+a+" m = <b>"+tl+" N·m</b><br>Effort torque = "+F+" N × "+b+" m × sinθ ("+s+") = <b>"+te+" N·m</b><br>Ideal MA (vertical push) = effort arm ÷ load arm = <b>"+ma+"×</b><br>Effective MA = ideal × sinθ = <b>"+maEff+"×</b>"},
+   archNeed:function(x,ly){return "Stick needed: <span>"+x+"</span><small>about "+ly+" light-years</small>"},
+   archFar:function(x){return "Earth does not budge — still about "+x+"× too short. Keep stretching!"},
+   archClose:function(x){return "Earth is wobbling! Only "+x+"× to go — a bit longer!"},
+   archYes:function(travel){return "It lifts! Earth +1 cm means Archimedes travels down "+travel+" — saves force, costs a LOT of distance!"},
+   archEarthLab:"Earth 5.97×10²⁴ kg",archManLab:"Archimedes",archDimA:"Load arm 1 m",
+   archDimB:function(x){return "Effort arm "+x},archWrapU:"×",archMoonU:"×",archLyU:" ly",
+   archMileDone:"Long enough — Earth is lifting!",
+   speechFar:"Not long enough…",speechClose:"Almost there!",speechYes:"It moved!",clsNames:["Class 1 · fulcrum in the middle","Class 2 · load in the middle","Class 3 · effort in the middle"],
+   cm:function(x){return x+" cm"},torque:function(x){return x+" N·m"}}
+};
+function fmt(x,d){return x.toLocaleString("en-US",{minimumFractionDigits:d||0,maximumFractionDigits:d||0})}
+function sci(x){if(x>0&&x<0.01){var e0=Math.floor(Math.log10(x));return (x/Math.pow(10,e0)).toFixed(2)+"×10^"+e0}if(x<10000)return fmt(x,x<10?2:0);var e=Math.floor(Math.log10(x)),m=x/Math.pow(10,e);
+  return m.toFixed(2)+"×10^"+e}
+function state(){return{m:+inMass.value,a:+inA.value,b:+inB.value,F:+inF.value,ang:+inAng.value}}
+function calc(s){var W=s.m*G,rad=s.ang*Math.PI/180,sin=Math.sin(rad),cos=Math.cos(rad),ma=s.b/s.a;
+  var fulV=W+s.F*sin,fulH=s.F*cos;
+  return{W:W,sin:sin,cos:cos,tLoad:W*s.a,tEff:s.F*s.b*sin,need:(W*s.a)/(s.b*sin),
+    ma:ma,maEff:ma*sin,fulV:fulV,fulH:fulH,fulTotal:Math.sqrt(fulV*fulV+fulH*fulH)}}
+
+function render(){
+  var s=state(),c=calc(s),t=T[lang];
+  $("oMass").textContent=s.m+" kg";$("oA").textContent=s.a.toFixed(2).replace(/0$/,"")+" m";
+  $("oB").textContent=s.b.toFixed(2).replace(/0$/,"")+" m";$("oF").textContent=s.F+" N";
+  $("oAng").textContent=s.ang+"°";
+  $("fNote").textContent=t.fNote(fmt(s.F/G,1));
+  /* geometry */
+  var scale=Math.min(150,540/(s.a+s.b)),fx=360+(s.a-s.b)/2*scale;
+  var loadX=fx-s.a*scale,effX=fx+s.b*scale;
+  var beam=$("beam"),beamTop=$("beamTop");
+  beam.setAttribute("x",loadX-36);beam.setAttribute("width",(s.a+s.b)*scale+72);
+  beamTop.setAttribute("x",loadX-36);beamTop.setAttribute("width",(s.a+s.b)*scale+72);
+  var mx=Math.max(c.tLoad,c.tEff,1),diff=c.tLoad-c.tEff;
+  var angle=Math.max(-11,Math.min(11,-11*diff/mx));
+  if(Math.abs(diff)<=0.03*mx&&s.F>0)angle=angle*0.15;
+  $("beamG").setAttribute("transform","rotate("+angle.toFixed(2)+" "+fx+" 206)");
+  var rs=0.72+(s.m/300)*0.62;
+  $("rockG").setAttribute("transform","translate("+loadX+" 198) scale("+rs.toFixed(2)+")");
+  $("rockLab").textContent=s.m+" kg";
+  $("effG").setAttribute("transform","translate("+effX+" 198)");
+  var arrow=$("effArrowG");
+  arrow.style.visibility=s.F>0?"visible":"hidden";
+  arrow.setAttribute("transform","rotate("+(-(90-s.ang))+" 0 0) scale(1 "+(s.F>0?(0.55+Math.min(s.F,1200)/1200*0.75):0).toFixed(2)+")");
+  $("effLab").textContent=s.F+" N";
+  $("fulG").setAttribute("transform","translate("+fx+" 0)");
+  $("fulLab").textContent=t.ful;$("fulLab").setAttribute("font-size",lang==="zh"?13:11);
+  var dA=$("dimA"),dB=$("dimB");
+  dA.setAttribute("x1",loadX);dA.setAttribute("x2",fx);
+  dB.setAttribute("x1",fx);dB.setAttribute("x2",effX);
+  var midA=(loadX+fx)/2,midB=(fx+effX)/2,close=(midB-midA)<150;
+  $("dimALab").setAttribute("x",Math.max(74,Math.min(646,midA)));
+  $("dimALab").setAttribute("y",338);
+  $("dimALab").textContent=t.loadArm+" "+s.a.toFixed(2).replace(/0$/,"")+" m";
+  $("dimBLab").setAttribute("x",Math.max(74,Math.min(646,midB)));
+  $("dimBLab").setAttribute("y",close?355:338);
+  $("dimBLab").textContent=t.effArm+" "+s.b.toFixed(2).replace(/0$/,"")+" m";
+  /* numbers */
+  $("barLoad").style.width=(c.tLoad/mx*100)+"%";
+  $("barEff").style.width=(c.tEff/mx*100)+"%";
+  $("numLoad").textContent=t.torque(fmt(Math.round(c.tLoad)));
+  $("sumLoad").textContent=t.torque(fmt(Math.round(c.tLoad)));
+  $("sumEff").textContent=t.torque(fmt(Math.round(c.tEff)));
+  $("sumNeed").textContent=fmt(Math.round(c.need))+" N";
+  $("sumMA").textContent=fmt(c.maEff,2)+"×";
+  $("numEff").textContent=t.torque(fmt(Math.round(c.tEff)));
+  var rise=10,hand=rise*c.ma,dmax=Math.max(hand,rise);
+  $("barHand").style.width=(hand/dmax*100)+"%";$("barRise").style.width=(rise/dmax*100)+"%";
+  $("numHand").textContent=t.cm(fmt(hand,hand<20?1:0));$("numRise").textContent=t.cm(rise);
+  $("roNeed").innerHTML=t.need(fmt(Math.round(c.need)),fmt(c.need/G,1));
+  $("roMA").innerHTML=t.ma(fmt(c.maEff,2),fmt(c.ma,2));
+  $("roFul").innerHTML=t.fulF(fmt(Math.round(c.fulTotal)),fmt(Math.round(c.fulV)),fmt(Math.round(c.fulH)));
+  $("roSin").innerHTML=t.sin(Math.round(c.sin*100));
+  $("formula").innerHTML=t.formula(fmt(Math.round(c.W)),s.a.toFixed(2).replace(/0$/,""),
+    fmt(Math.round(c.tLoad)),s.F,s.b.toFixed(2).replace(/0$/,""),c.sin.toFixed(2),fmt(Math.round(c.tEff)),
+    fmt(c.ma,2),fmt(c.maEff,2));
+  var balanced=s.F>0&&Math.abs(diff)<=0.03*mx,lifted=c.tEff>c.tLoad*1.03;
+  var st=$("status");
+  if(balanced){st.textContent=t.bal(fmt(Math.round(c.tLoad)));st.className="status good"}
+  else if(lifted){st.textContent=t.lift(fmt(Math.round(-diff)));st.className="status good"}
+  else{st.textContent=t.sink(fmt(Math.round(diff)));st.className="status"}
+  if(s.ang>=85&&(balanced||lifted))wasUpAt90=true;
+  renderArch();
+}
+function sciSup(x){
+  var sup={"-":"⁻","0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
+  return sci(x).replace(/\^(-?\d+)/,function(_,e){return e.split("").map(function(c){return sup[c]}).join("")});
+}
+var ARCH_MILES=[
+ [1,"棍子已經超過 1 m，一支掃把長了","The stick is past 1 m — a broomstick"],
+ [10,"棍子已經超過 10 m，一間教室長了","The stick is past 10 m — a classroom"],
+ [100,"棍子已經超過 100 m，操場直道長了","The stick is past 100 m — a running-track straight"],
+ [1e3,"棍子已經超過 1 km 了","The stick is past 1 km"],
+ [1e5,"棍子已經超過 100 km，伸到太空邊緣了","The stick is past 100 km — reaching the edge of space"],
+ [4.0075e7,"棍子已經夠繞地球一圈了","The stick can already wrap around Earth"],
+ [3.844e8,"棍子已經伸到月球了","The stick already reaches the Moon"],
+ [1.496e11,"棍子已經伸到太陽了","The stick already reaches the Sun"],
+ [9.4607e15,"棍子已經超過 1 光年長了","The stick is past one light-year"],
+ [4.01e16,"棍子已經伸到最近的恆星了","The stick already reaches the nearest star"]
+];
+function renderArch(){
+  var t=T[lang],e=+inArch.value,arm=Math.pow(10,e),F=+inArchF.value;
+  /* Playful estimate: Earth weight on a 1 m load arm vs. Archimedes' push. */
+  var need=5.97e24*G*1/F,ratio=arm/need,lifted=ratio>=1;
+  inArch.setAttribute("aria-label",lang==="zh"?"棍子多長？":"How long is the stick?");
+  inArchF.setAttribute("aria-label",lang==="zh"?"阿基米德壓多用力？":"How hard does Archimedes push?");
+  $("oArch").textContent=sciSup(arm)+" m";
+  $("oArchF").textContent=F+" N ≈ "+fmt(F/G,0)+" kg";
+  $("archBig").innerHTML=t.archNeed(sciSup(need)+" m",sciSup(need/9.4607e15));
+  $("archWrap").textContent=sciSup(arm/4.0075e7)+t.archWrapU;
+  $("archMoon").textContent=sciSup(arm/3.844e8)+t.archMoonU;
+  $("archLy").textContent=sciSup(arm/9.4607e15)+t.archLyU;
+  $("archTravel").textContent=sciSup(arm*0.01)+" m";
+  /* scene: log-scale stick, Archimedes rides the far end */
+  var manX=300+(e/24)*310;
+  var beamW=manX+34-72;
+  $("archBeam").setAttribute("width",beamW);
+  $("archBeamTop").setAttribute("width",beamW);
+  $("archBeamClipRect").setAttribute("width",beamW);
+  $("archBeamEnd").setAttribute("transform","translate("+(manX+34)+" 250)");
+  var angle=lifted?Math.min(5,2+5*Math.log10(ratio)):Math.max(-8,Math.min(0,5*Math.log10(ratio)));
+  $("archBeamG").style.transform="rotate("+angle.toFixed(2)+"deg)";
+  $("archEarth").style.transform="translate(130px,"+(lifted?171:181)+"px)";
+  $("archMan").style.transform="translate("+manX+"px,243px)"+(lifted?" scale(1,.94)":"");
+  $("archForce").style.transform="translate("+(manX+46)+"px,243px)";
+  $("archForceLine").setAttribute("y1",-(34+(F-100)/1900*52));
+  $("archForceCore").setAttribute("y1",-(34+(F-100)/1900*52));
+  $("archForceLab").setAttribute("y",-(46+(F-100)/1900*52));
+  $("archForceLab").textContent=F+" N";
+  $("archBreak").style.visibility=e>=4?"visible":"hidden";
+  $("archBreak").setAttribute("transform","translate("+((215+manX)/2)+" 0)");
+  $("archSpark").style.display=lifted?"block":"none";
+  $("archUp").style.display=lifted?"block":"none";
+  $("earthMouthCalm").style.display=lifted?"none":"block";
+  $("earthMouthWow").style.display=lifted?"block":"none";
+  $("manMouthStrain").style.display=lifted?"none":"block";
+  $("manMouthHappy").style.display=lifted?"block":"none";
+  $("manSweat").style.display=lifted?"none":"block";
+  $("archEarthLab").textContent=t.archEarthLab;
+  $("archManLab").textContent=t.archManLab;
+  $("archFulLab").textContent=t.ful;
+  $("archFulLab").setAttribute("font-size",lang==="zh"?13:11);
+  $("archDimALab").textContent=t.archDimA;
+  $("archDimB").setAttribute("x2",manX);
+  var dimLab=$("archDimBLab");
+  dimLab.setAttribute("x",Math.max(300,Math.min(620,(215+manX)/2)));
+  dimLab.textContent=t.archDimB(sciSup(arm)+" m");
+  $("archSpeech").textContent=lifted?t.speechYes:(ratio>=0.01?t.speechClose:t.speechFar);
+  $("archSpeechG").style.opacity=(e>=3||lifted)?"1":"0";
+  $("archManInner").classList.toggle("straining",!lifted);
+  $("archManInner").setAttribute("transform","rotate("+(lifted?-3:Math.min(7,3+F/500))+" 0 -20)");
+  $("earthSweat").style.display=lifted?"block":"none";
+  $("earthBrowsUp").style.display=lifted?"block":"none";
+  $("earthBrowsCalm").style.display=lifted?"none":"block";
+  var mile=ARCH_MILES[0];
+  ARCH_MILES.forEach(function(m){if(arm>=m[0])mile=m});
+  $("archMile").textContent=lifted?t.archMileDone:mile[lang==="zh"?1:2];
+  var st=$("archStatus");
+  if(lifted){st.textContent=t.archYes(sciSup(arm*0.01)+" m");st.className="status good"}
+  else if(ratio>=0.01){st.textContent=t.archClose(fmt(1/ratio,1));st.className="status"}
+  else{st.textContent=t.archFar(sciSup(1/ratio));st.className="status"}
+}
+/* presets */
+var PRESETS={seesaw:{m:80,a:1,b:2,F:250,ang:90},rock:{m:100,a:0.5,b:2,F:150,ang:90},tilt:{m:100,a:0.5,b:2,F:250,ang:90}};
+function applyPreset(name){
+  var p=PRESETS[name];if(!p)return;
+  inMass.value=p.m;inA.value=p.a;inB.value=p.b;inF.value=p.F;inAng.value=p.ang;
+  document.querySelectorAll("#presets button").forEach(function(b){
+    b.classList.toggle("on",b.dataset.preset===name)});
+  render();
+}
+document.querySelectorAll("#presets button").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.preset==="free"){document.querySelectorAll("#presets button").forEach(function(x){x.classList.toggle("on",x===b)});return}
+    applyPreset(b.dataset.preset);
+  });
+});
+document.querySelectorAll("[data-apply]").forEach(function(b){
+  b.addEventListener("click",function(){
+    if(b.dataset.apply==="tilt")wasUpAt90=false;
+    applyPreset(b.dataset.apply);
+    $("lab").scrollIntoView({behavior:"smooth"})});
+});
+document.querySelectorAll("[data-scroll]").forEach(function(b){
+  b.addEventListener("click",function(){$(b.dataset.scroll).scrollIntoView({behavior:"smooth"})});
+});
+[inMass,inA,inB,inF,inAng].forEach(function(el){el.addEventListener("input",render)});
+inArch.addEventListener("input",renderArch);
+inArchF.addEventListener("input",renderArch);
+/* drag fulcrum: total length fixed */
+var dragging=false,stage=$("stage");
+$("fulG").addEventListener("pointerdown",function(ev){dragging=true;stage.setPointerCapture(ev.pointerId);ev.preventDefault()});
+stage.addEventListener("pointermove",function(ev){
+  if(!dragging)return;
+  var s=state(),total=s.a+s.b,scale=Math.min(150,540/total);
+  var r=stage.getBoundingClientRect(),x=(ev.clientX-r.left)/r.width*720;
+  var a=total/2+(x-360)/scale;
+  a=Math.max(0.2,Math.min(total-0.2,a));a=Math.round(a/0.05)*0.05;
+  inA.value=a.toFixed(2);inB.value=(total-a).toFixed(2);render();
+});
+["pointerup","pointercancel"].forEach(function(ev){stage.addEventListener(ev,function(){dragging=false})});
+/* everyday levers showcase (read & explore, no quiz) */
+var ITEMS=[
+ {ans:1,zh:["蹺蹺板","兩邊坐人，中間有支撐點。","支點在中間＝第一類。坐遠一點，輕的人也能贏。"],
+     en:["Seesaw","People on both sides, support in between.","Fulcrum in the middle = class 1. Sit farther out and the lighter person can win."]},
+ {ans:2,zh:["開瓶器","卡住瓶蓋，手抬最外端。","抗力在中間＝第二類，一定省力。"],
+     en:["Bottle opener","Hooks the cap; hand lifts the far end.","Load in the middle = class 2, always saves force."]},
+ {ans:3,zh:["鑷子","尾端相連，手指捏中段，東西在前端。","施力在中間＝第三類，費力但靈巧。"],
+     en:["Tweezers","Joined at the back, fingers squeeze the middle.","Effort in the middle = class 3: costs force, buys dexterity."]},
+ {ans:1,zh:["剪刀","中間有螺絲，一邊刀刃、一邊手柄。","支點在中間＝第一類。靠近螺絲剪更省力。"],
+     en:["Scissors","A screw between blades and handles.","Fulcrum in the middle = class 1. Cut near the screw for more force."]},
+ {ans:2,zh:["獨輪車","輪子一端，貨在中間，手抬把手。","抗力在中間＝第二類。示意：施力臂約 3 倍，60 kg 貨手約承 20 kg。"],
+     en:["Wheelbarrow","Wheel at one end, cargo in the middle, hands at the handles.","Load in the middle = class 2 (illustration: ~3× arm, 60 kg feels ~20 kg)."]},
+ {ans:3,zh:["釣竿","一手握竿尾，一手提中段，魚在竿尖。","施力在中間＝第三類，竿尖快又遠。"],
+     en:["Fishing rod","One hand holds the butt, one lifts the middle, fish at the tip.","Effort in the middle = class 3: the tip moves fast and far."]},
+ {ans:1,zh:["撬棍","磚墊在棍下，石頭與手各一端。","支點在中間＝第一類，靠近石頭更省力。"],
+     en:["Crowbar","Brick under the bar, rock and hands at the ends.","Fulcrum in the middle = class 1. Fulcrum nearer the rock saves more."]},
+ {ans:2,zh:["核桃鉗","尾端鉸鏈，核桃在中段，手握外端。","抗力在中間＝第二類，一定省力。"],
+     en:["Nutcracker","Hinge at the back, nut in the middle, hands at the far end.","Load in the middle = class 2, always saves force."]},
+ {ans:3,zh:["人的前臂","手肘是軸，肌肉拉近手肘處，東西在手上。","施力在中間＝第三類。示意：距離約 8 倍，拿 5 kg 肌肉約出 40 kg。"],
+     en:["Your forearm","Elbow is the hinge, muscle pulls near it, object in the hand.","Effort in the middle = class 3 (illustration: ~8× distance, 5 kg needs ~40 kg)."]}
+];
+function miniDiagram(cls){
+  var pos={1:{ful:150,load:45,eff:255},2:{ful:42,load:140,eff:255},3:{ful:42,load:255,eff:140}}[cls];
+  var L=lang==="zh"?"抗":"L",E=lang==="zh"?"施":"E";
+  return "<svg viewBox='0 0 300 74' aria-hidden='true'>"+
+   "<rect x='20' y='26' width='260' height='9' rx='4' fill='var(--beam)'/>"+
+   "<path d='M"+(pos.ful-18)+" 66 L"+pos.ful+" 36 L"+(pos.ful+18)+" 66 Z' fill='var(--accent)'/>"+
+   "<circle cx='"+pos.load+"' cy='30' r='13' fill='var(--rock-d)'/>"+
+   "<text x='"+pos.load+"' y='30.5' text-anchor='middle' font-size='12' font-weight='800' fill='var(--on-badge)'>"+L+"</text>"+
+   "<circle cx='"+pos.eff+"' cy='30' r='13' fill='var(--accent)'/>"+
+   "<text x='"+pos.eff+"' y='30.5' text-anchor='middle' font-size='12' font-weight='800' fill='var(--on-badge)'>"+E+"</text></svg>";
+}
+var grid=$("gameGrid");
+ITEMS.forEach(function(it,i){
+  var card=document.createElement("div");card.className="card";card.id="card"+i;
+  card.innerHTML="<h3></h3><p class='where'></p><div class='diagram'></div><p class='why'></p><span class='cls-badge'></span>";
+  grid.appendChild(card);
+});
+function paintCard(i){
+  var it=ITEMS[i],card=$("card"+i),d=it[lang];
+  card.querySelector("h3").textContent=d[0];
+  card.querySelector(".where").textContent=d[1];
+  card.querySelector(".diagram").innerHTML=miniDiagram(it.ans);
+  card.querySelector(".why").textContent=d[2];
+  card.querySelector(".cls-badge").textContent=T[lang].clsNames[it.ans-1];
+}
+/* language + theme */
+function applyLang(){
+  document.documentElement.lang=lang==="zh"?"zh-Hant":"en";
+  document.querySelectorAll("[data-zh]").forEach(function(el){el.textContent=el.dataset[lang]});
+  document.querySelectorAll("[data-zh-html]").forEach(function(el){
+    el.innerHTML=lang==="zh"?el.dataset.zhHtml:el.dataset.enHtml});
+  $("langBtn").textContent=lang==="zh"?"EN":"中文";
+  paintThemeBtn();ITEMS.forEach(function(_,i){paintCard(i)});render();
+}
+$("langBtn").addEventListener("click",function(){lang=lang==="zh"?"en":"zh";applyLang()});
+var dark=window.matchMedia("(prefers-color-scheme: dark)").matches;
+function paintThemeBtn(){
+  var b=$("themeBtn");
+  b.textContent=dark?"☀":"☾";
+  b.setAttribute("aria-label",dark?(lang==="zh"?"切換亮色模式":"Switch to light mode"):(lang==="zh"?"切換暗色模式":"Switch to dark mode"));
+  b.title=b.getAttribute("aria-label");
+}
+function applyTheme(){document.documentElement.dataset.theme=dark?"dark":"light";paintThemeBtn()}
+$("themeBtn").addEventListener("click",function(){dark=!dark;applyTheme()});
+applyTheme();applyLang();
+})();
+</script>
+<script>
+(function(){
+var URL_W="https://yuereadsai.github.io/lever/";
+function isEn(){return document.documentElement.lang==="en";}
+function status(t){var e=document.getElementById("shareStatus");if(e)e.textContent=t;}
+function copy(msg){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(URL_W).then(function(){status(msg)}).catch(function(){status(URL_W)})}else status(URL_W)}
+document.getElementById("copyLink").onclick=function(){copy(isEn()?"Link copied — share it with a friend.":"連結已複製，貼給朋友吧。")};
+var igPromise=null;
+function loadIg(){if(!igPromise){igPromise=fetch("https://yuereadsai.github.io/og-lever.png").then(function(r){if(!r.ok)throw 0;return r.blob()}).then(function(b){return new File([b],"og-lever.png",{type:b.type||"image/png"})}).catch(function(){igPromise=null;return null})}return igPromise}
+function fallback(){copy(isEn()?"Link copied — open an IG Story and paste the link sticker.":"連結已複製——打開 IG 限動，貼上連結貼紙就可以了。")}
+["pointerdown","mouseenter","focus"].forEach(function(ev){document.getElementById("igShare").addEventListener(ev,function(){if(navigator.share&&navigator.canShare)loadIg()})});
+document.getElementById("igShare").onclick=function(){
+ if(!(navigator.share&&navigator.canShare)){fallback();return}
+ loadIg().then(function(f){
+  if(f&&navigator.canShare({files:[f]}))return navigator.share({files:[f],title:"槓桿為什麼能撬起重物？ · 岳讀AI",text:"槓桿為什麼能撬起重物？ · 岳讀AI\n"+URL_W,url:URL_W});
+  fallback();
+ }).catch(function(e){if(e&&e.name==="AbortError")return;fallback()});
+};
+function usageHtml(){
+ return isEn()?
+  "<p><b>Stores none of your data</b>: this page records nothing you drag or tap.</p>"+
+  "<p><b>Input stays in your browser</b>: every simulation runs on your device; no uploads, no permissions.</p>"+
+  "<p><b>Purely static site</b>: no accounts, no ads.</p>"+
+  "<p><b>Made with AI</b>: for learning reference — verify before important decisions; report errors via IG @yue_cyuan.</p>"+
+  "<p><b>Sharing welcome</b>; teachers may use it as class material.</p>"
+ :"<p><b>不儲存你的資料</b>：這一頁不會記錄你拖了什麼、按了什麼。</p>"+
+  "<p><b>輸入只留在你的瀏覽器</b>：所有模擬都在你的裝置上即時計算，不上傳、不要求任何權限。</p>"+
+  "<p><b>純靜態網站</b>：沒有帳號、沒有廣告。</p>"+
+  "<p><b>與 AI 協作完成</b>：內容供學習參考，重要決定請自行查證；發現錯誤歡迎到 IG @yue_cyuan 回報。</p>"+
+  "<p><b>歡迎分享</b>，老師也可以拿來當教材。</p>";
+}
+var modal=document.getElementById("usageModal");
+document.getElementById("usageBtn").onclick=function(){document.getElementById("usageBody").innerHTML=usageHtml();modal.classList.add("show");};
+document.getElementById("usageClose").onclick=function(){modal.classList.remove("show");};
+modal.addEventListener("click",function(e){if(e.target===this)this.classList.remove("show");});
+})();
+</script>
+</body>
+</html>
