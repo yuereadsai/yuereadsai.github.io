@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+<rect width="1200" height="630" fill="#f7ead9"/>
+<rect x="60" y="60" width="1080" height="510" rx="36" fill="#fffaf2" stroke="#d9481f" stroke-width="6"/>
+<circle cx="880" cy="300" r="130" fill="#ffd66e" stroke="#d9481f" stroke-width="10"/>
+<path d="M830 300 q25-55 50 0 q25 55 50 0" fill="none" stroke="#8a4b12" stroke-width="12" stroke-linecap="round"/>
+<rect x="835" y="425" width="90" height="42" rx="8" fill="#6b6b6b"/>
+<path d="M300 470 L650 470 L650 300 L750 300 M880 467 L880 520 L300 520 L300 470" fill="none" stroke="#d9481f" stroke-width="14" stroke-linejoin="round"/>
+<rect x="235" y="405" width="130" height="130" rx="18" fill="#2b2b2b"/>
+<rect x="285" y="385" width="30" height="24" fill="#d9481f"/>
+<text x="300" y="485" font-family="sans-serif" font-size="54" font-weight="bold" fill="#fff" text-anchor="middle">+</text>
+<text x="120" y="190" font-family="sans-serif" font-size="72" font-weight="bold" fill="#2b2b2b">燈泡為什麼變暗了？</text>
+<text x="120" y="270" font-family="sans-serif" font-size="44" fill="#d9481f">電路實驗室 · 岳讀AI</text>
+<text x="120" y="345" font-family="sans-serif" font-size="34" fill="#555">串聯、並聯、麵包板，自己接接看</text>
+</svg>
