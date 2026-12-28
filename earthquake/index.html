@@ -1,0 +1,1042 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="canonical" href="https://yuereadsai.github.io/earthquake/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="岳讀AI">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:url" content="https://yuereadsai.github.io/earthquake/">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="地震來了，為什麼有些房子特別會搖？ · 岳讀AI">
+<meta property="og:description" content="拖動地面、換個節奏，看看哪棟樓晃得最多。裝上金球，再用同一段晃動試試看。">
+<meta property="og:image" content="https://yuereadsai.github.io/og-earthquake.png?v=1">
+<meta property="og:image:alt" content="岳讀AI · 地震來了，為什麼有些房子特別會搖？不同高度的三棟樓與金球阻尼器">
+<meta name="twitter:title" content="地震來了，為什麼有些房子特別會搖？ · 岳讀AI">
+<meta name="twitter:description" content="拖動地面、換個節奏，看看哪棟樓晃得最多。裝上金球，再用同一段晃動試試看。">
+<meta name="twitter:image" content="https://yuereadsai.github.io/og-earthquake.png?v=1">
+<meta name="twitter:image:alt" content="岳讀AI · 地震來了，為什麼有些房子特別會搖？不同高度的三棟樓與金球阻尼器">
+<title>地震來了，為什麼有些房子特別會搖？ · 岳讀AI｜岳朝泉 Brady</title>
+<meta name="author" content="岳朝泉 Brady (Chao-Cyuan Yue)">
+<meta name="description" content="把岳讀市變成地震實驗室。親手搖動街道、追蹤地震波，設計兩棟樓比較共振、制震與隔震。">
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f7f6ef;--card:#fffefa;--ink:#142f40;--dim:#516873;--line:#d3dfd9;--sea:#06685f;--pale:#ddf3e9;--hot:#b74222;--peach:#fff0d5;--deep:#123248}
+:root.dark{--paper:#0d1b27;--card:#172b3a;--ink:#edf5ef;--dim:#b3c9d4;--line:#395160;--sea:#87efcd;--pale:#154847;--hot:#ffab87;--peach:#473528}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+body,button{font-family:"Noto Sans TC",system-ui,sans-serif}
+button,input,summary,a{touch-action:manipulation;cursor:pointer}
+button,input{font:inherit;color:inherit}
+button,.link{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:7px 12px;font-size:14px;font-weight:700;line-height:1.4;text-align:center;border:1px solid var(--line);border-radius:11px;background:var(--card)}
+button:hover,.link:hover{border-color:var(--sea)}
+button:active{transform:translateY(1px)}
+button:disabled{opacity:.5;cursor:default}
+button[aria-pressed=true]{color:var(--sea);background:var(--pale);border-color:var(--sea)}
+:focus-visible{outline:3px solid #f29446;outline-offset:2px}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;padding:0 18px;margin:auto}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.bar,nav,.group,.line,.logo,.tools,.player,.tabs,.band{display:flex;align-items:center;gap:8px}
+.bar{padding-block:8px}.logo{line-height:1.1}.logo b{display:block;font:900 19px serif}
+.logo small,.number,.eyebrow,.lab small{font:700 11px monospace;letter-spacing:.1em}
+.logo small{font-size:10px;color:var(--dim)}.seal{border-radius:8px;color:#bd4423;border:2px solid;background:white;font:900 23px/1.4 serif;padding:2px 6px}
+.number{color:var(--hot);padding:5px 10px;border:1px solid;border-radius:26px}
+.space{flex:1}.bar .link{font-size:13px}
+h1,h2,h3,p{margin:0}
+h1{margin:19px 0 13px;font:900 clamp(22px,3.6vw,40px)/1.33 serif;letter-spacing:-.045em;text-wrap:balance}
+h1 span,.eyebrow,summary,.note b{color:var(--sea)}
+nav{gap:0;margin-bottom:16px;border-bottom:1px solid var(--line)}
+nav button{flex:1;border:0;background:none;color:var(--dim);border-radius:12px 12px 0 0;border-bottom:3px solid transparent;font-size:16px;padding-block:11px}
+#labTop{justify-content:space-between;margin-bottom:10px}
+#layout{display:grid;grid-template-columns:minmax(0,1fr) 354px;gap:14px 20px;align-items:start}
+.stage{min-width:0;overflow:hidden;background:#112e43;border-radius:20px;box-shadow:0 8px 24px #163b4814;color:#f4fff9}
+.band{justify-content:space-between;padding:4px 11px;background:#153951;min-height:45px}
+.band span{font:700 14px monospace;letter-spacing:.03em;color:#a3f4dc}
+.band button{color:#fff2cd;background:transparent;border-color:#ffffff40;min-height:36px;font-size:13px;padding:5px 10px}
+canvas{display:block;width:100%;touch-action:pan-y}
+#scene{cursor:grab;user-select:none;-webkit-touch-callout:none}#scene:active{cursor:grabbing}
+#drag{touch-action:pan-y;cursor:ew-resize;border:0;border-radius:0;width:100%;color:#e4f5f1;background:repeating-linear-gradient(to right,#b4f6ea50 0,#b4f6ea50 1px,transparent 1px,transparent 13px) center/100% 11px no-repeat,#1c4158;user-select:none}
+#drag span{background:#305a70;border:1px solid #6694a6;border-radius:40px;padding:3px 17px}
+.player{padding:11px}
+.player button{flex:1;color:#eef9f8;background:#21455c;padding-inline:4px;border-color:#527589}
+.player #go{flex:1.6;color:#332515;background:#ffca68;border:none}
+.player button[aria-pressed=true]{background:#a2f5d6;color:#163541}
+input[type=range]{width:100%;margin:0;min-width:36px;min-height:34px;accent-color:#139280}
+#scrub{font-size:13px;padding:0 14px 9px;white-space:nowrap;color:#bff1e5}
+#scrub input{accent-color:#7de3c7}
+#scrub output{min-width:4.3em;text-align:right}
+#side{grid-column:2;grid-row:1/3;display:grid;gap:15px;min-width:0}
+.panel,details,.lab{border:1px solid var(--line);background:var(--card);border-radius:18px}
+.panel{display:grid;gap:15px;padding:20px}
+h2{font:900 25px/1.35 serif}
+.eyebrow{margin-bottom:7px}
+#hint{color:var(--dim);font-size:15px;margin-top:5px}
+.group,.tabs{align-items:stretch;gap:6px}
+.group button,.tabs button{flex:1;min-width:0;padding:7px 3px;flex-direction:column;gap:1px}
+button small{font-size:12px;font-weight:500}
+#controls,.stack{display:grid;gap:11px;min-width:0}
+#controls .tabs{border-radius:12px;padding:4px;background:var(--paper);border:1px solid var(--line)}
+.tabs button{border:0;background:none;min-height:39px}
+.tabs button[aria-pressed=true],.primary{background:var(--sea);color:var(--card)}
+.line{justify-content:space-between}
+.slider{font-size:14px;font-weight:650;display:grid;gap:2px}
+.slider output{color:var(--sea)}
+output,.digit{font-variant-numeric:tabular-nums}
+.info{display:inline-flex;vertical-align:middle;gap:3px;margin-inline-start:4px;place-items:center;min-height:32px;min-width:32px;padding:0;font-size:18px;line-height:1;color:var(--sea);background:none;border:0}
+.note{background:var(--pale);font-size:14px;padding:12px 14px;border-radius:12px}
+.note b{display:block;margin-bottom:2px}
+.tools{gap:5px}.tools>*{flex:1}
+#results{width:100%;align-self:start;padding:0 6px}
+#metrics{display:flex;justify-content:space-between;gap:20px}
+.reading{flex:1;min-width:0;padding:3px 0}.digit{line-height:1.6}
+.reading .caption{font-size:14px}
+.digit{font-weight:800;font-size:22px}
+.rail{position:relative;border-radius:9px;background:var(--line);height:6px;overflow:hidden}
+.rail div{height:100%;border-radius:8px}
+.caption,footer{color:var(--dim);font-size:13px;line-height:1.5}
+#caption{text-align:center;margin-top:8px}
+#send{width:100%;margin-top:10px;color:var(--ink);border:0;background:var(--peach)}
+details{padding:13px 18px;margin:15px 0;font-size:15px}
+details p{margin:10px 0 0}summary{cursor:pointer;font-weight:750}
+#side details{margin:0;padding:10px 12px;font-size:14px;border-radius:12px}details .stack{margin-top:9px}
+#catalog{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.lab{display:block;overflow:hidden;text-align:left;padding:0;align-self:stretch}
+.lab svg{width:100%;display:block;background:#173b51}
+.lab>span{padding:13px 15px;display:grid;gap:4px}.lab small{color:var(--sea)}.lab strong{font-size:19px}.lab .caption{font-weight:500}
+#traces{margin-top:8px;max-height:92px}
+#readmore b{color:var(--sea)}
+footer{margin:20px auto 30px;text-align:center}
+dialog{color:var(--ink);background:var(--card);border-radius:18px;border:1px solid var(--line);width:min(90%,400px);padding:22px}
+dialog::backdrop{background:#092534a6}dialog p{margin:12px 0}dialog button{width:100%}
+#guide{border:0;color:var(--sea);background:none;text-decoration:underline}
+#compareList{font-size:13px;display:grid;gap:6px}
+#compareList div{display:flex;justify-content:space-between;gap:8px}
+#modeTools{display:flex;gap:6px}
+[hidden]{display:none!important}
+@media(max-width:945px){
+ .wrap{max-width:725px;padding-inline:12px}.bar{gap:6px}.number{display:none}
+ #layout{display:flex;flex-direction:column;gap:12px;align-items:stretch}
+ #catalog{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .panel{padding:15px;gap:10px}.eyebrow{display:none}h2{font-size:22px}
+ h1{margin:13px 0}nav{margin-bottom:12px}
+ .player{padding:8px}.band{min-height:41px}
+ #metrics{gap:12px}.digit{font-size:19px}
+}
+@media(max-width:560px){
+ .bar{gap:4px;padding-block:6px}.wrap{padding-inline:9px}.logo{gap:5px}.logo b{font-size:15px}.logo small{font-size:8px}.seal{font-size:17px;padding:1px 5px}
+ .bar .link{padding:4px 6px;font-size:12px;min-height:40px}
+ nav button{font-size:14px;padding:8px 1px}
+ h1{font-size:clamp(18px,5.57vw,28px);margin:12px 1px}nav{margin-bottom:10px}
+ .stage{border-radius:15px}.player{gap:5px}.player button,.group button{font-size:13px}
+ .band{padding:4px 8px}.band button{font-size:12px;padding-inline:8px}.band span{font-size:12px}
+ .panel{padding:13px}#hint{font-size:14px}h2{font-size:20px}
+ #results{padding:0 3px}.reading .caption{font-size:12px}.digit{font-size:17px}.caption{font-size:12px}
+ #catalog{gap:9px}.lab>span{padding:10px}.lab strong{font-size:16px}.lab svg{max-height:110px}
+ #side{gap:10px}#labTop button{font-size:13px;padding:5px 9px}
+}
+@media(max-width:560px) and (min-height:685px) and (orientation:portrait){
+ .stage{position:sticky;top:0;z-index:3}#side input,#side button{scroll-margin-top:58vh}
+}
+@media(max-width:355px){.bar .link{font-size:11px;padding:3px}.player button,nav button{font-size:12px}.digit{font-size:15px}.logo small{letter-spacing:0}.group button{font-size:12px}}
+#share{margin-top:28px;border:1px solid var(--line);background:var(--card);text-align:center;border-radius:16px;padding:22px 12px 10px}
+#share h2{font-size:17px;margin:0 0 12px}
+.share-btns{display:flex;justify-content:center;gap:9px;flex-wrap:wrap}
+.share-btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;min-height:44px;padding:8px 14px;border-radius:10px;background:var(--paper);border:1px solid var(--line);color:var(--ink);font-size:14px;font-weight:700}
+.share-btn:hover{color:var(--hot);border-color:var(--hot)}
+.share-btn svg{width:18px;height:18px}
+.share-hint{font-size:13px;min-height:24px;color:var(--sea);overflow-wrap:anywhere;margin-top:7px}
+@media(max-width:540px){.share-btns{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.share-btn{padding-inline:4px}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+<a class="logo" href="../"><span class="seal">岳</span><span><b>岳讀AI</b><small>YUE READS AI</small></span></a>
+<span class="number">JOURNEY 14</span><span class="space"></span>
+<button class="link" id="lang"></button><button class="link" id="theme"></button>
+<a class="link" href="https://chaocyuanyue.github.io/" id="web"></a><a class="link" href="https://www.instagram.com/yue_cyuan/" target="_blank" rel="noopener">IG</a>
+</div></header>
+<main class="wrap">
+<h1 id="title"></h1>
+<nav id="nav"></nav>
+<div id="labTop" hidden class="line"><button id="back"></button><span class="caption" id="labNo"></span><button id="next"></button></div>
+<section id="catalog" hidden></section>
+<section id="layout">
+<div class="stage">
+<div class="band"><span id="state"></span><div id="modeTools"><button id="street" hidden></button><button id="sky"></button><button id="reset"></button></div></div>
+<canvas width="1600" height="1000" id="scene" role="img"></canvas>
+<button id="drag"><span id="handle"></span></button>
+<div class="player"><button id="go"></button><button id="pause"></button><button id="rate"></button><button id="replay"></button></div>
+<label id="scrub" class="line" hidden><span id="scrubTitle"></span><input type="range" min="0" max="1" value="0" id="time"><output id="timer"></output></label>
+</div>
+<div id="results"><div id="metrics"></div><div id="caption" class="caption"></div><button id="send" hidden></button></div>
+<aside id="side">
+<div class="panel">
+<div><div class="eyebrow" id="eyebrow"></div><h2 id="headline"></h2><p id="hint"></p></div>
+<div id="controls"></div>
+<div class="note" id="note"></div>
+</div>
+<details id="graphs"><summary id="graphTitle"></summary><canvas id="traces" width="640" height="156"></canvas><div class="caption" id="graphHint"></div></details>
+</aside>
+</section>
+<details id="readmore"><summary id="moreTitle"></summary><div id="lesson"></div></details>
+  <section id="share">
+    <div class="share-box">
+      <h2 data-i18n="shareTitle">如果覺得還不錯，歡迎分享給朋友</h2>
+      <div class="share-btns">
+        <a class="share-btn" id="shareFb" href="https://www.facebook.com/sharer/sharer.php?u=https%3A%2F%2Fyuereadsai.github.io%2Fearthquake%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7h2.4l.4-3h-2.8V9.1c0-.9.3-1.5 1.6-1.5h1.3V4.9c-.3 0-1.1-.1-2-.1-2 0-3.4 1.2-3.4 3.5V11H8.5v3H11v7h2.5z" fill="currentColor"/></svg>
+          <span>Facebook</span>
+        </a>
+        <a class="share-btn" id="shareThreads" href="https://www.threads.net/intent/post?text=https%3A%2F%2Fyuereadsai.github.io%2Fearthquake%2F" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M15.2 12c0 2.8 1.2 4.5 3 4.5 2.3 0 3.3-2.4 3.3-4.9C21.5 7 17.6 3.5 12 3.5 6.8 3.5 3 7.3 3 12s3.8 8.5 9 8.5c2.4 0 4.4-.8 5.9-2.2"/></svg>
+          <span>Threads</span>
+        </a>
+        <button class="share-btn" id="shareIg" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1" fill="currentColor" stroke="none"/></svg>
+          <span data-i18n="shareIg">IG 限動</span>
+        </button>
+        <button class="share-btn" id="copyBtn" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg>
+          <span id="copyLabel" data-i18n="shareCopy">複製連結</span>
+        </button>
+      </div>
+      <p class="share-hint" id="shareHint" aria-live="polite"></p>
+    </div>
+  </section>
+<footer>岳讀AI · 岳朝泉 Brady (Chao-Cyuan Yue)　<button id="guide"></button></footer>
+<dialog id="info" aria-labelledby="term"><h2 id="term"></h2><p id="explain"></p><form method="dialog"><button id="close"></button></form></dialog>
+</main>
+<script src="scene.js"></script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id), canvas=$('scene'),c=canvas.getContext('2d')
+let en=new URLSearchParams(location.search).get('lang')==='en', dark=matchMedia('(prefers-color-scheme: dark)').matches
+const T=(zh,english)=>en?english:zh, put=(id,str)=>{if($(id).textContent!==str)$(id).textContent=str}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+const {art,design,frequency,drive,handStep,simulate,limit,tau,pi,sway,shades,ink,white,gold,mint,coral,box,line,circle,poly,pill,label,gradient,landscape,sky,town}=createYueQuakeScene(c)
+const labs=['free','rhythm','resonance','ball','isolate','soil','alert','room']
+let page='city',s,hand=null,library=null
+const sessions=new Map()
+const isWave=()=>['waves','alert'].includes(page)
+const isRoom=()=>page==='room'||s.indoor
+const isCity=()=>['city','rhythm'].includes(page)
+function plans(){
+ const a=s.design
+ switch(page){
+ case 'city':case 'rhythm':return [4,10,20].map(n=>design(n,n===20&&s.ball?1:0))
+ case 'build':return [s.saved,a]
+ case 'free':return [a]
+ case 'resonance':return [{...design(),z:.025},{...design(),z:s.loss}]
+ case 'ball':return [design(),a]
+ case 'isolate':return [design(),design(10,2)]
+ case 'soil':return [design(),{...design(10,3),site:s.site}]
+ case 'room':return [design(s.floor)]
+ default:return []
+ }
+}
+function fresh(){
+ return {design:design(10,page==='ball'?1:0),saved:design(),floor:10,heavy:true,anchor:false,loss:.18,site:1,
+  f:1,power:.8,home:90,station:12,depth:12,delay:4,probe:36,selected:1,indoor:false,ball:false,
+  speed:1,playing:false,i:0,source:'idle',showTrace:false,openParts:{},prev:null,byRate:{},view:'motion'}
+}
+function schedule(){
+ const d=x=>Math.hypot(s.depth,x)
+ const p=d(s.station)/6,alert=p+s.delay,first=d(s.home)/6,shear=d(s.home)/3.5
+ return {p,alert,first,shear,lead:shear-alert}
+}
+function rangeEnd(){
+ if(page==='waves')return Math.ceil((s.probe/3.5+6)*60)
+ if(page==='alert')return Math.ceil((Math.max(schedule().shear,schedule().alert)+3)*60)
+ return s.world.frames.length-1
+}
+const frame=()=>s.world.frames[s.i]
+function rebuild(){
+ s.world=simulate(plans(),s.world?.path,s.source==='release'?s.offset:0)
+ s.i=Math.min(s.i,rangeEnd())
+}
+function upstairs(i){
+ s.selected=i
+ if(s.source==='idle')run([2.5,1,.5][i])
+ s.indoor=true
+ render()
+}
+function changeScene(next,reset=false){
+ if(page===next&&s&&!reset)return
+ if(hand)endDrag()
+ if(s)s.playing=false
+ page=next
+ if(reset||!sessions.has(page)){
+  s=fresh();rebuild();sessions.set(page,s)
+ }else s=sessions.get(page)
+ $('readmore').open=false
+ render()
+}
+function archive(){
+ if(!isCity()||s.i<15)return
+ const row={time:s.i/60,ball:s.ball,freq:s.source==='auto'?s.f:0,peak:frame().a.map(a=>a.peak)}
+ s.prev=row
+}
+function run(f=s.f){
+ if(isCity())archive()
+ s.f=f;s.i=0
+ if(isCity()&&!s.indoor)s.selected=[2.5,1,.5].indexOf(f)
+ s.playing=true;s.source='auto'
+ if(!isWave())s.world=simulate(plans(),drive(f,s.power))
+ if(page==='rhythm')s.byRate[f]=s.world.units.map(a=>a.peak)
+}
+// A release has an initial displacement and no subsequent ground motion.
+function release(x=.09,hold=false){
+ s.i=0;s.source='release';s.playing=!hold;s.offset=x
+ s.world=simulate(plans(),new Array(hold?1:2641).fill(0),x)
+ update();draw()
+}
+function recordHand(target){
+ if(!hand){
+  archive()
+  s.i=0;s.source='hand';s.playing=true
+  s.world=simulate(plans())
+  hand={target,v:0}
+ }
+ hand.target=target
+ $('handle').style.transform='translateX('+target*340+'px)'
+}
+function endDrag(){
+ if(!hand)return
+ hand.target=0
+ for(let i=0;i<1200;i++)handStep(s.world,hand)
+ hand=null
+ $('handle').style.transform=''
+}
+function transfer(){
+ // Keep the city session independent and preserve the full waveform on the builder.
+ const spec={...plans()[s.selected]}
+ library={path:s.world.path.slice(),freq:s.source==='auto'?s.f:null}
+ const keepDesign=sessions.get('build')?.edited
+ changeScene('build')
+ s.saved={...spec}
+ if(!keepDesign)s.design={...spec}
+ useClip()
+}
+function useClip(){
+ if(library.freq)s.f=library.freq
+ s.power=.8
+ s.world=simulate(plans(),library.path)
+ s.i=0;s.source='clip';s.playing=true;render()
+}
+function tick(){
+ if(!s.playing)return
+ if(hand){
+  for(let j=0;j<4;j++)handStep(s.world,hand)
+  if(rangeEnd()>=1800)endDrag()
+ }
+ s.i=Math.min(s.i+1,rangeEnd())
+ if(!hand&&s.i===rangeEnd()){
+  s.playing=false
+ }
+}
+function room(a){
+ // Coordinates are fixed to the floor. The far view moves relative to the roof.
+ box(0,0,800,500,art.night?'#3f405d':'#efcc9f')
+ for(let j=0;j<800;j+=34)box(j,0,3,412,'#ffffff25')
+ c.save();c.beginPath();c.roundRect(282,69,462,287,8);c.clip()
+ c.translate(-sway(a.x),0);landscape();c.restore()
+ for(let x of [275,505,738])box(x,64,14,303,white)
+ for(let y of [63,355])box(275,y,477,12,white)
+ box(263,365,505,13,'#95583a',3)
+ box(0,412,800,88,'#b86d4e')
+ for(let j=-7;j<8;j++)line(400+j*89,500,400+j*64,409,'#995236')
+ box(0,401,800,15,'#76423a')
+ box(539,386,183,50,'#673e39',10)
+ box(551,303,167,89,'#195f68',17)
+ for(let j of [540,631])box(j,354,89,47,'#469787',10)
+ for(let j of [521,701])box(j,343,32,72,'#277774',10)
+ c.save();c.translate(584,336);c.rotate(.17);box(-22,-22,44,44,gold,8);c.restore()
+ for(let j=0;j<6;j++)line(350,378,349+(j-3)*13,322-(j%3)*9,'#397d58',11)
+ poly(coral,314,359,374,359,366,414,323,414)
+ // The dashed line marks the gravity direction.
+ c.setLineDash([7,6]);line(431,6,431,198,'#13354b80',3);c.setLineDash([])
+ const angle=limit(a.angle,-1.38,1.38)
+ c.save();c.translate(431,0);c.rotate(-angle)
+ line(0,0,0,143,ink,4);circle(0,152,21,'#fffacd')
+ poly('#e65d38',-14,120,14,120,50,157,-50,157)
+ c.restore()
+ box(56,107,173,315,'#643e30',5);box(67,119,151,284,'#905b43')
+ for(let i=0;i<4;i++){
+  const Y=186+i*70
+  box(54,Y,180,10,'#f1bb7a',2)
+  if(i===(s.heavy?0:3)){
+   box(86,Y-48,112,48,'#334b5c',7);box(125,Y-38,35,8,white,3);label('12 kg',141,Y-8,20)
+  }else for(let j=0;j<7;j++){
+   const h=28+(i*27+j*31)%26
+   box(76+j*18,Y-h,15,h,[white,'#6ca4a3','#ec9d50','#da6448'][(i+j)%4],2)
+   box(78+j*18,Y-h+6,10,3,'#71353777')
+  }
+ }
+ if(s.anchor)for(const x of [75,202]){
+  box(x,84,14,49,ink,3);circle(x+7,95,4,gold);circle(x+7,124,4,gold)
+ }
+ if(page==='room'){
+  const y=413-centre()*170
+  circle(145,y,14,gold);circle(145,y,6,ink)
+  line(156,y,238,y,gold,4);pill(T('重心','Centre'),264,y,100,ink,gold)
+  pill(s.anchor?T('已固定','Secured'):T('未固定','Loose'),142,48,145)
+  pill(T('點書櫃換層 ↕','Tap shelf ↕'),150,456,239)
+ }else pill(a.n+T(' 樓 · 頂樓',' F · Roof'),150,456,193)
+ pill(T('吊燈 ','Lamp ')+Math.round(angle*180/pi)+'°',648,456,200)
+}
+function section(){
+ const {first,shear,p,alert}=schedule(),t=s.i/60
+ const x0=83,sy=189+s.depth*4,home=x0+s.home*4,sta=x0+s.station*4
+ sky()
+ box(0,183,800,317,'#ae6547')
+ for(let j=0;j<4;j++){
+  const h=228+68*j
+  poly(['#c78252','#8b564e','#61404a','#383040'][j],0,h,200,h+23,470,h-7,800,h+9,800,500,0,500)
+ }
+ for(let i=0;i<175;i++)circle(i*109%800,192+i*i*3%310,1.8,'#ffdfa227')
+ const fx=y=>x0+(sy-y)*.55
+ line(fx(188),188,fx(500),500,'#fbd5ab77',4)
+ box(0,179,800,11,'#427954')
+ c.save();c.beginPath();c.rect(0,190,800,310);c.clip()
+ for(const [speed,color] of [[6,mint],[3.5,gold]]){
+  const r=speed*t*4
+  c.beginPath();c.arc(x0,sy,r,0,tau);c.strokeStyle=color;c.lineWidth=6;c.stroke()
+  if(r>60&&r<666)pill(speed===6?'P':'S',x0+r,sy+37,43,ink,color)
+ }
+ c.restore()
+ c.setLineDash([6,6]);line(x0,187,x0,sy,white);c.setLineDash([])
+ circle(x0,sy,16,'#f76543');circle(x0,sy,8,white)
+ pill(T('震源','Focus'),79,sy+54,115)
+ circle(x0,182,7,ink);pill(T('震央','Epicentre'),51,147,100,ink,white,18)
+ const shake=t>shear?Math.sin(t*24)*7*Math.exp(-(t-shear)*.35):t>first?Math.sin(t*37)*1.7*Math.exp(-(t-first)*.8):0
+ c.save();c.translate(home+shake,180)
+ box(-35,-50,70,50,white);box(-26,-30,23,30,'#ac6a45');box(3,-31,23,20,'#568496')
+ poly('#bb5137',-46,-46,0,-83,46,-46);c.restore()
+ box(sta-11,155,22,26,ink,3);line(sta,156,sta,113,ink,5);circle(sta,112,10,t>=p?'#f76042':ink)
+ pill(t>=p?T('收到 P','P here'):T('測站 ↔','Sensor ↔'),limit(sta,95,190),73,116)
+ if(t>=p&&t<alert)circle(sta,112,20,'#ef423244')
+ const before=t<alert,waiting=t<shear
+ const countdown=(waiting?T('S 波還有 ','S in '):T('警報還有 ','Alert in '))+seconds((waiting?shear:alert)-t)
+ let flag=T('你家 ↔','Home ↔')
+ if(!before&&waiting)flag=T('已警報 · ','Alert · ')+countdown
+ if(before&&!waiting)flag=T('S 已到 · ','S here · ')+countdown
+ if(!before&&!waiting)flag=T('警報和 S 波皆已到','Alert and S here')
+ pill(flag,limit(home,345,625),37,before&&waiting?160:335,before&&waiting?ink:before?coral:gold,before&&waiting?white:ink,22)
+ pill(s.home+' km',home,216,113)
+ if(t>0&&t>=alert)line(sta,114,home,90,'#d96923',3)
+ box(0,409,800,91,'#102837ee')
+ for(const [x,color,txt,arrival] of [[137,mint,T('家中 P 波','Home P'),first],[400,gold,T('家中 S 波','Home S'),shear],[662,coral,T('警報','Alert'),alert]]){
+  label(txt,x,443,22,color);label(arrival.toFixed(1)+' s'+(t>=arrival?' ✓':''),x,478,26)
+ }
+}
+function particles(){
+ const t=s.i/60,km=s.probe
+ box(0,0,800,500,gradient(0,500,'#152d47','#214e5b'))
+ label(T('波往右傳，亮點往哪裡動？','Watch the dots as each wave travels right.'),400,56,30)
+ for(const [y,speed,color,letter,desc] of [[179,6,mint,'P',T('前後擠壓','Compress')],[385,3.5,gold,'S',T('上下錯動','Shear')]]){
+  label(letter+'  '+desc,43,y-76,26,color,'left')
+  line(270,y-84,747,y-84,'#aac9cb',3)
+  poly('#aac9cb',755,y-84,733,y-92,733,y-76)
+  box(33,y-60,734,123,'#10293c',16)
+  for(let j=0;j<=75;j++){
+   const d=j*2,age=t-d/speed
+   const v=age>0&&age<6?Math.sin(age*pi)*Math.sin(pi*age/6)**2:0
+   const X=70+d*4.4
+   if(km===d){
+    c.setLineDash([5,5]);line(X,y-53,X,y+54,'#fffbcbab',3);c.setLineDash([])
+   }
+   for(let row=-1;row<=1;row++){
+    const lit=km===d&&!row
+    circle(X+(letter==='P'?v*9:0),y+row*19+(letter==='S'?v*29:0),lit?10:3.4,lit||v!==0?color:'#628698')
+   }
+  }
+  label(km+' km    '+(t>=km/speed?T('已到達','Arrived'):T('再 ','In ')+(km/speed-t).toFixed(1)+' s'),400,y+95,22,color)
+ }
+}
+let points=[]
+function draw(){
+ if(page==='labs')return
+ c.setTransform(2,0,0,2,0,0)
+ if(page==='waves')particles()
+ else if(page==='alert')section()
+ else if(isRoom())room(frame().a[page==='room'?0:s.selected])
+ else{
+  const names=series()
+  points=town(frame(),names,isCity()?s.selected:-1,page==='free'||page==='resonance')
+  if(page==='free'){
+   const top=points[0],centre=top.base
+   c.setLineDash([8,7]);line(centre,top.y,centre,405,'#fffbd8',4);c.setLineDash([])
+   if(s.source==='idle'){
+    for(const d of [-1,1]){
+     const x=centre+d*170,y=top.y+19
+     line(x-d*60,y,x,y,ink,6);poly(ink,x+d*4,y,x-d*20,y+16,x-d*20,y-16)
+    }
+   }
+   const v=(frame().a[0].x-frame().a[0].b)*100
+   const text=s.source==='idle'?T('↔ 拖動屋頂再放手','↔ Pull roof and let go'):Math.abs(v)<.05?T('回到中央','At centre'):(v>0?'→  ':'←  ')+Math.abs(v).toFixed(1)+' cm'
+   pill(text,400,453,345,ink,gold,25)
+  }
+  if(page==='ball'||page==='build'){
+   frame().a.forEach((a,i)=>{
+    if(a.device===1)pill(T('金球','Ball')+' '+(frequency(a)*a.tune).toFixed(2)+' Hz',points[i].base,455,204,ink,gold)
+   })
+  }
+  if(page==='resonance'){
+   const d=s.f-1
+   const text=s.source==='hand'?T('手動搖晃','Hand motion'):T('地面 ','Input ')+s.f+' Hz   '+(Math.abs(d)<.001?T('＝ 樓房節奏','= tower rhythm'):d>0?T('＞ 樓房節奏','> tower rhythm'):T('＜ 樓房節奏','< tower rhythm'))
+   pill(text,400,453,440,ink,Math.abs(d)<.001?gold:white,25)
+  }
+  if(page==='isolate'||page==='soil'){
+   const b=frame().a[1]
+   pill((page==='isolate'?T('隔震層位移 ','Base drift '):T('地表位移 ','Soil motion '))+((page==='isolate'?b.b-frame().g:b.b)*100).toFixed(1)+' cm',550,455,315,ink,gold)
+  }
+ }
+ if($('graphs').open&&!isWave())graph()
+}
+function graph(){
+ const g=$('traces').getContext('2d'),n=s.i,span=360
+ g.clearRect(0,0,640,156)
+ g.strokeStyle='#86979492';g.beginPath();g.moveTo(0,78);g.lineTo(640,78);g.stroke()
+ let max=.001
+ for(let j=Math.max(0,n-span);j<=n;j++)for(const a of s.world.frames[j].a)max=Math.max(max,Math.abs(a.x-a.b))
+ frame().a.forEach((a,i)=>{
+  g.strokeStyle=shades[i];g.lineWidth=4;g.beginPath()
+  for(let j=Math.max(0,n-span);j<=n;j++){
+   const b=s.world.frames[j].a[i]
+   g.lineTo(640+(j-n)*640/span,78-70*(b.x-b.b)/max)
+  }
+  g.stroke()
+ })
+}
+const terms={
+ hz:['頻率 Hz','Frequency','一秒來回幾次。0.5 Hz 就是兩秒才來回一次。樓房放手後自己擺動的節奏，叫自然頻率。','Cycles per second. At 0.5 Hz one cycle takes two seconds. Natural frequency describes a structure’s own rhythm.'],
+ k:['剛性','Stiffness','同樣推一下，越不容易變形，剛性就越高。剛性高不代表一定更能承受破壞。','A stiffer structure deforms less for a given force. Stiffness alone cannot tell us how much force it can withstand.'],
+ m:['質量','Mass','物體越重，越難改變運動狀態。這裡調整的是代表整棟樓振動的等效質量。','A larger mass resists changes in motion. This is the effective mass representing the tower’s vibration.'],
+ z:['阻尼比','Damping ratio','阻尼會消耗振動能量。百分比是相對於臨界阻尼的比例，並非少搖幾％。','Damping dissipates energy. The percentage describes a fraction of critical damping, not the percentage of motion removed.'],
+ power:['加速度振幅','Acceleration amplitude','加速度描述速度變得多快。這裡設定穩定來回時的峰值，並非地震規模或震度。','Acceleration is the rate of change of velocity. This control sets the peak in the steady part of the cycle. It is not an earthquake magnitude.'],
+ ball:['調諧質量阻尼器','Tuned mass damper','讓另一個質量透過彈簧和阻尼器連著樓房。把它的頻率調到主樓附近，可以改變共振反應，減少部分頻率下的晃動。','A mass connected by a spring and damper alters resonance. Tuning it near the building frequency can reduce motion at some frequencies.'],
+ torque:['翻轉力矩','Overturning moment','同樣大小的水平慣性力，作用位置越高，越容易讓物體轉動。這裡比較力乘上重心高度，沒有模擬倒下。','For the same horizontal force, a higher centre of mass gives more leverage. We compare force times height without simulating a fall.'],
+ site:['土層自然頻率','Site frequency','土層也有自己的振動節奏。相同的岩盤晃動，經過不同土層後傳到地表的反應可能差很多。','A soil layer has its own rhythm. Identical bedrock motion can lead to different surface motion.'],
+ warning:['地震預警','Early warning','地震發生後，先收到訊號的測站可以爭取時間送出警報。靠近震源的地方常來不及。這不是預測地震。','Warnings use detections after rupture starts. Nearby places may receive little or no warning. This is not earthquake prediction.'],
+ shift:['位移怎麼量？','Measuring motion','每棟樓只記這一輪屋頂相對樓底離開原位最遠的距離。圖形誇張顯示變形，請比較讀數。這些數字不能判定安全。','Each value is the greatest relative roof displacement so far. Shapes exaggerate deformation. Use readings for comparison, never to judge safety.'],
+ about:['使用說明','About this site','岳讀AI 是為 GitHub Pages 設計的靜態網站。實驗只在瀏覽器執行。從首頁帶來的晃動設定會留在網址，其他調整在重新整理後清空。作者與 AI 協作，僅供學習參考。內容若有錯誤，歡迎透過 IG @yue_cyuan 回報。','A static site for GitHub Pages. Experiments run in your browser. Motion settings from the home card stay in the URL. Other edits reset on reload. Created with AI for learning. Please verify independently and report issues on Instagram @yue_cyuan.']
+}
+function explain(k){
+ const item=terms[k];put('term',T(item[0],item[1]));put('explain',T(item[2],item[3]))
+ $('info').showModal()
+}
+function topics(){
+ return {
+ city:[T('換個節奏，誰搖得最多？','Which roof sways most?'),T('先慢搖，再快搖。點樓房，上頂樓看吊燈。','Try Slow, then Fast. Tap a building to watch its lamp upstairs.')],
+ waves:[T('波傳過去，岩石也走了嗎？','Does the rock travel with the wave?'),T('按「發出波」，盯著亮點。拖動亮點可換觀測位置。','Send a wave and watch the bright dots. Drag to move the observation point.')],
+ alert:[T('警報來得及嗎？','Will the alert arrive in time?'),T('拖動小屋或測站，再引發地震。看警報和 S 波誰先到家。','Drag the house or sensor, then start a quake. Compare alert and S arrivals.')],
+ free:[T('放手後，還要晃多久？','How long will it sway?'),T('往旁邊拉開屋頂再放手。加大阻尼，看看屋頂是不是更快停下來。','Pull the roof sideways and release. Add damping and see how quickly motion fades.')],
+ rhythm:[T('高樓一定搖得多嗎？','Does the tallest tower always sway most?'),T('慢、中、快三種節奏各試一次，比較下方留下的紀錄。','Try each rhythm and compare the three saved results.')],
+ resonance:[T('找出共振','Find resonance'),T('兩棟樓的自然頻率都是 1 Hz。試著對準，再偏離一點。','Both towers have a natural frequency of 1 Hz. Match it, then move away.')],
+ ball:[T('金球的秘密','Inside the golden ball'),T('右樓多了一顆金球。先搖一次，再改變球的節奏。','Shake both towers, then retune the ball inside the right tower.')],
+ isolate:[T('讓底座動一動','Let the base move'),T('看右樓底下的支承。把地面節奏從慢調到快，比較屋頂加速度。','Watch the supports under the right tower. Compare acceleration at different rhythms.')],
+ soil:[T('腳下的土也會搖','The ground beneath us'),T('左樓在岩盤，右樓多一層土。調整土層的節奏，比較兩棟樓。','The right tower sits on soil. Change its frequency and compare with rock.')],
+ room:[T('晃動的房間','A room that rocks'),T('搖一下，再點書櫃換層。留意重心和翻轉力矩的變化。','Shake, then tap the shelf to move the load. Watch the centre of mass and moment.')],
+ build:[T('設計你的大樓','Build a tower'),T('左邊留作對照。改右樓，兩棟樓都會用同一段地面運動測試。','Edit the right tower. Both designs experience the same ground motion.')]
+ }
+}
+function series(){
+ switch(page){
+ case 'city':case 'rhythm':return [4,10,20].map(n=>n+T(' 層 ↗',' F ↗'))
+ case 'build':return [T('對照','Saved')+' '+s.saved.n+'F',T('設計','New')+' '+s.design.n+'F']
+ case 'free':return [s.design.n+'F · '+frequency(s.design).toFixed(2)+' Hz']
+ case 'resonance':return [T('阻尼','Damping')+' 2.5%',T('阻尼','Damping')+' '+Math.round(s.loss*100)+'%']
+ case 'isolate':return [T('固定底','Fixed'),T('隔震底','Isolated')]
+ case 'soil':return [T('岩盤','Rock'),T('土層','Soil')]
+ case 'ball':return [T('無金球','No ball'),T('有金球','With ball')]
+ case 'room':return [T('翻轉力矩','Moment'),T('重心高度','Centre height')]
+ case 'waves':return [T('P 波抵達','P arrival'),T('S 波抵達','S arrival')]
+ case 'alert':return [T('測站收到 P','Sensor P'),T('警報到家','Alert'),T('家中 S 波','Home S')]
+ }
+}
+function lesson(){
+ if(isWave())return [
+ T('斷層滑動釋放累積的彈性能量。開始破裂的位置叫震源，正上方地表位置叫震央。規模描述地震大小，震度描述各地搖晃的強弱。','Fault slip releases elastic energy. Rupture starts at the focus. The epicentre lies directly above it. Magnitude describes the quake, while intensity describes local shaking.'),
+ T('P 波使介質沿傳播方向壓縮與伸展，S 波使介質垂直於傳播方向振動。這裡假設均勻固體，P 波每秒 6 公里，S 波每秒 3.5 公里。粒子振幅放大，略去反射、折射和地表波。','P waves compress and stretch material along the path. S motion is perpendicular to it. Assumed uniform solid with speeds of 6 and 3.5 km/s. Particle motion is magnified. Surface waves, reflections and refraction are omitted.'),
+ T('波到達的時間等於震源到目標的直線距離除以波速。預警範例用單站收到 P 波的時間加上延遲。所謂提前是相對 S 波到家，P 波可能已讓房子搖動。實際系統還需更多資料，不能保證一定有預警。','Travel time is straight-line distance from source divided by speed. Here one sensor’s P arrival plus processing delay determines the alert. Lead is relative to S arrival. Shaking can begin earlier. Actual networks use more data and warnings are not guaranteed.')
+ ]
+ const lines=[T('樓底跟著地面動，樓上因慣性傾向維持原本的運動，於是樓房變形。結構產生回復力，阻尼則消耗能量。外力的節奏接近自然頻率時，持續推動可能讓振幅增加，這就是共振。','The base moves with the ground while inertia resists changes in roof motion. Deformation produces a restoring force and damping dissipates energy. Driving near a natural frequency can build motion through resonance.'),
+ T('樓房簡化為一個等效質量、一組彈簧和阻尼器。未加設備的自然頻率為 √(剛性 ÷ 質量) ÷ 2π。為了比較，基準週期設為層數 × 0.1 秒。真實建築受結構和材料影響，無法單靠樓層判斷。','A roof mass, spring and damper represent the main mode. Bare natural frequency equals √(stiffness / mass) divided by 2π. We assign 0.1 s per storey as a reference period. Real periods depend on more than height.'),
+ T('自動搖動使用漸強、漸弱的正弦位移。穩定時的振幅為設定加速度除以 (2π × 頻率)²。拖曳控制地面位置。圖中小變形放大、大變形壓縮，樓層多時合併顯示。未模擬破壞或真實地震，不能判定結構安全。','Automatic input is a tapered sine displacement. Steady amplitude is acceleration divided by (2π × frequency)². Dragging controls displacement. The drawing exaggerates small motions, compresses large ones and groups floors. No damage is modelled. This cannot establish safety.')]
+ if(page==='free')lines.unshift(T('拉屋頂時，地面固定。放手後回復力把屋頂拉回，慣性讓它越過中央，阻尼讓每次來回的幅度變小。改用「搖一下」則會持續推動樓底一段時間。','The ground stays still when you pull the roof. The restoring force pulls it back, inertia carries it past centre, and damping reduces each successive peak. Shake instead drives the base for several cycles.'))
+ if(page==='build'||page==='ball'||isCity())lines.unshift(T('金球代表調諧質量阻尼器，用另一個質量與主樓交換能量，再靠阻尼耗能。模型使用水平彈簧。效果受頻率與質量影響，並非所有情況都能減振。','The ball represents a tuned mass damper, modelled with a horizontal spring. It exchanges energy with the building and dissipates it through damping. It can amplify some responses.'))
+ if(page==='build'||page==='isolate')lines.unshift(T('隔震在樓底與地面間加入能水平移動的支承，改變整體週期。這裡用有質量的底座、彈簧與阻尼器表示。樓底和地面的最大相對位移反映支承需要的活動空間。','Base isolation adds flexible supports, changing the system period. We model a base mass with a spring and damper. Relative base travel illustrates the clearance required.'))
+ if(page==='soil')lines.unshift(T('土層簡化為另一組由岩盤帶動的振動系統，地表再帶動右樓。忽略樓房對地盤的回饋，沒有模擬液化。','Soil is another oscillator driven by rock. Its surface drives the tower. Building feedback and liquefaction are excluded.'))
+ if(isRoom())lines.unshift(T('吊燈簡化為 1.12 公尺長的擺，畫面最多顯示約 79° 的偏轉。書櫃質量 24 kg、空櫃重心高 0.9 m，另有 12 kg 物品在 1.55 或 0.30 m。翻轉力矩取總質量 × 重心高度 × 屋頂峰值水平加速度，未計固定件抗力、滑動或翻倒。','The lamp is a 1.12 m pendulum. The illustration caps swing at about 79°. A 24 kg shelf with centre height 0.9 m holds 12 kg at 1.55 or 0.30 m. Applied moment equals total mass × centre height × peak roof acceleration. Restraint strength, sliding and falling are excluded.'))
+ return lines
+}
+function catalog(){
+ const art=[
+ '<path d="M26 80H174M26 80l13 -10m-13 10l13 10m135 -10l-13 -10m13 10l-13 10" stroke="#ffda87" stroke-width="4"/><path d="M75 71L90 19H134L119 71" fill="none" stroke="#80e4ca" stroke-width="6"/>',
+ [0,1,2].map(i=>'<rect x="'+(33+i*50)+'" y="'+(59-i*22)+'" width="35" height="'+(26+i*22)+'" fill="'+[coral,mint,'#b8abff'][i]+'"/>').join(''),
+ '<path d="M12 54Q30 42 48 54T84 54 T120 54 T156 54 T192 54M12 54Q30 29 48 54 T84 54 Q102 -22 120 54 T156 54 T192 54" fill="none" stroke="#ffcb74" stroke-width="4"/>',
+ '<path d="M59 88V14H141V88 M72 16 L113 60 L128 16" stroke="#7bdccb" fill="none" stroke-width="4"/><circle cx="113" cy="60" r="22" fill="#ec983c"/><circle cx="110" cy="56" r="17" fill="#ffda7d"/>',
+ '<path d="M58 10H148V56H58Z" fill="#8ce3c8"/><path d="M73 57L61 83M134 57L122 83" stroke="#ffcc64" stroke-width="17"/><path d="M33 86H157" stroke="white" stroke-width="5"/>',
+ '<path d="M20 20L180 30V88H20Z" fill="#ebbd7a"/><path d="M20 45L180 58V88H20Z" fill="#eb8859"/><path d="M20 80L180 68V88H20Z" fill="#856769"/>',
+ '<circle cx="73" cy="67" r="10" fill="#ff825c"/><g fill="none" stroke-width="3"><circle cx="73" cy="67" r="26" stroke="#ffce65"/><circle cx="73" cy="67" r="49" stroke="#83e5c6"/></g><path d="M140 45 L161 23 182 45V70H140Z" fill="#ffe9be"/>',
+ '<path d="M113 0L133 47" stroke="#98e9cf" stroke-width="5"/><circle cx="137" cy="54" r="15" fill="#ffcc6c"/><rect x="47" y="16" width="51" height="72" fill="#d79658"/><path d="M54 29H91M54 53H91M54 77H91" stroke="#734c36" stroke-width="13"/>'
+ ]
+ const desc=en?['Drag and release','Try three rhythms','Tune to 1 Hz','Tune a damper','Compare base travel','Change the soil','Move your home','Lower the load']:['拉開屋頂再放手','收集三種節奏','把節奏調到 1 Hz','替右樓調整金球','看看底座移了多遠','換一種土層','移動住家，搶時間','把重物放低']
+ $('catalog').innerHTML=labs.map((key,i)=>'<button class="lab" data-page="'+key+'"><svg aria-hidden="true" viewBox="0 0 200 104">'+art[i]+'</svg><span><small>LAB 0'+(i+1)+'</small><strong>'+topics()[key][0]+'</strong><span class="caption">'+desc[i]+'</span></span></button>').join('')
+}
+function node(parent,tag,cls,txt){
+ const e=document.createElement(tag)
+ if(cls)e.className=cls
+ if(txt)e.textContent=txt
+ parent.append(e);return e
+}
+function action(parent,txt,fn,cls){
+ const b=node(parent,'button',cls,txt);b.onclick=fn;return b
+}
+function info(parent,k){
+ let b=action(parent,'ⓘ',()=>explain(k),'info')
+ b.setAttribute('aria-label',T('說明 ','About ')+terms[k][+en])
+}
+function group(parent,labels,selected,fn,style='group'){
+ const row=node(parent,'div',style)
+ labels.forEach((v,i)=>{
+  const [name,detail]=v.split('|')
+  const b=action(row,name,()=>fn(i))
+  if(selected!=null)b.setAttribute('aria-pressed',selected===i)
+  if(detail)node(b,'small',null,detail)
+ })
+ return row
+}
+function drawer(title){
+ const d=node($('controls'),'details')
+ node(d,'summary',null,title)
+ const local=s,idx=$('controls').querySelectorAll('details').length
+ d.open=!!local.openParts[idx]
+ d.ontoggle=()=>{if(d.isConnected)local.openParts[idx]=d.open}
+ return node(d,'div','stack')
+}
+function slider(parent,object,key,title,min,max,step,unit='',help='',pct=false){
+ const row=node(parent,'div','slider'),top=node(row,'div','line')
+ const left=node(top,'div')
+ const l=node(left,'label',null,title)
+ if(help)info(left,help)
+ const out=node(top,'output')
+ const input=node(row,'input')
+ input.type='range';input.id='adj-'+key;l.htmlFor=input.id;out.htmlFor=input.id
+ Object.assign(input,{min,max,step,value:object[key]})
+ function show(){out.textContent=+(object[key]*(pct?100:1)).toFixed(3)+unit}
+ show()
+ input.oninput=()=>{
+  object[key]=Number(input.value);show()
+  if(object===s.design&&page==='build')s.edited=true
+  if(isWave()){s.i=0;s.playing=false;s.source='idle'}
+  else if(key==='f'||key==='power')run()
+  else rebuild()
+  update();draw()
+ }
+}
+function rhythm(parent){
+ group(parent,en?['Slow|0.5 Hz','Mid|1 Hz','Fast|2.5 Hz']:['慢搖|0.5 Hz','中速|1 Hz','快搖|2.5 Hz'],['hand','clip'].includes(s.source)?-1:[.5,1,2.5].indexOf(s.f),i=>{run([.5,1,2.5][i]);render()})
+}
+function waveOptions(el){
+ group(el,[T('看波傳播','Wave motion'),T('看預警','Warning')],+(page==='alert'),i=>goPage(i?'alert':'waves'),'tabs')
+ if(page==='waves'){
+  slider(el,s,'probe',T('亮點離震源','Distance to source'),12,144,2,' km')
+  action(el,T('慢看 P 波到達','Slow down near P'),()=>jumpTo(s.probe/6))
+  action(el,T('慢看 S 波到達','Slow down near S'),()=>jumpTo(s.probe/3.5))
+ }else{
+  slider(el,s,'home',T('你家離震央','Home to epicentre'),45,150,1,' km')
+  slider(el,s,'station',T('測站離震央','Sensor to epicentre'),0,35,1,' km')
+  const extra=drawer(T('調整深度與警報延遲','Depth and alert delay'))
+  slider(extra,s,'depth',T('震源深度','Depth'),5,35,1,' km')
+  slider(extra,s,'delay',T('處理與傳送','Processing + delivery'),1,15,.5,' s','warning')
+  group(el,[T('靠近震央','Near'),T('遠離震央','Far')],null,i=>{s.home=i?120:45;s.station=30;s.delay=11;run();render()})
+ }
+}
+function jumpTo(t){s.i=Math.max(0,Math.round(60*(t-1)));s.speed=.33;s.playing=true;s.source='auto';update()}
+function controls(){
+ const el=$('controls');el.replaceChildren()
+ if(isWave())return waveOptions(el)
+ if(isCity()){
+  rhythm(el)
+  group(el,series().map(n=>s.indoor?n.replace(' ↗',''):n),s.indoor?s.selected:null,upstairs)
+  if(s.indoor)action(el,T('↖ 回街上','↖ Back outside'),()=>{s.indoor=false;render()})
+  else if(page==='city'){
+   action(el,s.ball?T('拆下 20 樓的金球','Remove the ball'):T('替 20 層樓裝金球','Add a ball to the 20-storey tower'),()=>{
+    archive()
+    s.ball=!s.ball
+    if(s.i||s.world.frames.length>1){rebuild();s.i=0;s.playing=true}
+    else run(.5)
+    render()
+   })
+  }
+  if(page==='rhythm'||s.prev)node(el,'div',null).id='compareList'
+  return
+ }
+ if(page==='room'){
+  group(el,[T('重物放上','Top shelf'),T('重物放下','Bottom shelf')],s.heavy?0:1,i=>{s.heavy=!i;render()})
+  group(el,[T('未固定','Loose'),T('固定書櫃','Secure')],+s.anchor,i=>{s.anchor=!!i;render()})
+  rhythm(el)
+  return
+ }
+ if(page==='build'||page==='free'){
+  if(page==='free')action(el,T('拉開屋頂 9 cm 再放手','Pull roof 9 cm and release'),()=>release(),'primary')
+  slider(el,s.design,'n',T('樓層','Storeys'),3,50,1,' F')
+  if(page==='build'){
+   group(el,[T('一般','Plain'),T('金球','Ball'),T('隔震','Isolated')],s.design.device,i=>{s.design.device=i;s.edited=true;rebuild();render()})
+   group(el,[T('加 5 層','Add 5'),T('減 5 層','Remove 5')],null,i=>{s.edited=true;s.design.n=limit(s.design.n+(i?-5:5),3,50);rebuild();render()})
+  }
+  const parts=page==='build'?drawer(T('細調結構與設備','Structure and devices')):el
+  slider(parts,s.design,'m',T('質量倍率','Mass'),.5,2,.1,' ×','m')
+  slider(parts,s.design,'k',T('剛性倍率','Stiffness'),.5,2,.1,' ×','k')
+  slider(parts,s.design,'z',T('阻尼比','Damping ratio'),.02,.25,.005,'%','z',true)
+  if(s.design.device===1)ballOptions(parts)
+ }
+ if(page==='resonance')slider(el,s,'loss',T('右樓阻尼比','Damping on right'),.03,.3,.01,'%','z',true)
+ if(page==='ball')ballOptions(el)
+ if(page==='soil')slider(el,s,'site',T('土層自然頻率','Soil frequency'),.4,3,.05,' Hz','site')
+ if(page==='isolate'){
+  group(el,[T('加速度','Acceleration'),T('樓身變形','Deformation')],+(s.view==='drift'),i=>{s.view=i?'drift':'motion';render()},'tabs')
+ }
+ if(page==='build'){
+  action(el,T('把右樓存成左邊的對照組','Save right tower as reference'),()=>{s.saved={...s.design};rebuild();render()})
+  if(library)action(el,T('重播從街上帶來的晃動','Use city motion again'),useClip,'primary')
+ }
+ const ground=['free','build'].includes(page)?drawer(T('更換地面晃動','New ground motion')):el
+ const q=slider.bind(null,ground,s)
+ q('f',T('地面頻率','Ground frequency'),.25,3,.05,' Hz','hz')
+ q('power',T('加速度振幅','Input acceleration'),.2,2,.1,' m/s²','power')
+}
+function ballOptions(el){
+ slider(el,s.design,'tune',T('金球頻率 ÷ 樓房頻率','Ball / tower frequency'),.45,1.7,.05,' ×','ball')
+ slider(el,s.design,'ratio',T('金球質量 ÷ 樓房質量','Ball / tower mass'),.01,.12,.01,'%','m',true)
+}
+const socialTitle=()=>T(document.querySelector('meta[property="og:title"]').content,'Why do some buildings shake more? · YUE Reads AI');
+const shareURL='https://yuereadsai.github.io/earthquake/';
+let shareFile,copyTimer;
+function updateSharing(){
+ const texts={shareTitle:'如果覺得還不錯，歡迎分享給朋友|If you enjoyed it, feel free to share it with friends',shareIg:'IG 限動|IG Story',shareCopy:'複製連結|Copy link'
+ };
+ document.querySelectorAll('#share [data-i18n]').forEach(el=>el.textContent=T(...texts[el.dataset.i18n].split('|')));
+ $('shareThreads').href='https://www.threads.net/intent/post?text='+encodeURIComponent(socialTitle()+' '+shareURL);
+ $('shareHint').textContent='';
+}
+async function copyURL(story){
+ let ok=false;
+ try{await navigator.clipboard.writeText(shareURL);ok=true}catch{
+  const tmp=document.createElement('textarea');tmp.value=shareURL;tmp.style.cssText='position:fixed;top:0;opacity:0';
+  const focus=document.activeElement;document.body.append(tmp);tmp.select();
+  try{ok=document.execCommand('copy')}catch{}finally{tmp.remove();focus?.focus({preventScroll:true})}
+ }
+ $('shareHint').textContent=ok?(story?T('已複製連結，請貼到 IG 限動的連結貼紙。','Link copied. Paste it into your IG Story link sticker.'):T('已複製','Copied')):T('請手動複製連結 ','Copy this link manually ')+shareURL;
+ if(ok&&!story){
+  clearTimeout(copyTimer);$('copyLabel').textContent=T('已複製','Copied');
+  copyTimer=setTimeout(()=>$('copyLabel').textContent=T('複製連結','Copy link'),2200);
+ }
+}
+function prepareImage(){
+ if(navigator.share&&navigator.canShare&&window.File&&window.fetch){
+  shareFile??=fetch('../og-earthquake.png?v=1').then(async r=>{
+   if(!r.ok)return null;
+   const blob=await r.blob();
+   return blob.type==='image/png'?new File([blob],'og-earthquake.png',{type:blob.type}):null;
+  }).catch(()=>null);
+ }
+ return shareFile;
+}
+$('shareIg').onpointerenter=$('shareIg').onfocus=prepareImage;
+$('shareIg').onclick=async()=>{
+ $('shareHint').textContent='';
+ try{
+  const file=await prepareImage();
+  const data={files:[file],title:socialTitle(),text:socialTitle(),url:shareURL};
+  if(file&&navigator.canShare(data)){await navigator.share(data);return}
+ }catch(e){if(e.name==='AbortError')return}
+ await copyURL(true);
+};
+$('copyBtn').onclick=()=>copyURL(false);
+
+function render(){
+ if(document.documentElement.lang!==(en?'en':'zh-Hant')||!$('shareThreads').dataset.ready){updateSharing();$('shareThreads').dataset.ready='1'}
+ document.documentElement.lang=en?'en':'zh-Hant'
+ document.documentElement.classList.toggle('dark',dark)
+ put('lang',T('EN','中'));put('theme',dark?T('亮色','Light'):T('暗色','Dark'));put('web',T('個人網站','Website'))
+ $('title').innerHTML=T('地震來了，<span>為什麼有些房子特別會搖？</span>','Why do some buildings <span>shake more?</span>')
+ put('guide',T('使用說明','About'));put('close',T('關閉','Close'))
+ const lab=labs.indexOf(page),listing=page==='labs',inLabs=listing||lab>=0&&page!=='alert'||page==='alert'&&s.fromLabs
+ const tab=page==='city'?0:inLabs?2:page==='build'?3:1
+ $('nav').innerHTML=(en?['City','Waves','Labs','Build']:['探索城市','看懂地震','動手實驗','建造大樓']).map((name,i)=>'<button data-page="'+['city','waves','labs','build'][i]+'" aria-pressed="'+(i===tab)+'">'+name+'</button>').join('')
+ $('catalog').hidden=!listing;$('layout').hidden=$('readmore').hidden=listing
+ $('labTop').hidden=!inLabs||listing
+ if(listing){catalog();return}
+ put('labNo','LAB 0'+(lab+1)+' / 08');put('back',T('← 全部實驗','← All labs'));put('next',lab===7?T('蓋大樓 →','Build →'):T('下一個 →','Next →'))
+ put('eyebrow',inLabs?'FIELD LAB  /  0'+(lab+1):isWave()?'SEISMIC WAVES':page==='build'?'DESIGN STUDIO':'YUE CITY  /  14')
+ const [title,hint]=topics()[page]
+ put('headline',s.indoor?T('頂樓的吊燈','A lamp upstairs'):title)
+ put('hint',s.indoor?T('換一棟樓，看同一盞燈怎麼擺。','Switch buildings and watch the same lamp.'):hint)
+ $('scene').ariaLabel=$('hint').textContent
+ $('street').hidden=!s.indoor;put('street',T('← 街上','← Street'))
+ $('sky').hidden=page==='waves';put('sky',art.night?T('☀ 白天','☀ Day'):T('☾ 夜景','☾ Night'))
+ put('reset',T('重設','Reset'));put('replay',T('↺ 回放','↺ Replay'))
+ $('drag').hidden=isWave();put('handle',T('↔ 左右拖動地面','↔ Drag the ground'))
+ put('scrubTitle',T('回看','Review'))
+ $('graphs').hidden=isWave();$('graphs').open=s.showTrace
+ put('graphTitle',T('看屋頂的運動軌跡','Trace roof motion'))
+ put('graphHint',T('最近 6 秒，相對樓底位移。中央線為零，色彩對應上方讀數。','Last 6 s of relative displacement. Centre line is zero. Colours match the readings.'))
+ put('moreTitle',T('深入了解 · 原理與模擬限制','How it works and what is simplified'))
+ $('lesson').innerHTML=lesson().map(line=>'<p>'+line+'</p>').join('')
+ controls()
+ $('metrics').innerHTML=series().map((_,i)=>'<div class="reading"><div class="caption" id="name'+i+'"></div><div class="digit" id="digit'+i+'"></div><div class="rail"'+(page==='room'?' hidden':'')+'><div style="background:'+shades[i]+'" id="bar'+i+'"></div></div></div>').join('')
+ $('caption').replaceChildren();node($('caption'),'span').id='metricTitle'
+ if(!isWave()&&page!=='room'&&page!=='isolate'&&page!=='free')info($('caption'),'shift')
+ if(page==='room')info($('caption'),'torque')
+ if(isCity()){
+  const hz=action($('caption'),T('Hz ⓘ','Hz ⓘ'),()=>explain('hz'),'info')
+  hz.style.fontSize='13px'
+ }
+ update();draw()
+}
+function centre(){return (24*.9+12*(s.heavy?1.55:.3))/36}
+const cm=m=>(m>0&&m<.0005?'< 0.1':(m*100).toFixed(1))+' cm'
+const seconds=t=>t.toFixed(1)+' s'
+function readings(){
+ const names=series()
+ const a=isWave()?[]:frame().a
+ let values=a.map(x=>x.peak),format=cm,title=T('屋頂相對樓底的最大位移','Peak roof displacement relative to base')
+ if(page==='free'&&s.source==='release'){
+  values=[Math.abs(a[0].x)];title=T('此刻離中央多遠 · 滿格為放手時的距離','Distance from centre · full bar at release')
+ }
+ if(page==='isolate'&&s.view==='motion'){
+  values=a.map(x=>x.acc);format=x=>x.toFixed(2)+' m/s²'
+  title=T('屋頂最大水平加速度','Peak horizontal roof acceleration')
+ }
+ if(page==='room'){
+  values=[36*centre()*a[0].acc,centre()]
+  format=(v,i)=>i?v.toFixed(2)+' m':v.toFixed(1)+' N·m'
+  title=T('慣性力造成的峰值力矩，未扣除約束力','Applied moment, before restraints')
+ }
+ if(isWave()){
+  const {p,alert,shear}=schedule()
+  values=page==='waves'?[s.probe/6,s.probe/3.5]:[p,alert,shear];format=seconds
+  title=T('從破裂開始算起的時間 · 教學模擬','Time since rupture · model')
+ }
+ const max=Math.max(...values,.0001,page==='free'&&s.source==='release'?Math.abs(s.offset):0)
+ values.forEach((v,i)=>{
+  put('name'+i,names[i].replace(' ↗',''));put('digit'+i,format(v,i))
+  $('bar'+i).style.width=v*100/max+'%'
+ })
+ put('metricTitle',title)
+}
+function message(){
+ const t=s.i/60
+ if(page==='waves'){
+  const p=s.probe/6,q=s.probe/3.5
+  return [t<p?T('先看上排的 P 波','Follow P on top'):t<q?T('P 波先抵達了','P arrived first'):T('兩種波都到過亮點','Both waves reached the dot'),
+   T('P 波沿著傳播方向振動，S 波則垂直於傳播方向。這裡 S 波晚 '+seconds(q-p)+' 到達。','P motion is parallel to travel. S motion is perpendicular. S arrives '+seconds(q-p)+' later.')]
+ }
+ if(page==='alert'){
+  const {lead}=schedule()
+  return [Math.abs(lead)<.05?T('警報和 S 波幾乎同時到','Almost simultaneous'):lead>0?T('警報比 S 波早 ','Alert leads S by ')+seconds(lead):T('警報比 S 波晚 ','Alert trails S by ')+seconds(-lead),
+   T('測站收到 P 波後，還要花時間分析和傳送。警報來時，你家可能已開始搖。','Processing and delivery take time after the station detects P. Your home may already be shaking.')]
+ }
+ const {a}=frame(),cur=a.map(x=>x.peak)
+ const win=cur.indexOf(Math.max(...cur)),b=a.at(-1)
+ if(s.indoor)return [a[s.selected].n+T(' 樓 · 觀察垂直虛線',' F · Watch the dashed line'),T('燈的支點跟著屋頂走，燈泡因慣性繼續動。燈有自己的擺動節奏。','The pivot follows the roof. Inertia keeps the lamp moving in its own rhythm.')]
+ if(isCity()){
+  if(t<.35)return [T('每棟樓都有自己的節奏','Every tower has a rhythm'),T('這三棟樓在未裝金球時，自然擺動一趟來回分別要 0.4、1、2 秒。','Without a ball, the towers take 0.4, 1 and 2 seconds per cycle.')]
+  const title=Math.max(...cur)<.0005?T('位移很小','Very little motion'):[4,10,20][win]+T(' 層樓 · 目前位移最大',' F · Largest peak so far')
+  return [title,s.ball?T('金球和主樓交換能量，阻尼消耗能量。試試拆掉金球，再看同一段搖動。','The ball exchanges energy with the tower. Remove it and replay the same input.'):
+   T('晃動節奏接近自然頻率時，振動容易累積。位移大不等於一定危險。','Motion can build up near a natural frequency. Displacement alone cannot tell you if a building is safe.')]
+ }
+ if(page==='room')return [s.heavy?T('重物在上層','Load high'):T('重物在下層','Load low'),s.anchor?T('固定件提供額外約束，外力矩本身不會因此變小。','Anchors add restraint without changing the applied moment.'):T('同一段晃動下，放低重物會降低重心，縮短慣性力的力臂。','Lowering the weight shortens the lever arm and reduces the moment for the same motion.')]
+ if(page==='free'&&s.source==='release'){
+  const period=1/(frequency(s.design)*Math.sqrt(1-s.design.z**2))
+  return [T('來回一次約需 ','One cycle takes about ')+period.toFixed(2)+' s',T('地面沒動。屋頂被拉回中央，因慣性繼續往前，再被拉回來。','The ground stays still. The roof is pulled back to centre, overshoots by inertia, and swings back.')]
+ }
+ if(page==='build'||page==='free'){
+  const f=frequency(s.design).toFixed(2)+' Hz'
+  if(page==='build'&&t>.5){
+   let title=T('兩棟樓位移接近','Similar peak displacement')
+   if(Math.abs(cur[1]-cur[0])>.0005)title=(cur[1]<cur[0]?T('右樓少搖 ','Right peak lower by '):T('右樓多搖 ','Right peak higher by '))+cm(Math.abs(cur[1]-cur[0]))
+   return [title,s.source==='clip'?T('使用街上的紀錄。改變設計後，按「回放」再看一次。','Using your city recording. Edit the design and replay.'):T('右樓未加設備的自然頻率為 '+f+'。換個節奏，結果可能不同。','Bare frequency on the right is '+f+'. Try another rhythm.')]
+  }
+  return [T('未加設備 · ','Bare frequency · ')+f,T('質量增加，擺動變慢。剛性增加，擺動變快。','More mass slows the natural rhythm. More stiffness speeds it up.')]
+ }
+ if(page==='ball')return [T('金球最大相對偏移 ','Peak ball travel ')+cm(b.travel),T('嘗試把頻率比從 1 改成 0.5。金球和樓房節奏差太多，減振效果可能變小。','Compare a ratio of 1 with 0.5. A poorly tuned ball may help less.')]
+ if(page==='isolate')return [T('隔震層最大位移 ','Peak base travel ')+cm(b.slip),T('底座相對地面移動，可能降低屋頂加速度，但需要足夠的活動空間。','A moving base can reduce roof acceleration, but it needs room to move.')]
+ if(page==='soil')return [T('土層地表最大位移 ','Peak soil motion ')+cm(b.surface),T('土層會放大某些頻率的晃動，也會削弱另一些頻率。','Soil may amplify some frequencies and attenuate others.')]
+ return [T('節奏對上，振動累積','Repeated pushes add up'),T('右樓阻尼比較大，能較快消耗振動能量。','The higher damping on the right helps dissipate energy faster.')]
+}
+function update(){
+ if(page==='labs')return
+ const wave=isWave(),has=wave?s.source!=='idle':rangeEnd()>0,done=has&&s.i===rangeEnd()&&!hand
+ let state=has?(s.playing?T('播放中','Playing'):done?T('完成','Done'):T('暫停','Paused')):wave?'YUE LAB':'YUE CITY'
+ if(s.playing&&!wave)state=s.source==='auto'?s.f+' Hz':s.source==='release'?T('自由振動','Free'):s.source==='clip'?T('街上紀錄','City'):T('手搖','Manual')
+ put('state',state+(has?' · '+seconds(s.i/60):''))
+ put('go',page==='waves'?T('▶ 發出波','▶ Send'):wave?T('▶ 引發地震','▶ Quake'):s.source==='release'||s.source==='hand'?T('▶ 搖地面','▶ Shake'):s.source==='clip'?T('▶ 新晃動','▶ New run'):has?T('↻ 再搖一次','↻ Shake'):T('▶ 搖一下','▶ Shake'))
+ put('pause',s.playing?T('Ⅱ 暫停','Ⅱ Pause'):T('▶ 繼續','▶ Play'))
+ put('rate',s.speed===1?T('慢動作','Slow'):T('回原速','1×'))
+ $('rate').setAttribute('aria-pressed',s.speed!==1)
+ $('pause').disabled=!has||done||!!hand;$('replay').disabled=!has||!!hand
+ $('scrub').hidden=!has||s.playing
+ $('time').max=rangeEnd();$('time').value=s.i;put('timer',seconds(s.i/60))
+ $('send').hidden=!isCity()||!has||!!hand
+ if(isCity()){
+  const n=plans()[s.selected].n
+  put('send',T('帶著這段晃動，以 '+n+' 層樓為對照 ↗','Build with this motion and '+n+' F reference ↗'))
+ }
+ readings()
+ const [h,b]=message()
+ const note=$('note')
+ if(note.firstElementChild?.textContent!==h||note.lastElementChild.textContent!==b){
+  note.replaceChildren();node(note,'b',null,h);node(note,'span',null,b)
+ }
+ if(isCity()&&$('compareList')){
+  let html=''
+  if(page==='rhythm'){
+   html='<b>'+T('預先算好整段 11 秒的峰值','Full 11 s peaks, calculated ahead')+'</b>'
+   for(const f of [.5,1,2.5]){
+    const row=s.byRate[f]
+    html+='<div><b>'+f+' Hz</b><span>'+(row?[4,10,20][row.indexOf(Math.max(...row))]+T(' 層樓最大 · ',' F leads · ')+cm(Math.max(...row)):T('點節奏看結果','Tap a rhythm'))+'</span></div>'
+   }
+  }else if(s.prev)html='<b>'+T('上一次 · ','Last run · ')+(s.prev.freq?s.prev.freq+' Hz':T('手搖','Manual'))+' · '+seconds(s.prev.time)+(s.prev.ball?T(' · 有金球',' · Ball'):'')+'</b><div>'+s.prev.peak.map((p,i)=>'<span>'+[4,10,20][i]+'F '+cm(p)+'</span>').join('')+'</div>'
+  if($('compareList').innerHTML!==html)$('compareList').innerHTML=html
+ }
+}
+function goPage(next,fromLabs=false){
+ changeScene(next)
+ if(next==='alert'){s.fromLabs=fromLabs;render()}
+ if(fromLabs||next==='labs'||$('nav').getBoundingClientRect().top<0)$('nav').scrollIntoView({block:'start'})
+}
+for(const id of ['nav','catalog'])$(id).onclick=e=>{
+ const target=e.target.closest('[data-page]')
+ if(target)goPage(target.dataset.page,id==='catalog')
+}
+$('back').onclick=()=>goPage('labs')
+$('next').onclick=()=>goPage(labs[labs.indexOf(page)+1]||'build',true)
+$('guide').onclick=()=>explain('about')
+$('theme').onclick=()=>{dark=!dark;render()}
+$('lang').onclick=()=>{en=!en;render()}
+$('sky').onclick=()=>{art.night=!art.night;render()}
+$('street').onclick=()=>{s.indoor=false;render()}
+$('reset').onclick=()=>{const before=s.fromLabs;changeScene(page,true);s.fromLabs=before;render()}
+$('go').onclick=()=>{run();render()}
+$('pause').onclick=()=>{s.playing=!s.playing;update()}
+$('rate').onclick=()=>{s.speed=s.speed===1?.33:1;update()}
+$('replay').onclick=()=>{s.i=0;s.playing=true;update();draw()}
+$('time').oninput=e=>{s.playing=false;s.i=+e.target.value;draw();update()}
+$('graphs').ontoggle=()=>{s.showTrace=$('graphs').open;if(s.showTrace)draw()}
+$('send').onclick=()=>{transfer();$('nav').scrollIntoView({block:'start'})}
+let pointer=null
+for(const el of [canvas,$('drag')]){
+ function pos(e){
+  const rect=el.getBoundingClientRect()
+  return [(e.clientX-rect.left)*800/rect.width,(e.clientY-rect.top)*500/rect.height]
+ }
+ el.onpointerdown=e=>{
+  if(!e.isPrimary||e.button!==0)return
+  const [x,y]=pos(e)
+  const roof=page==='free'&&el===canvas&&y<=402&&Math.abs(x-400)<165
+  pointer={id:e.pointerId,x,y,roof,dragged:false}
+  el.setPointerCapture(e.pointerId)
+ }
+ el.onpointermove=e=>{
+  if(!pointer||pointer.id!==e.pointerId)return
+  const [x]=pos(e),d=x-pointer.x
+  if(!pointer.dragged&&Math.abs(d)<8)return
+  pointer.dragged=true
+  if(pointer.roof){release(limit(d/900,-.15,.15),true);return}
+  if(!isWave())recordHand(limit(d/1300,-.15,.15))
+  else{
+   const key=page==='waves'?'probe':pointer.x<241?'station':'home'
+   const input=$('adj-'+key)
+   input.value=key==='probe'?Math.round((x-70)/8.8)*2:Math.round((x-83)/4)
+   input.dispatchEvent(new Event('input'))
+  }
+ }
+ el.onpointerup=e=>{
+  if(!pointer||pointer.id!==e.pointerId)return
+  const {dragged,x,y,roof}=pointer;pointer=null
+  if(roof){release(dragged?s.offset:.09);return}
+  if(dragged){endDrag();render();return}
+  if(el===canvas){
+   if(isRoom()){
+    if(page==='room'&&x<274)s.heavy=!s.heavy
+    else if(s.indoor)s.indoor=false
+    else run()
+    render();return
+   }
+   if(!isWave()){
+    if(y<154&&Math.abs(x-94-35*Math.sin(art.wall*.32))<55){art.balloon=65;return}
+    if(y>272&&y<410&&Math.abs(x-(isCity()?271:83)-sway(frame().g)*.6)<56){art.twirl+=tau;return}
+    if(isCity()){
+     const i=points.findIndex(p=>Math.abs(x-(p.x+(p.base-p.x)*limit((y-p.y)/(404-p.y),0,1)))<95&&y>=p.y-96&&y<=416)
+     if(i>=0){upstairs(i);return}
+    }
+   }
+  }
+  run();render()
+ }
+ el.onpointercancel=()=>{if(pointer?.roof&&pointer.dragged)release(s.offset);pointer=null;endDrag();if(!isWave())render()}
+}
+$('drag').onkeydown=e=>{
+ if(!['ArrowRight','ArrowLeft'].includes(e.key))return
+ e.preventDefault();recordHand(e.key==='ArrowLeft'?-.1:.1)
+}
+$('drag').onkeyup=endDrag
+$('drag').onblur=endDrag
+$('drag').onclick=e=>{if(e.detail===0){run();render()}}
+let prev=0,carry=0,lastUI=0
+function loop(now){
+ const elapsed=limit((now-prev)/1000,0,.1)
+ if(elapsed>=.014){
+  prev=now
+  const animate=s.playing||art.balloon>0||art.twirl>0||!reduced.matches&&s.source==='idle'&&page!=='waves'
+  if(!reduced.matches&&(s.playing||s.source==='idle'))art.wall+=elapsed
+  art.balloon=Math.max(0,art.balloon-elapsed*25)
+  art.twirl=Math.max(0,art.twirl-elapsed*3)
+  if(animate&&page!=='labs'&&!$('info').open){
+   if(s.playing){
+    carry+=elapsed*s.speed*60
+    while(carry>=1&&s.playing){tick();carry--}
+    if(!s.playing||now-lastUI>85){update();lastUI=now}
+   }
+   draw()
+  }
+ }
+ requestAnimationFrame(loop)
+}
+changeScene('city')
+// Read the bounded, run-length encoded shake table motion from the card.
+function cityMotion(hash){
+ if(!hash.startsWith('#shake=')||hash.length>13000)return null
+ const pairs=hash.slice(7).split('.')
+ if(pairs.length>1510)return null
+ let ticks=0
+ const w=simulate(plans()),handle={target:0,v:0}
+ for(const pair of pairs){
+  if(!/^-?[0-9a-z]{1,3}~[0-9a-z]{1,3}$/.test(pair))return null
+  const [x,n]=pair.split('~').map(t=>parseInt(t,36))
+  ticks+=n
+  if(Math.abs(x)>1500||!n||ticks>1510)return null
+  handle.target=x/10000
+  for(let i=0;i<n*4;i++)handStep(w,handle)
+ }
+ handle.target=0
+ for(let i=0;i<1200;i++)handStep(w,handle)
+ return w
+}
+const params=new URLSearchParams(location.search)
+if(params.get('ball')==='1')s.ball=true
+const imported=cityMotion(location.hash)
+if(imported){
+ s.world=imported;s.source='hand';s.playing=!reduced.matches;s.selected=s.ball?2:1;render()
+}else if([.5,1,2.5].includes(+params.get('f'))){
+ const f=+params.get('f')
+ s.selected=[2.5,1,.5].indexOf(f);run(f);s.playing=!reduced.matches;render()
+}else if(s.ball){rebuild();render()}
+requestAnimationFrame(loop)
+</script></body></html>
